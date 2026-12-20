@@ -14,20 +14,31 @@ class BGEReranker:
         model_name: str = "BAAI/bge-reranker-v2-m3",
         use_fp16: bool = True,
         use_remote: Optional[bool] = None,
-        hf_api_key: Optional[str] = None
+        hf_api_key: Optional[str] = None,
+        strict_local: bool = True,
     ):
         self.model_name = model_name
+        self.strict_local = strict_local
         self.use_remote = use_remote if use_remote is not None else (os.environ.get("USE_REMOTE_EMBEDDINGS", "false").lower() == "true")
         self.hf_api_key = hf_api_key or os.environ.get("HF_API_KEY", "")
         self.model = None
 
         if self.use_remote:
+            if self.strict_local:
+                raise RuntimeError(
+                    "BGEReranker remote inference is disabled when strict_local=True. "
+                    "Set USE_REMOTE_EMBEDDINGS=false or pass strict_local=False explicitly."
+                )
             print(f"[BGEReranker] Remote cross-encoder inference active (RAM footprint: ~20MB).")
         else:
             try:
                 from FlagEmbedding import FlagReranker
                 self.model = FlagReranker(model_name, use_fp16=use_fp16)
             except Exception as e:
+                if self.strict_local:
+                    raise RuntimeError(
+                        f"BGEReranker failed to load '{model_name}' locally with strict_local=True: {e}"
+                    ) from e
                 print(f"[BGEReranker] Local reranker load notice: {e}. Switching to remote mode.")
                 self.use_remote = True
 

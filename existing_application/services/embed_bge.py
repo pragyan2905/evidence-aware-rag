@@ -15,14 +15,21 @@ class BGEEmbedder:
         model_name: str = "BAAI/bge-m3",
         use_fp16: bool = True,
         use_remote: Optional[bool] = None,
-        hf_api_key: Optional[str] = None
+        hf_api_key: Optional[str] = None,
+        strict_local: bool = True,
     ):
         self.model_name = model_name
+        self.strict_local = strict_local
         self.use_remote = use_remote if use_remote is not None else (os.environ.get("USE_REMOTE_EMBEDDINGS", "false").lower() == "true")
         self.hf_api_key = hf_api_key or os.environ.get("HF_API_KEY", "")
         self.model = None
 
         if self.use_remote:
+            if self.strict_local:
+                raise RuntimeError(
+                    "BGEEmbedder remote inference is disabled when strict_local=True. "
+                    "Set USE_REMOTE_EMBEDDINGS=false or pass strict_local=False explicitly."
+                )
             print(f"[BGEEmbedder] Remote inference mode active via Hugging Face API (RAM footprint: ~60MB).")
         else:
             try:
@@ -30,6 +37,10 @@ class BGEEmbedder:
                 # Setting use_fp16=True loads the model in float16, reducing VRAM usage
                 self.model = BGEM3FlagModel(model_name, use_fp16=use_fp16)
             except Exception as e:
+                if self.strict_local:
+                    raise RuntimeError(
+                        f"BGEEmbedder failed to load '{model_name}' locally with strict_local=True: {e}"
+                    ) from e
                 print(f"[BGEEmbedder] Local PyTorch load failed: {e}. Switching to remote inference API.")
                 self.use_remote = True
 
