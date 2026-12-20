@@ -1,0 +1,36 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Secrets & local config
+.env
+.env.*
+!.env.example
+
+# OS & editors
+.DS_Store
+.vscode/
+.idea/
+
+# Large binaries, raw downloads, and rebuildable vector stores
+*.zip
+*.docx
+*.doc
+*.db
+*.sqlite
+*.rdb
+qdrant_storage/
+redis_storage/
+data/tmp/
+
+# Local model caches & scratch
+.cache/
+scratch/
+*.ipynb
+
+# Large generated outputs (keep curated summaries/tables/figures tracked)
+research/results/raw/*.parquet
