@@ -48,7 +48,8 @@ def execute(
 
         context.selected_evidence = selected
 
-        # 3. Calibrated Confidence Score Calculation (Sigmoid over reranker logits)
+        # 3. Heuristic Retrieval Confidence Score (sigmoid over mean reranker logit).
+        # Note: This is NOT a calibrated probability of answer correctness.
         if context.selected_evidence:
             scores = [c.score for c in context.selected_evidence]
             avg_score = sum(scores) / len(scores)

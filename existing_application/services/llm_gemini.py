@@ -1,4 +1,5 @@
-from typing import List
+import os
+from typing import List, Optional
 try:
     from google import genai
     from google.genai import types
@@ -9,15 +10,18 @@ except ImportError:
 from core.interfaces import Generator, GenerationResult
 from core.schemas import RetrievedChunk
 
+DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
+
+
 class GeminiGenerator(Generator):
     """
     Concrete implementation of the Generator interface using the Gemini API.
-    Uses the new google-genai SDK (replaces deprecated google-generativeai).
-    This acts as our placeholder until the local Qwen QLoRA model is merged.
+    Uses the google-genai SDK. Reads model name from GEMINI_MODEL env var
+    if model_name is not passed explicitly.
     """
-    def __init__(self, api_key: str, model_name: str = "gemini-3.5-flash-lite"):
+    def __init__(self, api_key: str, model_name: Optional[str] = None):
         self.client = genai.Client(api_key=api_key)
-        self.model_name = model_name
+        self.model_name = model_name or os.environ.get("GEMINI_MODEL", DEFAULT_GEMINI_MODEL)
 
     def generate(self, prompt: str, context: List[RetrievedChunk]) -> GenerationResult:
         """
