@@ -1,0 +1,126 @@
+{
+  "config": {
+    "data_dir": "existing_application/data",
+    "max_tokens": 400,
+    "min_tokens": 30,
+    "token_estimator": "len(text) // 4"
+  },
+  "totals": {
+    "specs": 8,
+    "chars": 5333693,
+    "chunks": 4578,
+    "mean_tokens": 280.8,
+    "median_tokens": 354.0,
+    "max_content_tokens": 400,
+    "max_embedded_tokens": 492,
+    "content_gt_max_tokens": 0,
+    "embedded_gt_8192_tokens": 0,
+    "duplicate_chunk_ids": 0
+  },
+  "per_spec": [
+    {
+      "spec": "38.211",
+      "release": "Rel-17",
+      "file": "ts_38_211_rel17.txt",
+      "chars": 175316,
+      "chunks": 270,
+      "mean_tokens": 154.0,
+      "median_tokens": 102.5,
+      "max_content_tokens": 400,
+      "max_embedded_tokens": 454,
+      "content_gt_max_tokens": 0,
+      "embedded_gt_8192_tokens": 0
+    },
+    {
+      "spec": "38.212",
+      "release": "Rel-17",
+      "file": "ts_38_212_rel17.txt",
+      "chars": 330220,
+      "chunks": 332,
+      "mean_tokens": 243.3,
+      "median_tokens": 303.5,
+      "max_content_tokens": 400,
+      "max_embedded_tokens": 458,
+      "content_gt_max_tokens": 0,
+      "embedded_gt_8192_tokens": 0
+    },
+    {
+      "spec": "38.213",
+      "release": "Rel-17",
+      "file": "ts_38_213_rel17.txt",
+      "chars": 842302,
+      "chunks": 671,
+      "mean_tokens": 310.3,
+      "median_tokens": 350,
+      "max_content_tokens": 400,
+      "max_embedded_tokens": 459,
+      "content_gt_max_tokens": 0,
+      "embedded_gt_8192_tokens": 0
+    },
+    {
+      "spec": "38.214",
+      "release": "Rel-17",
+      "file": "ts_38_214_rel17.txt",
+      "chars": 722215,
+      "chunks": 613,
+      "mean_tokens": 289.7,
+      "median_tokens": 337,
+      "max_content_tokens": 400,
+      "max_embedded_tokens": 492,
+      "content_gt_max_tokens": 0,
+      "embedded_gt_8192_tokens": 0
+    },
+    {
+      "spec": "38.321",
+      "release": "Rel-17",
+      "file": "ts_38_321_rel17.txt",
+      "chars": 646773,
+      "chunks": 596,
+      "mean_tokens": 266.0,
+      "median_tokens": 323.5,
+      "max_content_tokens": 400,
+      "max_embedded_tokens": 448,
+      "content_gt_max_tokens": 0,
+      "embedded_gt_8192_tokens": 0
+    },
+    {
+      "spec": "38.322",
+      "release": "Rel-17",
+      "file": "ts_38_322_rel17.txt",
+      "chars": 57064,
+      "chunks": 103,
+      "mean_tokens": 129.5,
+      "median_tokens": 86,
+      "max_content_tokens": 399,
+      "max_embedded_tokens": 433,
+      "content_gt_max_tokens": 0,
+      "embedded_gt_8192_tokens": 0
+    },
+    {
+      "spec": "38.323",
+      "release": "Rel-17",
+      "file": "ts_38_323_rel17.txt",
+      "chars": 85309,
+      "chunks": 131,
+      "mean_tokens": 154.2,
+      "median_tokens": 92,
+      "max_content_tokens": 399,
+      "max_embedded_tokens": 432,
+      "content_gt_max_tokens": 0,
+      "embedded_gt_8192_tokens": 0
+    },
+    {
+      "spec": "38.331",
+      "release": "Rel-17",
+      "file": "ts_38_331_rel17.txt",
+      "chars": 2474494,
+      "chunks": 1862,
+      "mean_tokens": 314.2,
+      "median_tokens": 383.0,
+      "max_content_tokens": 400,
+      "max_embedded_tokens": 457,
+      "content_gt_max_tokens": 0,
+      "embedded_gt_8192_tokens": 0
+    }
+  ]
+}
