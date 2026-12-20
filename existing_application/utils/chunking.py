@@ -1,18 +1,24 @@
+import hashlib
 import re
 import uuid
-from typing import List, Dict, Any, Callable
+from typing import List, Dict, Any, Callable, Optional
 from pydantic import BaseModel
 
 from core.schemas import ChunkMetadata, SourceType
 
+# Deterministic UUID namespace so re-chunking produces identical chunk IDs across runs.
+CHUNK_ID_NAMESPACE = uuid.UUID("a4b8f1d2-6e3c-4f9a-8c21-7d5e9f0b1a23")
+
+
 class RawClause(BaseModel):
-    """Temporary dataclass used during parsing before final ChunkMetadata is built."""
+    """Temporary model used during parsing before final ChunkMetadata is built."""
     clause_id: str
     title: str
     content: str
     token_count: int = 0
     breadcrumb: str = ""
     parent_clause_id: str | None = None
+    part_index: int = 0
 
 class ClauseAwareChunker:
     """
@@ -119,83 +125,133 @@ class ClauseAwareChunker:
         Merges clauses that have too few tokens (e.g. empty parent headers) into the next clause.
         """
         merged = []
-        skip_next = False
-        
-        for i in range(len(clauses)):
-            if skip_next:
-                skip_next = False
-                continue
-                
-            current = clauses[i]
-            
+
+        for i, current in enumerate(clauses):
             # If undersized and not the last element, merge it forward
             if current.token_count < self.min_tokens and i + 1 < len(clauses):
-                next_clause = clauses[i+1]
-                
-                # We prepend the current title and content to the next clause's content
+                next_clause = clauses[i + 1]
                 combined_content = f"[{current.clause_id} {current.title}]\n{current.content}\n\n{next_clause.content}"
                 next_clause.content = combined_content.strip()
                 next_clause.token_count = self.count_tokens(next_clause.content)
-                
-                # Note: We do NOT append current to merged; it gets absorbed by next_clause
             else:
                 merged.append(current)
-                
+
         return merged
+
+    def _split_text_recursive(self, text: str, max_tokens: int, separators: Optional[List[str]] = None) -> List[str]:
+        """
+        Recursively splits text so every returned piece is at most max_tokens (according to self.count_tokens).
+        Separator hierarchy: blank lines -> single newlines -> sentence boundaries -> whitespace -> characters.
+        """
+        text = text.strip()
+        if not text:
+            return []
+        if self.count_tokens(text) <= max_tokens:
+            return [text]
+
+        if separators is None:
+            separators = ["\n\n", "\n", "sentence", "word"]
+
+        if not separators:
+            # Hard character-window fallback for unbroken strings (e.g. long ASN.1 blobs)
+            max_chars = max(1, max_tokens * 4)
+            pieces = [text[i:i + max_chars].strip() for i in range(0, len(text), max_chars)]
+            return [p for p in pieces if p]
+
+        sep = separators[0]
+        rest = separators[1:]
+
+        if sep == "sentence":
+            raw_units = re.split(r"(?<=[.!?])\s+", text)
+            joiner = " "
+        elif sep == "word":
+            raw_units = text.split()
+            joiner = " "
+        else:
+            raw_units = text.split(sep)
+            joiner = sep
+
+        units = [u.strip() for u in raw_units if u.strip()]
+
+        # If this separator did not actually split the text, move directly to the next separator
+        if len(units) <= 1:
+            return self._split_text_recursive(text, max_tokens, rest)
+
+        # Ensure every individual unit fits within max_tokens by recursing on oversized units
+        normalized_units: List[str] = []
+        for unit in units:
+            if self.count_tokens(unit) > max_tokens:
+                normalized_units.extend(self._split_text_recursive(unit, max_tokens, rest))
+            else:
+                normalized_units.append(unit)
+
+        # Greedily pack units without exceeding max_tokens
+        packed: List[str] = []
+        current = ""
+        for unit in normalized_units:
+            candidate = f"{current}{joiner}{unit}" if current else unit
+            if self.count_tokens(candidate) <= max_tokens:
+                current = candidate
+            else:
+                if current:
+                    packed.append(current)
+                current = unit
+        if current:
+            packed.append(current)
+
+        return packed
 
     def _split_oversized(self, clauses: List[RawClause]) -> List[RawClause]:
         """
         Splits clauses that exceed the token budget into smaller chunks.
-        Every sub-chunk retains the original metadata and breadcrumb.
+        Every sub-chunk retains the original clause metadata, breadcrumb, and sequential part_index.
         """
         final_chunks = []
-        
+
         for clause in clauses:
             if clause.token_count <= self.max_tokens:
+                clause.part_index = 0
                 final_chunks.append(clause)
                 continue
-                
-            # Naive paragraph/sentence splitting fallback for oversized chunks
-            # In a production scenario, you would use a RecursiveCharacterTextSplitter logic here
-            paragraphs = clause.content.split('\n\n')
-            
-            current_sub_content = ""
-            for p in paragraphs:
-                if self.count_tokens(current_sub_content) + self.count_tokens(p) > self.max_tokens:
-                    # Save current and start fresh
-                    if current_sub_content:
-                        sub_clause = clause.model_copy()
-                        sub_clause.content = current_sub_content.strip()
-                        sub_clause.token_count = self.count_tokens(sub_clause.content)
-                        final_chunks.append(sub_clause)
-                    current_sub_content = p
-                else:
-                    current_sub_content += f"\n\n{p}" if current_sub_content else p
-                    
-            # Catch the remainder
-            if current_sub_content:
+
+            pieces = self._split_text_recursive(clause.content, self.max_tokens)
+            for idx, piece in enumerate(pieces):
                 sub_clause = clause.model_copy()
-                sub_clause.content = current_sub_content.strip()
-                sub_clause.token_count = self.count_tokens(sub_clause.content)
+                sub_clause.content = piece
+                sub_clause.token_count = self.count_tokens(piece)
+                sub_clause.part_index = idx
                 final_chunks.append(sub_clause)
-                
+
         return final_chunks
 
+    def _make_chunk_id(self, ts_number: str, release_version: str, clause_id: str, part_index: int, content: str) -> str:
+        """Generates a deterministic UUIDv5 chunk identifier for reproducible re-indexing."""
+        content_hash = hashlib.sha256(content.encode("utf-8")).hexdigest()[:16]
+        key = f"3gpp:{ts_number}:{release_version}:{clause_id}:{part_index}:{content_hash}"
+        return str(uuid.uuid5(CHUNK_ID_NAMESPACE, key))
+
     def _format_output(
-        self, 
-        clauses: List[RawClause], 
-        ts_number: str, 
-        series: str, 
+        self,
+        clauses: List[RawClause],
+        ts_number: str,
+        series: str,
         release_version: str
     ) -> List[Dict[str, Any]]:
         """
         Converts internal RawClauses into the final text + ChunkMetadata schema required by the pipeline.
-        Prepend the breadcrumb to the text before embedding.
+        Prepends the breadcrumb to the text before embedding.
         """
         results = []
         for clause in clauses:
+            embedded_text = f"CONTEXT PATH: {clause.breadcrumb}\n---\n{clause.content}"
             metadata = ChunkMetadata(
-                chunk_id=str(uuid.uuid4()),
+                chunk_id=self._make_chunk_id(
+                    ts_number=ts_number,
+                    release_version=release_version,
+                    clause_id=clause.clause_id,
+                    part_index=clause.part_index,
+                    content=clause.content,
+                ),
                 ts_number=ts_number,
                 series=series,
                 release_version=release_version,
@@ -206,13 +262,10 @@ class ClauseAwareChunker:
                 token_count=clause.token_count,
                 source_type=SourceType.CORPUS
             )
-            
-            # CRITICAL 3GPP FIX: Bake the breadcrumb directly into the text that gets embedded
-            embedded_text = f"CONTEXT PATH: {clause.breadcrumb}\n---\n{clause.content}"
-            
+
             results.append({
                 "text": embedded_text,
                 "metadata": metadata
             })
-            
+
         return results
