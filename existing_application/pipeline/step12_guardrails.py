@@ -1,5 +1,5 @@
 import re
-from core.schemas import QueryContext
+from core.schemas import QueryContext, SourceType
 from core.tracer import trace_step
 
 def execute(context: QueryContext) -> QueryContext:
@@ -24,14 +24,20 @@ def execute(context: QueryContext) -> QueryContext:
                 context.guardrails.unresolved_citations.append(cit)
         context.citations = resolved_citations
 
-        # 2. Strict Numeric Grounding Check
+        # 2. Baseline Numeric Grounding Check (E0 raw substring match; upgraded in research/verification/)
         numbers_in_answer = set(re.findall(r'\b\d+(?:\.\d+)?\b', context.final_answer))
         for num_str in numbers_in_answer:
             if num_str not in combined_evidence_text:
                 context.guardrails.ungrounded_numbers.append(num_str)
 
-        # 3. Version Conflict Check
-        releases_used = {chunk.metadata.release_version for chunk in context.selected_evidence}
+        # 3. Version Conflict Check (corpus chunks only; excludes web fallback "Unknown" tags)
+        releases_used = {
+            chunk.metadata.release_version
+            for chunk in context.selected_evidence
+            if chunk.metadata.source_type == SourceType.CORPUS
+            and chunk.metadata.release_version
+            and chunk.metadata.release_version.lower() != "unknown"
+        }
         if len(releases_used) > 1:
             context.guardrails.version_conflict_detected = True
 
