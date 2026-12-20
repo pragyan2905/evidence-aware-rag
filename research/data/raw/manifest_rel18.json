@@ -1,0 +1,88 @@
+{
+  "release": "Rel-18",
+  "ftp_host": "ftp.3gpp.org",
+  "ftp_dir": "/Specs/latest/Rel-18/38_series/",
+  "fetched_at_utc": "2026-12-20T18:50:46.308961+00:00",
+  "specs": [
+    {
+      "spec": "38.331",
+      "release": "Rel-18",
+      "ftp_archive": "38331-ic0.zip",
+      "docx_file": "38331-ic0.docx",
+      "archive_sha256": "f876e242790ebe37d783c965c528fe52466945fcb9e2e5cf85d3610c634f834a",
+      "output_file": "ts_38_331_rel18.txt",
+      "output_sha256": "f0cda8e44adc017a3c75cd3be86646619e44c68275f71fe7b390e3e5706b89ca",
+      "chars": 3177731
+    },
+    {
+      "spec": "38.211",
+      "release": "Rel-18",
+      "ftp_archive": "38211-ia0.zip",
+      "docx_file": "38211-ia0.docx",
+      "archive_sha256": "08a349750d890f8cace62128ed1e2fc0fbdcd4d6c7786410b8d54fbe5a2b9dec",
+      "output_file": "ts_38_211_rel18.txt",
+      "output_sha256": "61815fadcce9a0cfdb49ad44db4341eb0e8a0a707b92e57133449f93a31f02a6",
+      "chars": 195160
+    },
+    {
+      "spec": "38.212",
+      "release": "Rel-18",
+      "ftp_archive": "38212-i80.zip",
+      "docx_file": "38212-i80.docx",
+      "archive_sha256": "1762858b2f09a5a48f5a4730ccbc72c43ff90bebb96c14833841e36a235c8e4c",
+      "output_file": "ts_38_212_rel18.txt",
+      "output_sha256": "ae2dee8064ee9f6fc4705b9f31abd3ed1824d3f84a6ef7ed049db43e17437a38",
+      "chars": 480543
+    },
+    {
+      "spec": "38.213",
+      "release": "Rel-18",
+      "ftp_archive": "38213-i90.zip",
+      "docx_file": "38213-i90.docx",
+      "archive_sha256": "719aba617d25367619e8c73e5f58f950951b11a569511117efd43a16cd914196",
+      "output_file": "ts_38_213_rel18.txt",
+      "output_sha256": "eb305ce1550a5ad83e96836a02c6b9fa54508a4fc16ff4c419a6707fe82d2de4",
+      "chars": 988826
+    },
+    {
+      "spec": "38.214",
+      "release": "Rel-18",
+      "ftp_archive": "38214-ib0.zip",
+      "docx_file": "38214-ib0.docx",
+      "archive_sha256": "224cd0e11afa1f3daa2eb051bab3d702d80b0e7a8d25301ce1fdddb96f9dbee0",
+      "output_file": "ts_38_214_rel18.txt",
+      "output_sha256": "0c7c721d75d88709a04fa4208fd099fc6c255c12385d5a2cbcbf02920c5c1ca3",
+      "chars": 953692
+    },
+    {
+      "spec": "38.321",
+      "release": "Rel-18",
+      "ftp_archive": "38321-ib0.zip",
+      "docx_file": "38321-ib0.docx",
+      "archive_sha256": "8b9edc8026113b00d91e4c4f0622fa62a738a7ad1bc4e170431c9413f05e8611",
+      "output_file": "ts_38_321_rel18.txt",
+      "output_sha256": "f3c773366b3dff2a6bf931172bedb743ca2748b97ba152139d17674ebae5e11f",
+      "chars": 891271
+    },
+    {
+      "spec": "38.322",
+      "release": "Rel-18",
+      "ftp_archive": "38322-i20.zip",
+      "docx_file": "38322-i20.docx",
+      "archive_sha256": "ce65f1a5a87a49128ab1347d304dd379a78721ac4ec66fae1e7e0dc20d3e492b",
+      "output_file": "ts_38_322_rel18.txt",
+      "output_sha256": "2f5bda43e137deb8bbf086650d62339eceae6dde0642baabc0717fc20f9dc9e8",
+      "chars": 57939
+    },
+    {
+      "spec": "38.323",
+      "release": "Rel-18",
+      "ftp_archive": "38323-i50.zip",
+      "docx_file": "38323-i50.docx",
+      "archive_sha256": "63879d54281340a33a6f51182d41727651c5c4b55e13dca408053d72cad2b97a",
+      "output_file": "ts_38_323_rel18.txt",
+      "output_sha256": "f3d8fa6c33f59b9ed2366e370517b59b17a11541c24a89669989890ebb12d295",
+      "chars": 102521
+    }
+  ]
+}

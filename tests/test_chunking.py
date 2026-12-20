@@ -77,21 +77,28 @@ def test_breadcrumbs_and_parent_clause_preserved():
 
 
 def test_real_corpus_has_zero_oversized_chunks():
+    import re
+
     data_dir = os.path.join(os.path.dirname(os.path.dirname(__file__)), "existing_application", "data")
     chunker = ClauseAwareChunker(max_tokens=400, min_tokens=30)
 
     all_ids = []
+    files_checked = 0
     for fname in sorted(os.listdir(data_dir)):
-        if not fname.startswith("ts_") or not fname.endswith(".txt"):
+        match = re.search(r"ts_(\d+)_(\d+)_rel(\d+)\.txt$", fname)
+        if not match:
             continue
-        spec = fname.replace("ts_", "").replace("_rel17.txt", "").replace("_", ".")
+        files_checked += 1
+        spec = f"{match.group(1)}.{match.group(2)}"
+        release = f"Rel-{match.group(3)}"
         with open(os.path.join(data_dir, fname), encoding="utf-8") as f:
             text = f.read()
-        chunks = chunker.chunk_document(text, ts_number=spec, series="38-series", release_version="Rel-17")
+        chunks = chunker.chunk_document(text, ts_number=spec, series="38-series", release_version=release)
         assert len(chunks) > 0
         for c in chunks:
-            assert c["metadata"].token_count <= 400, f"{spec} clause {c['metadata'].clause_id} exceeded 400 tokens"
-            assert (len(c["text"]) // 4) <= 8192, f"{spec} clause {c['metadata'].clause_id} exceeded 8192 tokens"
+            assert c["metadata"].token_count <= 400, f"{spec} {release} clause {c['metadata'].clause_id} exceeded 400 tokens"
+            assert (len(c["text"]) // 4) <= 8192, f"{spec} {release} clause {c['metadata'].clause_id} exceeded 8192 tokens"
             all_ids.append(c["metadata"].chunk_id)
 
+    assert files_checked == 16
     assert len(all_ids) == len(set(all_ids)), "Duplicate chunk_id detected across corpus"
