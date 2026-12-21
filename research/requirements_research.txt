@@ -1,0 +1,11 @@
+# Pinned dependencies verified on Apple Silicon M4 (16 GB unified memory, Python 3.13.5)
+# for the local claim-verification pipeline (Components A-E) and unit tests.
+pydantic==2.13.4
+pytest==8.3.4
+torch==2.10.0
+transformers==5.27.1
+sentencepiece==0.2.3
+protobuf==6.33.4
+safetensors==0.8.0
+huggingface-hub==2.8.0
+numpy==1.26.4
