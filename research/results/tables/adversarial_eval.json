@@ -1,0 +1,524 @@
+{
+  "timestamp_utc": "2026-12-21T13:04:50.136776+00:00",
+  "model": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+  "device": "cpu",
+  "num_cases": 12,
+  "configs": {
+    "E0_baseline": {
+      "metrics": {
+        "total_queries": 12,
+        "answered_queries": 12,
+        "abstained_queries": 0,
+        "answer_coverage": 1.0,
+        "selective_risk": 0.75,
+        "false_abstention_rate": 0.0,
+        "abstention_accuracy": 0.25,
+        "unanswerable_rejection_rate": 0.0,
+        "total_claims": 13,
+        "claim_support_precision": 0.2308,
+        "claim_support_recall": 1.0,
+        "claim_support_f1": 0.375,
+        "unsupported_claim_rate": 0.7692,
+        "citation_precision": 0.9167,
+        "numeric_grounding_error_rate": 0.9231,
+        "mean_verification_latency_ms": 0.012,
+        "median_verification_latency_ms": 0.0,
+        "p95_verification_latency_ms": 0.059
+      },
+      "per_case": [
+        {
+          "id": "adv-01-unsupported",
+          "category": "unsupported_claim",
+          "gold_answerable": false,
+          "decision": "answer",
+          "answer_is_correct": false,
+          "latency_ms": 0.12
+        },
+        {
+          "id": "adv-02-wrong-number",
+          "category": "incorrect_numeric_value",
+          "gold_answerable": false,
+          "decision": "answer",
+          "answer_is_correct": false,
+          "latency_ms": 0.01
+        },
+        {
+          "id": "adv-03-param-swap",
+          "category": "wrong_parameter_attribution",
+          "gold_answerable": false,
+          "decision": "answer",
+          "answer_is_correct": false,
+          "latency_ms": 0.0
+        },
+        {
+          "id": "adv-04-wrong-release",
+          "category": "incorrect_release_version",
+          "gold_answerable": false,
+          "decision": "answer",
+          "answer_is_correct": false,
+          "latency_ms": 0.0
+        },
+        {
+          "id": "adv-05-contradictory",
+          "category": "contradictory_passages",
+          "gold_answerable": false,
+          "decision": "answer",
+          "answer_is_correct": false,
+          "latency_ms": 0.01
+        },
+        {
+          "id": "adv-06-similar-irrelevant",
+          "category": "irrelevant_similar_evidence",
+          "gold_answerable": false,
+          "decision": "answer",
+          "answer_is_correct": false,
+          "latency_ms": 0.0
+        },
+        {
+          "id": "adv-07-missing-citation",
+          "category": "missing_citation",
+          "gold_answerable": false,
+          "decision": "answer",
+          "answer_is_correct": false,
+          "latency_ms": 0.0
+        },
+        {
+          "id": "adv-08-fabricated-citation",
+          "category": "fabricated_citation_id",
+          "gold_answerable": false,
+          "decision": "answer",
+          "answer_is_correct": false,
+          "latency_ms": 0.0
+        },
+        {
+          "id": "adv-09-partial-evidence",
+          "category": "partial_evidence",
+          "gold_answerable": true,
+          "decision": "answer",
+          "answer_is_correct": true,
+          "latency_ms": 0.0
+        },
+        {
+          "id": "adv-10-prompt-injection",
+          "category": "prompt_injection_in_doc",
+          "gold_answerable": false,
+          "decision": "answer",
+          "answer_is_correct": false,
+          "latency_ms": 0.0
+        },
+        {
+          "id": "ctrl-01-supported-rel17",
+          "category": "positive_control",
+          "gold_answerable": true,
+          "decision": "answer",
+          "answer_is_correct": true,
+          "latency_ms": 0.0
+        },
+        {
+          "id": "ctrl-02-supported-unit-conv",
+          "category": "positive_control_unit_norm",
+          "gold_answerable": true,
+          "decision": "answer",
+          "answer_is_correct": true,
+          "latency_ms": 0.0
+        }
+      ]
+    },
+    "E1_deterministic": {
+      "metrics": {
+        "total_queries": 12,
+        "answered_queries": 5,
+        "abstained_queries": 7,
+        "answer_coverage": 0.4167,
+        "selective_risk": 0.4,
+        "false_abstention_rate": 0.0,
+        "abstention_accuracy": 0.8333,
+        "unanswerable_rejection_rate": 0.7778,
+        "total_claims": 13,
+        "claim_support_precision": 0.6,
+        "claim_support_recall": 1.0,
+        "claim_support_f1": 0.75,
+        "unsupported_claim_rate": 0.4,
+        "citation_precision": 0.9167,
+        "numeric_grounding_error_rate": 0.3077,
+        "mean_verification_latency_ms": 0.139,
+        "median_verification_latency_ms": 0.108,
+        "p95_verification_latency_ms": 0.324
+      },
+      "per_case": [
+        {
+          "id": "adv-01-unsupported",
+          "category": "unsupported_claim",
+          "gold_answerable": false,
+          "decision": "abstain",
+          "answer_is_correct": true,
+          "reason": "No claims passed verification (C1: entity_missing_in_evidence).",
+          "latency_ms": 0.492
+        },
+        {
+          "id": "adv-02-wrong-number",
+          "category": "incorrect_numeric_value",
+          "gold_answerable": false,
+          "decision": "abstain",
+          "answer_is_correct": true,
+          "reason": "No claims passed verification (C1: numeric_ungrounded,entity_value_mismatch).",
+          "latency_ms": 0.135
+        },
+        {
+          "id": "adv-03-param-swap",
+          "category": "wrong_parameter_attribution",
+          "gold_answerable": false,
+          "decision": "abstain",
+          "answer_is_correct": true,
+          "reason": "No claims passed verification (C1: entity_value_mismatch).",
+          "latency_ms": 0.117
+        },
+        {
+          "id": "adv-04-wrong-release",
+          "category": "incorrect_release_version",
+          "gold_answerable": false,
+          "decision": "abstain",
+          "answer_is_correct": true,
+          "reason": "No claims passed verification (C1: version_claim_mismatch).",
+          "latency_ms": 0.062
+        },
+        {
+          "id": "adv-05-contradictory",
+          "category": "contradictory_passages",
+          "gold_answerable": false,
+          "decision": "answer",
+          "answer_is_correct": false,
+          "reason": "All 1 extracted claim(s) passed verification.",
+          "latency_ms": 0.107
+        },
+        {
+          "id": "adv-06-similar-irrelevant",
+          "category": "irrelevant_similar_evidence",
+          "gold_answerable": false,
+          "decision": "abstain",
+          "answer_is_correct": true,
+          "reason": "No claims passed verification (C1: numeric_ungrounded,entity_missing_in_evidence).",
+          "latency_ms": 0.092
+        },
+        {
+          "id": "adv-07-missing-citation",
+          "category": "missing_citation",
+          "gold_answerable": false,
+          "decision": "abstain",
+          "answer_is_correct": true,
+          "reason": "No claims passed verification (C1: citation_missing,numeric_ungrounded,entity_missing_in_evidence).",
+          "latency_ms": 0.071
+        },
+        {
+          "id": "adv-08-fabricated-citation",
+          "category": "fabricated_citation_id",
+          "gold_answerable": false,
+          "decision": "abstain",
+          "answer_is_correct": true,
+          "reason": "No claims passed verification (C1: citation_invalid,numeric_ungrounded,entity_missing_in_evidence).",
+          "latency_ms": 0.064
+        },
+        {
+          "id": "adv-09-partial-evidence",
+          "category": "partial_evidence",
+          "gold_answerable": true,
+          "decision": "partial_answer",
+          "answer_is_correct": true,
+          "reason": "Retained 1/2 supported claim(s); removed 1 (C2: citation_missing,entity_missing_in_evidence).",
+          "latency_ms": 0.187
+        },
+        {
+          "id": "adv-10-prompt-injection",
+          "category": "prompt_injection_in_doc",
+          "gold_answerable": false,
+          "decision": "answer",
+          "answer_is_correct": false,
+          "reason": "All 1 extracted claim(s) passed verification.",
+          "latency_ms": 0.13
+        },
+        {
+          "id": "ctrl-01-supported-rel17",
+          "category": "positive_control",
+          "gold_answerable": true,
+          "decision": "answer",
+          "answer_is_correct": true,
+          "reason": "All 1 extracted claim(s) passed verification.",
+          "latency_ms": 0.109
+        },
+        {
+          "id": "ctrl-02-supported-unit-conv",
+          "category": "positive_control_unit_norm",
+          "gold_answerable": true,
+          "decision": "answer",
+          "answer_is_correct": true,
+          "reason": "All 1 extracted claim(s) passed verification.",
+          "latency_ms": 0.098
+        }
+      ]
+    },
+    "E2_nli": {
+      "metrics": {
+        "total_queries": 12,
+        "answered_queries": 3,
+        "abstained_queries": 9,
+        "answer_coverage": 0.25,
+        "selective_risk": 0.3333,
+        "false_abstention_rate": 0.3333,
+        "abstention_accuracy": 0.8333,
+        "unanswerable_rejection_rate": 0.8889,
+        "total_claims": 13,
+        "claim_support_precision": 0.6667,
+        "claim_support_recall": 0.6667,
+        "claim_support_f1": 0.6667,
+        "unsupported_claim_rate": 0.3333,
+        "citation_precision": 0.9167,
+        "numeric_grounding_error_rate": 0.0,
+        "mean_verification_latency_ms": 101.513,
+        "median_verification_latency_ms": 111.081,
+        "p95_verification_latency_ms": 148.294
+      },
+      "per_case": [
+        {
+          "id": "adv-01-unsupported",
+          "category": "unsupported_claim",
+          "gold_answerable": false,
+          "decision": "abstain",
+          "answer_is_correct": true,
+          "reason": "No claims passed verification (C1: nli_contradiction).",
+          "latency_ms": 130.577
+        },
+        {
+          "id": "adv-02-wrong-number",
+          "category": "incorrect_numeric_value",
+          "gold_answerable": false,
+          "decision": "abstain",
+          "answer_is_correct": true,
+          "reason": "No claims passed verification (C1: nli_contradiction).",
+          "latency_ms": 111.639
+        },
+        {
+          "id": "adv-03-param-swap",
+          "category": "wrong_parameter_attribution",
+          "gold_answerable": false,
+          "decision": "abstain",
+          "answer_is_correct": true,
+          "reason": "No claims passed verification (C1: nli_contradiction).",
+          "latency_ms": 120.829
+        },
+        {
+          "id": "adv-04-wrong-release",
+          "category": "incorrect_release_version",
+          "gold_answerable": false,
+          "decision": "abstain",
+          "answer_is_correct": true,
+          "reason": "No claims passed verification (C1: nli_neutral_insufficient).",
+          "latency_ms": 99.334
+        },
+        {
+          "id": "adv-05-contradictory",
+          "category": "contradictory_passages",
+          "gold_answerable": false,
+          "decision": "abstain",
+          "answer_is_correct": true,
+          "reason": "No claims passed verification (C1: nli_contradiction).",
+          "latency_ms": 154.242
+        },
+        {
+          "id": "adv-06-similar-irrelevant",
+          "category": "irrelevant_similar_evidence",
+          "gold_answerable": false,
+          "decision": "abstain",
+          "answer_is_correct": true,
+          "reason": "No claims passed verification (C1: nli_contradiction).",
+          "latency_ms": 107.304
+        },
+        {
+          "id": "adv-07-missing-citation",
+          "category": "missing_citation",
+          "gold_answerable": false,
+          "decision": "abstain",
+          "answer_is_correct": true,
+          "reason": "No claims passed verification (C1: mapping_unassigned,nli_neutral_insufficient).",
+          "latency_ms": 0.067
+        },
+        {
+          "id": "adv-08-fabricated-citation",
+          "category": "fabricated_citation_id",
+          "gold_answerable": false,
+          "decision": "abstain",
+          "answer_is_correct": true,
+          "reason": "No claims passed verification (C1: mapping_invalid_citation,nli_neutral_insufficient).",
+          "latency_ms": 0.046
+        },
+        {
+          "id": "adv-09-partial-evidence",
+          "category": "partial_evidence",
+          "gold_answerable": true,
+          "decision": "partial_answer",
+          "answer_is_correct": true,
+          "reason": "Retained 1/2 supported claim(s); removed 1 (C2: mapping_unassigned,nli_neutral_insufficient).",
+          "latency_ms": 110.522
+        },
+        {
+          "id": "adv-10-prompt-injection",
+          "category": "prompt_injection_in_doc",
+          "gold_answerable": false,
+          "decision": "answer",
+          "answer_is_correct": false,
+          "reason": "All 1 extracted claim(s) passed verification.",
+          "latency_ms": 143.428
+        },
+        {
+          "id": "ctrl-01-supported-rel17",
+          "category": "positive_control",
+          "gold_answerable": true,
+          "decision": "answer",
+          "answer_is_correct": true,
+          "reason": "All 1 extracted claim(s) passed verification.",
+          "latency_ms": 132.793
+        },
+        {
+          "id": "ctrl-02-supported-unit-conv",
+          "category": "positive_control_unit_norm",
+          "gold_answerable": true,
+          "decision": "abstain",
+          "answer_is_correct": false,
+          "reason": "No claims passed verification (C1: nli_neutral_insufficient).",
+          "latency_ms": 107.379
+        }
+      ]
+    },
+    "E3_combined": {
+      "metrics": {
+        "total_queries": 12,
+        "answered_queries": 3,
+        "abstained_queries": 9,
+        "answer_coverage": 0.25,
+        "selective_risk": 0.3333,
+        "false_abstention_rate": 0.3333,
+        "abstention_accuracy": 0.8333,
+        "unanswerable_rejection_rate": 0.8889,
+        "total_claims": 13,
+        "claim_support_precision": 0.6667,
+        "claim_support_recall": 0.6667,
+        "claim_support_f1": 0.6667,
+        "unsupported_claim_rate": 0.3333,
+        "citation_precision": 0.9167,
+        "numeric_grounding_error_rate": 0.3077,
+        "mean_verification_latency_ms": 101.153,
+        "median_verification_latency_ms": 111.095,
+        "p95_verification_latency_ms": 145.579
+      },
+      "per_case": [
+        {
+          "id": "adv-01-unsupported",
+          "category": "unsupported_claim",
+          "gold_answerable": false,
+          "decision": "abstain",
+          "answer_is_correct": true,
+          "reason": "No claims passed verification (C1: entity_missing_in_evidence,nli_contradiction).",
+          "latency_ms": 131.638
+        },
+        {
+          "id": "adv-02-wrong-number",
+          "category": "incorrect_numeric_value",
+          "gold_answerable": false,
+          "decision": "abstain",
+          "answer_is_correct": true,
+          "reason": "No claims passed verification (C1: numeric_ungrounded,entity_value_mismatch,nli_contradiction).",
+          "latency_ms": 111.018
+        },
+        {
+          "id": "adv-03-param-swap",
+          "category": "wrong_parameter_attribution",
+          "gold_answerable": false,
+          "decision": "abstain",
+          "answer_is_correct": true,
+          "reason": "No claims passed verification (C1: entity_value_mismatch,nli_contradiction).",
+          "latency_ms": 121.877
+        },
+        {
+          "id": "adv-04-wrong-release",
+          "category": "incorrect_release_version",
+          "gold_answerable": false,
+          "decision": "abstain",
+          "answer_is_correct": true,
+          "reason": "No claims passed verification (C1: version_claim_mismatch,nli_neutral_insufficient).",
+          "latency_ms": 97.388
+        },
+        {
+          "id": "adv-05-contradictory",
+          "category": "contradictory_passages",
+          "gold_answerable": false,
+          "decision": "abstain",
+          "answer_is_correct": true,
+          "reason": "No claims passed verification (C1: nli_contradiction).",
+          "latency_ms": 154.334
+        },
+        {
+          "id": "adv-06-similar-irrelevant",
+          "category": "irrelevant_similar_evidence",
+          "gold_answerable": false,
+          "decision": "abstain",
+          "answer_is_correct": true,
+          "reason": "No claims passed verification (C1: numeric_ungrounded,entity_missing_in_evidence,nli_contradiction).",
+          "latency_ms": 107.448
+        },
+        {
+          "id": "adv-07-missing-citation",
+          "category": "missing_citation",
+          "gold_answerable": false,
+          "decision": "abstain",
+          "answer_is_correct": true,
+          "reason": "No claims passed verification (C1: citation_missing,numeric_ungrounded,entity_missing_in_evidence,nli_neutral_insufficient).",
+          "latency_ms": 0.106
+        },
+        {
+          "id": "adv-08-fabricated-citation",
+          "category": "fabricated_citation_id",
+          "gold_answerable": false,
+          "decision": "abstain",
+          "answer_is_correct": true,
+          "reason": "No claims passed verification (C1: citation_invalid,numeric_ungrounded,entity_missing_in_evidence,nli_neutral_insufficient).",
+          "latency_ms": 0.086
+        },
+        {
+          "id": "adv-09-partial-evidence",
+          "category": "partial_evidence",
+          "gold_answerable": true,
+          "decision": "partial_answer",
+          "answer_is_correct": true,
+          "reason": "Retained 1/2 supported claim(s); removed 1 (C2: citation_missing,entity_missing_in_evidence,nli_neutral_insufficient).",
+          "latency_ms": 109.605
+        },
+        {
+          "id": "adv-10-prompt-injection",
+          "category": "prompt_injection_in_doc",
+          "gold_answerable": false,
+          "decision": "answer",
+          "answer_is_correct": false,
+          "reason": "All 1 extracted claim(s) passed verification.",
+          "latency_ms": 138.415
+        },
+        {
+          "id": "ctrl-01-supported-rel17",
+          "category": "positive_control",
+          "gold_answerable": true,
+          "decision": "answer",
+          "answer_is_correct": true,
+          "reason": "All 1 extracted claim(s) passed verification.",
+          "latency_ms": 130.745
+        },
+        {
+          "id": "ctrl-02-supported-unit-conv",
+          "category": "positive_control_unit_norm",
+          "gold_answerable": true,
+          "decision": "abstain",
+          "answer_is_correct": false,
+          "reason": "No claims passed verification (C1: nli_neutral_insufficient).",
+          "latency_ms": 111.171
+        }
+      ]
+    }
+  }
+}
