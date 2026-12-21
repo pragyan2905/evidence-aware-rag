@@ -15,7 +15,7 @@ from core.schemas import ChunkMetadata, RetrievedChunk
 
 class QdrantStore:
     """
-    Interface to the self-hosted Qdrant Docker container.
+    Interface to Qdrant (local disk path, Docker container, or Qdrant Cloud).
     Handles storage and retrieval of Dense and Sparse vectors.
     """
     def __init__(
@@ -24,11 +24,15 @@ class QdrantStore:
         port: int = 6333,
         url: Optional[str] = None,
         api_key: Optional[str] = None,
+        path: Optional[str] = None,
         collection_name: str = "3gpp_standards"
     ):
+        target_path = path or os.environ.get("QDRANT_PATH")
         target_url = url or os.environ.get("QDRANT_URL")
         target_api_key = api_key or os.environ.get("QDRANT_API_KEY")
-        if target_url:
+        if target_path:
+            self.client = QdrantClient(path=target_path)
+        elif target_url:
             self.client = QdrantClient(url=target_url, api_key=target_api_key)
         else:
             self.client = QdrantClient(host=host, port=port)
@@ -48,18 +52,22 @@ class QdrantStore:
                 }
             )
 
-    def insert_chunks(self, chunks: List[Dict[str, Any]], dense_vecs: List[List[float]], sparse_vecs: List[Dict[str, float]]):
+    def insert_chunks(
+        self,
+        chunks: List[Dict[str, Any]],
+        dense_vecs: List[List[float]],
+        sparse_vecs: List[Dict[str, float]],
+        batch_size: int = 128,
+    ):
         """
-        Inserts chunks into Qdrant. 
+        Inserts chunks into Qdrant in batches to avoid oversized payloads/timeouts.
         `chunks` is the list of dicts returned by ClauseAwareChunker.
         """
         points = []
         for i, chunk in enumerate(chunks):
-            # Parse sparse dict into Qdrant SparseVector format
-            # Sparse vectors are dicts of {str_token_id: float_weight}
             indices = [int(k) for k in sparse_vecs[i].keys()]
             values = list(sparse_vecs[i].values())
-            
+
             point = PointStruct(
                 id=chunk["metadata"].chunk_id,
                 payload={
@@ -72,11 +80,12 @@ class QdrantStore:
                 }
             )
             points.append(point)
-            
-        self.client.upsert(
-            collection_name=self.collection_name,
-            points=points
-        )
+
+        for start in range(0, len(points), batch_size):
+            self.client.upsert(
+                collection_name=self.collection_name,
+                points=points[start:start + batch_size],
+            )
 
     def search_dense(self, dense_vec: List[float], limit: int = 15, ts_filters: List[str] = None) -> List[RetrievedChunk]:
         """Searches using only the dense semantic vector."""
@@ -134,7 +143,7 @@ class QdrantStore:
         """Converts Qdrant payload back into our strict Pydantic schemas."""
         parsed = []
         for res in raw_results:
-            payload = res.payload
+            payload = dict(res.payload)
             text = payload.pop("text")
             
             # The rest of the payload should match ChunkMetadata

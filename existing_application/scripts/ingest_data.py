@@ -1,79 +1,110 @@
+"""
+Chunks, embeds (BGE-M3 dense + sparse), and indexes 3GPP specification files into Qdrant.
+Supports both Release 17 and Release 18 (or selected releases) and batched ingestion.
+
+Usage:
+    python3 existing_application/scripts/ingest_data.py --releases 17 18 --qdrant-path ./qdrant_local
+"""
+
+import argparse
+import glob
 import os
+import re
 import sys
+from typing import List, Optional
 
-# Ensure the root of the project is in the python path
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+BACKEND_DIR = os.path.dirname(SCRIPT_DIR)
+sys.path.insert(0, BACKEND_DIR)
 
-from utils.chunking import ClauseAwareChunker
 from services.embed_bge import BGEEmbedder
 from services.qdrant_client import QdrantStore
+from utils.chunking import ClauseAwareChunker
 
-def ingest_file(filepath: str, ts_number: str, series: str, release_version: str):
-    """
-    Reads a raw text file, chunks it via 3GPP rules, embeds it, and pushes it to Qdrant.
-    """
+
+def ingest_file(
+    filepath: str,
+    ts_number: str,
+    series: str,
+    release_version: str,
+    embedder: BGEEmbedder,
+    qdrant: QdrantStore,
+    embed_batch_size: int = 32,
+    upsert_batch_size: int = 128,
+) -> int:
+    """Chunks one spec file, embeds in batches, and upserts to Qdrant. Returns chunk count."""
     if not os.path.exists(filepath):
-        print(f"ERROR: File not found -> {filepath}")
-        return
+        raise FileNotFoundError(f"Spec file not found: {filepath}")
 
-    print(f"\n--- Starting Ingestion for {ts_number} ({release_version}) ---")
-    
-    with open(filepath, 'r', encoding='utf-8') as f:
+    with open(filepath, "r", encoding="utf-8") as f:
         raw_text = f.read()
-        
-    print(f"Read {len(raw_text)} characters from {filepath}.")
 
-    # 1. Chunking
-    print("Chunking document using 3GPP clause-aware rules...")
-    chunker = ClauseAwareChunker()
+    chunker = ClauseAwareChunker(max_tokens=400, min_tokens=30)
     chunks = chunker.chunk_document(
-        text=raw_text, 
-        ts_number=ts_number, 
-        series=series, 
-        release_version=release_version
+        text=raw_text,
+        ts_number=ts_number,
+        series=series,
+        release_version=release_version,
     )
-    print(f"Generated {len(chunks)} strict chunks.")
+    print(f"[{ts_number} | {release_version}] {len(raw_text):,} chars -> {len(chunks):,} chunks")
 
-    # 2. Embedding
-    print("Loading BGE-M3 Embedder (This will take VRAM)...")
-    embedder = BGEEmbedder(use_fp16=True)
-    
-    print("Generating Dense and Sparse embeddings...")
-    # Extract just the text payload for the embedder
-    texts_to_embed = [c["text"] for c in chunks]
-    dense_vecs, sparse_vecs = embedder.embed(texts_to_embed)
+    texts = [c["text"] for c in chunks]
+    dense_vecs = []
+    sparse_vecs = []
+    for start in range(0, len(texts), embed_batch_size):
+        batch = texts[start:start + embed_batch_size]
+        d_batch, s_batch = embedder.embed(batch)
+        dense_vecs.extend(d_batch)
+        sparse_vecs.extend(s_batch)
 
-    # 3. Database Insertion
-    print("Connecting to Qdrant...")
-    try:
-        qdrant = QdrantStore()
-        qdrant.insert_chunks(chunks, dense_vecs, sparse_vecs)
-        print("Successfully inserted all chunks into Qdrant!")
-    except Exception as e:
-        print(f"Failed to insert into Qdrant. Is Docker running? Error: {e}")
+    qdrant.insert_chunks(chunks, dense_vecs, sparse_vecs, batch_size=upsert_batch_size)
+    return len(chunks)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Ingest 3GPP Rel-17/Rel-18 specs into Qdrant.")
+    parser.add_argument("--data-dir", default=os.path.join(BACKEND_DIR, "data"))
+    parser.add_argument("--releases", nargs="+", type=int, default=[17, 18])
+    parser.add_argument("--qdrant-path", default=None, help="Optional embedded local Qdrant folder.")
+    parser.add_argument("--collection", default="3gpp_standards")
+    parser.add_argument("--embed-batch-size", type=int, default=32)
+    parser.add_argument("--upsert-batch-size", type=int, default=128)
+    args = parser.parse_args()
+
+    target_releases = {f"Rel-{r}" for r in args.releases}
+    data_files = sorted(glob.glob(os.path.join(args.data_dir, "ts_*_rel*.txt")))
+    if not data_files:
+        print(f"No ts_*_rel*.txt files found in {args.data_dir}.")
+        sys.exit(1)
+
+    embedder = BGEEmbedder(use_fp16=True, strict_local=True)
+    qdrant = QdrantStore(path=args.qdrant_path, collection_name=args.collection)
+
+    total_chunks = 0
+    for filepath in data_files:
+        basename = os.path.basename(filepath)
+        match = re.search(r"ts_(\d+)_(\d+)_rel(\d+)", basename)
+        if not match:
+            continue
+        ts_number = f"{match.group(1)}.{match.group(2)}"
+        series = f"{match.group(1)}-series"
+        release_version = f"Rel-{match.group(3)}"
+        if release_version not in target_releases:
+            continue
+
+        total_chunks += ingest_file(
+            filepath=filepath,
+            ts_number=ts_number,
+            series=series,
+            release_version=release_version,
+            embedder=embedder,
+            qdrant=qdrant,
+            embed_batch_size=args.embed_batch_size,
+            upsert_batch_size=args.upsert_batch_size,
+        )
+
+    print(f"Done! Total indexed chunks: {total_chunks:,}")
+
 
 if __name__ == "__main__":
-    import glob
-    import re
-    
-    # Process all text files in the data directory
-    data_files = glob.glob("data/ts_*_rel17.txt")
-    
-    if not data_files:
-        print("No files found in data/ directory. Run fetch_3gpp.py first.")
-        sys.exit(0)
-        
-    for filepath in data_files:
-        # Extract the TS number from the filename, e.g. "ts_38_331_rel17.txt" -> "38.331"
-        basename = os.path.basename(filepath)
-        match = re.search(r'ts_(\d+)_(\d+)_rel17', basename)
-        if match:
-            ts_number = f"{match.group(1)}.{match.group(2)}"
-            ingest_file(
-                filepath=filepath,
-                ts_number=ts_number,
-                series="38-series",
-                release_version="Rel-17"
-            )
-        else:
-            print(f"Skipping {filepath} - couldn't parse TS number from filename.")
+    main()
