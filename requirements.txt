@@ -1,0 +1,26 @@
+# Pinned research dependencies for evidence-aware-rag
+# Verified on: macOS (Apple Silicon M4), Python 3.13.5
+# Keep this file updated as new research/evaluation libraries are added.
+# Note: existing_application/requirements.txt is retained untouched as the original baseline reference.
+
+# Core schemas & utilities
+pydantic==2.13.4
+numpy==1.26.4
+httpx==0.28.1
+python-dotenv==1.2.3
+
+# Local NLI semantic verification (Component C)
+torch==2.10.0
+transformers==5.27.1
+sentencepiece==0.2.3
+protobuf==6.33.4
+safetensors==0.8.0
+huggingface-hub==2.8.0
+
+# Testing
+pytest==8.3.4
+
+# Not yet installed/pinned in this environment (add exact versions when used):
+# - Baseline retrieval/generation: qdrant-client, FlagEmbedding, google-genai
+# - Optional docx parser (fetch_3gpp.py has a stdlib XML fallback): python-docx
+# - Evaluation & plots (Stage 4): scipy, scikit-learn, matplotlib
