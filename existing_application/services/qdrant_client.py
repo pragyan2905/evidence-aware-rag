@@ -39,6 +39,11 @@ class QdrantStore:
         self.collection_name = collection_name
         self._ensure_collection_exists()
 
+    def close(self) -> None:
+        """Closes the underlying Qdrant client cleanly (prevents shutdown warnings in local mode)."""
+        if getattr(self, "client", None) is not None:
+            self.client.close()
+
     def _ensure_collection_exists(self):
         """Creates the collection with both Dense and Sparse vector support if it doesn't exist."""
         if not self.client.collection_exists(self.collection_name):

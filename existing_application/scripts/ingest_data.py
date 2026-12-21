@@ -51,11 +51,14 @@ def ingest_file(
     texts = [c["text"] for c in chunks]
     dense_vecs = []
     sparse_vecs = []
-    for start in range(0, len(texts), embed_batch_size):
+    total_batches = (len(texts) + embed_batch_size - 1) // embed_batch_size
+    for b_idx, start in enumerate(range(0, len(texts), embed_batch_size), start=1):
         batch = texts[start:start + embed_batch_size]
         d_batch, s_batch = embedder.embed(batch)
         dense_vecs.extend(d_batch)
         sparse_vecs.extend(s_batch)
+        if b_idx % 5 == 0 or b_idx == total_batches:
+            print(f"  > embedded batch {b_idx}/{total_batches} ({len(dense_vecs)}/{len(texts)} chunks)", flush=True)
 
     qdrant.insert_chunks(chunks, dense_vecs, sparse_vecs, batch_size=upsert_batch_size)
     return len(chunks)
