@@ -32,7 +32,7 @@ Across all primary experiments (`E0`–`E3`), the following remain strictly fixe
 - **Fusion & Filtering:** RRF (`k=60`), minimum fusion score `0.013`, max candidates `25`
 - **Reranking & Selection:** `BAAI/bge-reranker-v2-m3` (FP16, `strict_local=True`), top-5 chunks within `4,000` tokens (`score >= -2.0`)
 - **Web fallback & semantic cache:** Disabled (`web_fallback=False`, no Redis cache)
-- **Generation caching (`research/experiments/baseline_cache.py`):** Retrieval and baseline LLM generations are cached once to JSONL so all verification configurations evaluate identical evidence and prose.
+- **Generation caching (`research/experiments/baseline_cache.py`):** Retrieval and baseline LLM generations (`gemini-3.5-flash-lite` via `google-genai`) are cached once to JSONL so all verification configurations evaluate identical evidence and prose.
 
 ## 4. Experimental Configurations (`E0`–`E3`)
 | ID | Configuration | Deterministic Checks | Local NLI | Abstention Gate |

@@ -59,9 +59,7 @@ def check_version_consistency(
     })
 
     flags: List[str] = []
-
-    if len(corpus_releases) > 1:
-        flags.append("version_conflict_evidence")
+    multi_release_evidence = len(corpus_releases) > 1
 
     mismatched_claim_releases: List[str] = []
     if claimed_releases and corpus_releases:
@@ -79,5 +77,6 @@ def check_version_consistency(
             "claimed_releases": claimed_releases,
             "evidence_corpus_releases": corpus_releases,
             "mismatched_claim_releases": mismatched_claim_releases,
+            "multi_release_evidence": multi_release_evidence,
         },
     }

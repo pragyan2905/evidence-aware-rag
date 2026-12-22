@@ -132,7 +132,7 @@ class LocalNLIVerifier:
         self,
         model_name: str = DEFAULT_NLI_MODEL,
         device: Optional[str] = None,
-        max_length: int = 512,
+        max_length: int = 768,
         local_files_only: bool = False,
         score_pairs_fn: Optional[Callable[[List[Tuple[str, str]]], List[Dict[str, float]]]] = None,
     ):
@@ -188,7 +188,7 @@ class LocalNLIVerifier:
             premises,
             hypotheses,
             padding=True,
-            truncation=True,
+            truncation="only_first",
             max_length=self.max_length,
             return_tensors="pt",
         )

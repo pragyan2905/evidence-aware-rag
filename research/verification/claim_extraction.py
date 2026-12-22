@@ -96,6 +96,11 @@ _LEAD_IN_RE = re.compile(
     flags=re.IGNORECASE,
 )
 
+
+def _is_heading_or_leadin(text: str) -> bool:
+    stripped = text.strip()
+    return bool(stripped.endswith(":") or _LEAD_IN_RE.match(stripped))
+
 _LIST_PREFIX_RE = re.compile(r"^\s*(?:[-*•]|\d+[.)])\s+")
 _BOLD_MD_RE = re.compile(r"\*\*([^*]+)\*\*")
 
@@ -246,8 +251,8 @@ def _split_sentences(text: str) -> List[str]:
         line = _strip_markdown_noise(raw_line)
         if not line:
             continue
-        # Skip pure markdown headings (e.g. "## Overview") and trivial lead-in lines
-        if line.startswith("#") or _LEAD_IN_RE.match(line):
+        # Skip pure markdown headings (e.g. "## Overview") and lead-in lines ending with ':'
+        if line.startswith("#") or _is_heading_or_leadin(line):
             continue
 
         masked = _mask_non_boundary_dots(line)
@@ -320,10 +325,10 @@ class RuleBasedClaimExtractor:
                 clause_clean, clause_citations = _extract_inline_citations(raw_clause)
                 clause_clean = clause_clean.strip(" ;,-")
 
-                # Skip empty or degenerate non-factual fragments.
+                # Skip empty, lead-in, or degenerate non-factual fragments.
                 # Only require a known verb for split sub-clauses; keep standalone sentences
                 # (>= 4 words) so rare domain verbs are never silently dropped.
-                if len(clause_clean.split()) < 3 or _LEAD_IN_RE.match(clause_clean):
+                if len(clause_clean.split()) < 3 or _is_heading_or_leadin(clause_clean):
                     continue
                 is_split_subclause = len(raw_clauses) > 1
                 if (is_split_subclause or len(clause_clean.split()) < 4) and not _has_finite_verb(clause_clean):

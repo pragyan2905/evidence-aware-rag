@@ -108,14 +108,16 @@ def test_version_check_detects_claim_mismatch_and_corpus_conflict():
     assert mismatch["version_consistent"] is False
     assert "version_claim_mismatch" in mismatch["flags"]
 
-    # Mapped corpus evidence mixes Rel-17 and Rel-18
-    conflict = check_version_consistency("Feature X is supported.", [c17, c18])
-    assert conflict["version_consistent"] is False
-    assert "version_conflict_evidence" in conflict["flags"]
+    # Mapped corpus evidence mixes Rel-17 and Rel-18 without conflicting release claim:
+    # informational multi_release_evidence=True (disagreement is left to NLI).
+    multi = check_version_consistency("Feature X is supported.", [c17, c18])
+    assert multi["version_consistent"] is True
+    assert multi["details"]["multi_release_evidence"] is True
 
     # Mixing Rel-17 corpus with Unknown web chunk does NOT raise conflict
     ok_web = check_version_consistency("Feature X is supported in Rel-17.", [c17, web])
     assert ok_web["version_consistent"] is True
+    assert ok_web["details"]["multi_release_evidence"] is False
 
 
 def test_combined_runner_captures_multiple_failures_together():

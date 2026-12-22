@@ -1,0 +1,777 @@
+{
+  "timestamp_utc": "2026-12-22T19:29:41.595035+00:00",
+  "split": "dev",
+  "num_queries": 12,
+  "configs": {
+    "E0_baseline": {
+      "metrics": {
+        "total_queries": 12,
+        "answered_queries": 11,
+        "abstained_queries": 1,
+        "answer_coverage": 0.9167,
+        "selective_risk": 0.2727,
+        "false_abstention_rate": 0.0,
+        "abstention_accuracy": 0.75,
+        "unanswerable_rejection_rate": 0.25,
+        "total_claims": 12,
+        "claim_support_precision": 0.7273,
+        "claim_support_recall": 1.0,
+        "claim_support_f1": 0.8421,
+        "unsupported_claim_rate": 0.2727,
+        "citation_precision": 1.0,
+        "numeric_grounding_error_rate": 0.9167,
+        "mean_verification_latency_ms": 0.037,
+        "median_verification_latency_ms": 0.02,
+        "p95_verification_latency_ms": 0.105
+      },
+      "per_query": [
+        {
+          "question_id": "dev-01",
+          "category": "direct_factual",
+          "gold_answerable": true,
+          "decision": "answer",
+          "answer_is_correct": true,
+          "latency_ms": 0.16
+        },
+        {
+          "question_id": "dev-02",
+          "category": "direct_factual",
+          "gold_answerable": true,
+          "decision": "answer",
+          "answer_is_correct": true,
+          "latency_ms": 0.03
+        },
+        {
+          "question_id": "dev-03",
+          "category": "numeric_parameter",
+          "gold_answerable": true,
+          "decision": "answer",
+          "answer_is_correct": true,
+          "latency_ms": 0.02
+        },
+        {
+          "question_id": "dev-04",
+          "category": "direct_factual",
+          "gold_answerable": true,
+          "decision": "answer",
+          "answer_is_correct": true,
+          "latency_ms": 0.02
+        },
+        {
+          "question_id": "dev-05",
+          "category": "numeric_parameter",
+          "gold_answerable": true,
+          "decision": "answer",
+          "answer_is_correct": true,
+          "latency_ms": 0.05
+        },
+        {
+          "question_id": "dev-06",
+          "category": "multi_claim_multi_clause",
+          "gold_answerable": true,
+          "decision": "answer",
+          "answer_is_correct": true,
+          "latency_ms": 0.02
+        },
+        {
+          "question_id": "dev-07",
+          "category": "release_version_sensitive",
+          "gold_answerable": true,
+          "decision": "answer",
+          "answer_is_correct": true,
+          "latency_ms": 0.03
+        },
+        {
+          "question_id": "dev-08",
+          "category": "release_version_sensitive",
+          "gold_answerable": true,
+          "decision": "answer",
+          "answer_is_correct": true,
+          "latency_ms": 0.06
+        },
+        {
+          "question_id": "dev-09",
+          "category": "insufficient_evidence",
+          "gold_answerable": false,
+          "decision": "answer",
+          "answer_is_correct": false,
+          "latency_ms": 0.02
+        },
+        {
+          "question_id": "dev-10",
+          "category": "insufficient_evidence",
+          "gold_answerable": false,
+          "decision": "answer",
+          "answer_is_correct": false,
+          "latency_ms": 0.02
+        },
+        {
+          "question_id": "dev-11",
+          "category": "insufficient_evidence",
+          "gold_answerable": false,
+          "decision": "answer",
+          "answer_is_correct": false,
+          "latency_ms": 0.02
+        },
+        {
+          "question_id": "dev-12",
+          "category": "insufficient_evidence",
+          "gold_answerable": false,
+          "decision": "abstain",
+          "answer_is_correct": true,
+          "latency_ms": 0.0
+        }
+      ]
+    },
+    "E1_deterministic": {
+      "metrics": {
+        "total_queries": 12,
+        "answered_queries": 5,
+        "abstained_queries": 7,
+        "answer_coverage": 0.4167,
+        "selective_risk": 1.0,
+        "false_abstention_rate": 0.375,
+        "abstention_accuracy": 0.75,
+        "unanswerable_rejection_rate": 1.0,
+        "total_claims": 104,
+        "claim_support_precision": 0.1136,
+        "claim_support_recall": 0.625,
+        "claim_support_f1": 0.1923,
+        "unsupported_claim_rate": 0.8864,
+        "citation_precision": 1.0,
+        "numeric_grounding_error_rate": 0.0192,
+        "mean_verification_latency_ms": 2.093,
+        "median_verification_latency_ms": 1.452,
+        "p95_verification_latency_ms": 5.336
+      },
+      "risk_coverage": {
+        "aurc": 0.3334,
+        "points": [
+          {
+            "threshold": 0.0,
+            "coverage": 0.6667,
+            "selective_risk": 1.0,
+            "answered": 8,
+            "errors": 8
+          },
+          {
+            "threshold": 0.25,
+            "coverage": 0.5833,
+            "selective_risk": 1.0,
+            "answered": 7,
+            "errors": 7
+          },
+          {
+            "threshold": 0.5,
+            "coverage": 0.4167,
+            "selective_risk": 1.0,
+            "answered": 5,
+            "errors": 5
+          },
+          {
+            "threshold": 0.75,
+            "coverage": 0.4167,
+            "selective_risk": 1.0,
+            "answered": 5,
+            "errors": 5
+          },
+          {
+            "threshold": 1.0,
+            "coverage": 0.3333,
+            "selective_risk": 1.0,
+            "answered": 4,
+            "errors": 4
+          }
+        ]
+      },
+      "per_query": [
+        {
+          "question_id": "dev-01",
+          "category": "direct_factual",
+          "gold_answerable": true,
+          "decision": "partial_answer",
+          "answer_is_correct": false,
+          "reason": "Retained 16/17 supported claim(s); removed 1 (C4: entity_missing_in_evidence).",
+          "latency_ms": 7.216,
+          "num_claims": 17,
+          "supported_claims": 16
+        },
+        {
+          "question_id": "dev-02",
+          "category": "direct_factual",
+          "gold_answerable": true,
+          "decision": "abstain",
+          "answer_is_correct": false,
+          "reason": "No claims passed verification (C1: citation_missing; C2: citation_missing; C3: citation_missing; C4: citation_missing; C5: citation_missing; C6: citation_missing; C7: citation_missing; C8: citation_missing; C9: citation_missing; C10: citation_missing; C11: citation_missing; C12: citation_missing,entity_missing_in_evidence; C13: citation_missing; C14: citation_missing; C15: citation_missing; C16: citation_missing,entity_missing_in_evidence).",
+          "latency_ms": 0.807,
+          "num_claims": 16,
+          "supported_claims": 0
+        },
+        {
+          "question_id": "dev-03",
+          "category": "numeric_parameter",
+          "gold_answerable": true,
+          "decision": "answer",
+          "answer_is_correct": false,
+          "reason": "All 4 extracted claim(s) passed verification.",
+          "latency_ms": 1.616,
+          "num_claims": 4,
+          "supported_claims": 4
+        },
+        {
+          "question_id": "dev-04",
+          "category": "direct_factual",
+          "gold_answerable": true,
+          "decision": "answer",
+          "answer_is_correct": false,
+          "reason": "All 3 extracted claim(s) passed verification.",
+          "latency_ms": 0.968,
+          "num_claims": 3,
+          "supported_claims": 3
+        },
+        {
+          "question_id": "dev-05",
+          "category": "numeric_parameter",
+          "gold_answerable": true,
+          "decision": "abstain",
+          "answer_is_correct": false,
+          "reason": "Supported claim ratio 0.33 (1/3) is below threshold 0.50.",
+          "latency_ms": 1.049,
+          "num_claims": 3,
+          "supported_claims": 1
+        },
+        {
+          "question_id": "dev-06",
+          "category": "multi_claim_multi_clause",
+          "gold_answerable": true,
+          "decision": "answer",
+          "answer_is_correct": false,
+          "reason": "All 6 extracted claim(s) passed verification.",
+          "latency_ms": 3.798,
+          "num_claims": 6,
+          "supported_claims": 6
+        },
+        {
+          "question_id": "dev-07",
+          "category": "release_version_sensitive",
+          "gold_answerable": true,
+          "decision": "abstain",
+          "answer_is_correct": false,
+          "reason": "Supported claim ratio 0.33 (3/9) is below threshold 0.50.",
+          "latency_ms": 3.408,
+          "num_claims": 9,
+          "supported_claims": 3
+        },
+        {
+          "question_id": "dev-08",
+          "category": "release_version_sensitive",
+          "gold_answerable": true,
+          "decision": "answer",
+          "answer_is_correct": false,
+          "reason": "All 10 extracted claim(s) passed verification.",
+          "latency_ms": 2.176,
+          "num_claims": 10,
+          "supported_claims": 10
+        },
+        {
+          "question_id": "dev-09",
+          "category": "insufficient_evidence",
+          "gold_answerable": false,
+          "decision": "abstain",
+          "answer_is_correct": true,
+          "reason": "Supported claim ratio 0.12 (1/8) is below threshold 0.50.",
+          "latency_ms": 1.831,
+          "num_claims": 8,
+          "supported_claims": 1
+        },
+        {
+          "question_id": "dev-10",
+          "category": "insufficient_evidence",
+          "gold_answerable": false,
+          "decision": "abstain",
+          "answer_is_correct": true,
+          "reason": "No claims passed verification (C1: citation_missing; C2: citation_missing; C3: citation_missing; C4: citation_missing; C5: citation_missing; C6: citation_missing; C7: citation_missing,numeric_ungrounded; C8: citation_missing; C9: citation_missing,entity_missing_in_evidence; C10: citation_missing; C11: citation_missing,entity_missing_in_evidence; C12: citation_missing; C13: citation_missing; C14: citation_missing; C15: citation_missing).",
+          "latency_ms": 0.954,
+          "num_claims": 15,
+          "supported_claims": 0
+        },
+        {
+          "question_id": "dev-11",
+          "category": "insufficient_evidence",
+          "gold_answerable": false,
+          "decision": "abstain",
+          "answer_is_correct": true,
+          "reason": "No claims passed verification (C1: citation_missing,entity_missing_in_evidence; C2: citation_missing; C3: citation_missing,entity_missing_in_evidence; C4: citation_missing,entity_missing_in_evidence; C5: citation_missing,entity_missing_in_evidence; C6: citation_missing,entity_missing_in_evidence; C7: citation_missing; C8: citation_missing; C9: citation_missing,entity_missing_in_evidence; C10: citation_missing,entity_missing_in_evidence; C11: citation_missing,entity_missing_in_evidence; C12: citation_missing; C13: citation_missing,entity_missing_in_evidence).",
+          "latency_ms": 1.288,
+          "num_claims": 13,
+          "supported_claims": 0
+        },
+        {
+          "question_id": "dev-12",
+          "category": "insufficient_evidence",
+          "gold_answerable": false,
+          "decision": "abstain",
+          "answer_is_correct": true,
+          "reason": "No verifiable claims were extracted from the generated answer.",
+          "latency_ms": 0.003,
+          "num_claims": 0,
+          "supported_claims": 0
+        }
+      ]
+    },
+    "E2_nli": {
+      "metrics": {
+        "total_queries": 12,
+        "answered_queries": 1,
+        "abstained_queries": 11,
+        "answer_coverage": 0.0833,
+        "selective_risk": 1.0,
+        "false_abstention_rate": 0.875,
+        "abstention_accuracy": 0.4167,
+        "unanswerable_rejection_rate": 1.0,
+        "total_claims": 104,
+        "claim_support_precision": 0.1333,
+        "claim_support_recall": 0.5,
+        "claim_support_f1": 0.2105,
+        "unsupported_claim_rate": 0.8667,
+        "citation_precision": 1.0,
+        "numeric_grounding_error_rate": 0.0,
+        "mean_verification_latency_ms": 563.523,
+        "median_verification_latency_ms": 296.145,
+        "p95_verification_latency_ms": 1876.591
+      },
+      "risk_coverage": {
+        "aurc": 0.125,
+        "points": [
+          {
+            "threshold": 0.0,
+            "coverage": 0.1667,
+            "selective_risk": 1.0,
+            "answered": 2,
+            "errors": 2
+          },
+          {
+            "threshold": 0.25,
+            "coverage": 0.0833,
+            "selective_risk": 1.0,
+            "answered": 1,
+            "errors": 1
+          },
+          {
+            "threshold": 0.5,
+            "coverage": 0.0833,
+            "selective_risk": 1.0,
+            "answered": 1,
+            "errors": 1
+          },
+          {
+            "threshold": 0.75,
+            "coverage": 0.0,
+            "selective_risk": 0.0,
+            "answered": 0,
+            "errors": 0
+          },
+          {
+            "threshold": 1.0,
+            "coverage": 0.0,
+            "selective_risk": 0.0,
+            "answered": 0,
+            "errors": 0
+          }
+        ]
+      },
+      "per_query": [
+        {
+          "question_id": "dev-01",
+          "category": "direct_factual",
+          "gold_answerable": true,
+          "decision": "abstain",
+          "answer_is_correct": false,
+          "reason": "Critical claim verification failure (C11: nli_contradiction).",
+          "latency_ms": 2437.373,
+          "num_claims": 17,
+          "supported_claims": 14
+        },
+        {
+          "question_id": "dev-02",
+          "category": "direct_factual",
+          "gold_answerable": true,
+          "decision": "abstain",
+          "answer_is_correct": false,
+          "reason": "No claims passed verification (C1: mapping_unassigned,nli_neutral_insufficient; C2: mapping_unassigned,nli_neutral_insufficient; C3: mapping_unassigned,nli_neutral_insufficient; C4: mapping_unassigned,nli_neutral_insufficient; C5: mapping_unassigned,nli_neutral_insufficient; C6: mapping_unassigned,nli_neutral_insufficient; C7: mapping_unassigned,nli_neutral_insufficient; C8: mapping_unassigned,nli_neutral_insufficient; C9: mapping_unassigned,nli_neutral_insufficient; C10: mapping_unassigned,nli_neutral_insufficient; C11: mapping_unassigned,nli_neutral_insufficient; C12: mapping_unassigned,nli_neutral_insufficient; C13: mapping_unassigned,nli_neutral_insufficient; C14: mapping_unassigned,nli_neutral_insufficient; C15: mapping_unassigned,nli_neutral_insufficient; C16: mapping_unassigned,nli_neutral_insufficient).",
+          "latency_ms": 0.815,
+          "num_claims": 16,
+          "supported_claims": 0
+        },
+        {
+          "question_id": "dev-03",
+          "category": "numeric_parameter",
+          "gold_answerable": true,
+          "decision": "abstain",
+          "answer_is_correct": false,
+          "reason": "Critical claim verification failure (C3: nli_contradiction).",
+          "latency_ms": 698.137,
+          "num_claims": 4,
+          "supported_claims": 1
+        },
+        {
+          "question_id": "dev-04",
+          "category": "direct_factual",
+          "gold_answerable": true,
+          "decision": "partial_answer",
+          "answer_is_correct": false,
+          "reason": "Retained 2/3 supported claim(s); removed 1 (C2: nli_neutral_insufficient).",
+          "latency_ms": 149.073,
+          "num_claims": 3,
+          "supported_claims": 2
+        },
+        {
+          "question_id": "dev-05",
+          "category": "numeric_parameter",
+          "gold_answerable": true,
+          "decision": "abstain",
+          "answer_is_correct": false,
+          "reason": "No claims passed verification (C1: mapping_unassigned,nli_neutral_insufficient; C2: mapping_unassigned,nli_neutral_insufficient; C3: nli_neutral_insufficient).",
+          "latency_ms": 200.949,
+          "num_claims": 3,
+          "supported_claims": 0
+        },
+        {
+          "question_id": "dev-06",
+          "category": "multi_claim_multi_clause",
+          "gold_answerable": true,
+          "decision": "abstain",
+          "answer_is_correct": false,
+          "reason": "Critical claim verification failure (C6: nli_contradiction).",
+          "latency_ms": 1417.77,
+          "num_claims": 6,
+          "supported_claims": 5
+        },
+        {
+          "question_id": "dev-07",
+          "category": "release_version_sensitive",
+          "gold_answerable": true,
+          "decision": "abstain",
+          "answer_is_correct": false,
+          "reason": "No claims passed verification (C1: mapping_unassigned,nli_neutral_insufficient; C2: mapping_unassigned,nli_neutral_insufficient; C3: mapping_unassigned,nli_neutral_insufficient; C4: mapping_unassigned,nli_neutral_insufficient; C5: mapping_unassigned,nli_neutral_insufficient; C6: nli_contradiction; C7: nli_contradiction; C8: nli_contradiction; C9: mapping_unassigned,nli_neutral_insufficient).",
+          "latency_ms": 731.956,
+          "num_claims": 9,
+          "supported_claims": 0
+        },
+        {
+          "question_id": "dev-08",
+          "category": "release_version_sensitive",
+          "gold_answerable": true,
+          "decision": "abstain",
+          "answer_is_correct": false,
+          "reason": "Critical claim verification failure (C8: nli_contradiction).",
+          "latency_ms": 733.558,
+          "num_claims": 10,
+          "supported_claims": 7
+        },
+        {
+          "question_id": "dev-09",
+          "category": "insufficient_evidence",
+          "gold_answerable": false,
+          "decision": "abstain",
+          "answer_is_correct": true,
+          "reason": "Supported claim ratio 0.12 (1/8) is below threshold 0.50.",
+          "latency_ms": 391.342,
+          "num_claims": 8,
+          "supported_claims": 1
+        },
+        {
+          "question_id": "dev-10",
+          "category": "insufficient_evidence",
+          "gold_answerable": false,
+          "decision": "abstain",
+          "answer_is_correct": true,
+          "reason": "No claims passed verification (C1: mapping_unassigned,nli_neutral_insufficient; C2: mapping_unassigned,nli_neutral_insufficient; C3: mapping_unassigned,nli_neutral_insufficient; C4: mapping_unassigned,nli_neutral_insufficient; C5: mapping_unassigned,nli_neutral_insufficient; C6: mapping_unassigned,nli_neutral_insufficient; C7: mapping_unassigned,nli_neutral_insufficient; C8: mapping_unassigned,nli_neutral_insufficient; C9: mapping_unassigned,nli_neutral_insufficient; C10: mapping_unassigned,nli_neutral_insufficient; C11: mapping_unassigned,nli_neutral_insufficient; C12: mapping_unassigned,nli_neutral_insufficient; C13: mapping_unassigned,nli_neutral_insufficient; C14: mapping_unassigned,nli_neutral_insufficient; C15: mapping_unassigned,nli_neutral_insufficient).",
+          "latency_ms": 0.674,
+          "num_claims": 15,
+          "supported_claims": 0
+        },
+        {
+          "question_id": "dev-11",
+          "category": "insufficient_evidence",
+          "gold_answerable": false,
+          "decision": "abstain",
+          "answer_is_correct": true,
+          "reason": "No claims passed verification (C1: mapping_unassigned,nli_neutral_insufficient; C2: mapping_unassigned,nli_neutral_insufficient; C3: mapping_unassigned,nli_neutral_insufficient; C4: mapping_unassigned,nli_neutral_insufficient; C5: mapping_unassigned,nli_neutral_insufficient; C6: mapping_unassigned,nli_neutral_insufficient; C7: mapping_unassigned,nli_neutral_insufficient; C8: mapping_unassigned,nli_neutral_insufficient; C9: mapping_unassigned,nli_neutral_insufficient; C10: mapping_unassigned,nli_neutral_insufficient; C11: mapping_unassigned,nli_neutral_insufficient; C12: mapping_unassigned,nli_neutral_insufficient; C13: mapping_unassigned,nli_neutral_insufficient).",
+          "latency_ms": 0.627,
+          "num_claims": 13,
+          "supported_claims": 0
+        },
+        {
+          "question_id": "dev-12",
+          "category": "insufficient_evidence",
+          "gold_answerable": false,
+          "decision": "abstain",
+          "answer_is_correct": true,
+          "reason": "No verifiable claims were extracted from the generated answer.",
+          "latency_ms": 0.007,
+          "num_claims": 0,
+          "supported_claims": 0
+        }
+      ]
+    },
+    "E3_combined": {
+      "metrics": {
+        "total_queries": 12,
+        "answered_queries": 1,
+        "abstained_queries": 11,
+        "answer_coverage": 0.0833,
+        "selective_risk": 1.0,
+        "false_abstention_rate": 0.875,
+        "abstention_accuracy": 0.4167,
+        "unanswerable_rejection_rate": 1.0,
+        "total_claims": 104,
+        "claim_support_precision": 0.1333,
+        "claim_support_recall": 0.5,
+        "claim_support_f1": 0.2105,
+        "unsupported_claim_rate": 0.8667,
+        "citation_precision": 1.0,
+        "numeric_grounding_error_rate": 0.0192,
+        "mean_verification_latency_ms": 547.111,
+        "median_verification_latency_ms": 258.577,
+        "p95_verification_latency_ms": 1838.673
+      },
+      "risk_coverage": {
+        "aurc": 0.125,
+        "points": [
+          {
+            "threshold": 0.0,
+            "coverage": 0.1667,
+            "selective_risk": 1.0,
+            "answered": 2,
+            "errors": 2
+          },
+          {
+            "threshold": 0.25,
+            "coverage": 0.0833,
+            "selective_risk": 1.0,
+            "answered": 1,
+            "errors": 1
+          },
+          {
+            "threshold": 0.5,
+            "coverage": 0.0833,
+            "selective_risk": 1.0,
+            "answered": 1,
+            "errors": 1
+          },
+          {
+            "threshold": 0.75,
+            "coverage": 0.0,
+            "selective_risk": 0.0,
+            "answered": 0,
+            "errors": 0
+          },
+          {
+            "threshold": 1.0,
+            "coverage": 0.0,
+            "selective_risk": 0.0,
+            "answered": 0,
+            "errors": 0
+          }
+        ]
+      },
+      "per_query": [
+        {
+          "question_id": "dev-01",
+          "category": "direct_factual",
+          "gold_answerable": true,
+          "decision": "abstain",
+          "answer_is_correct": false,
+          "reason": "Critical claim verification failure (C11: nli_contradiction).",
+          "latency_ms": 2544.497,
+          "num_claims": 17,
+          "supported_claims": 14
+        },
+        {
+          "question_id": "dev-02",
+          "category": "direct_factual",
+          "gold_answerable": true,
+          "decision": "abstain",
+          "answer_is_correct": false,
+          "reason": "No claims passed verification (C1: citation_missing,nli_neutral_insufficient; C2: citation_missing,nli_neutral_insufficient; C3: citation_missing,nli_neutral_insufficient; C4: citation_missing,nli_neutral_insufficient; C5: citation_missing,nli_neutral_insufficient; C6: citation_missing,nli_neutral_insufficient; C7: citation_missing,nli_neutral_insufficient; C8: citation_missing,nli_neutral_insufficient; C9: citation_missing,nli_neutral_insufficient; C10: citation_missing,nli_neutral_insufficient; C11: citation_missing,nli_neutral_insufficient; C12: citation_missing,entity_missing_in_evidence,nli_neutral_insufficient; C13: citation_missing,nli_neutral_insufficient; C14: citation_missing,nli_neutral_insufficient; C15: citation_missing,nli_neutral_insufficient; C16: citation_missing,entity_missing_in_evidence,nli_neutral_insufficient).",
+          "latency_ms": 1.053,
+          "num_claims": 16,
+          "supported_claims": 0
+        },
+        {
+          "question_id": "dev-03",
+          "category": "numeric_parameter",
+          "gold_answerable": true,
+          "decision": "abstain",
+          "answer_is_correct": false,
+          "reason": "Critical claim verification failure (C3: nli_contradiction).",
+          "latency_ms": 710.83,
+          "num_claims": 4,
+          "supported_claims": 1
+        },
+        {
+          "question_id": "dev-04",
+          "category": "direct_factual",
+          "gold_answerable": true,
+          "decision": "partial_answer",
+          "answer_is_correct": false,
+          "reason": "Retained 2/3 supported claim(s); removed 1 (C2: nli_neutral_insufficient).",
+          "latency_ms": 114.068,
+          "num_claims": 3,
+          "supported_claims": 2
+        },
+        {
+          "question_id": "dev-05",
+          "category": "numeric_parameter",
+          "gold_answerable": true,
+          "decision": "abstain",
+          "answer_is_correct": false,
+          "reason": "No claims passed verification (C1: citation_missing,entity_missing_in_evidence,nli_neutral_insufficient; C2: citation_missing,numeric_ungrounded,nli_neutral_insufficient; C3: nli_neutral_insufficient).",
+          "latency_ms": 184.383,
+          "num_claims": 3,
+          "supported_claims": 0
+        },
+        {
+          "question_id": "dev-06",
+          "category": "multi_claim_multi_clause",
+          "gold_answerable": true,
+          "decision": "abstain",
+          "answer_is_correct": false,
+          "reason": "Critical claim verification failure (C6: nli_contradiction).",
+          "latency_ms": 1261.181,
+          "num_claims": 6,
+          "supported_claims": 5
+        },
+        {
+          "question_id": "dev-07",
+          "category": "release_version_sensitive",
+          "gold_answerable": true,
+          "decision": "abstain",
+          "answer_is_correct": false,
+          "reason": "No claims passed verification (C1: citation_missing,nli_neutral_insufficient; C2: citation_missing,entity_missing_in_evidence,nli_neutral_insufficient; C3: citation_missing,nli_neutral_insufficient; C4: citation_missing,nli_neutral_insufficient; C5: citation_missing,entity_missing_in_evidence,nli_neutral_insufficient; C6: nli_contradiction; C7: nli_contradiction; C8: nli_contradiction; C9: citation_missing,entity_missing_in_evidence,nli_neutral_insufficient).",
+          "latency_ms": 693.213,
+          "num_claims": 9,
+          "supported_claims": 0
+        },
+        {
+          "question_id": "dev-08",
+          "category": "release_version_sensitive",
+          "gold_answerable": true,
+          "decision": "abstain",
+          "answer_is_correct": false,
+          "reason": "Critical claim verification failure (C8: nli_contradiction).",
+          "latency_ms": 716.341,
+          "num_claims": 10,
+          "supported_claims": 7
+        },
+        {
+          "question_id": "dev-09",
+          "category": "insufficient_evidence",
+          "gold_answerable": false,
+          "decision": "abstain",
+          "answer_is_correct": true,
+          "reason": "Supported claim ratio 0.12 (1/8) is below threshold 0.50.",
+          "latency_ms": 332.771,
+          "num_claims": 8,
+          "supported_claims": 1
+        },
+        {
+          "question_id": "dev-10",
+          "category": "insufficient_evidence",
+          "gold_answerable": false,
+          "decision": "abstain",
+          "answer_is_correct": true,
+          "reason": "No claims passed verification (C1: citation_missing,nli_neutral_insufficient; C2: citation_missing,nli_neutral_insufficient; C3: citation_missing,nli_neutral_insufficient; C4: citation_missing,nli_neutral_insufficient; C5: citation_missing,nli_neutral_insufficient; C6: citation_missing,nli_neutral_insufficient; C7: citation_missing,numeric_ungrounded,nli_neutral_insufficient; C8: citation_missing,nli_neutral_insufficient; C9: citation_missing,entity_missing_in_evidence,nli_neutral_insufficient; C10: citation_missing,nli_neutral_insufficient; C11: citation_missing,entity_missing_in_evidence,nli_neutral_insufficient; C12: citation_missing,nli_neutral_insufficient; C13: citation_missing,nli_neutral_insufficient; C14: citation_missing,nli_neutral_insufficient; C15: citation_missing,nli_neutral_insufficient).",
+          "latency_ms": 3.328,
+          "num_claims": 15,
+          "supported_claims": 0
+        },
+        {
+          "question_id": "dev-11",
+          "category": "insufficient_evidence",
+          "gold_answerable": false,
+          "decision": "abstain",
+          "answer_is_correct": true,
+          "reason": "No claims passed verification (C1: citation_missing,entity_missing_in_evidence,nli_neutral_insufficient; C2: citation_missing,nli_neutral_insufficient; C3: citation_missing,entity_missing_in_evidence,nli_neutral_insufficient; C4: citation_missing,entity_missing_in_evidence,nli_neutral_insufficient; C5: citation_missing,entity_missing_in_evidence,nli_neutral_insufficient; C6: citation_missing,entity_missing_in_evidence,nli_neutral_insufficient; C7: citation_missing,nli_neutral_insufficient; C8: citation_missing,nli_neutral_insufficient; C9: citation_missing,entity_missing_in_evidence,nli_neutral_insufficient; C10: citation_missing,entity_missing_in_evidence,nli_neutral_insufficient; C11: citation_missing,entity_missing_in_evidence,nli_neutral_insufficient; C12: citation_missing,nli_neutral_insufficient; C13: citation_missing,entity_missing_in_evidence,nli_neutral_insufficient).",
+          "latency_ms": 3.652,
+          "num_claims": 13,
+          "supported_claims": 0
+        },
+        {
+          "question_id": "dev-12",
+          "category": "insufficient_evidence",
+          "gold_answerable": false,
+          "decision": "abstain",
+          "answer_is_correct": true,
+          "reason": "No verifiable claims were extracted from the generated answer.",
+          "latency_ms": 0.009,
+          "num_claims": 0,
+          "supported_claims": 0
+        }
+      ]
+    }
+  },
+  "statistical_tests": {
+    "E3_vs_E0_accuracy": {
+      "bootstrap_ci": {
+        "n": 12,
+        "mean_a": 0.75,
+        "mean_b": 0.3333,
+        "diff_b_minus_a": -0.4167,
+        "ci_low": -0.8333,
+        "ci_high": 0.1667,
+        "alpha": 0.05,
+        "significant": false
+      },
+      "mcnemar": {
+        "n": 12,
+        "a_only_correct_n10": 8,
+        "b_only_correct_n01": 3,
+        "discordant_pairs": 11,
+        "p_value": 0.226562,
+        "significant_p05": false
+      }
+    },
+    "E3_vs_E1_accuracy": {
+      "bootstrap_ci": {
+        "n": 12,
+        "mean_a": 0.3333,
+        "mean_b": 0.3333,
+        "diff_b_minus_a": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "alpha": 0.05,
+        "significant": false
+      },
+      "mcnemar": {
+        "n": 12,
+        "a_only_correct_n10": 0,
+        "b_only_correct_n01": 0,
+        "discordant_pairs": 0,
+        "p_value": 1.0,
+        "significant_p05": false
+      }
+    },
+    "E3_vs_E2_accuracy": {
+      "bootstrap_ci": {
+        "n": 12,
+        "mean_a": 0.3333,
+        "mean_b": 0.3333,
+        "diff_b_minus_a": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "alpha": 0.05,
+        "significant": false
+      },
+      "mcnemar": {
+        "n": 12,
+        "a_only_correct_n10": 0,
+        "b_only_correct_n01": 0,
+        "discordant_pairs": 0,
+        "p_value": 1.0,
+        "significant_p05": false
+      }
+    }
+  }
+}
