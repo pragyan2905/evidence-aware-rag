@@ -347,3 +347,37 @@ Executed real local DeBERTa CPU inference (`rev=6f5cf0a2...`, `load_ms=1874.38`,
 ### Part E: Benchmark & Stress-Test Readiness
 - **Current Counts (verified cleanly without reading held-out text):** `0` human-verified items; `60` `draft_unverified` structured items (`10` `dev` in `pilot10`, `20` `calibration` and `30` `test` across `batch20`+`batch30`), plus `12` legacy `dev_pilot.jsonl` items.
 - **Controlled Stress-Test Plan:** After human verification of `calibration` and `test` source clauses, construct ~105–140 controlled pairs (`1` paraphrase + `6–7` near-miss mutations across entity/parameter, numeric/unit, range/inequality, modality, negation, conditional scope, and release attribution) keeping each clause's mutations strictly inside its parent `(split, source_group)`.
+
+---
+
+## 15. Evaluation Infrastructure & Benchmark Tooling (`[LOG-21]`)
+
+### Evaluation Infrastructure Upgrades (`run_experiments.py`, `claim_audit.py`, `metrics.py`, `statistical_tests.py`, `risk_coverage.py`)
+- **Non-Positional Independent Claim Auditing (`research/evaluation/claim_audit.py`):** Added `GeneratedClaimAnnotation` (keyed by `(question_id, claim_id)`), `export_generated_claims_for_audit()`, and `is_claim_supported_label()`. Eliminates `gold_claims[idx]` positional matching so reordered, split, or unexpected hallucinated claims receive independent factual correctness, evidence support, citation support, and essential completeness labels.
+- **Upgraded Runner (`run_e0_to_e5`, `evaluate_stress_tests`):**
+  - Preserves `E0`'s original RAG answer unchanged while using shared claim extraction solely for claim-level measurement.
+  - Excludes all `draft_unverified` items by default (`require_verified=True`).
+  - Separates natural (`--eval-mode natural --evidence-mode retrieved`), oracle (`--evidence-mode oracle`), and controlled stress-test (`--eval-mode stress_test`) evaluations, and runs `E0`–`E5` + `E4_unscoped` over identical inputs.
+  - Tracks undefined-metric booleans (`zero_coverage`, `zero_accepted_claims`, `selective_risk_defined`) and `answer_completeness_recall`.
+  - Adds cluster-grouped paired bootstrap CIs (`grouped_paired_bootstrap_ci` resampled over `question_id` / `source_group`) alongside exact two-sided McNemar tests and full raw trace storage (`pipeline_traces`, `model_revision`, latency).
+- **Bug Fix Caught During Stress Dry Run (`combined_verifier.py`):** Real execution of `MOD_WEAK` (`'shall' -> 'may'`) exposed an enum name mismatch (`ModalityRelationType.WEAKENING` vs. `ModalityRelationType.UNSUPPORTED_WEAKENING` in `schemas.py`); fixed `combined_verifier.py` line 473 cleanly to use `ModalityRelationType.UNSUPPORTED_WEAKENING` and `NEGATION_SCOPE_MISMATCH`.
+- **Consolidated Protocol:** Documented complete experimental formulas, controls, splits, and limitations in `paper/experimental_protocol.md`.
+
+### Benchmark Review CLI & Stress-Test Tooling (`annotation_cli.py`, `stress_test_builder.py`, `annotation_guidelines.md`)
+- **`Q-010` Guideline Clarification:** Updated `annotation_guidelines.md` Section 6 so a complete release-qualified cross-release comparison (`Rel-17` vs `Rel-18`) is evaluated as a full `answer`, whereas an unqualified single-release claim remains `partial_answer`.
+- **Human Review CLI (`research/data/annotation_cli.py`):** Supports `progress`, `show <QID>`, `verify <QID> --reviewer <name>`, and `interactive` review across the `60` natural questions (excluding `12` legacy `dev_pilot.jsonl` items). Currently `0/60` verified, `60/60` `draft_unverified`.
+- **Stress-Test Tooling (`research/data/benchmark_schema.py`, `research/data/stress_test_builder.py`):** Expanded `MutationType` (`paraphrase`, `equivalent_conversion`, `range_boundary_mismatch`, `inequality_direction_mismatch`, `parameter_mismatch`, `else_branch_swap`, `modality_weakening`) and added `validate_stress_test_dataset()` enforcing parent `(split, source_group)` isolation.
+
+### Development Dry-Run Results (`research/experiments/dev_dry_run.py`, Real Local DeBERTa)
+- **Natural Dev Dry Run (`n=5` simulated dev queries including reordered & unexpected hallucinated claims → `research/results/tables/dev_dry_run_natural.json`):**
+  - Gate check: `require_verified=True` rejected all `10` unverified `pilot10` items (`excluded_unverified=10`).
+  - `E0_baseline`: `cov=1.0`, `risk=0.40`, `cP=0.7778`, `cR=1.0`, `compR=0.8333`.
+  - `E1_guardrails`: `cov=0.80`, `risk=0.25`, `cP=0.8571`, `cR=0.8571`.
+  - `E2_nli_only`: `cov=0.20`, `risk=0.00`, `cP=1.00`, `cR=0.4286`, `compR=0.3333` (severe false abstentions on dense 3GPP clauses).
+  - `E3_attribute_only`: `cP=1.00`, `cR=0.4286`, `lat=16.07 ms`.
+  - `E4_unscoped_ablation`: `cP=1.00`, `cR=0.7143`, `compR=0.50`, `lat=748.10 ms`.
+  - `E4_combined_verification` (scoped): `cP=1.00`, `cR=0.8571`, `compR=0.75`, `lat=362.27 ms` (`2.07x` faster and `+0.1428` higher claim recall than `E4_unscoped`).
+  - `E5_combined_abstention`: `cov=0.80`, `risk=0.00`, `cP=1.00`, `cR=0.8571`, `compR=0.75`, `lat=367.77 ms`.
+- **Controlled Dev Stress Dry Run (`n=26` dev mutations → `research/results/tables/dev_dry_run_stress.json`):**
+  - `E2_nli_only`: `acc=0.8077`, `spec=0.875`, `rec=0.0` (`modality_weakening`: `0.25`).
+  - `E3` / `E4_unscoped` / `E4`: `acc=0.9231`, `spec=1.0`, `rec=0.0` (`modality_weakening`, `negation_mismatch`, `numeric_mismatch`, `entity_mismatch`, `release_mismatch`, `condition_omission`, `inequality_direction_mismatch` all `1.0`, while `0/2` on `paraphrase`/`equivalent_conversion` due to lexical phrasing gaps on `EV-002`/`EV-008`).

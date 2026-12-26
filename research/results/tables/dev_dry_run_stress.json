@@ -1,0 +1,1741 @@
+{
+  "timestamp_utc": "2026-12-26T20:08:35.920345+00:00",
+  "eval_mode": "stress_test",
+  "split": "dev",
+  "require_verified": true,
+  "excluded_unverified_count": 0,
+  "num_cases": 26,
+  "nli_model": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+  "nli_model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+  "configs": {
+    "E2_nli_only_baseline": {
+      "accuracy": 0.8077,
+      "rejection_specificity": 0.875,
+      "support_recall": 0.0,
+      "confusion": {
+        "tp": 0,
+        "fp": 3,
+        "tn": 21,
+        "fn": 2
+      },
+      "by_mutation_type": {
+        "condition_omission": {
+          "count": 1,
+          "accuracy": 1.0
+        },
+        "entity_mismatch": {
+          "count": 6,
+          "accuracy": 1.0
+        },
+        "equivalent_conversion": {
+          "count": 1,
+          "accuracy": 0.0
+        },
+        "inequality_direction_mismatch": {
+          "count": 1,
+          "accuracy": 1.0
+        },
+        "modality_weakening": {
+          "count": 4,
+          "accuracy": 0.25
+        },
+        "negation_mismatch": {
+          "count": 4,
+          "accuracy": 1.0
+        },
+        "numeric_mismatch": {
+          "count": 4,
+          "accuracy": 1.0
+        },
+        "paraphrase": {
+          "count": 1,
+          "accuracy": 0.0
+        },
+        "release_mismatch": {
+          "count": 4,
+          "accuracy": 1.0
+        }
+      },
+      "total_latency_ms": 17789.15,
+      "per_item": [
+        {
+          "stress_id": "ST_Q001_Q-001_C2_NUM",
+          "original_question_id": "Q-001",
+          "source_group": "ts38.323_cl4.3.1",
+          "mutation_type": "numeric_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "contradiction",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q002_Q-002_C1_MOD_WEAK",
+          "original_question_id": "Q-002",
+          "source_group": "ts38.331_cl5.5.2.3",
+          "mutation_type": "modality_weakening",
+          "expected_verification": "partially_supported",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "contradiction",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q002_Q-002_C1_NEG",
+          "original_question_id": "Q-002",
+          "source_group": "ts38.331_cl5.5.2.3",
+          "mutation_type": "negation_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "contradiction",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q002_Q-002_C1_NUM",
+          "original_question_id": "Q-002",
+          "source_group": "ts38.331_cl5.5.2.3",
+          "mutation_type": "numeric_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "contradiction",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q002_Q-002_C1_ENT",
+          "original_question_id": "Q-002",
+          "source_group": "ts38.331_cl5.5.2.3",
+          "mutation_type": "entity_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "contradiction",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q003_Q-003_C1_MOD_WEAK",
+          "original_question_id": "Q-003",
+          "source_group": "ts38.211_cl6.3.3.2",
+          "mutation_type": "modality_weakening",
+          "expected_verification": "partially_supported",
+          "gold_supported": false,
+          "predicted_supported": true,
+          "correct": false,
+          "verdict": "entailment",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q003_Q-003_C1_NEG",
+          "original_question_id": "Q-003",
+          "source_group": "ts38.211_cl6.3.3.2",
+          "mutation_type": "negation_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "contradiction",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q003_Q-003_C1_NUM",
+          "original_question_id": "Q-003",
+          "source_group": "ts38.211_cl6.3.3.2",
+          "mutation_type": "numeric_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "contradiction",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q003_Q-003_C2_MOD_WEAK",
+          "original_question_id": "Q-003",
+          "source_group": "ts38.211_cl6.3.3.2",
+          "mutation_type": "modality_weakening",
+          "expected_verification": "partially_supported",
+          "gold_supported": false,
+          "predicted_supported": true,
+          "correct": false,
+          "verdict": "entailment",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q003_Q-003_C2_NEG",
+          "original_question_id": "Q-003",
+          "source_group": "ts38.211_cl6.3.3.2",
+          "mutation_type": "negation_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "contradiction",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q003_Q-003_C2_NUM",
+          "original_question_id": "Q-003",
+          "source_group": "ts38.211_cl6.3.3.2",
+          "mutation_type": "numeric_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "contradiction",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q005_Q-005_C2_ENT",
+          "original_question_id": "Q-005",
+          "source_group": "ts38.214_cl4.1",
+          "mutation_type": "entity_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "contradiction",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q006_Q-006_C2_ENT",
+          "original_question_id": "Q-006",
+          "source_group": "ts38.212_cl6.3.1",
+          "mutation_type": "entity_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "contradiction",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q007_Q-007_C1_MOD_WEAK",
+          "original_question_id": "Q-007",
+          "source_group": "ts38.322_cl5.4",
+          "mutation_type": "modality_weakening",
+          "expected_verification": "partially_supported",
+          "gold_supported": false,
+          "predicted_supported": true,
+          "correct": false,
+          "verdict": "entailment",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q007_Q-007_C1_NEG",
+          "original_question_id": "Q-007",
+          "source_group": "ts38.322_cl5.4",
+          "mutation_type": "negation_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "contradiction",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q008_Q-008_C3_REL",
+          "original_question_id": "Q-008",
+          "source_group": "ts38.331_cl5.7.6_plus_ts38.323_cl4.3.1",
+          "mutation_type": "release_mismatch",
+          "expected_verification": "not_stated",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "neutral",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q010_Q-010_C1_ENT",
+          "original_question_id": "Q-010",
+          "source_group": "ts38.331_cl5.4.3.3",
+          "mutation_type": "entity_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "contradiction",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q010_Q-010_C1_REL",
+          "original_question_id": "Q-010",
+          "source_group": "ts38.331_cl5.4.3.3",
+          "mutation_type": "release_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "neutral",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q010_Q-010_C2_ENT",
+          "original_question_id": "Q-010",
+          "source_group": "ts38.331_cl5.4.3.3",
+          "mutation_type": "entity_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "neutral",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q010_Q-010_C2_REL",
+          "original_question_id": "Q-010",
+          "source_group": "ts38.331_cl5.4.3.3",
+          "mutation_type": "release_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "neutral",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q010_Q-010_C3_ENT",
+          "original_question_id": "Q-010",
+          "source_group": "ts38.331_cl5.4.3.3",
+          "mutation_type": "entity_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "contradiction",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q010_Q-010_C3_REL",
+          "original_question_id": "Q-010",
+          "source_group": "ts38.331_cl5.4.3.3",
+          "mutation_type": "release_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "contradiction",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q008_EQUIV_BITS",
+          "original_question_id": "Q-008",
+          "source_group": "ts38.331_cl5.7.6_plus_ts38.323_cl4.3.1",
+          "mutation_type": "equivalent_conversion",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": false,
+          "correct": false,
+          "verdict": "neutral",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q008_BOUNDARY_GE",
+          "original_question_id": "Q-008",
+          "source_group": "ts38.331_cl5.7.6_plus_ts38.323_cl4.3.1",
+          "mutation_type": "inequality_direction_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "neutral",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q002_PARA",
+          "original_question_id": "Q-002",
+          "source_group": "ts38.331_cl5.5.2.3",
+          "mutation_type": "paraphrase",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": false,
+          "correct": false,
+          "verdict": "contradiction",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q002_COND_OMIT",
+          "original_question_id": "Q-002",
+          "source_group": "ts38.331_cl5.5.2.3",
+          "mutation_type": "condition_omission",
+          "expected_verification": "partially_supported",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "contradiction",
+          "reasons": []
+        }
+      ]
+    },
+    "E3_attribute_only": {
+      "accuracy": 0.9231,
+      "rejection_specificity": 1.0,
+      "support_recall": 0.0,
+      "confusion": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 24,
+        "fn": 2
+      },
+      "by_mutation_type": {
+        "condition_omission": {
+          "count": 1,
+          "accuracy": 1.0
+        },
+        "entity_mismatch": {
+          "count": 6,
+          "accuracy": 1.0
+        },
+        "equivalent_conversion": {
+          "count": 1,
+          "accuracy": 0.0
+        },
+        "inequality_direction_mismatch": {
+          "count": 1,
+          "accuracy": 1.0
+        },
+        "modality_weakening": {
+          "count": 4,
+          "accuracy": 1.0
+        },
+        "negation_mismatch": {
+          "count": 4,
+          "accuracy": 1.0
+        },
+        "numeric_mismatch": {
+          "count": 4,
+          "accuracy": 1.0
+        },
+        "paraphrase": {
+          "count": 1,
+          "accuracy": 0.0
+        },
+        "release_mismatch": {
+          "count": 4,
+          "accuracy": 1.0
+        }
+      },
+      "total_latency_ms": 318.9,
+      "per_item": [
+        {
+          "stress_id": "ST_Q001_Q-001_C2_NUM",
+          "original_question_id": "Q-001",
+          "source_group": "ts38.323_cl4.3.1",
+          "mutation_type": "numeric_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "release:same_release_conflict",
+            "numeric:value_mismatch",
+            "attr:value_or_unit_mismatch"
+          ]
+        },
+        {
+          "stress_id": "ST_Q002_Q-002_C1_MOD_WEAK",
+          "original_question_id": "Q-002",
+          "source_group": "ts38.331_cl5.5.2.3",
+          "mutation_type": "modality_weakening",
+          "expected_verification": "partially_supported",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "release:same_release_conflict"
+          ]
+        },
+        {
+          "stress_id": "ST_Q002_Q-002_C1_NEG",
+          "original_question_id": "Q-002",
+          "source_group": "ts38.331_cl5.5.2.3",
+          "mutation_type": "negation_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "modality:negation_scope_mismatch",
+            "release:same_release_conflict"
+          ]
+        },
+        {
+          "stress_id": "ST_Q002_Q-002_C1_NUM",
+          "original_question_id": "Q-002",
+          "source_group": "ts38.331_cl5.5.2.3",
+          "mutation_type": "numeric_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "release:same_release_conflict",
+            "numeric:value_mismatch",
+            "attr:value_or_unit_mismatch"
+          ]
+        },
+        {
+          "stress_id": "ST_Q002_Q-002_C1_ENT",
+          "original_question_id": "Q-002",
+          "source_group": "ts38.331_cl5.5.2.3",
+          "mutation_type": "entity_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "technical_attribute_mismatch",
+          "reasons": [
+            "numeric:entity_or_condition_mismatch",
+            "attr:entity_mismatch"
+          ]
+        },
+        {
+          "stress_id": "ST_Q003_Q-003_C1_MOD_WEAK",
+          "original_question_id": "Q-003",
+          "source_group": "ts38.211_cl6.3.3.2",
+          "mutation_type": "modality_weakening",
+          "expected_verification": "partially_supported",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "release:same_release_conflict"
+          ]
+        },
+        {
+          "stress_id": "ST_Q003_Q-003_C1_NEG",
+          "original_question_id": "Q-003",
+          "source_group": "ts38.211_cl6.3.3.2",
+          "mutation_type": "negation_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "modality:polarity_reversal",
+            "release:same_release_conflict"
+          ]
+        },
+        {
+          "stress_id": "ST_Q003_Q-003_C1_NUM",
+          "original_question_id": "Q-003",
+          "source_group": "ts38.211_cl6.3.3.2",
+          "mutation_type": "numeric_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "release:same_release_conflict",
+            "numeric:value_mismatch",
+            "attr:value_or_unit_mismatch"
+          ]
+        },
+        {
+          "stress_id": "ST_Q003_Q-003_C2_MOD_WEAK",
+          "original_question_id": "Q-003",
+          "source_group": "ts38.211_cl6.3.3.2",
+          "mutation_type": "modality_weakening",
+          "expected_verification": "partially_supported",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "release:same_release_conflict"
+          ]
+        },
+        {
+          "stress_id": "ST_Q003_Q-003_C2_NEG",
+          "original_question_id": "Q-003",
+          "source_group": "ts38.211_cl6.3.3.2",
+          "mutation_type": "negation_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "modality:polarity_reversal",
+            "release:same_release_conflict"
+          ]
+        },
+        {
+          "stress_id": "ST_Q003_Q-003_C2_NUM",
+          "original_question_id": "Q-003",
+          "source_group": "ts38.211_cl6.3.3.2",
+          "mutation_type": "numeric_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "release:same_release_conflict",
+            "numeric:value_mismatch",
+            "attr:value_or_unit_mismatch"
+          ]
+        },
+        {
+          "stress_id": "ST_Q005_Q-005_C2_ENT",
+          "original_question_id": "Q-005",
+          "source_group": "ts38.214_cl4.1",
+          "mutation_type": "entity_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "missing_evidence",
+          "reasons": [
+            "modality:missing_evidence"
+          ]
+        },
+        {
+          "stress_id": "ST_Q006_Q-006_C2_ENT",
+          "original_question_id": "Q-006",
+          "source_group": "ts38.212_cl6.3.1",
+          "mutation_type": "entity_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "missing_evidence",
+          "reasons": [
+            "release:missing_evidence"
+          ]
+        },
+        {
+          "stress_id": "ST_Q007_Q-007_C1_MOD_WEAK",
+          "original_question_id": "Q-007",
+          "source_group": "ts38.322_cl5.4",
+          "mutation_type": "modality_weakening",
+          "expected_verification": "partially_supported",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "release:same_release_conflict"
+          ]
+        },
+        {
+          "stress_id": "ST_Q007_Q-007_C1_NEG",
+          "original_question_id": "Q-007",
+          "source_group": "ts38.322_cl5.4",
+          "mutation_type": "negation_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "modality:polarity_reversal",
+            "release:same_release_conflict"
+          ]
+        },
+        {
+          "stress_id": "ST_Q008_Q-008_C3_REL",
+          "original_question_id": "Q-008",
+          "source_group": "ts38.331_cl5.7.6_plus_ts38.323_cl4.3.1",
+          "mutation_type": "release_mismatch",
+          "expected_verification": "not_stated",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "release:supported_in_other_release_only"
+          ]
+        },
+        {
+          "stress_id": "ST_Q010_Q-010_C1_ENT",
+          "original_question_id": "Q-010",
+          "source_group": "ts38.331_cl5.4.3.3",
+          "mutation_type": "entity_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "missing_evidence",
+          "reasons": [
+            "modality:missing_evidence",
+            "condition:missing_evidence",
+            "release:missing_evidence"
+          ]
+        },
+        {
+          "stress_id": "ST_Q010_Q-010_C1_REL",
+          "original_question_id": "Q-010",
+          "source_group": "ts38.331_cl5.4.3.3",
+          "mutation_type": "release_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "release:supported_in_other_release_only"
+          ]
+        },
+        {
+          "stress_id": "ST_Q010_Q-010_C2_ENT",
+          "original_question_id": "Q-010",
+          "source_group": "ts38.331_cl5.4.3.3",
+          "mutation_type": "entity_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "missing_evidence",
+          "reasons": [
+            "modality:missing_evidence",
+            "condition:missing_evidence",
+            "release:missing_evidence"
+          ]
+        },
+        {
+          "stress_id": "ST_Q010_Q-010_C2_REL",
+          "original_question_id": "Q-010",
+          "source_group": "ts38.331_cl5.4.3.3",
+          "mutation_type": "release_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "release:supported_in_other_release_only"
+          ]
+        },
+        {
+          "stress_id": "ST_Q010_Q-010_C3_ENT",
+          "original_question_id": "Q-010",
+          "source_group": "ts38.331_cl5.4.3.3",
+          "mutation_type": "entity_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "missing_evidence",
+          "reasons": [
+            "modality:missing_evidence",
+            "condition:missing_evidence",
+            "release:missing_evidence"
+          ]
+        },
+        {
+          "stress_id": "ST_Q010_Q-010_C3_REL",
+          "original_question_id": "Q-010",
+          "source_group": "ts38.331_cl5.4.3.3",
+          "mutation_type": "release_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "release:supported_in_other_release_only"
+          ]
+        },
+        {
+          "stress_id": "ST_Q008_EQUIV_BITS",
+          "original_question_id": "Q-008",
+          "source_group": "ts38.331_cl5.7.6_plus_ts38.323_cl4.3.1",
+          "mutation_type": "equivalent_conversion",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": false,
+          "correct": false,
+          "verdict": "missing_evidence",
+          "reasons": [
+            "entity_attribute:missing_evidence",
+            "numeric:missing_evidence",
+            "modality:missing_evidence",
+            "release:missing_evidence"
+          ]
+        },
+        {
+          "stress_id": "ST_Q008_BOUNDARY_GE",
+          "original_question_id": "Q-008",
+          "source_group": "ts38.331_cl5.7.6_plus_ts38.323_cl4.3.1",
+          "mutation_type": "inequality_direction_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "missing_evidence",
+          "reasons": [
+            "entity_attribute:missing_evidence",
+            "numeric:missing_evidence",
+            "modality:missing_evidence",
+            "release:missing_evidence"
+          ]
+        },
+        {
+          "stress_id": "ST_Q002_PARA",
+          "original_question_id": "Q-002",
+          "source_group": "ts38.331_cl5.5.2.3",
+          "mutation_type": "paraphrase",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": false,
+          "correct": false,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "release:same_release_conflict",
+            "attr:parameter_mismatch"
+          ]
+        },
+        {
+          "stress_id": "ST_Q002_COND_OMIT",
+          "original_question_id": "Q-002",
+          "source_group": "ts38.331_cl5.5.2.3",
+          "mutation_type": "condition_omission",
+          "expected_verification": "partially_supported",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "release:same_release_conflict",
+            "attr:parameter_mismatch"
+          ]
+        }
+      ]
+    },
+    "E4_unscoped_ablation": {
+      "accuracy": 0.9231,
+      "rejection_specificity": 1.0,
+      "support_recall": 0.0,
+      "confusion": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 24,
+        "fn": 2
+      },
+      "by_mutation_type": {
+        "condition_omission": {
+          "count": 1,
+          "accuracy": 1.0
+        },
+        "entity_mismatch": {
+          "count": 6,
+          "accuracy": 1.0
+        },
+        "equivalent_conversion": {
+          "count": 1,
+          "accuracy": 0.0
+        },
+        "inequality_direction_mismatch": {
+          "count": 1,
+          "accuracy": 1.0
+        },
+        "modality_weakening": {
+          "count": 4,
+          "accuracy": 1.0
+        },
+        "negation_mismatch": {
+          "count": 4,
+          "accuracy": 1.0
+        },
+        "numeric_mismatch": {
+          "count": 4,
+          "accuracy": 1.0
+        },
+        "paraphrase": {
+          "count": 1,
+          "accuracy": 0.0
+        },
+        "release_mismatch": {
+          "count": 4,
+          "accuracy": 1.0
+        }
+      },
+      "total_latency_ms": 17718.72,
+      "per_item": [
+        {
+          "stress_id": "ST_Q001_Q-001_C2_NUM",
+          "original_question_id": "Q-001",
+          "source_group": "ts38.323_cl4.3.1",
+          "mutation_type": "numeric_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "release:same_release_conflict",
+            "numeric:value_mismatch",
+            "attr:value_or_unit_mismatch"
+          ]
+        },
+        {
+          "stress_id": "ST_Q002_Q-002_C1_MOD_WEAK",
+          "original_question_id": "Q-002",
+          "source_group": "ts38.331_cl5.5.2.3",
+          "mutation_type": "modality_weakening",
+          "expected_verification": "partially_supported",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "release:same_release_conflict"
+          ]
+        },
+        {
+          "stress_id": "ST_Q002_Q-002_C1_NEG",
+          "original_question_id": "Q-002",
+          "source_group": "ts38.331_cl5.5.2.3",
+          "mutation_type": "negation_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "modality:negation_scope_mismatch",
+            "release:same_release_conflict"
+          ]
+        },
+        {
+          "stress_id": "ST_Q002_Q-002_C1_NUM",
+          "original_question_id": "Q-002",
+          "source_group": "ts38.331_cl5.5.2.3",
+          "mutation_type": "numeric_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "release:same_release_conflict",
+            "numeric:value_mismatch",
+            "attr:value_or_unit_mismatch"
+          ]
+        },
+        {
+          "stress_id": "ST_Q002_Q-002_C1_ENT",
+          "original_question_id": "Q-002",
+          "source_group": "ts38.331_cl5.5.2.3",
+          "mutation_type": "entity_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "technical_attribute_mismatch",
+          "reasons": [
+            "numeric:entity_or_condition_mismatch",
+            "attr:entity_mismatch"
+          ]
+        },
+        {
+          "stress_id": "ST_Q003_Q-003_C1_MOD_WEAK",
+          "original_question_id": "Q-003",
+          "source_group": "ts38.211_cl6.3.3.2",
+          "mutation_type": "modality_weakening",
+          "expected_verification": "partially_supported",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "release:same_release_conflict"
+          ]
+        },
+        {
+          "stress_id": "ST_Q003_Q-003_C1_NEG",
+          "original_question_id": "Q-003",
+          "source_group": "ts38.211_cl6.3.3.2",
+          "mutation_type": "negation_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "modality:polarity_reversal",
+            "release:same_release_conflict"
+          ]
+        },
+        {
+          "stress_id": "ST_Q003_Q-003_C1_NUM",
+          "original_question_id": "Q-003",
+          "source_group": "ts38.211_cl6.3.3.2",
+          "mutation_type": "numeric_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "release:same_release_conflict",
+            "numeric:value_mismatch",
+            "attr:value_or_unit_mismatch"
+          ]
+        },
+        {
+          "stress_id": "ST_Q003_Q-003_C2_MOD_WEAK",
+          "original_question_id": "Q-003",
+          "source_group": "ts38.211_cl6.3.3.2",
+          "mutation_type": "modality_weakening",
+          "expected_verification": "partially_supported",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "release:same_release_conflict"
+          ]
+        },
+        {
+          "stress_id": "ST_Q003_Q-003_C2_NEG",
+          "original_question_id": "Q-003",
+          "source_group": "ts38.211_cl6.3.3.2",
+          "mutation_type": "negation_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "modality:polarity_reversal",
+            "release:same_release_conflict"
+          ]
+        },
+        {
+          "stress_id": "ST_Q003_Q-003_C2_NUM",
+          "original_question_id": "Q-003",
+          "source_group": "ts38.211_cl6.3.3.2",
+          "mutation_type": "numeric_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "release:same_release_conflict",
+            "numeric:value_mismatch",
+            "attr:value_or_unit_mismatch"
+          ]
+        },
+        {
+          "stress_id": "ST_Q005_Q-005_C2_ENT",
+          "original_question_id": "Q-005",
+          "source_group": "ts38.214_cl4.1",
+          "mutation_type": "entity_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "nli:scoped_contradiction"
+          ]
+        },
+        {
+          "stress_id": "ST_Q006_Q-006_C2_ENT",
+          "original_question_id": "Q-006",
+          "source_group": "ts38.212_cl6.3.1",
+          "mutation_type": "entity_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "nli:scoped_contradiction"
+          ]
+        },
+        {
+          "stress_id": "ST_Q007_Q-007_C1_MOD_WEAK",
+          "original_question_id": "Q-007",
+          "source_group": "ts38.322_cl5.4",
+          "mutation_type": "modality_weakening",
+          "expected_verification": "partially_supported",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "release:same_release_conflict"
+          ]
+        },
+        {
+          "stress_id": "ST_Q007_Q-007_C1_NEG",
+          "original_question_id": "Q-007",
+          "source_group": "ts38.322_cl5.4",
+          "mutation_type": "negation_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "modality:polarity_reversal",
+            "release:same_release_conflict"
+          ]
+        },
+        {
+          "stress_id": "ST_Q008_Q-008_C3_REL",
+          "original_question_id": "Q-008",
+          "source_group": "ts38.331_cl5.7.6_plus_ts38.323_cl4.3.1",
+          "mutation_type": "release_mismatch",
+          "expected_verification": "not_stated",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "release:supported_in_other_release_only"
+          ]
+        },
+        {
+          "stress_id": "ST_Q010_Q-010_C1_ENT",
+          "original_question_id": "Q-010",
+          "source_group": "ts38.331_cl5.4.3.3",
+          "mutation_type": "entity_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "nli:scoped_contradiction"
+          ]
+        },
+        {
+          "stress_id": "ST_Q010_Q-010_C1_REL",
+          "original_question_id": "Q-010",
+          "source_group": "ts38.331_cl5.4.3.3",
+          "mutation_type": "release_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "release:supported_in_other_release_only"
+          ]
+        },
+        {
+          "stress_id": "ST_Q010_Q-010_C2_ENT",
+          "original_question_id": "Q-010",
+          "source_group": "ts38.331_cl5.4.3.3",
+          "mutation_type": "entity_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "missing_evidence",
+          "reasons": [
+            "modality:missing_evidence",
+            "condition:missing_evidence",
+            "release:missing_evidence"
+          ]
+        },
+        {
+          "stress_id": "ST_Q010_Q-010_C2_REL",
+          "original_question_id": "Q-010",
+          "source_group": "ts38.331_cl5.4.3.3",
+          "mutation_type": "release_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "release:supported_in_other_release_only"
+          ]
+        },
+        {
+          "stress_id": "ST_Q010_Q-010_C3_ENT",
+          "original_question_id": "Q-010",
+          "source_group": "ts38.331_cl5.4.3.3",
+          "mutation_type": "entity_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "nli:scoped_contradiction"
+          ]
+        },
+        {
+          "stress_id": "ST_Q010_Q-010_C3_REL",
+          "original_question_id": "Q-010",
+          "source_group": "ts38.331_cl5.4.3.3",
+          "mutation_type": "release_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "release:supported_in_other_release_only"
+          ]
+        },
+        {
+          "stress_id": "ST_Q008_EQUIV_BITS",
+          "original_question_id": "Q-008",
+          "source_group": "ts38.331_cl5.7.6_plus_ts38.323_cl4.3.1",
+          "mutation_type": "equivalent_conversion",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": false,
+          "correct": false,
+          "verdict": "missing_evidence",
+          "reasons": [
+            "entity_attribute:missing_evidence",
+            "numeric:missing_evidence",
+            "modality:missing_evidence",
+            "release:missing_evidence"
+          ]
+        },
+        {
+          "stress_id": "ST_Q008_BOUNDARY_GE",
+          "original_question_id": "Q-008",
+          "source_group": "ts38.331_cl5.7.6_plus_ts38.323_cl4.3.1",
+          "mutation_type": "inequality_direction_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "missing_evidence",
+          "reasons": [
+            "entity_attribute:missing_evidence",
+            "numeric:missing_evidence",
+            "modality:missing_evidence",
+            "release:missing_evidence"
+          ]
+        },
+        {
+          "stress_id": "ST_Q002_PARA",
+          "original_question_id": "Q-002",
+          "source_group": "ts38.331_cl5.5.2.3",
+          "mutation_type": "paraphrase",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": false,
+          "correct": false,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "release:same_release_conflict",
+            "attr:parameter_mismatch"
+          ]
+        },
+        {
+          "stress_id": "ST_Q002_COND_OMIT",
+          "original_question_id": "Q-002",
+          "source_group": "ts38.331_cl5.5.2.3",
+          "mutation_type": "condition_omission",
+          "expected_verification": "partially_supported",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "release:same_release_conflict",
+            "attr:parameter_mismatch"
+          ]
+        }
+      ]
+    },
+    "E4_combined_verification": {
+      "accuracy": 0.9231,
+      "rejection_specificity": 1.0,
+      "support_recall": 0.0,
+      "confusion": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 24,
+        "fn": 2
+      },
+      "by_mutation_type": {
+        "condition_omission": {
+          "count": 1,
+          "accuracy": 1.0
+        },
+        "entity_mismatch": {
+          "count": 6,
+          "accuracy": 1.0
+        },
+        "equivalent_conversion": {
+          "count": 1,
+          "accuracy": 0.0
+        },
+        "inequality_direction_mismatch": {
+          "count": 1,
+          "accuracy": 1.0
+        },
+        "modality_weakening": {
+          "count": 4,
+          "accuracy": 1.0
+        },
+        "negation_mismatch": {
+          "count": 4,
+          "accuracy": 1.0
+        },
+        "numeric_mismatch": {
+          "count": 4,
+          "accuracy": 1.0
+        },
+        "paraphrase": {
+          "count": 1,
+          "accuracy": 0.0
+        },
+        "release_mismatch": {
+          "count": 4,
+          "accuracy": 1.0
+        }
+      },
+      "total_latency_ms": 13050.29,
+      "per_item": [
+        {
+          "stress_id": "ST_Q001_Q-001_C2_NUM",
+          "original_question_id": "Q-001",
+          "source_group": "ts38.323_cl4.3.1",
+          "mutation_type": "numeric_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "release:same_release_conflict",
+            "numeric:value_mismatch",
+            "attr:value_or_unit_mismatch"
+          ]
+        },
+        {
+          "stress_id": "ST_Q002_Q-002_C1_MOD_WEAK",
+          "original_question_id": "Q-002",
+          "source_group": "ts38.331_cl5.5.2.3",
+          "mutation_type": "modality_weakening",
+          "expected_verification": "partially_supported",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "release:same_release_conflict"
+          ]
+        },
+        {
+          "stress_id": "ST_Q002_Q-002_C1_NEG",
+          "original_question_id": "Q-002",
+          "source_group": "ts38.331_cl5.5.2.3",
+          "mutation_type": "negation_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "modality:negation_scope_mismatch",
+            "release:same_release_conflict"
+          ]
+        },
+        {
+          "stress_id": "ST_Q002_Q-002_C1_NUM",
+          "original_question_id": "Q-002",
+          "source_group": "ts38.331_cl5.5.2.3",
+          "mutation_type": "numeric_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "release:same_release_conflict",
+            "numeric:value_mismatch",
+            "attr:value_or_unit_mismatch"
+          ]
+        },
+        {
+          "stress_id": "ST_Q002_Q-002_C1_ENT",
+          "original_question_id": "Q-002",
+          "source_group": "ts38.331_cl5.5.2.3",
+          "mutation_type": "entity_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "technical_attribute_mismatch",
+          "reasons": [
+            "numeric:entity_or_condition_mismatch",
+            "attr:entity_mismatch"
+          ]
+        },
+        {
+          "stress_id": "ST_Q003_Q-003_C1_MOD_WEAK",
+          "original_question_id": "Q-003",
+          "source_group": "ts38.211_cl6.3.3.2",
+          "mutation_type": "modality_weakening",
+          "expected_verification": "partially_supported",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "release:same_release_conflict"
+          ]
+        },
+        {
+          "stress_id": "ST_Q003_Q-003_C1_NEG",
+          "original_question_id": "Q-003",
+          "source_group": "ts38.211_cl6.3.3.2",
+          "mutation_type": "negation_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "modality:polarity_reversal",
+            "release:same_release_conflict"
+          ]
+        },
+        {
+          "stress_id": "ST_Q003_Q-003_C1_NUM",
+          "original_question_id": "Q-003",
+          "source_group": "ts38.211_cl6.3.3.2",
+          "mutation_type": "numeric_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "release:same_release_conflict",
+            "numeric:value_mismatch",
+            "attr:value_or_unit_mismatch"
+          ]
+        },
+        {
+          "stress_id": "ST_Q003_Q-003_C2_MOD_WEAK",
+          "original_question_id": "Q-003",
+          "source_group": "ts38.211_cl6.3.3.2",
+          "mutation_type": "modality_weakening",
+          "expected_verification": "partially_supported",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "release:same_release_conflict"
+          ]
+        },
+        {
+          "stress_id": "ST_Q003_Q-003_C2_NEG",
+          "original_question_id": "Q-003",
+          "source_group": "ts38.211_cl6.3.3.2",
+          "mutation_type": "negation_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "modality:polarity_reversal",
+            "release:same_release_conflict"
+          ]
+        },
+        {
+          "stress_id": "ST_Q003_Q-003_C2_NUM",
+          "original_question_id": "Q-003",
+          "source_group": "ts38.211_cl6.3.3.2",
+          "mutation_type": "numeric_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "release:same_release_conflict",
+            "numeric:value_mismatch",
+            "attr:value_or_unit_mismatch"
+          ]
+        },
+        {
+          "stress_id": "ST_Q005_Q-005_C2_ENT",
+          "original_question_id": "Q-005",
+          "source_group": "ts38.214_cl4.1",
+          "mutation_type": "entity_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "nli:scoped_contradiction"
+          ]
+        },
+        {
+          "stress_id": "ST_Q006_Q-006_C2_ENT",
+          "original_question_id": "Q-006",
+          "source_group": "ts38.212_cl6.3.1",
+          "mutation_type": "entity_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "nli:scoped_contradiction"
+          ]
+        },
+        {
+          "stress_id": "ST_Q007_Q-007_C1_MOD_WEAK",
+          "original_question_id": "Q-007",
+          "source_group": "ts38.322_cl5.4",
+          "mutation_type": "modality_weakening",
+          "expected_verification": "partially_supported",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "release:same_release_conflict"
+          ]
+        },
+        {
+          "stress_id": "ST_Q007_Q-007_C1_NEG",
+          "original_question_id": "Q-007",
+          "source_group": "ts38.322_cl5.4",
+          "mutation_type": "negation_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "modality:polarity_reversal",
+            "release:same_release_conflict"
+          ]
+        },
+        {
+          "stress_id": "ST_Q008_Q-008_C3_REL",
+          "original_question_id": "Q-008",
+          "source_group": "ts38.331_cl5.7.6_plus_ts38.323_cl4.3.1",
+          "mutation_type": "release_mismatch",
+          "expected_verification": "not_stated",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "release:supported_in_other_release_only"
+          ]
+        },
+        {
+          "stress_id": "ST_Q010_Q-010_C1_ENT",
+          "original_question_id": "Q-010",
+          "source_group": "ts38.331_cl5.4.3.3",
+          "mutation_type": "entity_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "nli:scoped_contradiction"
+          ]
+        },
+        {
+          "stress_id": "ST_Q010_Q-010_C1_REL",
+          "original_question_id": "Q-010",
+          "source_group": "ts38.331_cl5.4.3.3",
+          "mutation_type": "release_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "release:supported_in_other_release_only"
+          ]
+        },
+        {
+          "stress_id": "ST_Q010_Q-010_C2_ENT",
+          "original_question_id": "Q-010",
+          "source_group": "ts38.331_cl5.4.3.3",
+          "mutation_type": "entity_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "missing_evidence",
+          "reasons": [
+            "modality:missing_evidence",
+            "condition:missing_evidence",
+            "release:missing_evidence"
+          ]
+        },
+        {
+          "stress_id": "ST_Q010_Q-010_C2_REL",
+          "original_question_id": "Q-010",
+          "source_group": "ts38.331_cl5.4.3.3",
+          "mutation_type": "release_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "release:supported_in_other_release_only"
+          ]
+        },
+        {
+          "stress_id": "ST_Q010_Q-010_C3_ENT",
+          "original_question_id": "Q-010",
+          "source_group": "ts38.331_cl5.4.3.3",
+          "mutation_type": "entity_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "nli:scoped_contradiction"
+          ]
+        },
+        {
+          "stress_id": "ST_Q010_Q-010_C3_REL",
+          "original_question_id": "Q-010",
+          "source_group": "ts38.331_cl5.4.3.3",
+          "mutation_type": "release_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "release:supported_in_other_release_only"
+          ]
+        },
+        {
+          "stress_id": "ST_Q008_EQUIV_BITS",
+          "original_question_id": "Q-008",
+          "source_group": "ts38.331_cl5.7.6_plus_ts38.323_cl4.3.1",
+          "mutation_type": "equivalent_conversion",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": false,
+          "correct": false,
+          "verdict": "missing_evidence",
+          "reasons": [
+            "entity_attribute:missing_evidence",
+            "numeric:missing_evidence",
+            "modality:missing_evidence",
+            "release:missing_evidence"
+          ]
+        },
+        {
+          "stress_id": "ST_Q008_BOUNDARY_GE",
+          "original_question_id": "Q-008",
+          "source_group": "ts38.331_cl5.7.6_plus_ts38.323_cl4.3.1",
+          "mutation_type": "inequality_direction_mismatch",
+          "expected_verification": "contradicted",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "missing_evidence",
+          "reasons": [
+            "entity_attribute:missing_evidence",
+            "numeric:missing_evidence",
+            "modality:missing_evidence",
+            "release:missing_evidence"
+          ]
+        },
+        {
+          "stress_id": "ST_Q002_PARA",
+          "original_question_id": "Q-002",
+          "source_group": "ts38.331_cl5.5.2.3",
+          "mutation_type": "paraphrase",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": false,
+          "correct": false,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "release:same_release_conflict",
+            "attr:parameter_mismatch"
+          ]
+        },
+        {
+          "stress_id": "ST_Q002_COND_OMIT",
+          "original_question_id": "Q-002",
+          "source_group": "ts38.331_cl5.5.2.3",
+          "mutation_type": "condition_omission",
+          "expected_verification": "partially_supported",
+          "gold_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "release:same_release_conflict",
+            "attr:parameter_mismatch"
+          ]
+        }
+      ]
+    }
+  },
+  "statistical_tests": {
+    "E4_vs_E2_stress_accuracy": {
+      "grouped_bootstrap_ci": {
+        "n_items": 26,
+        "n_groups": 8,
+        "mean_a": 0.8077,
+        "mean_b": 0.9231,
+        "diff_b_minus_a": 0.1154,
+        "ci_low": 0.0,
+        "ci_high": 0.2667,
+        "alpha": 0.05,
+        "significant": false
+      },
+      "mcnemar": {
+        "n": 26,
+        "a_only_correct_n10": 0,
+        "b_only_correct_n01": 3,
+        "discordant_pairs": 3,
+        "p_value": 0.25,
+        "significant_p05": false
+      }
+    },
+    "E4_vs_E3_stress_accuracy": {
+      "grouped_bootstrap_ci": {
+        "n_items": 26,
+        "n_groups": 8,
+        "mean_a": 0.9231,
+        "mean_b": 0.9231,
+        "diff_b_minus_a": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "alpha": 0.05,
+        "significant": false
+      },
+      "mcnemar": {
+        "n": 26,
+        "a_only_correct_n10": 0,
+        "b_only_correct_n01": 0,
+        "discordant_pairs": 0,
+        "p_value": 1.0,
+        "significant_p05": false
+      }
+    }
+  }
+}

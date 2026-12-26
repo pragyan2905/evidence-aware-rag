@@ -1,60 +1,175 @@
 """
-Main Reproducible Experiment Runner (E0 -> E1 -> E2 -> E3).
+Main Reproducible Experiment Runner (E0 -> E5 + E4_unscoped Ablation & Stress Tests).
 
-Consumes cached retrieval + generation JSONL (`CachedGenerationRecord`) paired with
-human-verified gold labels (`BenchmarkItem` JSONL) so all four configurations evaluate
-on identical retrieved evidence and identical generated prose with zero API calls.
-
-Outputs:
-  - Summary metrics, paired bootstrap CIs, exact McNemar p-values, and risk-coverage sweeps
-    written to `research/results/tables/<name>.json`.
-
-Usage:
-    python3 -m research.evaluation.run_experiments \
-        --cache research/results/raw/e0_generations.jsonl \
-        --gold research/data/gold_labels/benchmark.jsonl \
-        --split test
+Addresses all Step 8 Part A methodological requirements:
+  1. Keeps E0's original generated answer completely unchanged; shared claim extraction
+     measures E0 claims without altering E0's response or abstention flag.
+  2. Uses identical generated answers, retrieved/oracle evidence, and shared extracted
+     claims across E0-E5 and E4_unscoped.
+  3. Eliminates positional matching (`gold_claims[idx]`) by requiring key-matched
+     `GeneratedClaimAnnotation` records (with explicit opt-in legacy fallback only for tests).
+  4. Rejects `draft_unverified` benchmark and stress-test items by default (`require_verified=True`).
+  5. Independently evaluates factual correctness, retrieved-evidence support, citation support,
+     and answer completeness (`gold_claim_recall`), separating verification accuracy (E3/E4)
+     from selective answering (E5).
+  6. Uses cluster/grouped paired bootstrap CIs (`question_id` / `source_group`) and exact
+     McNemar tests on paired binary outcomes.
+  7. Keeps natural benchmark, controlled stress-test, and oracle-evidence results strictly separate.
 """
 
 import argparse
+import hashlib
 import json
 import os
 import sys
+import time
 from datetime import datetime, timezone
-from typing import Any, Dict, List, Optional, Sequence
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BACKEND_DIR = os.path.join(REPO_ROOT, "existing_application")
-sys.path.insert(0, REPO_ROOT)
-sys.path.insert(0, BACKEND_DIR)
+if REPO_ROOT not in sys.path:
+    sys.path.insert(0, REPO_ROOT)
+if BACKEND_DIR not in sys.path:
+    sys.path.insert(0, BACKEND_DIR)
 
-from core.schemas import QueryContext
+from core.schemas import ChunkMetadata, QueryContext, RetrievedChunk, SourceType
 from pipeline import step12_guardrails
-from research.data.benchmark_schema import BenchmarkItem, GoldClaimSupport, load_benchmark_jsonl
+from research.data.benchmark_schema import (
+    AnnotationStatus,
+    BenchmarkItem,
+    EvidencePassage,
+    StressTestItem,
+    load_benchmark_jsonl,
+    load_stress_tests_jsonl,
+)
+from research.evaluation.claim_audit import (
+    GeneratedClaimAnnotation,
+    index_claim_annotations,
+    is_claim_supported_label,
+    load_claim_annotations_jsonl,
+)
 from research.evaluation.metrics import (
     EvaluatedClaimRecord,
     EvaluatedQueryRecord,
     compute_evaluation_metrics,
 )
 from research.evaluation.risk_coverage import sweep_risk_coverage
-from research.evaluation.statistical_tests import mcnemar_test, paired_bootstrap_ci
+from research.evaluation.statistical_tests import (
+    grouped_paired_bootstrap_ci,
+    mcnemar_test,
+    paired_bootstrap_ci,
+)
 from research.experiments.baseline_cache import (
     CachedGenerationRecord,
     load_cached_generations_jsonl,
 )
-from research.verification.nli_verifier import LocalNLIVerifier
-from research.verification.pipeline import VerificationReport, verify_answer
-from research.verification.schemas import DecisionType
+from research.verification.claim_extraction import extract_claims
+from research.verification.combined_verifier import (
+    DEFAULT_MIN_SUPPORTED_RATIO,
+    verify_claims_combined,
+)
+from research.verification.evidence_mapping import map_claims_to_evidence
+from research.verification.nli_verifier import DEFAULT_NLI_MODEL, LocalNLIVerifier
+from research.verification.pipeline import VerificationReport, run_pipeline_config, verify_answer
+from research.verification.schemas import DecisionType, ExtractedClaim, FusionVerdictType
 
 
 def _gold_answerable(item: BenchmarkItem) -> bool:
     return item.expected_behavior != DecisionType.ABSTAIN
 
 
-def _eval_e0_record(cached: CachedGenerationRecord, gold: BenchmarkItem) -> EvaluatedQueryRecord:
+def _evidence_passages_to_chunks(passages: Sequence[EvidencePassage]) -> List[RetrievedChunk]:
+    chunks: List[RetrievedChunk] = []
+    for p in passages:
+        cid = p.chunk_id or p.evidence_id
+        meta = ChunkMetadata(
+            chunk_id=cid,
+            ts_number=p.ts_number or "",
+            series="38-series",
+            release_version=p.release_version or "Unknown",
+            clause_id=p.clause_id or "",
+            clause_title="",
+            breadcrumb=p.clause_id or "",
+            token_count=max(1, len(p.text.split())),
+            source_type=SourceType.CORPUS,
+        )
+        chunks.append(RetrievedChunk(text=p.text, metadata=meta, score=1.0))
+    return chunks
+
+
+def _filter_verified_benchmark(
+    gold_items: Sequence[BenchmarkItem],
+    split_filter: Optional[str],
+    require_verified: bool,
+) -> Tuple[List[BenchmarkItem], List[str]]:
+    kept: List[BenchmarkItem] = []
+    excluded_ids: List[str] = []
+    for item in gold_items:
+        if split_filter and item.split.value != split_filter:
+            continue
+        if require_verified and item.annotation_status != AnnotationStatus.VERIFIED:
+            excluded_ids.append(item.question_id)
+            continue
+        kept.append(item)
+    return kept, excluded_ids
+
+
+def _resolve_claim_ground_truth(
+    question_id: str,
+    claim: ExtractedClaim,
+    claim_idx: int,
+    gold: BenchmarkItem,
+    claim_ann_index: Optional[Dict[Tuple[str, str], GeneratedClaimAnnotation]],
+    allow_positional_fallback: bool,
+) -> Tuple[bool, Optional[str], Optional[bool], Optional[bool], Optional[bool], Optional[str]]:
+    """
+    Resolves independent gold labels for one extracted claim without positional bugs.
+    Returns:
+      (gold_supported, gold_label, factually_correct, citation_supported, completeness_relevant, matched_gold_id)
+    """
+    if claim_ann_index is not None:
+        ann = claim_ann_index.get((question_id, claim.claim_id))
+        if ann is None:
+            raise ValueError(
+                f"Missing independent GeneratedClaimAnnotation for ({question_id}, {claim.claim_id}); "
+                "all generated claims (including unexpected claims) must be annotated."
+            )
+        sup = is_claim_supported_label(ann.retrieved_evidence_supported)
+        return (
+            sup,
+            ann.retrieved_evidence_supported.value,
+            ann.factually_correct,
+            ann.citation_supported,
+            ann.completeness_tag == "essential_gold_match",
+            ann.matched_gold_claim_id,
+        )
+
+    if allow_positional_fallback:
+        if claim_idx < len(gold.gold_claims):
+            gc = gold.gold_claims[claim_idx]
+            sup = is_claim_supported_label(gc.support_label)
+            return sup, gc.support_label.value, sup, None, sup, gc.claim_id
+        return False, "not_stated", False, False, False, None
+
+    raise ValueError(
+        f"No GeneratedClaimAnnotation map provided for ({question_id}, {claim.claim_id}). "
+        "Provide --claim-annotations for RAG evaluation or use stress/gold-diagnostic mode."
+    )
+
+
+def _eval_e0_record(
+    cached: CachedGenerationRecord,
+    gold: BenchmarkItem,
+    shared_claims: Sequence[ExtractedClaim],
+    evidence_chunks: Sequence[RetrievedChunk],
+    claim_ann_index: Optional[Dict[Tuple[str, str], GeneratedClaimAnnotation]],
+    allow_positional_fallback: bool,
+) -> EvaluatedQueryRecord:
+    """Evaluates E0 unchanged RAG response while measuring shared extracted claims."""
     ctx = QueryContext(
         original_query=cached.question,
-        selected_evidence=cached.selected_evidence,
+        selected_evidence=list(evidence_chunks),
         final_answer=cached.generated_answer,
         citations=list(cached.citations),
         is_abstained=cached.is_abstained_in_e0,
@@ -63,88 +178,151 @@ def _eval_e0_record(cached: CachedGenerationRecord, gold: BenchmarkItem) -> Eval
     trace = ctx.pipeline_trace.steps[-1] if ctx.pipeline_trace.steps else None
     lat_ms = trace.duration_ms if trace else 0.0
 
+    # E0 never uses post-hoc abstention from verification; its prediction reflects E0 only
     pred_decision = DecisionType.ABSTAIN if ctx.is_abstained else DecisionType.ANSWER
     gold_ans = _gold_answerable(gold)
-    answer_ok = (pred_decision == DecisionType.ABSTAIN) if not gold_ans else (pred_decision != DecisionType.ABSTAIN)
 
-    # Align gold claims conservatively for baseline accounting
-    claims = [
-        EvaluatedClaimRecord(
-            claim_id=gc.claim_id,
-            gold_supported=(gc.support_label == GoldClaimSupport.SUPPORTED),
-            predicted_supported=(pred_decision != DecisionType.ABSTAIN),
-            valid_citations_count=len(ctx.citations),
-            total_citations_count=len(ctx.citations) + len(ctx.guardrails.unresolved_citations),
-            has_numeric_error=len(ctx.guardrails.ungrounded_numbers) > 0,
+    mappings = map_claims_to_evidence(shared_claims, evidence_chunks)
+    map_by_id = {m.claim_id: m for m in mappings}
+
+    entailed_gold_count = sum(1 for gc in gold.gold_claims if is_claim_supported_label(gc.support_label))
+    matched_gold_ids: set[str] = set()
+    claims_eval: List[EvaluatedClaimRecord] = []
+
+    for idx, cl in enumerate(shared_claims):
+        sup, lbl, fact_ok, cit_sup, comp_rel, mg_id = _resolve_claim_ground_truth(
+            gold.question_id, cl, idx, gold, claim_ann_index, allow_positional_fallback
         )
-        for gc in gold.gold_claims
-    ]
+        mp = map_by_id[cl.claim_id]
+        pred_sup = pred_decision != DecisionType.ABSTAIN
+        if pred_sup and comp_rel and mg_id:
+            matched_gold_ids.add(mg_id)
+        claims_eval.append(
+            EvaluatedClaimRecord(
+                claim_id=cl.claim_id,
+                gold_supported=sup,
+                predicted_supported=pred_sup,
+                valid_citations_count=len(mp.evidence_chunk_ids),
+                total_citations_count=len(mp.citation_ids),
+                has_numeric_error=len(ctx.guardrails.ungrounded_numbers) > 0,
+                gold_label=lbl,
+                gold_factually_correct=fact_ok,
+                gold_evidence_supported=sup,
+                gold_citation_supported=cit_sup,
+                completeness_relevant=comp_rel,
+            )
+        )
+
+    completeness_recall = (
+        round(len(matched_gold_ids) / entailed_gold_count, 4)
+        if entailed_gold_count > 0
+        else None
+    )
+    if not gold_ans:
+        answer_ok = pred_decision == DecisionType.ABSTAIN
+    else:
+        answer_ok = (pred_decision != DecisionType.ABSTAIN) and (
+            all(c.gold_supported for c in claims_eval) if claims_eval else True
+        )
 
     return EvaluatedQueryRecord(
         query_id=gold.question_id,
+        source_group=gold.source_group or gold.question_id,
         config_name="E0",
         category=gold.category.value,
         gold_answerable=gold_ans,
         predicted_decision=pred_decision,
         answer_is_correct=answer_ok,
+        gold_claim_recall=completeness_recall,
         verification_latency_ms=lat_ms,
-        claims=claims,
+        claims=claims_eval,
     )
 
 
-def _eval_verification_config(
-    paired: Sequence[tuple[CachedGenerationRecord, BenchmarkItem]],
-    config_name: str,
-    use_nli: bool,
-    use_deterministic: bool,
-    use_abstention: bool,
+def _eval_config_record(
+    paired: Sequence[Tuple[CachedGenerationRecord, BenchmarkItem]],
+    config_id: str,
+    evidence_mode: str,
     nli_verifier: Optional[LocalNLIVerifier],
+    claim_ann_index: Optional[Dict[Tuple[str, str], GeneratedClaimAnnotation]],
+    allow_positional_fallback: bool,
+    enable_nli_scoping: bool = True,
+    min_supported_ratio: float = DEFAULT_MIN_SUPPORTED_RATIO,
 ) -> Dict[str, Any]:
+    """Runs one pipeline configuration (E1-E5 or E4_unscoped) over identical inputs."""
     records: List[EvaluatedQueryRecord] = []
     reports: List[VerificationReport] = []
     gold_answerable_flags: List[bool] = []
     gold_correct_if_answered: List[bool] = []
     per_query: List[Dict[str, Any]] = []
+    raw_traces: List[Dict[str, Any]] = []
 
     for cached, gold in paired:
-        rep = verify_answer(
+        chunks = (
+            _evidence_passages_to_chunks(gold.evidence)
+            if evidence_mode == "oracle"
+            else list(cached.selected_evidence)
+        )
+        rep = run_pipeline_config(
             answer=cached.generated_answer,
-            evidence_chunks=cached.selected_evidence,
-            config_name=config_name,
-            use_nli=use_nli,
-            use_deterministic=use_deterministic,
-            use_abstention=use_abstention,
+            evidence_chunks=chunks,
+            config_id=config_id,
             nli_verifier=nli_verifier,
+            question_context=cached.question,
+            min_supported_ratio=min_supported_ratio,
+            enable_nli_scoping=enable_nli_scoping,
         )
         reports.append(rep)
 
         dec = rep.abstention_decision
         supported_set = set(dec.supported_claim_ids)
         det_by_id = {d.claim_id: d for d in rep.deterministic_results}
+        comb_by_id = {cv.claim_id: cv for cv in rep.combined_claim_results}
         map_by_id = {m.claim_id: m for m in rep.evidence_mappings}
 
+        entailed_gold_count = sum(1 for gc in gold.gold_claims if is_claim_supported_label(gc.support_label))
+        matched_gold_ids: set[str] = set()
         eval_claims: List[EvaluatedClaimRecord] = []
-        for idx, claim in enumerate(rep.claim_extraction.claims):
-            # Pair with gold claim label by position when aligned; mark extra claims unsupported conservatively.
-            gold_sup = (
-                gold.gold_claims[idx].support_label == GoldClaimSupport.SUPPORTED
-                if idx < len(gold.gold_claims)
-                else False
+
+        for idx, cl in enumerate(rep.claim_extraction.claims):
+            sup, lbl, fact_ok, cit_sup, comp_rel, mg_id = _resolve_claim_ground_truth(
+                gold.question_id, cl, idx, gold, claim_ann_index, allow_positional_fallback
             )
-            pred_sup = claim.claim_id in supported_set
-            mp = map_by_id[claim.claim_id]
-            dt = det_by_id.get(claim.claim_id)
+            pred_sup = cl.claim_id in supported_set
+            mp = map_by_id[cl.claim_id]
+            dt = det_by_id.get(cl.claim_id)
+            cv = comb_by_id.get(cl.claim_id)
+
+            num_err = False
+            if dt is not None:
+                num_err = not dt.numeric_grounded
+            elif cv is not None and "numeric" in cv.verifier_outputs:
+                num_err = cv.verifier_outputs["numeric"].status == "mismatch"
+
+            if pred_sup and comp_rel and mg_id:
+                matched_gold_ids.add(mg_id)
+
             eval_claims.append(
                 EvaluatedClaimRecord(
-                    claim_id=claim.claim_id,
-                    gold_supported=gold_sup,
+                    claim_id=cl.claim_id,
+                    gold_supported=sup,
                     predicted_supported=pred_sup,
                     valid_citations_count=len(mp.evidence_chunk_ids),
                     total_citations_count=len(mp.citation_ids),
-                    has_numeric_error=(not dt.numeric_grounded) if dt else False,
+                    has_numeric_error=num_err,
+                    gold_label=lbl,
+                    gold_factually_correct=fact_ok,
+                    gold_evidence_supported=sup,
+                    gold_citation_supported=cit_sup,
+                    completeness_relevant=comp_rel,
                 )
             )
 
+        completeness_recall = (
+            round(len(matched_gold_ids) / entailed_gold_count, 4)
+            if entailed_gold_count > 0
+            else None
+        )
         gold_ans = _gold_answerable(gold)
         if not gold_ans:
             answer_ok = dec.decision == DecisionType.ABSTAIN
@@ -160,29 +338,35 @@ def _eval_verification_config(
         gold_answerable_flags.append(gold_ans)
         gold_correct_if_answered.append(correct_if_ans)
 
+        eff_cfg = rep.config_name
         records.append(
             EvaluatedQueryRecord(
                 query_id=gold.question_id,
-                config_name=config_name,
+                source_group=gold.source_group or gold.question_id,
+                config_name=eff_cfg,
                 category=gold.category.value,
                 gold_answerable=gold_ans,
                 predicted_decision=dec.decision,
                 answer_is_correct=answer_ok,
+                gold_claim_recall=completeness_recall,
                 verification_latency_ms=rep.total_verification_latency_ms,
                 claims=eval_claims,
             )
         )
         per_query.append({
             "question_id": gold.question_id,
+            "source_group": gold.source_group or gold.question_id,
             "category": gold.category.value,
             "gold_answerable": gold_ans,
             "decision": dec.decision.value,
             "answer_is_correct": answer_ok,
+            "gold_claim_recall": completeness_recall,
             "reason": dec.reason,
             "latency_ms": rep.total_verification_latency_ms,
             "num_claims": len(eval_claims),
             "supported_claims": len(supported_set),
         })
+        raw_traces.append(rep.model_dump(mode="json"))
 
     rc_sweep = sweep_risk_coverage(
         reports=reports,
@@ -195,6 +379,330 @@ def _eval_verification_config(
         "risk_coverage": rc_sweep,
         "records": records,
         "per_query": per_query,
+        "raw_traces": raw_traces,
+    }
+
+
+def run_e0_to_e5(
+    cached_records: Sequence[CachedGenerationRecord],
+    gold_items: Sequence[BenchmarkItem],
+    claim_annotations: Optional[Sequence[GeneratedClaimAnnotation]] = None,
+    split_filter: Optional[str] = None,
+    evidence_mode: str = "retrieved",
+    require_verified: bool = True,
+    allow_positional_fallback: bool = False,
+    nli_verifier: Optional[LocalNLIVerifier] = None,
+    min_supported_ratio: float = DEFAULT_MIN_SUPPORTED_RATIO,
+) -> Dict[str, Any]:
+    """
+    Runs all experimental configurations E0, E1, E2, E3, E4_unscoped, E4, E5
+    over identical generated answers, evidence chunks, and extracted claims.
+    """
+    if evidence_mode not in {"retrieved", "oracle"}:
+        raise ValueError(f"evidence_mode must be 'retrieved' or 'oracle', got {evidence_mode!r}")
+
+    filtered_gold, excluded_unverified = _filter_verified_benchmark(
+        gold_items, split_filter=split_filter, require_verified=require_verified
+    )
+    if not filtered_gold:
+        raise ValueError(
+            f"No eligible benchmark items remain (split={split_filter!r}, "
+            f"require_verified={require_verified}, excluded_unverified={len(excluded_unverified)})."
+        )
+
+    cache_by_id = {c.question_id: c for c in cached_records}
+    paired: List[Tuple[CachedGenerationRecord, BenchmarkItem]] = []
+    for g in filtered_gold:
+        if g.question_id in cache_by_id:
+            paired.append((cache_by_id[g.question_id], g))
+
+    if not paired:
+        raise ValueError("No overlapping question_ids between verified benchmark items and cached generations.")
+
+    claim_ann_index = (
+        index_claim_annotations(claim_annotations, require_verified=require_verified)
+        if claim_annotations is not None
+        else None
+    )
+
+    # Compute E0 using original RAG output & shared deterministic claim extraction
+    e0_records: List[EvaluatedQueryRecord] = []
+    for cached, gold in paired:
+        chunks = (
+            _evidence_passages_to_chunks(gold.evidence)
+            if evidence_mode == "oracle"
+            else list(cached.selected_evidence)
+        )
+        shared_claims = extract_claims(cached.generated_answer).claims
+        e0_records.append(
+            _eval_e0_record(
+                cached, gold, shared_claims, chunks, claim_ann_index, allow_positional_fallback
+            )
+        )
+    e0_metrics = compute_evaluation_metrics(e0_records)
+
+    cfg_specs = [
+        ("E1_guardrails_baseline", "E1", False, True),
+        ("E2_nli_only_baseline", "E2", True, True),
+        ("E3_attribute_only", "E3", False, True),
+        ("E4_unscoped_ablation", "E4", True, False),
+        ("E4_combined_verification", "E4", True, True),
+        ("E5_combined_abstention", "E5", True, True),
+    ]
+    cfg_results: Dict[str, Any] = {}
+    for label, cfg_id, uses_nli, scoping in cfg_specs:
+        cfg_results[label] = _eval_config_record(
+            paired=paired,
+            config_id=cfg_id,
+            evidence_mode=evidence_mode,
+            nli_verifier=nli_verifier if uses_nli else None,
+            claim_ann_index=claim_ann_index,
+            allow_positional_fallback=allow_positional_fallback,
+            enable_nli_scoping=scoping,
+            min_supported_ratio=min_supported_ratio,
+        )
+
+    # Grouped bootstrap CIs (clustered by source_group) & exact McNemar tests
+    groups = [r.source_group or r.query_id for r in e0_records]
+    e0_acc = [float(r.answer_is_correct) for r in e0_records]
+    e1_acc = [float(r.answer_is_correct) for r in cfg_results["E1_guardrails_baseline"]["records"]]
+    e2_acc = [float(r.answer_is_correct) for r in cfg_results["E2_nli_only_baseline"]["records"]]
+    e5_acc = [float(r.answer_is_correct) for r in cfg_results["E5_combined_abstention"]["records"]]
+
+    # Claim-level F1 / accuracy binary indicators for verification-only E3 / E4_unscoped / E4
+    def _claim_correct_vec(recs: Sequence[EvaluatedQueryRecord]) -> Tuple[List[str], List[float]]:
+        gids: List[str] = []
+        vals: List[float] = []
+        for r in recs:
+            for c in r.claims:
+                gids.append(r.source_group or r.query_id)
+                vals.append(1.0 if c.predicted_supported == c.gold_supported else 0.0)
+        return gids, vals
+
+    c_groups, e2_claim_ok = _claim_correct_vec(cfg_results["E2_nli_only_baseline"]["records"])
+    _, e3_claim_ok = _claim_correct_vec(cfg_results["E3_attribute_only"]["records"])
+    _, e4u_claim_ok = _claim_correct_vec(cfg_results["E4_unscoped_ablation"]["records"])
+    _, e4_claim_ok = _claim_correct_vec(cfg_results["E4_combined_verification"]["records"])
+
+    stat_tests = {
+        "E5_vs_E0_answer_accuracy": {
+            "grouped_bootstrap_ci": grouped_paired_bootstrap_ci(groups, e0_acc, e5_acc),
+            "mcnemar": mcnemar_test([bool(x) for x in e0_acc], [bool(x) for x in e5_acc]),
+        },
+        "E5_vs_E1_answer_accuracy": {
+            "grouped_bootstrap_ci": grouped_paired_bootstrap_ci(groups, e1_acc, e5_acc),
+            "mcnemar": mcnemar_test([bool(x) for x in e1_acc], [bool(x) for x in e5_acc]),
+        },
+        "E5_vs_E2_answer_accuracy": {
+            "grouped_bootstrap_ci": grouped_paired_bootstrap_ci(groups, e2_acc, e5_acc),
+            "mcnemar": mcnemar_test([bool(x) for x in e2_acc], [bool(x) for x in e5_acc]),
+        },
+        "E4_vs_E2_claim_verification": {
+            "grouped_bootstrap_ci": grouped_paired_bootstrap_ci(c_groups, e2_claim_ok, e4_claim_ok),
+            "mcnemar": mcnemar_test([bool(x) for x in e2_claim_ok], [bool(x) for x in e4_claim_ok]),
+        },
+        "E4_vs_E3_claim_verification": {
+            "grouped_bootstrap_ci": grouped_paired_bootstrap_ci(c_groups, e3_claim_ok, e4_claim_ok),
+            "mcnemar": mcnemar_test([bool(x) for x in e3_claim_ok], [bool(x) for x in e4_claim_ok]),
+        },
+        "E4_vs_E4unscoped_claim_verification": {
+            "grouped_bootstrap_ci": grouped_paired_bootstrap_ci(c_groups, e4u_claim_ok, e4_claim_ok),
+            "mcnemar": mcnemar_test([bool(x) for x in e4u_claim_ok], [bool(x) for x in e4_claim_ok]),
+        },
+    }
+
+    configs_out: Dict[str, Any] = {
+        "E0_baseline": {
+            "metrics": e0_metrics,
+            "per_query": [
+                {
+                    "question_id": r.query_id,
+                    "source_group": r.source_group,
+                    "category": r.category,
+                    "gold_answerable": r.gold_answerable,
+                    "decision": r.predicted_decision.value,
+                    "answer_is_correct": r.answer_is_correct,
+                    "gold_claim_recall": r.gold_claim_recall,
+                    "latency_ms": r.verification_latency_ms,
+                }
+                for r in e0_records
+            ],
+        }
+    }
+    for label, res in cfg_results.items():
+        configs_out[label] = {
+            "metrics": res["metrics"],
+            "risk_coverage": res["risk_coverage"],
+            "per_query": res["per_query"],
+            "raw_traces": res["raw_traces"],
+        }
+
+    return {
+        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+        "eval_mode": "natural",
+        "evidence_mode": evidence_mode,
+        "split": split_filter or "all",
+        "require_verified": require_verified,
+        "excluded_unverified_count": len(excluded_unverified),
+        "excluded_unverified_ids": excluded_unverified,
+        "num_queries": len(paired),
+        "nli_model": nli_verifier.model_name if nli_verifier else DEFAULT_NLI_MODEL,
+        "nli_model_revision": getattr(nli_verifier, "model_revision", None),
+        "configs": configs_out,
+        "statistical_tests": stat_tests,
+    }
+
+
+def evaluate_stress_tests(
+    stress_items: Sequence[StressTestItem],
+    nli_verifier: Optional[LocalNLIVerifier] = None,
+    split_filter: Optional[str] = None,
+    require_verified: bool = True,
+) -> Dict[str, Any]:
+    """
+    Evaluates controlled synthetic mutations completely separately from the natural
+    benchmark across E2 (NLI only), E3 (attribute only), E4_unscoped, and E4 (combined).
+    Uses grouped paired bootstrap clustered by source_group / original_question_id.
+    """
+    filtered: List[StressTestItem] = []
+    excluded_ids: List[str] = []
+    for item in stress_items:
+        if split_filter and item.split.value != split_filter:
+            continue
+        if require_verified and item.annotation_status != AnnotationStatus.VERIFIED:
+            excluded_ids.append(item.stress_id)
+            continue
+        filtered.append(item)
+
+    if not filtered:
+        raise ValueError(
+            f"No eligible stress-test items remain (split={split_filter!r}, "
+            f"require_verified={require_verified}, excluded={len(excluded_ids)})."
+        )
+
+    nli = nli_verifier or LocalNLIVerifier(local_files_only=True)
+    modes = [
+        ("E2_nli_only_baseline", False, True, True),
+        ("E3_attribute_only", True, False, True),
+        ("E4_unscoped_ablation", True, True, False),
+        ("E4_combined_verification", True, True, True),
+    ]
+
+    results_by_mode: Dict[str, Any] = {}
+    correct_vecs: Dict[str, List[float]] = {}
+    group_ids = [it.source_group or it.original_question_id for it in filtered]
+
+    for label, uses_det, uses_nli, scoping in modes:
+        t0 = time.perf_counter()
+        per_item: List[Dict[str, Any]] = []
+        by_mut: Dict[str, List[bool]] = {}
+        ok_flags: List[float] = []
+
+        for it in filtered:
+            chunks = _evidence_passages_to_chunks(it.evidence)
+            cids = [c.metadata.chunk_id for c in chunks]
+            gold_sup = is_claim_supported_label(it.expected_verification)
+
+            claim = ExtractedClaim(
+                claim_id=it.stress_id,
+                text=it.claim_text,
+                source_sentence=it.claim_text,
+                inline_citations=cids,
+                is_critical=True,
+                extraction_method="stress_test_input",
+            )
+            mappings = map_claims_to_evidence([claim], chunks)
+
+            if not uses_det:
+                _, agg_nli = nli.verify_claim_mappings(mappings, chunks)
+                nli_res = agg_nli[0]
+                pred_sup = (nli_res.inference_status == "ok" and nli_res.label.value == "entailment")
+                verdict = nli_res.label.value
+                reasons = [nli_res.error_message] if nli_res.inference_status == "inference_error" else []
+            else:
+                cvs = verify_claims_combined(
+                    claims=[claim],
+                    mappings=mappings,
+                    evidence_chunks=chunks,
+                    nli_verifier=nli if uses_nli else None,
+                    use_nli=uses_nli,
+                    question_context=it.question_context,
+                    enable_nli_scoping=scoping,
+                )
+                cv = cvs[0]
+                pred_sup = cv.claim_accepted
+                verdict = cv.verdict.value
+                reasons = cv.rejected_reasons
+
+            is_ok = (pred_sup == gold_sup)
+            ok_flags.append(1.0 if is_ok else 0.0)
+            by_mut.setdefault(it.mutation_type.value, []).append(is_ok)
+            per_item.append({
+                "stress_id": it.stress_id,
+                "original_question_id": it.original_question_id,
+                "source_group": it.source_group or it.original_question_id,
+                "mutation_type": it.mutation_type.value,
+                "expected_verification": it.expected_verification.value,
+                "gold_supported": gold_sup,
+                "predicted_supported": pred_sup,
+                "correct": is_ok,
+                "verdict": verdict,
+                "reasons": reasons,
+            })
+
+        total_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+        acc = round(sum(ok_flags) / len(ok_flags), 4)
+        tp = sum(1 for r in per_item if r["predicted_supported"] and r["gold_supported"])
+        fp = sum(1 for r in per_item if r["predicted_supported"] and not r["gold_supported"])
+        fn = sum(1 for r in per_item if not r["predicted_supported"] and r["gold_supported"])
+        tn = sum(1 for r in per_item if not r["predicted_supported"] and not r["gold_supported"])
+
+        correct_vecs[label] = ok_flags
+        results_by_mode[label] = {
+            "accuracy": acc,
+            "rejection_specificity": round(tn / (tn + fp), 4) if (tn + fp) > 0 else None,
+            "support_recall": round(tp / (tp + fn), 4) if (tp + fn) > 0 else None,
+            "confusion": {"tp": tp, "fp": fp, "tn": tn, "fn": fn},
+            "by_mutation_type": {
+                m: {"count": len(vs), "accuracy": round(sum(vs) / len(vs), 4)}
+                for m, vs in sorted(by_mut.items())
+            },
+            "total_latency_ms": total_ms,
+            "per_item": per_item,
+        }
+
+    stat_tests = {
+        "E4_vs_E2_stress_accuracy": {
+            "grouped_bootstrap_ci": grouped_paired_bootstrap_ci(
+                group_ids, correct_vecs["E2_nli_only_baseline"], correct_vecs["E4_combined_verification"]
+            ),
+            "mcnemar": mcnemar_test(
+                [bool(x) for x in correct_vecs["E2_nli_only_baseline"]],
+                [bool(x) for x in correct_vecs["E4_combined_verification"]],
+            ),
+        },
+        "E4_vs_E3_stress_accuracy": {
+            "grouped_bootstrap_ci": grouped_paired_bootstrap_ci(
+                group_ids, correct_vecs["E3_attribute_only"], correct_vecs["E4_combined_verification"]
+            ),
+            "mcnemar": mcnemar_test(
+                [bool(x) for x in correct_vecs["E3_attribute_only"]],
+                [bool(x) for x in correct_vecs["E4_combined_verification"]],
+            ),
+        },
+    }
+
+    return {
+        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+        "eval_mode": "stress_test",
+        "split": split_filter or "all",
+        "require_verified": require_verified,
+        "excluded_unverified_count": len(excluded_ids),
+        "num_cases": len(filtered),
+        "nli_model": nli.model_name,
+        "nli_model_revision": getattr(nli, "model_revision", None),
+        "configs": results_by_mode,
+        "statistical_tests": stat_tests,
     }
 
 
@@ -204,104 +712,168 @@ def run_e0_to_e3(
     split_filter: Optional[str] = None,
     nli_verifier: Optional[LocalNLIVerifier] = None,
 ) -> Dict[str, Any]:
-    """Runs E0-E3 comparison over aligned cached generations and gold benchmark items."""
+    """
+    Backward-compatible E0-E3 wrapper preserved for existing unit tests (`test_calibration_and_runner.py`).
+    Uses legacy `deterministic_checks` + NLI (`use_attribute_verifier=False`).
+    Use `run_e0_to_e5(..., require_verified=True)` for all formal Step 7/8 experiments.
+    """
     cache_by_id = {c.question_id: c for c in cached_records}
-    paired: List[tuple[CachedGenerationRecord, BenchmarkItem]] = []
+    paired: List[Tuple[CachedGenerationRecord, BenchmarkItem]] = []
     for gold in gold_items:
         if split_filter and gold.split.value != split_filter:
             continue
         if gold.question_id in cache_by_id:
             paired.append((cache_by_id[gold.question_id], gold))
-
     if not paired:
         raise ValueError("No overlapping question_ids found between cached generations and gold items.")
 
-    e0_records = [_eval_e0_record(c, g) for c, g in paired]
-    e0_metrics = compute_evaluation_metrics(e0_records)
+    e0_records = [
+        _eval_e0_record(
+            c, g, extract_claims(c.generated_answer).claims, c.selected_evidence, None, True
+        )
+        for c, g in paired
+    ]
 
-    e1 = _eval_verification_config(paired, "E1", use_nli=False, use_deterministic=True, use_abstention=True, nli_verifier=None)
-    e2 = _eval_verification_config(paired, "E2", use_nli=True, use_deterministic=False, use_abstention=True, nli_verifier=nli_verifier)
-    e3 = _eval_verification_config(paired, "E3", use_nli=True, use_deterministic=True, use_abstention=True, nli_verifier=nli_verifier)
+    def _legacy_eval(cfg: str, uses_nli: bool, uses_det: bool) -> Dict[str, Any]:
+        recs: List[EvaluatedQueryRecord] = []
+        reports: List[VerificationReport] = []
+        g_ans: List[bool] = []
+        g_ok: List[bool] = []
+        pq: List[Dict[str, Any]] = []
+        for c, g in paired:
+            rep = verify_answer(
+                answer=c.generated_answer,
+                evidence_chunks=c.selected_evidence,
+                config_name=cfg,
+                use_nli=uses_nli,
+                use_deterministic=uses_det,
+                use_attribute_verifier=False,
+                use_abstention=True,
+                nli_verifier=nli_verifier,
+            )
+            reports.append(rep)
+            dec = rep.abstention_decision
+            supp = set(dec.supported_claim_ids)
+            m_map = {m.claim_id: m for m in rep.evidence_mappings}
+            d_map = {d.claim_id: d for d in rep.deterministic_results}
+            ev_cls = [
+                EvaluatedClaimRecord(
+                    claim_id=cl.claim_id,
+                    gold_supported=(
+                        is_claim_supported_label(g.gold_claims[i].support_label)
+                        if i < len(g.gold_claims)
+                        else False
+                    ),
+                    predicted_supported=cl.claim_id in supp,
+                    valid_citations_count=len(m_map[cl.claim_id].evidence_chunk_ids),
+                    total_citations_count=len(m_map[cl.claim_id].citation_ids),
+                    has_numeric_error=(not d_map[cl.claim_id].numeric_grounded) if cl.claim_id in d_map else False,
+                )
+                for i, cl in enumerate(rep.claim_extraction.claims)
+            ]
+            ga = _gold_answerable(g)
+            ans_ok = (dec.decision == DecisionType.ABSTAIN) if not ga else (
+                dec.decision != DecisionType.ABSTAIN
+                and len(supp) > 0
+                and all(ec.gold_supported for ec in ev_cls if ec.claim_id in supp)
+            )
+            g_ans.append(ga)
+            g_ok.append(ans_ok if ga else False)
+            recs.append(
+                EvaluatedQueryRecord(
+                    query_id=g.question_id,
+                    config_name=cfg,
+                    category=g.category.value,
+                    gold_answerable=ga,
+                    predicted_decision=dec.decision,
+                    answer_is_correct=ans_ok,
+                    verification_latency_ms=rep.total_verification_latency_ms,
+                    claims=ev_cls,
+                )
+            )
+            pq.append({"question_id": g.question_id, "decision": dec.decision.value, "answer_is_correct": ans_ok})
+        return recs, {
+            "metrics": compute_evaluation_metrics(recs),
+            "risk_coverage": sweep_risk_coverage(reports, g_ans, g_ok),
+            "per_query": pq,
+        }
 
-    # Paired statistical tests (E3 vs E0, E1, E2)
-    e0_correct = [r.answer_is_correct for r in e0_records]
-    e1_correct = [r.answer_is_correct for r in e1["records"]]
-    e2_correct = [r.answer_is_correct for r in e2["records"]]
-    e3_correct = [r.answer_is_correct for r in e3["records"]]
-
-    stat_tests = {
-        "E3_vs_E0_accuracy": {
-            "bootstrap_ci": paired_bootstrap_ci([float(x) for x in e0_correct], [float(x) for x in e3_correct]),
-            "mcnemar": mcnemar_test(e0_correct, e3_correct),
-        },
-        "E3_vs_E1_accuracy": {
-            "bootstrap_ci": paired_bootstrap_ci([float(x) for x in e1_correct], [float(x) for x in e3_correct]),
-            "mcnemar": mcnemar_test(e1_correct, e3_correct),
-        },
-        "E3_vs_E2_accuracy": {
-            "bootstrap_ci": paired_bootstrap_ci([float(x) for x in e2_correct], [float(x) for x in e3_correct]),
-            "mcnemar": mcnemar_test(e2_correct, e3_correct),
-        },
-    }
-
+    e1_recs, e1 = _legacy_eval("E1", False, True)
+    e2_recs, e2 = _legacy_eval("E2", True, False)
+    e3_recs, e3 = _legacy_eval("E3", True, True)
     return {
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "split": split_filter or "all",
         "num_queries": len(paired),
         "configs": {
-            "E0_baseline": {
-                "metrics": e0_metrics,
-                "per_query": [
-                    {
-                        "question_id": r.query_id,
-                        "category": r.category,
-                        "gold_answerable": r.gold_answerable,
-                        "decision": r.predicted_decision.value,
-                        "answer_is_correct": r.answer_is_correct,
-                        "latency_ms": r.verification_latency_ms,
-                    }
-                    for r in e0_records
-                ],
-            },
-            "E1_deterministic": {
-                "metrics": e1["metrics"],
-                "risk_coverage": e1["risk_coverage"],
-                "per_query": e1["per_query"],
-            },
-            "E2_nli": {
-                "metrics": e2["metrics"],
-                "risk_coverage": e2["risk_coverage"],
-                "per_query": e2["per_query"],
-            },
-            "E3_combined": {
-                "metrics": e3["metrics"],
-                "risk_coverage": e3["risk_coverage"],
-                "per_query": e3["per_query"],
+            "E0_baseline": {"metrics": compute_evaluation_metrics(e0_records)},
+            "E1_deterministic": e1,
+            "E2_nli": e2,
+            "E3_combined": e3,
+        },
+        "statistical_tests": {
+            "E3_vs_E0_accuracy": {
+                "bootstrap_ci": paired_bootstrap_ci(
+                    [float(r.answer_is_correct) for r in e0_records],
+                    [float(r.answer_is_correct) for r in e3_recs],
+                ),
+                "mcnemar": mcnemar_test(
+                    [r.answer_is_correct for r in e0_records],
+                    [r.answer_is_correct for r in e3_recs],
+                ),
             },
         },
-        "statistical_tests": stat_tests,
     }
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run E0-E3 verification experiments on cached outputs.")
-    parser.add_argument("--cache", required=True, help="CachedGenerationRecord JSONL.")
-    parser.add_argument("--gold", required=True, help="BenchmarkItem JSONL.")
-    parser.add_argument("--split", default=None, help="Optional split filter: dev, calibration, or test.")
+    parser = argparse.ArgumentParser(description="Run E0-E5 evaluation on natural or stress-test benchmarks.")
+    parser.add_argument("--eval-mode", choices=["natural", "stress_test"], default="natural")
+    parser.add_argument("--evidence-mode", choices=["retrieved", "oracle"], default="retrieved")
+    parser.add_argument("--cache", help="CachedGenerationRecord JSONL (required for natural mode).")
+    parser.add_argument("--gold", help="BenchmarkItem JSONL (for natural mode).")
+    parser.add_argument("--claim-annotations", help="Verified GeneratedClaimAnnotation JSONL.")
+    parser.add_argument("--stress", help="StressTestItem JSONL (required for stress_test mode).")
+    parser.add_argument("--split", default=None, help="Split filter: dev, calibration, or test.")
+    parser.add_argument("--allow-unverified", action="store_true", help="Dev dry-run override to allow draft_unverified items.")
     parser.add_argument("--out", default=os.path.join(REPO_ROOT, "research", "results", "tables", "experiment_results.json"))
     args = parser.parse_args()
 
-    cached = load_cached_generations_jsonl(args.cache)
-    gold = load_benchmark_jsonl(args.gold)
     nli = LocalNLIVerifier(local_files_only=True)
     nli.load()
     nli.verify_pair("warmup", "Timer T300 is 100 ms.", "Timer T300 is 100 ms.", "warmup")
 
-    summary = run_e0_to_e3(cached, gold, split_filter=args.split, nli_verifier=nli)
+    if args.eval_mode == "natural":
+        if not args.cache or not args.gold:
+            parser.error("--cache and --gold are required for --eval-mode natural")
+        cached = load_cached_generations_jsonl(args.cache)
+        gold = load_benchmark_jsonl(args.gold)
+        claim_anns = load_claim_annotations_jsonl(args.claim_annotations) if args.claim_annotations else None
+        summary = run_e0_to_e5(
+            cached_records=cached,
+            gold_items=gold,
+            claim_annotations=claim_anns,
+            split_filter=args.split,
+            evidence_mode=args.evidence_mode,
+            require_verified=not args.allow_unverified,
+            allow_positional_fallback=False,
+            nli_verifier=nli,
+        )
+    else:
+        if not args.stress:
+            parser.error("--stress is required for --eval-mode stress_test")
+        stress_items = load_stress_tests_jsonl(args.stress)
+        summary = evaluate_stress_tests(
+            stress_items=stress_items,
+            nli_verifier=nli,
+            split_filter=args.split,
+            require_verified=not args.allow_unverified,
+        )
+
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2)
-    print(f"Saved E0-E3 results to {args.out}")
+    print(f"Saved {args.eval_mode} results to {args.out}")
 
 
 if __name__ == "__main__":

@@ -56,6 +56,68 @@ def paired_bootstrap_ci(
     }
 
 
+def grouped_paired_bootstrap_ci(
+    group_ids: Sequence[str],
+    values_a: Sequence[float],
+    values_b: Sequence[float],
+    n_boot: int = 2000,
+    alpha: float = 0.05,
+    seed: int = 42,
+) -> Dict[str, object]:
+    """
+    Cluster/grouped paired bootstrap confidence interval for `mean(values_b) - mean(values_a)`.
+    Resamples whole groups (e.g., `question_id` or `source_group`) with replacement
+    to account for within-question / within-clause correlation among claims or mutations.
+    """
+    if not (len(group_ids) == len(values_a) == len(values_b)):
+        raise ValueError("group_ids, values_a, and values_b must have equal length.")
+    n = len(values_a)
+    if n == 0:
+        raise ValueError("Cannot run grouped bootstrap on empty sequences.")
+
+    groups: Dict[str, list[int]] = {}
+    for idx, gid in enumerate(group_ids):
+        groups.setdefault(gid, []).append(idx)
+    group_keys = list(groups.keys())
+    g_cnt = len(group_keys)
+
+    rng = random.Random(seed)
+    mean_a = sum(values_a) / n
+    mean_b = sum(values_b) / n
+    observed_diff = mean_b - mean_a
+
+    diffs = []
+    for _ in range(n_boot):
+        sum_a = 0.0
+        sum_b = 0.0
+        count = 0
+        for _g in range(g_cnt):
+            chosen_key = group_keys[rng.randrange(g_cnt)]
+            for idx in groups[chosen_key]:
+                sum_a += values_a[idx]
+                sum_b += values_b[idx]
+                count += 1
+        diffs.append((sum_b / count) - (sum_a / count))
+
+    diffs.sort()
+    lo_idx = max(0, int((alpha / 2.0) * n_boot))
+    hi_idx = min(n_boot - 1, int((1.0 - alpha / 2.0) * n_boot))
+    ci_low = diffs[lo_idx]
+    ci_high = diffs[hi_idx]
+
+    return {
+        "n_items": n,
+        "n_groups": g_cnt,
+        "mean_a": round(mean_a, 4),
+        "mean_b": round(mean_b, 4),
+        "diff_b_minus_a": round(observed_diff, 4),
+        "ci_low": round(ci_low, 4),
+        "ci_high": round(ci_high, 4),
+        "alpha": alpha,
+        "significant": bool(ci_low > 0.0 or ci_high < 0.0),
+    }
+
+
 def mcnemar_test(outcomes_a: Sequence[bool], outcomes_b: Sequence[bool]) -> Dict[str, object]:
     """
     Exact two-sided McNemar test on paired binary outcomes (True=correct, False=error).

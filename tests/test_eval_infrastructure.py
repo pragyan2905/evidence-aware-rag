@@ -1,0 +1,249 @@
+"""
+Unit tests for Step 8 evaluation infrastructure updates, stress-test isolation,
+and benchmark review workflow:
+  - Excludes `draft_unverified` items by default (`require_verified=True`).
+  - Eliminates positional `gold_claims[idx]` matching via keyed `GeneratedClaimAnnotation`.
+  - Preserves E0's original answer unchanged while sharing claim extraction.
+  - Handles undefined metrics (zero coverage / zero accepted claims) explicitly.
+  - Tests `grouped_paired_bootstrap_ci` clustering and `StressTestItem` split isolation.
+"""
+
+import os
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+if str(ROOT / "existing_application") not in sys.path:
+    sys.path.insert(0, str(ROOT / "existing_application"))
+
+from core.schemas import ChunkMetadata, RetrievedChunk, SourceType
+from research.data.annotation_cli import format_item_for_review, get_verification_progress
+from research.data.benchmark_schema import (
+    AnnotationStatus,
+    BenchmarkCategory,
+    BenchmarkItem,
+    ClaimAttributes,
+    DatasetSplit,
+    EvidencePassage,
+    EvidenceSufficiency,
+    GoldClaim,
+    GoldClaimSupport,
+    MutationType,
+    validate_stress_test_dataset,
+)
+from research.data.stress_test_builder import generate_candidate_mutations_for_item, make_stress_item
+from research.evaluation.claim_audit import GeneratedClaimAnnotation, export_generated_claims_for_audit
+from research.evaluation.metrics import EvaluatedClaimRecord, EvaluatedQueryRecord, compute_evaluation_metrics
+from research.evaluation.run_experiments import evaluate_stress_tests, run_e0_to_e5
+from research.evaluation.statistical_tests import grouped_paired_bootstrap_ci
+from research.experiments.baseline_cache import CachedGenerationRecord
+from research.verification.nli_verifier import LocalNLIVerifier
+from research.verification.schemas import DecisionType
+
+
+def _chunk(cid: str, text: str, rel: str = "Rel-17") -> RetrievedChunk:
+    return RetrievedChunk(
+        text=text,
+        metadata=ChunkMetadata(
+            chunk_id=cid,
+            ts_number="38.331",
+            series="38-series",
+            release_version=rel,
+            clause_id="5.3.3.7",
+            clause_title="",
+            breadcrumb="5.3.3.7",
+            token_count=20,
+            source_type=SourceType.CORPUS,
+        ),
+        score=1.0,
+    )
+
+
+def _sample_benchmark(status: AnnotationStatus = AnnotationStatus.VERIFIED) -> BenchmarkItem:
+    return BenchmarkItem(
+        question_id="Q-TST-1",
+        question="What timer value shall the UE configure for T300?",
+        expected_answer="The UE shall configure timer T300 to 100 ms.",
+        source_specs=["38.331"],
+        relevant_releases=["Rel-17"],
+        gold_clause_ids=["5.3.3.7"],
+        source_group="grp_5337",
+        evidence=[
+            EvidencePassage(
+                evidence_id="c1",
+                ts_number="38.331",
+                release_version="Rel-17",
+                clause_id="5.3.3.7",
+                text="The UE shall configure timer T300 to 100 ms.",
+            )
+        ],
+        gold_claims=[
+            GoldClaim(
+                claim_id="C1",
+                text="The UE shall configure timer T300 to 100 ms.",
+                support_label=GoldClaimSupport.ENTAILED,
+                evidence_ids=["c1"],
+                attributes=ClaimAttributes(entity="UE", parameter="T300", value=100, unit="ms", modality="shall"),
+            )
+        ],
+        evidence_sufficiency=EvidenceSufficiency.SUFFICIENT,
+        expected_behavior=DecisionType.ANSWER,
+        category=BenchmarkCategory.NUMERIC_PARAMETER,
+        split=DatasetSplit.DEV,
+        annotation_status=status,
+        verified_by="pragyan" if status == AnnotationStatus.VERIFIED else "pending_human_verification",
+    )
+
+
+def test_excludes_draft_unverified_and_requires_non_positional_annotations():
+    c1 = _chunk("c1", "The UE shall configure timer T300 to 100 ms.")
+    cached = [
+        CachedGenerationRecord(
+            question_id="Q-TST-1",
+            question="What timer value shall the UE configure for T300?",
+            split="dev",
+            category="numeric_parameter",
+            selected_evidence=[c1],
+            generated_answer="Timer T399 is set to 500 ms [c1]. The UE shall configure timer T300 to 100 ms [c1].",
+            citations=["c1"],
+        )
+    ]
+
+    draft_item = _sample_benchmark(AnnotationStatus.DRAFT_UNVERIFIED)
+    with pytest.raises(ValueError, match="No eligible benchmark items"):
+        run_e0_to_e5(cached, [draft_item], require_verified=True)
+
+    ver_item = _sample_benchmark(AnnotationStatus.VERIFIED)
+    # Without GeneratedClaimAnnotation and allow_positional_fallback=False -> fails loudly
+    with pytest.raises(ValueError, match="GeneratedClaimAnnotation"):
+        run_e0_to_e5(cached, [ver_item], require_verified=True, allow_positional_fallback=False)
+
+    # Export claims and label in REVERSED order: C1 is unexpected false, C2 matches gold C1!
+    exported = export_generated_claims_for_audit(cached)
+    assert len(exported) == 2
+    anns = [
+        exported[0].model_copy(
+            update={
+                "factually_correct": False,
+                "retrieved_evidence_supported": GoldClaimSupport.NOT_STATED,
+                "citation_supported": False,
+                "completeness_tag": "unexpected_extra",
+                "annotated_by": "pragyan",
+                "annotation_status": AnnotationStatus.VERIFIED,
+            }
+        ),
+        exported[1].model_copy(
+            update={
+                "factually_correct": True,
+                "retrieved_evidence_supported": GoldClaimSupport.ENTAILED,
+                "citation_supported": True,
+                "completeness_tag": "essential_gold_match",
+                "matched_gold_claim_id": "C1",
+                "annotated_by": "pragyan",
+                "annotation_status": AnnotationStatus.VERIFIED,
+            }
+        ),
+    ]
+    nli = LocalNLIVerifier(
+        model_name="mock-nli",
+        score_pairs_fn=lambda ps: [
+            {"entailment": 0.94, "neutral": 0.04, "contradiction": 0.02}
+            if "T300" in h
+            else {"entailment": 0.05, "neutral": 0.90, "contradiction": 0.05}
+            for _p, h in ps
+        ],
+    )
+    res = run_e0_to_e5(
+        cached,
+        [ver_item],
+        claim_annotations=anns,
+        require_verified=True,
+        allow_positional_fallback=False,
+        nli_verifier=nli,
+    )
+    # E0 must keep unchanged original decision (ANSWER) despite unsupported C1
+    assert res["configs"]["E0_baseline"]["per_query"][0]["decision"] == "answer"
+    # E5 detects T399=500ms missing/critical & blocks misleading answer OR keeps E4 separate
+    assert set(res["configs"].keys()) >= {
+        "E0_baseline",
+        "E1_guardrails_baseline",
+        "E2_nli_only_baseline",
+        "E3_attribute_only",
+        "E4_unscoped_ablation",
+        "E4_combined_verification",
+        "E5_combined_abstention",
+    }
+    assert "E4_vs_E4unscoped_claim_verification" in res["statistical_tests"]
+
+
+def test_undefined_metrics_and_grouped_bootstrap():
+    # Zero coverage & zero accepted claims -> explicit flags without ZeroDivisionError
+    rec = EvaluatedQueryRecord(
+        query_id="q0",
+        source_group="grp0",
+        config_name="E5",
+        gold_answerable=True,
+        predicted_decision=DecisionType.ABSTAIN,
+        answer_is_correct=False,
+        gold_claim_recall=0.0,
+        claims=[EvaluatedClaimRecord(claim_id="C1", gold_supported=True, predicted_supported=False)],
+    )
+    m = compute_evaluation_metrics([rec])
+    assert m["zero_coverage"] is True
+    assert m["zero_accepted_claims"] is True
+    assert m["selective_risk_defined"] is False
+    assert m["claim_support_precision_defined"] is False
+
+    # Grouped bootstrap preserves cluster structure
+    g = grouped_paired_bootstrap_ci(
+        ["g1", "g1", "g2", "g2", "g3", "g3"],
+        [0.0, 0.0, 1.0, 0.0, 0.0, 0.0],
+        [1.0, 1.0, 1.0, 1.0, 1.0, 1.0],
+        n_boot=200,
+    )
+    assert g["n_items"] == 6
+    assert g["n_groups"] == 3
+    assert g["diff_b_minus_a"] > 0.0
+
+
+def test_stress_test_builder_isolation_and_runner():
+    parent = _sample_benchmark(AnnotationStatus.VERIFIED)
+    cands = generate_candidate_mutations_for_item(parent)
+    assert any(c.mutation_type == MutationType.MODALITY_WEAKENING for c in cands)
+    assert any(c.expected_verification == GoldClaimSupport.PARTIALLY_SUPPORTED for c in cands)
+    assert all(c.annotation_status == AnnotationStatus.DRAFT_UNVERIFIED for c in cands)
+
+    # Cross-split leakage must be rejected by validate_stress_test_dataset
+    leaked = make_stress_item(
+        "ST_LEAK", parent, "C1", MutationType.ENTITY_MISMATCH,
+        "The gNB shall configure timer T300 to 100 ms.", GoldClaimSupport.CONTRADICTED,
+    ).model_copy(update={"split": DatasetSplit.TEST})
+    val = validate_stress_test_dataset([leaked], [parent])
+    assert val["valid"] is False
+    assert any("mismatches parent" in e for e in val["errors"])
+
+    # Verified dev stress items evaluate cleanly in evaluate_stress_tests
+    verified_cands = [
+        c.model_copy(update={"annotation_status": AnnotationStatus.VERIFIED, "verified_by": "pragyan"})
+        for c in cands
+    ]
+    nli = LocalNLIVerifier(
+        model_name="mock-nli",
+        score_pairs_fn=lambda ps: [{"entailment": 0.80, "neutral": 0.10, "contradiction": 0.10} for _ in ps],
+    )
+    st_res = evaluate_stress_tests(verified_cands, nli_verifier=nli, split_filter="dev", require_verified=True)
+    assert st_res["eval_mode"] == "stress_test"
+    assert st_res["num_cases"] == len(verified_cands)
+    assert st_res["configs"]["E3_attribute_only"]["accuracy"] == 1.0
+
+
+def test_annotation_cli_progress_excludes_legacy_pilot():
+    prog = get_verification_progress()
+    assert prog["total_natural_questions"] == 60
+    assert prog["draft_unverified"] + prog["verified"] == 60
+    sample_text = format_item_for_review(_sample_benchmark(AnnotationStatus.DRAFT_UNVERIFIED))
+    assert "QUESTION:" in sample_text and "ATOMIC GOLD CLAIMS" in sample_text

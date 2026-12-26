@@ -69,11 +69,18 @@ class AnnotationStatus(str, Enum):
 
 class MutationType(str, Enum):
     NONE = "none"
+    PARAPHRASE = "paraphrase"
+    EQUIVALENT_CONVERSION = "equivalent_conversion"
     NUMERIC_MISMATCH = "numeric_mismatch"
     UNIT_MISMATCH = "unit_mismatch"
+    RANGE_BOUNDARY_MISMATCH = "range_boundary_mismatch"
+    INEQUALITY_DIRECTION_MISMATCH = "inequality_direction_mismatch"
     ENTITY_MISMATCH = "entity_mismatch"
+    PARAMETER_MISMATCH = "parameter_mismatch"
     CONDITION_OMISSION = "condition_omission"
+    ELSE_BRANCH_SWAP = "else_branch_swap"
     MODALITY_MISMATCH = "modality_mismatch"
+    MODALITY_WEAKENING = "modality_weakening"
     NEGATION_MISMATCH = "negation_mismatch"
     RELEASE_MISMATCH = "release_mismatch"
 
@@ -174,10 +181,35 @@ class StressTestItem(BaseModel):
     claim_text: str
     evidence: List[EvidencePassage] = Field(default_factory=list)
     expected_verification: GoldClaimSupport
+    split: DatasetSplit = DatasetSplit.DEV
+    source_group: Optional[str] = None
+    ts_number: Optional[str] = None
+    release_version: Optional[str] = None
+    source_clause_id: Optional[str] = None
+    attributes: Optional[ClaimAttributes] = None
+    question_context: Optional[str] = None
     stress_test: bool = True
     annotation_status: AnnotationStatus = AnnotationStatus.DRAFT_UNVERIFIED
     verified_by: str = "pending_human_verification"
     notes: str = ""
+
+    @model_validator(mode="after")
+    def validate_stress_provenance(self) -> "StressTestItem":
+        clean = self.verified_by.strip()
+        if not clean or clean.lower() in _DISALLOWED_ANNOTATORS:
+            raise ValueError(
+                f"verified_by={self.verified_by!r} is invalid; stress-test items must be human-verified."
+            )
+        if self.annotation_status == AnnotationStatus.VERIFIED and clean.lower() in {
+            "unverified",
+            "pending",
+            "draft",
+            "pending_human_verification",
+        }:
+            raise ValueError(
+                f"Cannot mark stress_test annotation_status='verified' with placeholder verified_by={self.verified_by!r}."
+            )
+        return self
 
 
 def _normalize_tokens(text: str) -> Set[str]:
@@ -192,6 +224,7 @@ def _jaccard_similarity(a: Set[str], b: Set[str]) -> float:
 
 def validate_benchmark_dataset(
     items: Sequence[BenchmarkItem],
+    # Initial manual heuristic for token-Jaccard near-duplicate warnings (paper/research_log.md [LOG-13]).
     near_dup_threshold: float = 0.85,
 ) -> Dict[str, object]:
     """
@@ -289,3 +322,82 @@ def save_benchmark_jsonl(items: Sequence[BenchmarkItem], path: str) -> None:
     with open(path, "w", encoding="utf-8") as f:
         for item in items:
             f.write(json.dumps(item.model_dump(mode="json")) + "\n")
+
+
+def load_stress_tests_jsonl(path: str) -> List[StressTestItem]:
+    items: List[StressTestItem] = []
+    with open(path, "r", encoding="utf-8") as f:
+        for line_no, line in enumerate(f, start=1):
+            stripped = line.strip()
+            if not stripped:
+                continue
+            try:
+                items.append(StressTestItem.model_validate_json(stripped))
+            except Exception as exc:
+                raise ValueError(f"Invalid stress-test JSONL at {path}:{line_no}: {exc}") from exc
+    return items
+
+
+def save_stress_tests_jsonl(items: Sequence[StressTestItem], path: str) -> None:
+    with open(path, "w", encoding="utf-8") as f:
+        for item in items:
+            f.write(json.dumps(item.model_dump(mode="json")) + "\n")
+
+
+def validate_stress_test_dataset(
+    stress_items: Sequence[StressTestItem],
+    natural_items: Optional[Sequence[BenchmarkItem]] = None,
+) -> Dict[str, object]:
+    """
+    Validates controlled stress-test items:
+      - unique stress_ids and valid mutation labels,
+      - source_group and parent-split isolation (never splits parent clause across splits),
+      - counts by split, mutation_type, expected_verification, and annotation_status.
+    """
+    errors: List[str] = []
+    seen_ids: Set[str] = set()
+    parent_by_qid = {n.question_id: n for n in (natural_items or [])}
+    group_to_splits: Dict[str, Set[str]] = {}
+    split_counts: Dict[str, int] = {s.value: 0 for s in DatasetSplit}
+    mut_counts: Dict[str, int] = {}
+    status_counts: Dict[str, int] = {st.value: 0 for st in AnnotationStatus}
+
+    for item in stress_items:
+        if item.stress_id in seen_ids:
+            errors.append(f"Duplicate stress_id: {item.stress_id}")
+        seen_ids.add(item.stress_id)
+
+        split_counts[item.split.value] += 1
+        mut_counts[item.mutation_type.value] = mut_counts.get(item.mutation_type.value, 0) + 1
+        status_counts[item.annotation_status.value] += 1
+
+        if not item.evidence:
+            errors.append(f"{item.stress_id}: stress-test item must attach source evidence passages.")
+
+        parent = parent_by_qid.get(item.original_question_id)
+        if parent is not None:
+            if item.split != parent.split:
+                errors.append(
+                    f"{item.stress_id}: split '{item.split.value}' mismatches parent "
+                    f"{parent.question_id} split '{parent.split.value}'."
+                )
+            if parent.source_group and item.source_group and item.source_group != parent.source_group:
+                errors.append(
+                    f"{item.stress_id}: source_group '{item.source_group}' mismatches parent '{parent.source_group}'."
+                )
+
+        if item.source_group:
+            group_to_splits.setdefault(item.source_group, set()).add(item.split.value)
+
+    for grp, splits in sorted(group_to_splits.items()):
+        if len(splits) > 1:
+            errors.append(f"Stress-test source_group leakage on '{grp}': {sorted(splits)}.")
+
+    return {
+        "valid": len(errors) == 0,
+        "total_items": len(stress_items),
+        "split_counts": split_counts,
+        "mutation_counts": mut_counts,
+        "annotation_status_counts": status_counts,
+        "errors": errors,
+    }

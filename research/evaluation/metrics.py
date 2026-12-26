@@ -16,7 +16,7 @@ from research.verification.schemas import DecisionType
 
 
 class EvaluatedClaimRecord(BaseModel):
-    """Per-claim alignment between gold support label and system acceptance."""
+    """Per-claim alignment between gold annotations and system verification/acceptance."""
 
     claim_id: str
     gold_supported: bool
@@ -24,23 +24,31 @@ class EvaluatedClaimRecord(BaseModel):
     valid_citations_count: int = 0
     total_citations_count: int = 0
     has_numeric_error: bool = False
+    # Independent evaluation labels (addressing positional & label conflation bugs)
+    gold_label: Optional[str] = None
+    gold_factually_correct: Optional[bool] = None
+    gold_evidence_supported: Optional[bool] = None
+    gold_citation_supported: Optional[bool] = None
+    completeness_relevant: Optional[bool] = None
 
 
 class EvaluatedQueryRecord(BaseModel):
     """Per-query record used to compute answer-level and claim-level metrics."""
 
     query_id: str
+    source_group: Optional[str] = None
     config_name: str
     category: str = ""
     gold_answerable: bool
     predicted_decision: DecisionType
     answer_is_correct: bool
+    gold_claim_recall: Optional[float] = None
     verification_latency_ms: float = 0.0
     claims: List[EvaluatedClaimRecord] = Field(default_factory=list)
 
 
-def _safe_div(num: float, den: float) -> float:
-    return round(num / den, 4) if den > 0 else 0.0
+def _safe_div(num: float, den: float, default: Optional[float] = 0.0) -> Optional[float]:
+    return round(num / den, 4) if den > 0 else default
 
 
 def _percentile(values: Sequence[float], q: float) -> float:
@@ -110,22 +118,47 @@ def compute_evaluation_metrics(records: Sequence[EvaluatedQueryRecord]) -> Dict[
     numeric_grounding_error_rate = _safe_div(numeric_errors, len(all_claims))
 
     latencies = [r.verification_latency_ms for r in records]
+    comp_recalls = [r.gold_claim_recall for r in records if r.gold_claim_recall is not None]
+    mean_completeness = round(statistics.mean(comp_recalls), 4) if comp_recalls else None
+
+    factual_claims = [c for c in all_claims if c.gold_factually_correct is not None]
+    factual_acc = (
+        _safe_div(sum(1 for c in factual_claims if c.predicted_supported == c.gold_factually_correct), len(factual_claims), default=None)
+        if factual_claims
+        else None
+    )
+    cit_sup_claims = [c for c in all_claims if c.gold_citation_supported is not None]
+    cit_sup_rate = (
+        _safe_div(sum(1 for c in cit_sup_claims if c.gold_citation_supported), len(cit_sup_claims), default=None)
+        if cit_sup_claims
+        else None
+    )
 
     return {
         "total_queries": total_queries,
         "answered_queries": len(answered),
         "abstained_queries": len(abstained),
+        "zero_coverage": len(answered) == 0,
+        "zero_accepted_claims": len(accepted_claims) == 0,
         "answer_coverage": answer_coverage,
         "selective_risk": selective_risk,
+        "selective_risk_defined": len(answered) > 0,
         "false_abstention_rate": false_abstention_rate,
         "abstention_accuracy": abstention_accuracy,
         "unanswerable_rejection_rate": unanswerable_rejection_rate,
+        "answer_completeness_recall": mean_completeness,
         "total_claims": len(all_claims),
+        "accepted_claims": len(accepted_claims),
         "claim_support_precision": claim_precision,
+        "claim_support_precision_defined": (tp + fp) > 0,
         "claim_support_recall": claim_recall,
         "claim_support_f1": claim_f1,
         "unsupported_claim_rate": unsupported_claim_rate,
+        "unsupported_claim_rate_defined": len(accepted_claims) > 0,
+        "claim_factual_agreement": factual_acc,
         "citation_precision": citation_precision,
+        "citation_precision_defined": total_cits > 0,
+        "gold_citation_support_rate": cit_sup_rate,
         "numeric_grounding_error_rate": numeric_grounding_error_rate,
         "mean_verification_latency_ms": round(statistics.mean(latencies), 3),
         "median_verification_latency_ms": round(statistics.median(latencies), 3),

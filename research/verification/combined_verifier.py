@@ -470,11 +470,11 @@ def fuse_claim_verdicts(
             if d.status != BindingStatus.MISMATCH:
                 continue
             rt = d.relation_type
-            if rt == ModalityRelationType.POLARITY_REVERSAL:
-                direct_contra_reasons.append("modality:polarity_reversal")
+            if rt in {ModalityRelationType.POLARITY_REVERSAL, ModalityRelationType.NEGATION_SCOPE_MISMATCH}:
+                direct_contra_reasons.append(f"modality:{rt.value}")
             elif rt == ModalityRelationType.UNSUPPORTED_STRENGTHENING:
                 strengthening_reasons.append("modality:unsupported_strengthening")
-            elif rt in {ModalityRelationType.WEAKENING, ModalityRelationType.NORMATIVE_VS_DESCRIPTIVE_SHIFT}:
+            elif rt == ModalityRelationType.UNSUPPORTED_WEAKENING:
                 weakening_reasons.append(f"modality:{rt.value}")
             else:
                 attr_mismatch_reasons.append(f"modality:{rt.value}")
