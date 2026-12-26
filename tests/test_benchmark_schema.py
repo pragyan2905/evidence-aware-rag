@@ -146,6 +146,7 @@ def test_pilot10_validates_cleanly_and_stays_unverified():
 
     assert len(pilot_items) == 10
     assert all(item.annotation_status == AnnotationStatus.DRAFT_UNVERIFIED for item in pilot_items)
+    assert all(item.split == DatasetSplit.DEV for item in pilot_items)
 
     by_id = {item.question_id: item for item in pilot_items}
     assert by_id["Q-004"].category == BenchmarkCategory.NUMERIC_PARAMETER
@@ -156,7 +157,7 @@ def test_pilot10_validates_cleanly_and_stays_unverified():
     assert "release_version_sensitive" in by_id["Q-010"].secondary_tags
     assert by_id["Q-010"].evidence_sufficiency == EvidenceSufficiency.AMBIGUOUS
     assert by_id["Q-010"].expected_behavior == DecisionType.PARTIAL_ANSWER
-    assert len(by_id["Q-010"].gold_claims) == 2
+    assert len(by_id["Q-010"].gold_claims) == 3
     assert by_id["Q-010"].version_difference is True
 
     # Validate pilot10 + dev_pilot together to guarantee zero cross-split leakage
