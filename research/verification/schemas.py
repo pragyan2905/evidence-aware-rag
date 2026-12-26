@@ -371,3 +371,47 @@ class ConditionVerificationResult(BaseModel):
     comparisons: List[ConditionComparisonDetail] = Field(default_factory=list)
     flags: List[str] = Field(default_factory=list)
     summary: str = ""
+
+
+class ReleaseRelationType(str, Enum):
+    """Distinguishes release-consistent support, cross-release evolution, wrong-release attribution, and conflicts."""
+
+    SUPPORTED_IN_REQUESTED_RELEASE = "supported_in_requested_release"
+    SUPPORTED_IN_OTHER_RELEASE_ONLY = "supported_in_other_release_only"
+    CONSISTENT_ACROSS_RELEASES = "consistent_across_releases"
+    LEGITIMATE_SPEC_EVOLUTION = "legitimate_spec_evolution"
+    SAME_RELEASE_CONFLICT = "same_release_conflict"
+    CROSS_RELEASE_COMPARISON_GROUNDED = "cross_release_comparison_grounded"
+    MISSING_RELEASE_QUALIFIER = "missing_release_qualifier"
+    UNSUPPORTED_ABSENCE_CLAIM = "unsupported_absence_claim"
+    INSUFFICIENT_EVIDENCE_OR_METADATA = "insufficient_evidence_or_metadata"
+    EXTRACTION_UNCERTAIN = "extraction_uncertain"
+
+
+class ReleaseEvidencePassage(BaseModel):
+    """An evidence passage bound to its 3GPP specification, clause, and release metadata."""
+
+    evidence_id: str = ""
+    text: str
+    release_version: Optional[str] = None
+    ts_number: Optional[str] = None
+    clause_id: Optional[str] = None
+    source_type: str = "corpus"
+
+
+class ReleaseVerificationResult(BaseModel):
+    """Claim-level verdict for Step 5 release-aware consistency verification."""
+
+    claim_id: str
+    status: BindingStatus
+    relation_type: ReleaseRelationType
+    claim_releases: List[str] = Field(default_factory=list)
+    question_releases: List[str] = Field(default_factory=list)
+    requested_specs: List[str] = Field(default_factory=list)
+    requested_clauses: List[str] = Field(default_factory=list)
+    supporting_releases: List[str] = Field(default_factory=list)
+    conflicting_releases: List[str] = Field(default_factory=list)
+    evidence_releases_present: List[str] = Field(default_factory=list)
+    multi_release_evidence: bool = False
+    flags: List[str] = Field(default_factory=list)
+    summary: str = ""

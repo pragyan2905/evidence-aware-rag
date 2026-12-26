@@ -205,3 +205,31 @@ To avoid conflating distinct semantic failure modes before Step 6–7 fusion and
 2. **Action Alignment Cutoff (`_ACTION_MATCH_THRESHOLD = 0.50` / `0.45`) & Condition Threshold (`_COND_MATCH_THRESHOLD = 0.50`):** Sweep `{0.35, 0.50, 0.65, 0.75}` to measure `missing_evidence` vs spurious alignment errors.
 3. **Context-Established Gate (`0.70`), Prefix Scan Horizon (`90` chars in `numeric_consistency.py`), & Window Size (`55` chars in `entity_check.py`):** Evaluate sensitivity on `dev`.
 4. **Abstention Threshold (`min_supported_ratio`) & DeBERTa Risk-Coverage Curve:** Sweep on the `20`-item `calibration` split strictly after all verifier rules freeze and human `Q-001`–`Q-060` verification completes.
+
+---
+
+## 11. Step 5 Release-Aware Consistency Verification (`[LOG-17]`)
+
+### Design Decisions & Supported Patterns
+- **Module:** `research/verification/release_verification.py` with `ReleaseRelationType`, `ReleaseEvidencePassage`, and `ReleaseVerificationResult` in `research/verification/schemas.py`. Baseline `research/verification/version_check.py` is preserved untouched for `E1` ablation.
+- **Metadata-Bound Scoping:** Filters passages to `source_type == "corpus"` with valid `release_version` metadata (`Rel-17`, `Rel-18`, etc.) and scopes to matching `ts_number` / `clause_id` when the claim or question names a specification or clause. Missing/`Unknown` release metadata returns `INSUFFICIENT_EVIDENCE_OR_METADATA` (`MISSING_EVIDENCE`) rather than guessing.
+- **Eight-Case Distinction:**
+  1. `SUPPORTED_IN_REQUESTED_RELEASE` (e.g., `Q-010_C1` in `Rel-17`, `Q-010_C2`/`C3` in `Rel-18`, even when both releases appear in evidence).
+  2. `SUPPORTED_IN_OTHER_RELEASE_ONLY` (wrong release attribution, e.g., attributing `Rel-18` `elapsedTimeT316`/`pSCellId` behavior to `Rel-17`).
+  3. `CONSISTENT_ACROSS_RELEASES` (identical requirements across `Rel-17` and `Rel-18`, e.g., stopping `T310`; mixed-release retrieval is never treated as an automatic conflict).
+  4. `LEGITIMATE_SPEC_EVOLUTION` (flagged alongside release-qualified support when `Rel-17` and `Rel-18` legitimately diverge).
+  5. `SAME_RELEASE_CONFLICT` (actual conflict within the same applicable release and clause).
+  6. `MISSING_RELEASE_QUALIFIER` (unqualified claim on an evolution-sensitive clause such as `Q-010`).
+  7. `CROSS_RELEASE_COMPARISON_GROUNDED` (explicit contrastive comparisons split at `whereas`/`while`/`;` and verified per release).
+  8. `UNSUPPORTED_ABSENCE_CLAIM` (rejects global absence claims such as `"Rel-17 does not include X"` when evidence merely omits `X` without explicit negation).
+
+### Downstream Semantics Note (Part D)
+- **Distinct Failure Phenomena:** Conditional widening (`unsupported_generalization`), normative weakening (`should`/`may` from `shall`), precision loss (`<= 10 ms` from `10 ms`), missing release qualifiers (`missing_release_qualifier`), and genuine factual contradictions (`polarity_reversal`, `same_release_conflict`, `branch_misattribution`) are preserved as separate relation types and never collapsed into a single binary error before Step 6 NLI fusion and Step 7 abstention.
+
+### Uncalibrated Heuristics & Limitations
+- `_PASSAGE_SUPPORT_TOKEN_THRESHOLD = 0.45`: Fallback lexical topic-coverage threshold when no numeric/modal/condition sub-verifier triggers; uncalibrated pending `dev`/`calibration` sensitivity analysis.
+- **Known limitation:** Line-level verb-antonym conflict detection checks explicit action-verb pairs (`start` vs `stop`, `set` vs `clear`) on word-boundary-matched identifier lines; paraphrased procedural opposites without shared identifiers rely on the Step 4 condition/Step 3 modality verifiers or Step 6 NLI.
+- **Failed approach caught on `dev` (`Q-010`):** Initial substring check `sid in ln` caused `t316` to match `elapsedtimet316`, mixing `set` with `stop` in `Rel-18`; fixed with word-boundary regex `\b...\b`, and added ungrounded technical-identifier checks so `Rel-17` cannot falsely match `Rel-18`-only identifiers (`elapsedTimeT316`, `pSCellId`).
+
+### Core Deterministic Verifier Milestone
+- With Steps 1–5 complete (`attribute_extractor.py`, `numeric_consistency.py`, `modality_verification.py`, `condition_verification.py`, `release_verification.py`), the core deterministic attribute-aware verifier is **feature-complete** for the initial paper; nonessential enhancements are deferred until after `E0`–`E3` experimental evaluation.
