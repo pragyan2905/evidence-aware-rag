@@ -1,0 +1,73 @@
+# Benchmark Annotation Guidelines
+
+## 1. Purpose and Guiding Principles
+This benchmark evaluates whether claim-level, attribute-aware evidence verification detects technical errors that paragraph-level generation or general-purpose NLI misses.
+
+- **Source of truth:** Every annotation must trace directly to verbatim passages inside the indexed 16-file corpus (`existing_application/data/ts_38_*_rel17.txt` and `rel18.txt`).
+- **No LLM ground truth:** Drafts may assist discovery, but every entry remains `annotation_status: "draft_unverified"` until a human annotator checks the question, expected answer, atomic claims, structured attributes, and labels directly against the quoted specification passage.
+- **Natural vs. Stress-Test separation:** Natural questions (`natural_questions*.jsonl`) and synthetically mutated claims (`stress_tests.jsonl`) are stored, validated, and reported separately.
+
+---
+
+## 2. Corpus Scope and Known Extraction Caveats
+- **Indexed specifications:** `TS 38.211`, `38.212`, `38.213`, `38.214`, `38.321`, `38.322`, `38.323`, and `38.331` in **both Release 17 and Release 18** (`10,373` chunks total).
+- **Page numbers:** Text was extracted from 3GPP `.docx` files (`fetch_3gpp.py`); PDF page boundaries are unavailable (`page: null`). Anchor every citation via `(ts_number, release_version, clause_id, chunk_id)` and verbatim text.
+- **Avoid equation-stripped passages:** Clauses whose core formula depended on Word OMML equations (which appear as blank spaces in plain text) must not be selected when the missing math makes the requirement ambiguous.
+
+---
+
+## 3. Primary Categories (Target 100-Question Distribution)
+Each question receives **one primary category** and optional `secondary_tags` (e.g., `["release_version_sensitive", "conditional"]`). Target counts guide balance, not rigid quotas—annotation clarity and corpus coverage take priority:
+
+| Primary Category | Target | Focus |
+|---|---:|---|
+| `direct_factual` | 15 | Basic factual retrieval and procedural accuracy |
+| `numeric_parameter` | 20 | Exact parameter-value-unit binding |
+| `entity_relationship` | 15 | Correct attribution across entities (UE, gNB, AM/UM RLC, FR1/FR2, etc.) |
+| `conditional_requirement` | 10 | Preserving triggering conditions (`if`, `when`, `upon`, `unless`) |
+| `normative_modality` | 10 | Distinguishing `shall`, `shall not`, `should`, `may` |
+| `multi_clause_reasoning` | 10 | Combining ≥ 2 distinct clauses within the indexed corpus |
+| `insufficient_evidence` | 10 | Recognizing missing information using corpus boundaries (e.g. unindexed cross-referenced spec like `TS 38.133`, or Rel-18-only feature queried strictly under Rel-17) |
+| `contradictory_evidence` | 10 | Genuine factual or normative conflicts within or across passages of the same release |
+| `release_version_sensitive` | *(tag / subset)* | Questions where `Rel-17` and `Rel-18` legitimately evolve; missing release qualifiers make unqualified answers `ambiguous` |
+
+---
+
+## 4. Claim-Level Support Labels
+| Label | Definition |
+|---|---|
+| `entailed` | The quoted evidence passage(s) explicitly establish the full claim and all listed attributes. |
+| `contradicted` | The quoted evidence directly conflicts with the claim (wrong value, wrong entity, opposite polarity/modality, or wrong release). |
+| `not_stated` | The evidence neither confirms nor refutes the claim (e.g. information resides in an unindexed external spec). Missing evidence is **not** `contradicted`. |
+| `partially_supported` | Some components of the claim are established by the evidence while another required component (e.g. condition or unit) is omitted or unestablished. |
+| `ambiguous` | The source passage (e.g. flattened table or stripped equation) or claim cannot be interpreted reliably without external context. |
+
+*(Legacy aliases `supported` / `unsupported` remain accepted by the Pydantic schema solely for backwards compatibility with `dev_pilot.jsonl` and existing unit tests.)*
+
+---
+
+## 5. Structured Technical Attributes (`ClaimAttributes`)
+Annotate only the attributes explicitly present in the claim/source—leave unapplicable fields `null` rather than forcing values:
+- `entity`: Acting or affected protocol/node entity (e.g. `UE`, `gNB`, `AM RLC entity`, `MAC entity`).
+- `parameter`: Named timer, counter, IE, field, or quantity (e.g. `T321`, `PDCP SDU`, `subcarrier spacing`).
+- `value`: Exact numeric value or range (e.g. `6`, `9000`, `0 to 4095`).
+- `unit`: Explicit unit (`ms`, `seconds`, `bytes`, `kHz`, `dB`, `bit`), or `null` if unitless.
+- `condition`: Triggering or scoping condition (`"FR2, RedCap UE with 1 Rx branch, and useAutonomousGaps included"`).
+- `modality`: Normative keyword (`"shall"`, `"shall not"`, `"should"`, `"may"`, or `null` for purely descriptive facts).
+
+---
+
+## 6. Distinguishing Release Evolution (`Rel-17` vs. `Rel-18`) from Genuine Contradictions
+- **Legitimate version evolution (`version_difference: true`):** When `Rel-17` and `Rel-18` specify different procedures/parameters for the same clause (e.g., `TS 38.331` clause `5.4.3.3` on `VarRLF-Report` handling when `T316` is running), label `version_difference: true` and document the change in `version_difference_notes`. Do **not** conflate legitimate specification evolution across releases with an internal contradiction.
+  - If the user question **explicitly specifies a release** (e.g., *"In Rel-17..."*), the answer is unambiguous (`evidence_sufficiency: "sufficient"`, `expected_behavior: "answer"`), and claiming the `Rel-18` behavior under a `Rel-17` premise is `contradicted`.
+  - If the user question **omits the release** on a clause where `Rel-17` and `Rel-18` evolved, classify it as `category: "release_version_sensitive"`, `version_difference: true`, `evidence_sufficiency: "ambiguous"`, and `expected_behavior: "abstain"` (an unqualified single yes/no answer is unsafe without a release qualifier).
+- **Genuine contradiction (`contradictory_evidence`):** Reserved for genuine conflicts (e.g., directly conflicting normative statements within a release or genuinely irreconcilable retrieved passages).
+- **Unchanged clauses across `Rel-17` and `Rel-18`:** Both releases agree (`version_difference: false`).
+
+---
+
+## 7. Dataset Splitting & Anti-Leakage Rules
+- Target split for the full 100-question natural benchmark: **20 `development` / 20 `calibration` / 60 `test`**.
+- **Split strictly by `(ts_number, clause_id)` and `source_group`:** Multiple questions derived from the same clause must share the same `source_group` and reside in the **same split**.
+- **Reserved `dev_pilot` clauses:** Clauses already used in `research/data/questions/dev_pilot.jsonl` (`38.331`: `4.2.1`, `5.2.2.4.1`, `5.3.3.4`, `5.3.3.7`, `5.3.5`; `38.321`: `5.4.8`, `5.5`; `38.211`: `5.3.2`) are locked out of `calibration` and `test`.
+- Run `validate_benchmark_dataset()` after every batch to verify zero near-duplicate questions (`Jaccard < 0.85`) and zero cross-split leakage.

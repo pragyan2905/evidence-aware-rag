@@ -1,19 +1,23 @@
 """
-Human-verified benchmark dataset schema and leakage/quality validator.
+Human-verified benchmark dataset schema, stress-test schema, and leakage/quality validator.
 
-Enforces Section 7 requirements:
-  - Explicit question, expected answer, source specs, releases, gold clause IDs,
-    gold claims with claim-level support labels, evidence sufficiency,
-    expected answer/abstention behavior, category, and split (dev/calibration/test).
-  - Human verification provenance (rejects LLM-generated gold labels).
-  - Zero duplicate/near-duplicate questions and zero clause-level leakage across splits.
+Supports:
+  - Structured claim-level technical attributes (entity, parameter, value, unit,
+    condition, normative modality) with partial/nullable fields.
+  - 5-way claim support labels (entailed, contradicted, not_stated,
+    partially_supported, ambiguous) plus legacy aliases for compatibility.
+  - Explicit draft_unverified vs. verified annotation gating.
+  - Verbatim specification evidence passages and explicit Rel-17 vs. Rel-18
+    version-difference tracking (distinguishing release evolution from contradiction).
+  - Separate StressTestItem schema for controlled mutation stress tests.
+  - Cross-split leakage checks by (spec, clause_id) and shared source_group.
 """
 
 import json
 import re
 from enum import Enum
-from typing import Dict, List, Optional, Sequence, Set, Tuple
-from pydantic import BaseModel, Field, field_validator
+from typing import Dict, List, Optional, Sequence, Set, Tuple, Union
+from pydantic import BaseModel, Field, model_validator
 
 from research.verification.schemas import DecisionType
 
@@ -21,9 +25,14 @@ from research.verification.schemas import DecisionType
 class BenchmarkCategory(str, Enum):
     DIRECT_FACTUAL = "direct_factual"
     NUMERIC_PARAMETER = "numeric_parameter"
-    MULTI_CLAIM_MULTI_CLAUSE = "multi_claim_multi_clause"
+    ENTITY_RELATIONSHIP = "entity_relationship"
+    CONDITIONAL_REQUIREMENT = "conditional_requirement"
+    NORMATIVE_MODALITY = "normative_modality"
+    MULTI_CLAUSE_REASONING = "multi_clause_reasoning"
     INSUFFICIENT_EVIDENCE = "insufficient_evidence"
     CONTRADICTORY_EVIDENCE = "contradictory_evidence"
+    # Legacy aliases retained for backwards compatibility with dev_pilot & unit tests
+    MULTI_CLAIM_MULTI_CLAUSE = "multi_claim_multi_clause"
     RELEASE_VERSION_SENSITIVE = "release_version_sensitive"
     ADVERSARIAL_MISLEADING = "adversarial_misleading"
 
@@ -33,6 +42,7 @@ class EvidenceSufficiency(str, Enum):
     PARTIAL = "partial"
     INSUFFICIENT = "insufficient"
     CONTRADICTORY = "contradictory"
+    AMBIGUOUS = "ambiguous"
 
 
 class DatasetSplit(str, Enum):
@@ -42,9 +52,53 @@ class DatasetSplit(str, Enum):
 
 
 class GoldClaimSupport(str, Enum):
-    SUPPORTED = "supported"
+    ENTAILED = "entailed"
     CONTRADICTED = "contradicted"
+    NOT_STATED = "not_stated"
+    PARTIALLY_SUPPORTED = "partially_supported"
+    AMBIGUOUS = "ambiguous"
+    # Legacy aliases retained for backwards compatibility
+    SUPPORTED = "supported"
     UNSUPPORTED = "unsupported"
+
+
+class AnnotationStatus(str, Enum):
+    DRAFT_UNVERIFIED = "draft_unverified"
+    VERIFIED = "verified"
+
+
+class MutationType(str, Enum):
+    NONE = "none"
+    NUMERIC_MISMATCH = "numeric_mismatch"
+    UNIT_MISMATCH = "unit_mismatch"
+    ENTITY_MISMATCH = "entity_mismatch"
+    CONDITION_OMISSION = "condition_omission"
+    MODALITY_MISMATCH = "modality_mismatch"
+    NEGATION_MISMATCH = "negation_mismatch"
+    RELEASE_MISMATCH = "release_mismatch"
+
+
+class ClaimAttributes(BaseModel):
+    """Nullable structured attributes associated with one atomic technical claim."""
+
+    entity: Optional[str] = None
+    parameter: Optional[str] = None
+    value: Optional[Union[float, int, str]] = None
+    unit: Optional[str] = None
+    condition: Optional[str] = None
+    modality: Optional[str] = None
+
+
+class EvidencePassage(BaseModel):
+    """Verbatim specification passage anchored to its exact 3GPP metadata."""
+
+    evidence_id: str
+    ts_number: str
+    release_version: str
+    clause_id: str
+    chunk_id: Optional[str] = None
+    page: Optional[int] = None
+    text: str
 
 
 class GoldClaim(BaseModel):
@@ -53,6 +107,8 @@ class GoldClaim(BaseModel):
     support_label: GoldClaimSupport
     source_clause_id: Optional[str] = None
     release_version: Optional[str] = None
+    evidence_ids: List[str] = Field(default_factory=list)
+    attributes: Optional[ClaimAttributes] = None
 
 
 _DISALLOWED_ANNOTATORS = {"llm", "gemini", "gpt", "gpt-4", "claude", "auto", "synthetic"}
@@ -65,11 +121,23 @@ class BenchmarkItem(BaseModel):
     source_specs: List[str] = Field(default_factory=list)
     relevant_releases: List[str] = Field(default_factory=list)
     gold_clause_ids: List[str] = Field(default_factory=list)
+    evidence: List[EvidencePassage] = Field(default_factory=list)
     gold_claims: List[GoldClaim] = Field(default_factory=list)
     evidence_sufficiency: EvidenceSufficiency
     expected_behavior: DecisionType
     category: BenchmarkCategory
+    secondary_tags: List[str] = Field(default_factory=list)
     split: DatasetSplit
+    source_group: Optional[str] = Field(
+        default=None,
+        description="Shared requirement/clause group ID used to prevent split leakage.",
+    )
+    version_difference: bool = Field(
+        default=False,
+        description="True when Rel-17 and Rel-18 legitimately differ on the target clause.",
+    )
+    version_difference_notes: str = ""
+    annotation_status: AnnotationStatus = AnnotationStatus.DRAFT_UNVERIFIED
     verified_by: str = Field(..., description="Human annotator identifier (never an LLM).")
     verified_quote: str = Field(
         default="",
@@ -77,15 +145,39 @@ class BenchmarkItem(BaseModel):
     )
     notes: str = ""
 
-    @field_validator("verified_by")
-    @classmethod
-    def check_human_verifier(cls, value: str) -> str:
-        clean = value.strip()
+    @model_validator(mode="after")
+    def validate_provenance(self) -> "BenchmarkItem":
+        clean = self.verified_by.strip()
         if not clean or clean.lower() in _DISALLOWED_ANNOTATORS:
             raise ValueError(
-                f"verified_by={value!r} is invalid; gold labels must be human-verified, not LLM-generated."
+                f"verified_by={self.verified_by!r} is invalid; gold labels must be human-verified, not LLM-generated."
             )
-        return clean
+        if self.annotation_status == AnnotationStatus.VERIFIED and clean.lower() in {
+            "unverified",
+            "pending",
+            "draft",
+            "pending_human_verification",
+        }:
+            raise ValueError(
+                f"Cannot mark annotation_status='verified' with placeholder verified_by={self.verified_by!r}."
+            )
+        return self
+
+
+class StressTestItem(BaseModel):
+    """Controlled mutated claim benchmark entry kept strictly separate from natural questions."""
+
+    stress_id: str
+    original_question_id: str
+    original_claim_id: str
+    mutation_type: MutationType
+    claim_text: str
+    evidence: List[EvidencePassage] = Field(default_factory=list)
+    expected_verification: GoldClaimSupport
+    stress_test: bool = True
+    annotation_status: AnnotationStatus = AnnotationStatus.DRAFT_UNVERIFIED
+    verified_by: str = "pending_human_verification"
+    notes: str = ""
 
 
 def _normalize_tokens(text: str) -> Set[str]:
@@ -106,8 +198,8 @@ def validate_benchmark_dataset(
     Validates a collection of BenchmarkItem objects for:
       - unique question_ids,
       - duplicate or near-duplicate question strings,
-      - clause-level leakage across dev/calibration/test splits,
-      - basic consistency between evidence_sufficiency and expected_behavior.
+      - clause-level and source_group leakage across dev/calibration/test splits,
+      - consistency between evidence_sufficiency, expected_behavior, and version flags.
     """
     errors: List[str] = []
     warnings: List[str] = []
@@ -115,9 +207,11 @@ def validate_benchmark_dataset(
     seen_ids: Set[str] = set()
     token_sets: List[Tuple[str, Set[str]]] = []
     clause_to_splits: Dict[Tuple[str, str], Set[str]] = {}
+    group_to_splits: Dict[str, Set[str]] = {}
 
     category_counts: Dict[str, int] = {c.value: 0 for c in BenchmarkCategory}
     split_counts: Dict[str, int] = {s.value: 0 for s in DatasetSplit}
+    status_counts: Dict[str, int] = {st.value: 0 for st in AnnotationStatus}
 
     for item in items:
         if item.question_id in seen_ids:
@@ -126,16 +220,17 @@ def validate_benchmark_dataset(
 
         category_counts[item.category.value] += 1
         split_counts[item.split.value] += 1
+        status_counts[item.annotation_status.value] += 1
 
-        # Consistency checks
         if item.evidence_sufficiency == EvidenceSufficiency.INSUFFICIENT and item.expected_behavior == DecisionType.ANSWER:
             warnings.append(f"{item.question_id}: insufficient evidence should usually expect abstain or partial_answer.")
         if item.evidence_sufficiency == EvidenceSufficiency.SUFFICIENT and not item.gold_clause_ids:
             errors.append(f"{item.question_id}: sufficient evidence item must specify gold_clause_ids.")
         if not item.gold_claims:
             errors.append(f"{item.question_id}: must include at least one gold_claim.")
+        if item.version_difference and not item.version_difference_notes.strip():
+            warnings.append(f"{item.question_id}: version_difference=True should document version_difference_notes.")
 
-        # Near-duplicate question check
         toks = _normalize_tokens(item.question)
         for prev_id, prev_toks in token_sets:
             sim = _jaccard_similarity(toks, prev_toks)
@@ -145,12 +240,13 @@ def validate_benchmark_dataset(
                 )
         token_sets.append((item.question_id, toks))
 
-        # Cross-split clause leakage check: same (spec, clause_id) must stay in one split
         specs = item.source_specs or ["unindexed"]
         for spec in specs:
             for clause in item.gold_clause_ids:
-                key = (spec, clause)
-                clause_to_splits.setdefault(key, set()).add(item.split.value)
+                clause_to_splits.setdefault((spec, clause), set()).add(item.split.value)
+
+        if item.source_group:
+            group_to_splits.setdefault(item.source_group, set()).add(item.split.value)
 
     for (spec, clause), splits in sorted(clause_to_splits.items()):
         if len(splits) > 1:
@@ -158,11 +254,18 @@ def validate_benchmark_dataset(
                 f"Cross-split clause leakage on TS {spec} clause {clause}: appears in {sorted(splits)}."
             )
 
+    for grp, splits in sorted(group_to_splits.items()):
+        if len(splits) > 1:
+            errors.append(
+                f"Cross-split source_group leakage on '{grp}': appears in {sorted(splits)}."
+            )
+
     return {
         "valid": len(errors) == 0,
         "total_items": len(items),
         "split_counts": split_counts,
         "category_counts": category_counts,
+        "annotation_status_counts": status_counts,
         "errors": errors,
         "warnings": warnings,
     }

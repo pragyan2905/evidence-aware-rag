@@ -7,12 +7,17 @@ ROOT = os.path.dirname(os.path.dirname(__file__))
 sys.path.insert(0, ROOT)
 
 from research.data.benchmark_schema import (
+    AnnotationStatus,
     BenchmarkCategory,
     BenchmarkItem,
+    ClaimAttributes,
     DatasetSplit,
+    EvidencePassage,
     EvidenceSufficiency,
     GoldClaim,
     GoldClaimSupport,
+    MutationType,
+    StressTestItem,
     load_benchmark_jsonl,
     save_benchmark_jsonl,
     validate_benchmark_dataset,
@@ -29,6 +34,8 @@ def _item(
     sufficiency: EvidenceSufficiency = EvidenceSufficiency.SUFFICIENT,
     behavior: DecisionType = DecisionType.ANSWER,
     verified_by: str = "pragyan",
+    annotation_status: AnnotationStatus = AnnotationStatus.VERIFIED,
+    source_group: str | None = None,
 ) -> BenchmarkItem:
     return BenchmarkItem(
         question_id=qid,
@@ -41,45 +48,58 @@ def _item(
             GoldClaim(
                 claim_id="C1",
                 text="Sample claim.",
-                support_label=GoldClaimSupport.SUPPORTED,
+                support_label=GoldClaimSupport.ENTAILED,
                 source_clause_id=clause or None,
                 release_version="Rel-17",
+                attributes=ClaimAttributes(entity="UE", parameter="T300", value=100, unit="ms", modality="shall"),
             )
         ],
         evidence_sufficiency=sufficiency,
         expected_behavior=behavior,
-        category=BenchmarkCategory.DIRECT_FACTUAL,
+        category=BenchmarkCategory.NUMERIC_PARAMETER,
         split=split,
+        source_group=source_group,
+        annotation_status=annotation_status,
         verified_by=verified_by,
         verified_quote="Verbatim quote.",
     )
 
 
-def test_rejects_llm_gold_annotator():
+def test_rejects_llm_gold_annotator_and_unverified_verified_status():
     with pytest.raises(ValueError, match="human-verified"):
         _item("q1", "What is T300?", DatasetSplit.DEV, verified_by="gemini")
 
+    with pytest.raises(ValueError, match="placeholder"):
+        _item(
+            "q2",
+            "What is T300?",
+            DatasetSplit.DEV,
+            verified_by="pending_human_verification",
+            annotation_status=AnnotationStatus.VERIFIED,
+        )
 
-def test_detects_cross_split_clause_leakage_and_near_duplicates():
+
+def test_detects_cross_split_clause_and_source_group_leakage():
     i1 = _item("q1", "What happens upon expiry of timer T300 in RRC setup?", DatasetSplit.CALIBRATION, clause="5.3.3.7")
     i2 = _item("q2", "Explain RRCReconfiguration actions in Rel-17.", DatasetSplit.TEST, clause="5.3.3.7")
     res_leak = validate_benchmark_dataset([i1, i2])
     assert res_leak["valid"] is False
     assert any("leakage" in err.lower() for err in res_leak["errors"])
 
-    i3 = _item("q3", "What happens upon expiry of timer T300 in RRC setup?", DatasetSplit.TEST, clause="5.3.5")
-    res_dup = validate_benchmark_dataset([i1, i3])
-    assert res_dup["valid"] is False
-    assert any("near-duplicate" in err.lower() for err in res_dup["errors"])
+    g1 = _item("q3", "First question from group X.", DatasetSplit.DEV, clause="5.1", source_group="grp_X")
+    g2 = _item("q4", "Second question from group X.", DatasetSplit.TEST, clause="5.2", source_group="grp_X")
+    res_grp = validate_benchmark_dataset([g1, g2])
+    assert res_grp["valid"] is False
+    assert any("source_group leakage" in err for err in res_grp["errors"])
 
 
-def test_valid_dataset_roundtrip_jsonl(tmp_path):
+def test_valid_dataset_roundtrip_and_stress_test_schema(tmp_path):
     items = [
         _item("q1", "What happens upon T300 expiry in RRC setup?", DatasetSplit.DEV, clause="5.3.3.7"),
         _item("q2", "What is the purpose of RRCReconfiguration?", DatasetSplit.CALIBRATION, clause="5.3.5"),
         _item(
             "q3",
-            "What is the role of AMF in 5G Core?",
+            "What is the default offset when n-TimingAdvanceOffset is absent?",
             DatasetSplit.TEST,
             clause="",
             spec="",
@@ -95,3 +115,47 @@ def test_valid_dataset_roundtrip_jsonl(tmp_path):
     save_benchmark_jsonl(items, str(out_path))
     reloaded = load_benchmark_jsonl(str(out_path))
     assert [r.question_id for r in reloaded] == ["q1", "q2", "q3"]
+
+    stress = StressTestItem(
+        stress_id="S001",
+        original_question_id="q1",
+        original_claim_id="C1",
+        mutation_type=MutationType.UNIT_MISMATCH,
+        claim_text="UE shall configure T300 to 100 dB.",
+        evidence=[
+            EvidencePassage(
+                evidence_id="EV1",
+                ts_number="38.331",
+                release_version="Rel-17",
+                clause_id="5.3.3.7",
+                text="Timer T300 is 100 ms.",
+            )
+        ],
+        expected_verification=GoldClaimSupport.CONTRADICTED,
+    )
+    assert stress.stress_test is True
+    assert stress.annotation_status == AnnotationStatus.DRAFT_UNVERIFIED
+
+
+def test_pilot10_validates_cleanly_and_stays_unverified():
+    pilot_path = os.path.join(ROOT, "research", "data", "questions", "natural_questions_pilot10.jsonl")
+    dev_pilot_path = os.path.join(ROOT, "research", "data", "questions", "dev_pilot.jsonl")
+
+    pilot_items = load_benchmark_jsonl(pilot_path)
+    dev_items = load_benchmark_jsonl(dev_pilot_path)
+
+    assert len(pilot_items) == 10
+    assert all(item.annotation_status == AnnotationStatus.DRAFT_UNVERIFIED for item in pilot_items)
+
+    by_id = {item.question_id: item for item in pilot_items}
+    assert by_id["Q-004"].category == BenchmarkCategory.NUMERIC_PARAMETER
+    assert "entity_relationship" in by_id["Q-004"].secondary_tags
+    assert len(by_id["Q-002"].evidence) == 2
+    assert len(by_id["Q-008"].evidence) == 3
+    assert by_id["Q-010"].category == BenchmarkCategory.RELEASE_VERSION_SENSITIVE
+    assert by_id["Q-010"].evidence_sufficiency == EvidenceSufficiency.AMBIGUOUS
+    assert by_id["Q-010"].version_difference is True
+
+    # Validate pilot10 + dev_pilot together to guarantee zero cross-split leakage
+    combined_report = validate_benchmark_dataset(pilot_items + dev_items)
+    assert combined_report["valid"] is True, combined_report["errors"]
