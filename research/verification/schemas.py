@@ -434,3 +434,56 @@ class ReleaseVerificationResult(BaseModel):
     multi_release_evidence: bool = False
     flags: List[str] = Field(default_factory=list)
     summary: str = ""
+
+
+class FusionVerdictType(str, Enum):
+    """Unified claim-level verification category preserving Step 7 Part B distinctions."""
+
+    VERIFIED_SUPPORT = "verified_support"
+    DIRECT_CONTRADICTION = "direct_contradiction"
+    TECHNICAL_ATTRIBUTE_MISMATCH = "technical_attribute_mismatch"
+    UNSUPPORTED_STRENGTHENING = "unsupported_strengthening"
+    INFORMATION_LOSS_WEAKENING = "information_loss_weakening"
+    MISSING_EVIDENCE = "missing_evidence"
+    EXTRACTION_UNCERTAINTY = "extraction_uncertainty"
+    NOT_APPLICABLE = "not_applicable"
+    MODEL_INFERENCE_FAILURE = "model_inference_failure"
+
+
+class VerifierCheckRecord(BaseModel):
+    """Individual verifier output preserved without collapsing into a single opaque score."""
+
+    verifier_name: str
+    applicable: bool = True
+    status: str
+    relation_type: Optional[str] = None
+    evidence_ids: List[str] = Field(default_factory=list)
+    error_categories: List[str] = Field(default_factory=list)
+    uncertainty_reasons: List[str] = Field(default_factory=list)
+    scores: Dict[str, float] = Field(default_factory=dict)
+    raw_logits: Dict[str, float] = Field(default_factory=dict)
+    summary: str = ""
+
+
+class CombinedClaimVerification(BaseModel):
+    """Full Step 7 fusion trace for a single extracted claim."""
+
+    claim_id: str
+    claim_text: str
+    is_critical: bool = False
+    citation_ids: List[str] = Field(default_factory=list)
+    evidence_chunk_ids: List[str] = Field(default_factory=list)
+    verdict: FusionVerdictType
+    claim_accepted: bool = False
+    technical_fidelity_preserved: bool = True
+    heuristic_reliability_score: float = Field(
+        default=0.0,
+        description="Uncalibrated heuristic summary score; NOT a calibrated probability.",
+    )
+    nli_compensated_uncertainty: bool = False
+    verifier_outputs: Dict[str, VerifierCheckRecord] = Field(default_factory=dict)
+    nli_result: Optional[NLIVerificationResult] = None
+    scoped_evidence_ids: List[str] = Field(default_factory=list)
+    rejected_reasons: List[str] = Field(default_factory=list)
+    fusion_rule_triggered: str = ""
+    latency_ms: float = 0.0

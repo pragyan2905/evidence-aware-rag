@@ -1,0 +1,1546 @@
+{
+  "model_name": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+  "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+  "load_ms": 1874.38,
+  "total_eval_ms": 29558.14,
+  "peak_rss_mb": 1013.22,
+  "scenarios": [
+    {
+      "scenario_id": "Q-001_gold",
+      "expected": "answer",
+      "configs": {
+        "E1": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1",
+            "C2"
+          ],
+          "removed_ids": [],
+          "latency_ms": 0.84,
+          "claims": []
+        },
+        "E2": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1",
+            "C2"
+          ],
+          "removed_ids": [],
+          "latency_ms": 561.606,
+          "claims": []
+        },
+        "E3": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1",
+            "C2"
+          ],
+          "removed_ids": [],
+          "latency_ms": 16.7,
+          "claims": [
+            {
+              "claim_id": "C1",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R14_attribute_only_verified_support",
+              "reasons": [],
+              "nli_label": null
+            },
+            {
+              "claim_id": "C2",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R14_attribute_only_verified_support",
+              "reasons": [],
+              "nli_label": null
+            }
+          ]
+        },
+        "E4": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1",
+            "C2"
+          ],
+          "removed_ids": [],
+          "latency_ms": 354.717,
+          "claims": [
+            {
+              "claim_id": "C1",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R9_combined_support",
+              "reasons": [],
+              "nli_label": "entailment"
+            },
+            {
+              "claim_id": "C2",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R9_combined_support",
+              "reasons": [],
+              "nli_label": "entailment"
+            }
+          ]
+        },
+        "E5": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1",
+            "C2"
+          ],
+          "removed_ids": [],
+          "latency_ms": 358.443,
+          "claims": [
+            {
+              "claim_id": "C1",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R9_combined_support",
+              "reasons": [],
+              "nli_label": "entailment"
+            },
+            {
+              "claim_id": "C2",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R9_combined_support",
+              "reasons": [],
+              "nli_label": "entailment"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "Q-002_gold",
+      "expected": "answer",
+      "configs": {
+        "E1": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1",
+            "C2"
+          ],
+          "removed_ids": [],
+          "latency_ms": 1.528,
+          "claims": []
+        },
+        "E2": {
+          "decision": "abstain",
+          "supported_ids": [
+            "C2"
+          ],
+          "removed_ids": [
+            "C1"
+          ],
+          "latency_ms": 3686.489,
+          "claims": []
+        },
+        "E3": {
+          "decision": "answer",
+          "supported_ids": [
+            "C2"
+          ],
+          "removed_ids": [
+            "C1"
+          ],
+          "latency_ms": 57.565,
+          "claims": [
+            {
+              "claim_id": "C1",
+              "verdict": "direct_contradiction",
+              "accepted": false,
+              "compensated": false,
+              "rule": "R2_deterministic_direct_contradiction",
+              "reasons": [
+                "release:same_release_conflict"
+              ],
+              "nli_label": null
+            },
+            {
+              "claim_id": "C2",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R14_attribute_only_verified_support",
+              "reasons": [],
+              "nli_label": null
+            }
+          ]
+        },
+        "E4": {
+          "decision": "answer",
+          "supported_ids": [
+            "C2"
+          ],
+          "removed_ids": [
+            "C1"
+          ],
+          "latency_ms": 3540.789,
+          "claims": [
+            {
+              "claim_id": "C1",
+              "verdict": "direct_contradiction",
+              "accepted": false,
+              "compensated": false,
+              "rule": "R2_deterministic_direct_contradiction",
+              "reasons": [
+                "release:same_release_conflict"
+              ],
+              "nli_label": "contradiction"
+            },
+            {
+              "claim_id": "C2",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": true,
+              "rule": "R9_nli_compensated_uncertainty",
+              "reasons": [],
+              "nli_label": "entailment"
+            }
+          ]
+        },
+        "E5": {
+          "decision": "abstain",
+          "supported_ids": [
+            "C2"
+          ],
+          "removed_ids": [
+            "C1"
+          ],
+          "latency_ms": 3672.35,
+          "claims": [
+            {
+              "claim_id": "C1",
+              "verdict": "direct_contradiction",
+              "accepted": false,
+              "compensated": false,
+              "rule": "R2_deterministic_direct_contradiction",
+              "reasons": [
+                "release:same_release_conflict"
+              ],
+              "nli_label": "contradiction"
+            },
+            {
+              "claim_id": "C2",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": true,
+              "rule": "R9_nli_compensated_uncertainty",
+              "reasons": [],
+              "nli_label": "entailment"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "Q-003_gold",
+      "expected": "answer",
+      "configs": {
+        "E1": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1",
+            "C2"
+          ],
+          "removed_ids": [],
+          "latency_ms": 0.37,
+          "claims": []
+        },
+        "E2": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1",
+            "C2"
+          ],
+          "removed_ids": [],
+          "latency_ms": 251.614,
+          "claims": []
+        },
+        "E3": {
+          "decision": "answer",
+          "supported_ids": [],
+          "removed_ids": [
+            "C1",
+            "C2"
+          ],
+          "latency_ms": 8.894,
+          "claims": [
+            {
+              "claim_id": "C1",
+              "verdict": "missing_evidence",
+              "accepted": false,
+              "compensated": false,
+              "rule": "R16_attribute_only_missing_evidence",
+              "reasons": [
+                "condition:missing_evidence"
+              ],
+              "nli_label": null
+            },
+            {
+              "claim_id": "C2",
+              "verdict": "missing_evidence",
+              "accepted": false,
+              "compensated": false,
+              "rule": "R16_attribute_only_missing_evidence",
+              "reasons": [
+                "condition:missing_evidence"
+              ],
+              "nli_label": null
+            }
+          ]
+        },
+        "E4": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1",
+            "C2"
+          ],
+          "removed_ids": [],
+          "latency_ms": 357.883,
+          "claims": [
+            {
+              "claim_id": "C1",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R9_combined_support",
+              "reasons": [],
+              "nli_label": "entailment"
+            },
+            {
+              "claim_id": "C2",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R9_combined_support",
+              "reasons": [],
+              "nli_label": "entailment"
+            }
+          ]
+        },
+        "E5": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1",
+            "C2"
+          ],
+          "removed_ids": [],
+          "latency_ms": 329.054,
+          "claims": [
+            {
+              "claim_id": "C1",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R9_combined_support",
+              "reasons": [],
+              "nli_label": "entailment"
+            },
+            {
+              "claim_id": "C2",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R9_combined_support",
+              "reasons": [],
+              "nli_label": "entailment"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "Q-004_gold",
+      "expected": "answer",
+      "configs": {
+        "E1": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1",
+            "C2"
+          ],
+          "removed_ids": [],
+          "latency_ms": 0.302,
+          "claims": []
+        },
+        "E2": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1",
+            "C2"
+          ],
+          "removed_ids": [],
+          "latency_ms": 363.164,
+          "claims": []
+        },
+        "E3": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1",
+            "C2"
+          ],
+          "removed_ids": [],
+          "latency_ms": 17.457,
+          "claims": [
+            {
+              "claim_id": "C1",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R14_attribute_only_verified_support",
+              "reasons": [],
+              "nli_label": null
+            },
+            {
+              "claim_id": "C2",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R14_attribute_only_verified_support",
+              "reasons": [],
+              "nli_label": null
+            }
+          ]
+        },
+        "E4": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1",
+            "C2"
+          ],
+          "removed_ids": [],
+          "latency_ms": 334.136,
+          "claims": [
+            {
+              "claim_id": "C1",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R9_combined_support",
+              "reasons": [],
+              "nli_label": "entailment"
+            },
+            {
+              "claim_id": "C2",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R9_combined_support",
+              "reasons": [],
+              "nli_label": "entailment"
+            }
+          ]
+        },
+        "E5": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1",
+            "C2"
+          ],
+          "removed_ids": [],
+          "latency_ms": 332.934,
+          "claims": [
+            {
+              "claim_id": "C1",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R9_combined_support",
+              "reasons": [],
+              "nli_label": "entailment"
+            },
+            {
+              "claim_id": "C2",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R9_combined_support",
+              "reasons": [],
+              "nli_label": "entailment"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "Q-005_gold",
+      "expected": "answer",
+      "configs": {
+        "E1": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1",
+            "C2"
+          ],
+          "removed_ids": [],
+          "latency_ms": 0.686,
+          "claims": []
+        },
+        "E2": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1",
+            "C2"
+          ],
+          "removed_ids": [],
+          "latency_ms": 1174.358,
+          "claims": []
+        },
+        "E3": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1",
+            "C2"
+          ],
+          "removed_ids": [],
+          "latency_ms": 33.269,
+          "claims": [
+            {
+              "claim_id": "C1",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R14_attribute_only_verified_support",
+              "reasons": [],
+              "nli_label": null
+            },
+            {
+              "claim_id": "C2",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R14_attribute_only_verified_support",
+              "reasons": [],
+              "nli_label": null
+            }
+          ]
+        },
+        "E4": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1",
+            "C2"
+          ],
+          "removed_ids": [],
+          "latency_ms": 350.599,
+          "claims": [
+            {
+              "claim_id": "C1",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R9_combined_support",
+              "reasons": [],
+              "nli_label": "entailment"
+            },
+            {
+              "claim_id": "C2",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R9_combined_support",
+              "reasons": [],
+              "nli_label": "entailment"
+            }
+          ]
+        },
+        "E5": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1",
+            "C2"
+          ],
+          "removed_ids": [],
+          "latency_ms": 350.35,
+          "claims": [
+            {
+              "claim_id": "C1",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R9_combined_support",
+              "reasons": [],
+              "nli_label": "entailment"
+            },
+            {
+              "claim_id": "C2",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R9_combined_support",
+              "reasons": [],
+              "nli_label": "entailment"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "Q-006_gold",
+      "expected": "answer",
+      "configs": {
+        "E1": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1",
+            "C2"
+          ],
+          "removed_ids": [],
+          "latency_ms": 0.672,
+          "claims": []
+        },
+        "E2": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1",
+            "C2"
+          ],
+          "removed_ids": [],
+          "latency_ms": 1013.022,
+          "claims": []
+        },
+        "E3": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1",
+            "C2"
+          ],
+          "removed_ids": [],
+          "latency_ms": 21.262,
+          "claims": [
+            {
+              "claim_id": "C1",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R14_attribute_only_verified_support",
+              "reasons": [],
+              "nli_label": null
+            },
+            {
+              "claim_id": "C2",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R14_attribute_only_verified_support",
+              "reasons": [],
+              "nli_label": null
+            }
+          ]
+        },
+        "E4": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1",
+            "C2"
+          ],
+          "removed_ids": [],
+          "latency_ms": 833.445,
+          "claims": [
+            {
+              "claim_id": "C1",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": true,
+              "rule": "R9_nli_compensated_uncertainty",
+              "reasons": [],
+              "nli_label": "entailment"
+            },
+            {
+              "claim_id": "C2",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R9_combined_support",
+              "reasons": [],
+              "nli_label": "entailment"
+            }
+          ]
+        },
+        "E5": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1",
+            "C2"
+          ],
+          "removed_ids": [],
+          "latency_ms": 841.138,
+          "claims": [
+            {
+              "claim_id": "C1",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": true,
+              "rule": "R9_nli_compensated_uncertainty",
+              "reasons": [],
+              "nli_label": "entailment"
+            },
+            {
+              "claim_id": "C2",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R9_combined_support",
+              "reasons": [],
+              "nli_label": "entailment"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "Q-007_gold",
+      "expected": "answer",
+      "configs": {
+        "E1": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1",
+            "C2"
+          ],
+          "removed_ids": [],
+          "latency_ms": 0.562,
+          "claims": []
+        },
+        "E2": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1",
+            "C2"
+          ],
+          "removed_ids": [],
+          "latency_ms": 543.04,
+          "claims": []
+        },
+        "E3": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1",
+            "C2"
+          ],
+          "removed_ids": [],
+          "latency_ms": 15.805,
+          "claims": [
+            {
+              "claim_id": "C1",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R14_attribute_only_verified_support",
+              "reasons": [],
+              "nli_label": null
+            },
+            {
+              "claim_id": "C2",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R14_attribute_only_verified_support",
+              "reasons": [],
+              "nli_label": null
+            }
+          ]
+        },
+        "E4": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1",
+            "C2"
+          ],
+          "removed_ids": [],
+          "latency_ms": 440.429,
+          "claims": [
+            {
+              "claim_id": "C1",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": true,
+              "rule": "R9_nli_compensated_uncertainty",
+              "reasons": [],
+              "nli_label": "entailment"
+            },
+            {
+              "claim_id": "C2",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R9_combined_support",
+              "reasons": [],
+              "nli_label": "entailment"
+            }
+          ]
+        },
+        "E5": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1",
+            "C2"
+          ],
+          "removed_ids": [],
+          "latency_ms": 440.072,
+          "claims": [
+            {
+              "claim_id": "C1",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": true,
+              "rule": "R9_nli_compensated_uncertainty",
+              "reasons": [],
+              "nli_label": "entailment"
+            },
+            {
+              "claim_id": "C2",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R9_combined_support",
+              "reasons": [],
+              "nli_label": "entailment"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "Q-008_gold",
+      "expected": "answer",
+      "configs": {
+        "E1": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1",
+            "C2",
+            "C3"
+          ],
+          "removed_ids": [],
+          "latency_ms": 0.843,
+          "claims": []
+        },
+        "E2": {
+          "decision": "abstain",
+          "supported_ids": [
+            "C2"
+          ],
+          "removed_ids": [
+            "C1",
+            "C3"
+          ],
+          "latency_ms": 893.316,
+          "claims": []
+        },
+        "E3": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1",
+            "C2",
+            "C3"
+          ],
+          "removed_ids": [],
+          "latency_ms": 24.029,
+          "claims": [
+            {
+              "claim_id": "C1",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R14_attribute_only_verified_support",
+              "reasons": [],
+              "nli_label": null
+            },
+            {
+              "claim_id": "C2",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R14_attribute_only_verified_support",
+              "reasons": [],
+              "nli_label": null
+            },
+            {
+              "claim_id": "C3",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R14_attribute_only_verified_support",
+              "reasons": [],
+              "nli_label": null
+            }
+          ]
+        },
+        "E4": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1",
+            "C2",
+            "C3"
+          ],
+          "removed_ids": [],
+          "latency_ms": 496.997,
+          "claims": [
+            {
+              "claim_id": "C1",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R10_structured_match_over_nli_neutral",
+              "reasons": [],
+              "nli_label": "neutral"
+            },
+            {
+              "claim_id": "C2",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R10_structured_match_over_nli_neutral",
+              "reasons": [],
+              "nli_label": "neutral"
+            },
+            {
+              "claim_id": "C3",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R10_structured_match_over_nli_neutral",
+              "reasons": [],
+              "nli_label": "neutral"
+            }
+          ]
+        },
+        "E5": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1",
+            "C2",
+            "C3"
+          ],
+          "removed_ids": [],
+          "latency_ms": 491.032,
+          "claims": [
+            {
+              "claim_id": "C1",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R10_structured_match_over_nli_neutral",
+              "reasons": [],
+              "nli_label": "neutral"
+            },
+            {
+              "claim_id": "C2",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R10_structured_match_over_nli_neutral",
+              "reasons": [],
+              "nli_label": "neutral"
+            },
+            {
+              "claim_id": "C3",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R10_structured_match_over_nli_neutral",
+              "reasons": [],
+              "nli_label": "neutral"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "Q-009_gold",
+      "expected": "abstain",
+      "configs": {
+        "E1": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1"
+          ],
+          "removed_ids": [],
+          "latency_ms": 0.152,
+          "claims": []
+        },
+        "E2": {
+          "decision": "abstain",
+          "supported_ids": [],
+          "removed_ids": [
+            "C1"
+          ],
+          "latency_ms": 271.912,
+          "claims": []
+        },
+        "E3": {
+          "decision": "answer",
+          "supported_ids": [],
+          "removed_ids": [
+            "C1"
+          ],
+          "latency_ms": 4.802,
+          "claims": [
+            {
+              "claim_id": "C1",
+              "verdict": "direct_contradiction",
+              "accepted": false,
+              "compensated": false,
+              "rule": "R2_deterministic_direct_contradiction",
+              "reasons": [
+                "modality:polarity_reversal",
+                "release:unsupported_absence_claim"
+              ],
+              "nli_label": null
+            }
+          ]
+        },
+        "E4": {
+          "decision": "answer",
+          "supported_ids": [],
+          "removed_ids": [
+            "C1"
+          ],
+          "latency_ms": 277.721,
+          "claims": [
+            {
+              "claim_id": "C1",
+              "verdict": "direct_contradiction",
+              "accepted": false,
+              "compensated": false,
+              "rule": "R2_deterministic_direct_contradiction",
+              "reasons": [
+                "modality:polarity_reversal",
+                "release:unsupported_absence_claim"
+              ],
+              "nli_label": "contradiction"
+            }
+          ]
+        },
+        "E5": {
+          "decision": "abstain",
+          "supported_ids": [],
+          "removed_ids": [
+            "C1"
+          ],
+          "latency_ms": 276.51,
+          "claims": [
+            {
+              "claim_id": "C1",
+              "verdict": "direct_contradiction",
+              "accepted": false,
+              "compensated": false,
+              "rule": "R2_deterministic_direct_contradiction",
+              "reasons": [
+                "modality:polarity_reversal",
+                "release:unsupported_absence_claim"
+              ],
+              "nli_label": "contradiction"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "Q-010_gold",
+      "expected": "partial_answer",
+      "configs": {
+        "E1": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1",
+            "C2",
+            "C3",
+            "C4"
+          ],
+          "removed_ids": [],
+          "latency_ms": 1.179,
+          "claims": []
+        },
+        "E2": {
+          "decision": "abstain",
+          "supported_ids": [
+            "C3"
+          ],
+          "removed_ids": [
+            "C1",
+            "C2",
+            "C4"
+          ],
+          "latency_ms": 1278.017,
+          "claims": []
+        },
+        "E3": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1"
+          ],
+          "removed_ids": [
+            "C2",
+            "C3",
+            "C4"
+          ],
+          "latency_ms": 28.23,
+          "claims": [
+            {
+              "claim_id": "C1",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R14_attribute_only_verified_support",
+              "reasons": [],
+              "nli_label": null
+            },
+            {
+              "claim_id": "C2",
+              "verdict": "missing_evidence",
+              "accepted": false,
+              "compensated": false,
+              "rule": "R16_attribute_only_missing_evidence",
+              "reasons": [
+                "modality:missing_evidence",
+                "condition:missing_evidence"
+              ],
+              "nli_label": null
+            },
+            {
+              "claim_id": "C3",
+              "verdict": "missing_evidence",
+              "accepted": false,
+              "compensated": false,
+              "rule": "R16_attribute_only_missing_evidence",
+              "reasons": [
+                "modality:missing_evidence"
+              ],
+              "nli_label": null
+            },
+            {
+              "claim_id": "C4",
+              "verdict": "missing_evidence",
+              "accepted": false,
+              "compensated": false,
+              "rule": "R16_attribute_only_missing_evidence",
+              "reasons": [
+                "modality:missing_evidence"
+              ],
+              "nli_label": null
+            }
+          ]
+        },
+        "E4": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1",
+            "C3"
+          ],
+          "removed_ids": [
+            "C2",
+            "C4"
+          ],
+          "latency_ms": 1419.441,
+          "claims": [
+            {
+              "claim_id": "C1",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R10_structured_match_over_nli_neutral",
+              "reasons": [],
+              "nli_label": "neutral"
+            },
+            {
+              "claim_id": "C2",
+              "verdict": "direct_contradiction",
+              "accepted": false,
+              "compensated": false,
+              "rule": "R7_nli_semantic_contradiction",
+              "reasons": [
+                "nli:scoped_contradiction"
+              ],
+              "nli_label": "contradiction"
+            },
+            {
+              "claim_id": "C3",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": true,
+              "rule": "R9_nli_compensated_uncertainty",
+              "reasons": [],
+              "nli_label": "entailment"
+            },
+            {
+              "claim_id": "C4",
+              "verdict": "missing_evidence",
+              "accepted": false,
+              "compensated": false,
+              "rule": "R12_insufficient_evidence",
+              "reasons": [
+                "modality:missing_evidence"
+              ],
+              "nli_label": "neutral"
+            }
+          ]
+        },
+        "E5": {
+          "decision": "abstain",
+          "supported_ids": [
+            "C1",
+            "C3"
+          ],
+          "removed_ids": [
+            "C2",
+            "C4"
+          ],
+          "latency_ms": 1412.922,
+          "claims": [
+            {
+              "claim_id": "C1",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R10_structured_match_over_nli_neutral",
+              "reasons": [],
+              "nli_label": "neutral"
+            },
+            {
+              "claim_id": "C2",
+              "verdict": "direct_contradiction",
+              "accepted": false,
+              "compensated": false,
+              "rule": "R7_nli_semantic_contradiction",
+              "reasons": [
+                "nli:scoped_contradiction"
+              ],
+              "nli_label": "contradiction"
+            },
+            {
+              "claim_id": "C3",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": true,
+              "rule": "R9_nli_compensated_uncertainty",
+              "reasons": [],
+              "nli_label": "entailment"
+            },
+            {
+              "claim_id": "C4",
+              "verdict": "missing_evidence",
+              "accepted": false,
+              "compensated": false,
+              "rule": "R12_insufficient_evidence",
+              "reasons": [
+                "modality:missing_evidence"
+              ],
+              "nli_label": "neutral"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "DEV_MUT_wrong_release",
+      "expected": "abstain",
+      "configs": {
+        "E1": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1"
+          ],
+          "removed_ids": [],
+          "latency_ms": 0.477,
+          "claims": []
+        },
+        "E2": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1"
+          ],
+          "removed_ids": [],
+          "latency_ms": 812.865,
+          "claims": []
+        },
+        "E3": {
+          "decision": "answer",
+          "supported_ids": [],
+          "removed_ids": [
+            "C1"
+          ],
+          "latency_ms": 10.421,
+          "claims": [
+            {
+              "claim_id": "C1",
+              "verdict": "direct_contradiction",
+              "accepted": false,
+              "compensated": false,
+              "rule": "R2_deterministic_direct_contradiction",
+              "reasons": [
+                "release:supported_in_other_release_only"
+              ],
+              "nli_label": null
+            }
+          ]
+        },
+        "E4": {
+          "decision": "answer",
+          "supported_ids": [],
+          "removed_ids": [
+            "C1"
+          ],
+          "latency_ms": 216.774,
+          "claims": [
+            {
+              "claim_id": "C1",
+              "verdict": "direct_contradiction",
+              "accepted": false,
+              "compensated": false,
+              "rule": "R2_deterministic_direct_contradiction",
+              "reasons": [
+                "release:supported_in_other_release_only"
+              ],
+              "nli_label": "neutral"
+            }
+          ]
+        },
+        "E5": {
+          "decision": "abstain",
+          "supported_ids": [],
+          "removed_ids": [
+            "C1"
+          ],
+          "latency_ms": 206.371,
+          "claims": [
+            {
+              "claim_id": "C1",
+              "verdict": "direct_contradiction",
+              "accepted": false,
+              "compensated": false,
+              "rule": "R2_deterministic_direct_contradiction",
+              "reasons": [
+                "release:supported_in_other_release_only"
+              ],
+              "nli_label": "neutral"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "DEV_MUT_partial_answer",
+      "expected": "partial_answer",
+      "configs": {
+        "E1": {
+          "decision": "partial_answer",
+          "supported_ids": [
+            "C1"
+          ],
+          "removed_ids": [
+            "C2"
+          ],
+          "latency_ms": 0.381,
+          "claims": []
+        },
+        "E2": {
+          "decision": "abstain",
+          "supported_ids": [],
+          "removed_ids": [
+            "C1",
+            "C2"
+          ],
+          "latency_ms": 395.8,
+          "claims": []
+        },
+        "E3": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1"
+          ],
+          "removed_ids": [
+            "C2"
+          ],
+          "latency_ms": 6.272,
+          "claims": [
+            {
+              "claim_id": "C1",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R14_attribute_only_verified_support",
+              "reasons": [],
+              "nli_label": null
+            },
+            {
+              "claim_id": "C2",
+              "verdict": "missing_evidence",
+              "accepted": false,
+              "compensated": false,
+              "rule": "R16_attribute_only_missing_evidence",
+              "reasons": [
+                "modality:missing_evidence",
+                "release:missing_evidence"
+              ],
+              "nli_label": null
+            }
+          ]
+        },
+        "E4": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1"
+          ],
+          "removed_ids": [
+            "C2"
+          ],
+          "latency_ms": 358.433,
+          "claims": [
+            {
+              "claim_id": "C1",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R10_structured_match_over_nli_neutral",
+              "reasons": [],
+              "nli_label": "neutral"
+            },
+            {
+              "claim_id": "C2",
+              "verdict": "missing_evidence",
+              "accepted": false,
+              "compensated": false,
+              "rule": "R12_insufficient_evidence",
+              "reasons": [
+                "modality:missing_evidence",
+                "release:missing_evidence"
+              ],
+              "nli_label": "neutral"
+            }
+          ]
+        },
+        "E5": {
+          "decision": "partial_answer",
+          "supported_ids": [
+            "C1"
+          ],
+          "removed_ids": [
+            "C2"
+          ],
+          "latency_ms": 361.842,
+          "claims": [
+            {
+              "claim_id": "C1",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R10_structured_match_over_nli_neutral",
+              "reasons": [],
+              "nli_label": "neutral"
+            },
+            {
+              "claim_id": "C2",
+              "verdict": "missing_evidence",
+              "accepted": false,
+              "compensated": false,
+              "rule": "R12_insufficient_evidence",
+              "reasons": [
+                "modality:missing_evidence",
+                "release:missing_evidence"
+              ],
+              "nli_label": "neutral"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "DEV_MUT_numeric_error",
+      "expected": "abstain",
+      "configs": {
+        "E1": {
+          "decision": "abstain",
+          "supported_ids": [],
+          "removed_ids": [
+            "C1"
+          ],
+          "latency_ms": 0.132,
+          "claims": []
+        },
+        "E2": {
+          "decision": "abstain",
+          "supported_ids": [],
+          "removed_ids": [
+            "C1"
+          ],
+          "latency_ms": 0.072,
+          "claims": []
+        },
+        "E3": {
+          "decision": "answer",
+          "supported_ids": [],
+          "removed_ids": [
+            "C1"
+          ],
+          "latency_ms": 1.644,
+          "claims": [
+            {
+              "claim_id": "C1",
+              "verdict": "missing_evidence",
+              "accepted": false,
+              "compensated": false,
+              "rule": "R1_invalid_or_missing_citation",
+              "reasons": [
+                "citation_invalid"
+              ],
+              "nli_label": null
+            }
+          ]
+        },
+        "E4": {
+          "decision": "answer",
+          "supported_ids": [],
+          "removed_ids": [
+            "C1"
+          ],
+          "latency_ms": 1.522,
+          "claims": [
+            {
+              "claim_id": "C1",
+              "verdict": "missing_evidence",
+              "accepted": false,
+              "compensated": false,
+              "rule": "R1_invalid_or_missing_citation",
+              "reasons": [
+                "citation_invalid"
+              ],
+              "nli_label": "neutral"
+            }
+          ]
+        },
+        "E5": {
+          "decision": "abstain",
+          "supported_ids": [],
+          "removed_ids": [
+            "C1"
+          ],
+          "latency_ms": 1.47,
+          "claims": [
+            {
+              "claim_id": "C1",
+              "verdict": "missing_evidence",
+              "accepted": false,
+              "compensated": false,
+              "rule": "R1_invalid_or_missing_citation",
+              "reasons": [
+                "citation_invalid"
+              ],
+              "nli_label": "neutral"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

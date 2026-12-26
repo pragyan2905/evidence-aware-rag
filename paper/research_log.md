@@ -259,4 +259,56 @@ Ran actual local DeBERTa CPU inference on all `20` `dev` gold claims (`Q-001`–
 - **Honest limitations observed on both sides:** Neither NLI (`neutral 0.982` / `0.999`) nor deterministic (`missing_evidence` due to differing phrase wording for `"size of the encoded SI message"`) resolved `P_numeric_wrong_value` (`8000` vs `9000 bytes`) or `P_numeric_unit_conversion` (`72000 bits`); and NLI predicted `neutral (0.899)` on `P_paraphrase_semantic_equivalence` and `neutral (0.965)` on `P_multi_clause_split_evidence`. On `Q-002_C1`, DeBERTa flagged `contradiction (0.950)` because `EV-002` contains an alternative `6 seconds` branch in another window.
 
 ### Pending Empirical Validation
-- Combined NLI + deterministic fusion weights, risk-coverage trade-offs, and MPS vs CPU speedups outside the sandbox remain deferred until Step 7 wiring and verified benchmark runs on `calibration`/`test`.
+- Combined NLI + deterministic fusion weights, risk-coverage trade-offs, and MPS vs CPU speedups outside the sandbox remain deferred until verified held-out benchmark runs on `calibration`/`test`.
+
+---
+
+## 13. Step 7 Combined Verification & Selective Abstention (`[LOG-19]`)
+
+### Architecture & Independent Configurations (`E0`–`E5`)
+- **Modules:** `research/verification/combined_verifier.py` (`FusionVerdictType`, `VerifierCheckRecord`, `CombinedClaimVerification`, `fuse_claim_verdicts`, `verify_claims_combined`, `decide_combined_abstention`) and `research/verification/pipeline.py` (`EXPERIMENT_CONFIGS`, `run_pipeline_config`).
+- **Per-Verifier Transparency:** Every claim retains individual `VerifierCheckRecord` outputs (`citation`, `entity_attribute`, `numeric`, `modality`, `condition`, `release`, `nli`) with status, relation/error categories, uncertainty reasons, raw logits, softmax scores, and evidence IDs without collapsing them into one opaque score.
+- **Six Independent Experimental Paths (`E0`–`E5`):**
+  - `E0`: Existing unverified RAG output.
+  - `E1`: Legacy `deterministic_checks.py` guardrails + baseline `abstention.py`.
+  - `E2`: Independent local DeBERTa NLI-only baseline (`LocalNLIVerifier`, untouched by Step 7 scope filtering).
+  - `E3`: Proposed structured attribute-aware verifiers (`Steps 1–5`, `use_nli=False`, abstention disabled so verification metrics stay separate).
+  - `E4`: Combined Step 7 fusion (`Steps 1–5` + scope-aware Step 6 NLI, abstention disabled so verification accuracy is measured without abstention confounding).
+  - `E5`: Full Step 7 combined verification + selective answering (`answer`, `partial_answer`, `abstain`).
+
+### Scope-Aware Evidence Filtering (Used Only in `E4`/`E5`)
+- `_scope_passages_for_nli()` restricts NLI premises prior to `aggregate_claim_nli()` along four deterministic axes without ever accessing gold labels:
+  1. **Release filtering:** Excludes passages from conflicting releases when claim or question specifies a release and matching passages exist.
+  2. **Spec / Clause filtering:** Narrows to matching `ts_number` / `clause_id` passages when named.
+  3. **Entity compatibility:** Keeps passages containing compatible entities when a single entity subject is named.
+  4. **Branch-level extraction:** When `condition_verification` matches the claim cleanly to specific aligned evidence clause span(s), scores NLI on those aligned branch span(s) so sibling `else`/branch blocks do not produce spurious NLI contradictions (`test_irrelevant_conditional_branch_scoped_out_for_nli`).
+
+### Fusion Decision Policy (`R1`–`R16`) & Mathematical Formulation
+- **Applicability Gate:** Checks targeting absent claim constructs (e.g., `numeric` with zero quantities, `condition` with no guards/exceptions) record `not_applicable` (`applicable=False`) and never penalize the claim.
+- **Rule Priority (ordered):**
+  1. `R1` (`MISSING_EVIDENCE`): Invalid/unmapped citation (`cit_valid == False`).
+  2. `R2`–`R5` (Non-overridable deterministic rejections, preserving logical entailment vs. fidelity):
+     - `R2` `DIRECT_CONTRADICTION`: modality polarity reversal, condition/branch contradiction, exception omission, same-release/wrong-release/unsupported-absence conflict, numeric value/inequality/boundary conflict.
+     - `R3` `TECHNICAL_ATTRIBUTE_MISMATCH`: entity/parameter/value/unit/dimension/missing-unit/scope mismatch or missing release qualifier (`Q-010`).
+     - `R4` `UNSUPPORTED_STRENGTHENING`: `may`→`shall`, conditional `overspecification`, or narrowed numeric extremum.
+     - `R5` `INFORMATION_LOSS_WEAKENING`: `shall`→`may`/`should`, dropped parent condition (`unsupported_generalization`), or loosened numeric extremum (`technical_fidelity_preserved=False`).
+  3. `R6` (`MODEL_INFERENCE_FAILURE`): NLI runtime failure (`inference_status == "inference_error"`) — separated from contradiction.
+  4. `R7` (`DIRECT_CONTRADICTION`): Scoped NLI predicts `contradiction`.
+  5. `R8`–`R9`: Scoped NLI `entailment` ($\ge \theta_{\text{ent}}$) compensates for deterministic `EXTRACTION_UNCERTAINTY` (`nli_compensated_uncertainty=True`) unless critical attributes (`numeric`/`release`/`entity_attribute`) are strictly ungrounded with zero matched deterministic checks (`R8`).
+  6. `R10` (`VERIFIED_SUPPORT`): When scoped NLI returns `neutral`, structured agreement with $\ge 2$ matched core checks (`det_missing == 0` and release consistent) still accepts procedural/formulaic spec claims (`Q-008`, `Q-010`).
+  7. `R11`–`R12`: Remaining `EXTRACTION_UNCERTAINTY` or `MISSING_EVIDENCE`.
+  8. `R13`–`R16`: Standalone `E3` (`use_nli=False`) mirrors the same deterministic rules cleanly.
+- **Selective Answering Formula (`decide_combined_abstention`):** Let $C$ be the set of extracted claims, $A = \{c \in C : \text{accepted}(c)\}$, and $R = C \setminus A$:
+  $$\text{Decision}(C) = \begin{cases} \text{ABSTAIN} & \text{if } |C|=0 \;\lor\; |A|=0 \;\lor\; \exists c \in R_{\text{crit}} (\text{verdict}(c) \in \mathcal{B}) \;\lor\; \frac{|A|}{|C|} < \tau_{\text{cov}} \;\lor\; \text{dangling}(A, R) \\ \text{ANSWER} & \text{if } |R| = 0 \\ \text{PARTIAL\_ANSWER} & \text{otherwise (retains only } A \text{ without extra LLM calls)} \end{cases}$$
+  where $\mathcal{B} = \{\text{DIRECT\_CONTRADICTION}, \text{TECHNICAL\_ATTRIBUTE\_MISMATCH}, \text{UNSUPPORTED\_STRENGTHENING}, \text{MODEL\_INFERENCE\_FAILURE}\}$, and $\text{dangling}(A, R)$ blocks returning surviving claims beginning with anaphoric/contrastive openers (`"Otherwise,"`, `"However,"`, `"This value"`) after a dropped predecessor.
+
+### Uncalibrated Heuristic Thresholds Requiring Calibration/Sensitivity Analysis
+- `DEFAULT_NLI_ENTAILMENT_THRESHOLD` ($\theta_{\text{ent}} = 0.50$): Minimum NLI softmax score for compensated/combined support.
+- `DEFAULT_MIN_SUPPORTED_RATIO` ($\tau_{\text{cov}} = 0.50$): Minimum surviving claim fraction for `PARTIAL_ANSWER` vs. `ABSTAIN`.
+- `heuristic_reliability_score`: `0.5 * nli_ent + 0.5 * (det_matched / det_applicable)` (explicitly uncalibrated ranking heuristic; never reported as calibrated probability).
+
+### End-to-End `dev` Diagnostics (`diagnose_step7_e2e.py` -> `research/results/raw/step7_combined_dev_diagnostics.json`)
+Executed real local DeBERTa CPU inference (`rev=6f5cf0a2...`, `load_ms=1874.38`, `total_ms=29558.14` across 13 multi-config scenarios, `peak_rss=1013.22 MB`):
+- **Successes:** `DEV_MUT_wrong_release` fooled `E1` (`answer`) and `E2` (`answer`), whereas `E3`/`E4` rejected (`0/1`) and `E5` returned `abstain`. `Q-003_gold` showed `E3=0/2` -> `E4=2/2`, `E5=answer` (NLI compensating uncertainty). `Q-008_gold` showed `E2=abstain` -> `E3=3/3`, `E4=3/3`, `E5=answer` (structured match overcoming NLI neutral). `Q-009_gold` (`E1=answer` -> `E5=abstain`) and `DEV_MUT_partial_answer` (`E2=abstain` -> `E5=partial_answer`) both succeeded.
+- **Failed approach & honest limitation observed on `dev`:** Originally `R14` (`E3`) required `det_uncertain == 0` while `R10` (`E4`) did not, creating an inconsistency (`Q-008_gold`: `E3=0/3` vs `E4=3/3`); aligned `R14` to the same $\ge 2$-matched structural criterion. On `Q-002_gold` (`E5=abstain`, `1/2`) and `Q-010_gold` (`E5=abstain`, `2/4`), Component A regex splitting (`claim_extraction.py`) tore comma/conjunction-heavy conditional antecedents away from their main action clause, causing downstream verification on split fragments to fail — an important upstream segmentation limitation to address before/during paper evaluation analysis.
+- **Core Verification Freeze:** With Step 7 complete (`combined_verifier.py`, `pipeline.py`, `tests/test_combined_verifier.py`), all core verification modules (`Steps 1–7`) are frozen prior to experimental evaluation.
