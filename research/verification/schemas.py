@@ -169,3 +169,67 @@ class BindingVerificationResult(BaseModel):
     comparisons: List[BindingComparisonDetail] = Field(default_factory=list)
     flags: List[str] = Field(default_factory=list)
     summary: str = ""
+
+
+class NumericConstraintKind(str, Enum):
+    EXACT = "exact"
+    LOWER_BOUND = "lower_bound"
+    UPPER_BOUND = "upper_bound"
+    RANGE = "range"
+    UNCERTAIN = "uncertain"
+
+
+class NumericRole(str, Enum):
+    EXACT = "exact"
+    MAXIMUM = "maximum"
+    MINIMUM = "minimum"
+    STRICT_LOWER = "strict_lower"
+    STRICT_UPPER = "strict_upper"
+    RANGE = "range"
+    UNSPECIFIED = "unspecified"
+
+
+class NumericConstraint(BaseModel):
+    """
+    Normalized mathematical constraint (exact value, inequality, or interval)
+    bound to its technical entity, parameter, and conditional branch scope.
+    """
+
+    entity: Optional[str] = None
+    scope_entities: List[str] = Field(default_factory=list)
+    parameter: Optional[str] = None
+    kind: NumericConstraintKind
+    role: NumericRole = NumericRole.UNSPECIFIED
+    lower: Optional[float] = None
+    lower_inclusive: bool = True
+    upper: Optional[float] = None
+    upper_inclusive: bool = True
+    unit: Optional[str] = None
+    canonical_dim: str = "unitless"
+    raw_expression: str = ""
+    source_span: str = ""
+    confidence: float = 1.0
+    uncertain_reason: Optional[str] = None
+
+
+class NumericComparisonDetail(BaseModel):
+    """Explains how a claim numeric constraint compared against evidence constraints."""
+
+    claim_constraint: NumericConstraint
+    status: BindingStatus
+    mismatch_type: Optional[str] = None
+    matched_evidence_constraint: Optional[NumericConstraint] = None
+    conflicting_evidence_constraint: Optional[NumericConstraint] = None
+    reason: str = ""
+
+
+class NumericVerificationResult(BaseModel):
+    """Claim-level verdict for Step 2 numeric value, unit, range, and boundary consistency."""
+
+    claim_id: str
+    status: BindingStatus
+    claim_constraints: List[NumericConstraint] = Field(default_factory=list)
+    evidence_constraint_count: int = 0
+    comparisons: List[NumericComparisonDetail] = Field(default_factory=list)
+    flags: List[str] = Field(default_factory=list)
+    summary: str = ""
