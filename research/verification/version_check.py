@@ -59,6 +59,8 @@ def check_version_consistency(
     })
 
     flags: List[str] = []
+    # Multiple releases in evidence are logged as informational rather than an
+    # automatic conflict flag (revised after dev_pilot; see paper/research_log.md [LOG-10]).
     multi_release_evidence = len(corpus_releases) > 1
 
     mismatched_claim_releases: List[str] = []

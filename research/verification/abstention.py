@@ -25,6 +25,7 @@ from research.verification.schemas import (
 )
 
 # Flags considered hard factual/technical failures on critical claims.
+# See paper/research_log.md [LOG-11].
 _CRITICAL_FAILURE_TAGS = {
     "nli_contradiction",
     "entity_value_mismatch",
@@ -75,6 +76,8 @@ def decide_abstention(
     nli_results: Optional[Sequence[NLIVerificationResult]] = None,
     det_results: Optional[Sequence[DeterministicCheckResult]] = None,
     cleaned_answer: str = "",
+    # Manually chosen default selective cutoff (uncalibrated; swept via
+    # research/evaluation/risk_coverage.py on calibration split). See paper/research_log.md [LOG-11].
     min_supported_ratio: float = 0.5,
     abstain_on_critical_failure: bool = True,
 ) -> AbstentionDecision:

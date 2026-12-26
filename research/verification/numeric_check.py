@@ -150,6 +150,8 @@ def extract_quantities(text: str) -> List[Dict[str, object]]:
     return quantities
 
 
+# Initial floating-point tolerances for normalized unit comparisons (e.g., 0.1 s == 100 ms);
+# see paper/research_log.md [LOG-08].
 def quantities_match(claim_q: Dict[str, object], ev_q: Dict[str, object], rel_tol: float = 1e-4) -> bool:
     """
     Compares two extracted quantities.

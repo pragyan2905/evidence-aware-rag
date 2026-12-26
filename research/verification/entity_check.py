@@ -35,7 +35,9 @@ _ENTITY_PATTERNS = [
 # Split evidence text into local clause/sentence windows for attribution checks.
 _CLAUSE_SPLIT_RE = re.compile(r"(?:[;\n]|(?<!\d)\.(?!\d)|,\s+(?:and|whereas|while|but)\s+|\s+(?:whereas|while|but|and)\s+)", re.IGNORECASE)
 
-# Maximum character distance inside a local window to consider a parameter bound to a value.
+# Arbitrary initial local character window for original E1 baseline binding;
+# preserved untouched for E1 ablations (superseded by syntactic Step 1 binding in
+# attribute_extractor.py). See paper/research_log.md [LOG-05, LOG-08].
 _BINDING_WINDOW_CHARS = 55
 
 

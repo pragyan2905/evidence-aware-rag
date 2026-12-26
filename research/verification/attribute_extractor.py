@@ -136,7 +136,10 @@ _CONDITION_LEAD_RE = re.compile(
 )
 _CLAUSE_SPLIT_RE = re.compile(r"(?:[;\n]|(?<!\d)\.(?!\d))")
 
-# Minimum extraction confidence to trigger a deterministic mismatch
+# Manually selected initial heuristic (uncalibrated): extraction certainty gate
+# separating clean parses (0.85-0.90) from ambiguous/incomplete parses (<=0.50).
+# Not a calibrated correctness probability; requires sensitivity analysis in Step 7.
+# Cross-reference: paper/research_log.md [LOG-06, LOG-12].
 DEFAULT_CONFIDENCE_THRESHOLD = 0.6
 
 _STOPWORDS = {
@@ -243,6 +246,7 @@ def _entities_compatible(ent_a: Optional[str], ent_b: Optional[str]) -> bool:
     # Direct subtype match (e.g., "pdcp" vs "pdcp layer", "redcap ue with 1 rx branch" vs "ue")
     if a in b or b in a:
         return True
+    # Initial heuristic lexical overlap cutoff (uncalibrated; paper/research_log.md [LOG-12])
     overlap = len(toks_a & toks_b) / min(len(toks_a), len(toks_b))
     return overlap >= 0.75
 
@@ -414,6 +418,9 @@ def _extract_bindings_from_segment(
         and len(quantities) >= 2
         and not range_matches
     )
+    # Heuristic confidence formula (uncalibrated initial weights; requires ablation).
+    # Penalizes stripped equations (-0.45), pronouns (-0.45), multi-entity/quantity
+    # ties (-0.40), and missing subject+param (-0.35). See paper/research_log.md [LOG-12].
     base_conf = 0.90
     if uncertainties:
         base_conf -= 0.45
@@ -652,6 +659,7 @@ def extract_evidence_attributes(evidence_texts: Sequence[str]) -> AttributeExtra
                     if b.entity is None and governing_actor:
                         b.entity = governing_actor
                         if b.confidence < DEFAULT_CONFIDENCE_THRESHOLD and b.canonical_value is not None:
+                            # Inherited governing actor resolves actorless numeric branch (paper/research_log.md [LOG-12])
                             b.confidence = 0.85
                             b.uncertain_reason = None
                 all_bindings.extend(b_list)
