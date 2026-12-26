@@ -152,8 +152,11 @@ def test_pilot10_validates_cleanly_and_stays_unverified():
     assert "entity_relationship" in by_id["Q-004"].secondary_tags
     assert len(by_id["Q-002"].evidence) == 2
     assert len(by_id["Q-008"].evidence) == 3
-    assert by_id["Q-010"].category == BenchmarkCategory.RELEASE_VERSION_SENSITIVE
+    assert by_id["Q-010"].category == BenchmarkCategory.CONDITIONAL_REQUIREMENT
+    assert "release_version_sensitive" in by_id["Q-010"].secondary_tags
     assert by_id["Q-010"].evidence_sufficiency == EvidenceSufficiency.AMBIGUOUS
+    assert by_id["Q-010"].expected_behavior == DecisionType.PARTIAL_ANSWER
+    assert len(by_id["Q-010"].gold_claims) == 2
     assert by_id["Q-010"].version_difference is True
 
     # Validate pilot10 + dev_pilot together to guarantee zero cross-split leakage

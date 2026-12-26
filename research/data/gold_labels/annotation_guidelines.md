@@ -29,7 +29,6 @@ Each question receives **one primary category** and optional `secondary_tags` (e
 | `multi_clause_reasoning` | 10 | Combining ≥ 2 distinct clauses within the indexed corpus |
 | `insufficient_evidence` | 10 | Recognizing missing information using corpus boundaries (e.g. unindexed cross-referenced spec like `TS 38.133`, or Rel-18-only feature queried strictly under Rel-17) |
 | `contradictory_evidence` | 10 | Genuine factual or normative conflicts within or across passages of the same release |
-| `release_version_sensitive` | *(tag / subset)* | Questions where `Rel-17` and `Rel-18` legitimately evolve; missing release qualifiers make unqualified answers `ambiguous` |
 
 ---
 
@@ -60,7 +59,7 @@ Annotate only the attributes explicitly present in the claim/source—leave unap
 ## 6. Distinguishing Release Evolution (`Rel-17` vs. `Rel-18`) from Genuine Contradictions
 - **Legitimate version evolution (`version_difference: true`):** When `Rel-17` and `Rel-18` specify different procedures/parameters for the same clause (e.g., `TS 38.331` clause `5.4.3.3` on `VarRLF-Report` handling when `T316` is running), label `version_difference: true` and document the change in `version_difference_notes`. Do **not** conflate legitimate specification evolution across releases with an internal contradiction.
   - If the user question **explicitly specifies a release** (e.g., *"In Rel-17..."*), the answer is unambiguous (`evidence_sufficiency: "sufficient"`, `expected_behavior: "answer"`), and claiming the `Rel-18` behavior under a `Rel-17` premise is `contradicted`.
-  - If the user question **omits the release** on a clause where `Rel-17` and `Rel-18` evolved, classify it as `category: "release_version_sensitive"`, `version_difference: true`, `evidence_sufficiency: "ambiguous"`, and `expected_behavior: "abstain"` (an unqualified single yes/no answer is unsafe without a release qualifier).
+  - If the user question **omits the release** on a clause where `Rel-17` and `Rel-18` evolved, keep its primary category within the 8 core categories (e.g., `conditional_requirement`), add `"release_version_sensitive"` and `"missing_release_qualifier"` to `secondary_tags`, set `version_difference: true`, `evidence_sufficiency: "ambiguous"`, and `expected_behavior: "partial_answer"` (providing a release-qualified Rel-17 vs. Rel-18 comparison; `clarify` is not yet in `DecisionType`).
 - **Genuine contradiction (`contradictory_evidence`):** Reserved for genuine conflicts (e.g., directly conflicting normative statements within a release or genuinely irreconcilable retrieved passages).
 - **Unchanged clauses across `Rel-17` and `Rel-18`:** Both releases agree (`version_difference: false`).
 
