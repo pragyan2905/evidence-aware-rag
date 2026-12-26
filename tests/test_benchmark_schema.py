@@ -208,3 +208,54 @@ def test_batch20_validates_jointly_without_leakage():
     assert combined_report["valid"] is True, combined_report["errors"]
     assert combined_report["total_items"] == 42
     assert combined_report["split_counts"] == {"dev": 22, "calibration": 10, "test": 10}
+
+
+def test_batch30_and_full_benchmark_60_isolated():
+    pilot_path = os.path.join(ROOT, "research", "data", "questions", "natural_questions_pilot10.jsonl")
+    dev_pilot_path = os.path.join(ROOT, "research", "data", "questions", "dev_pilot.jsonl")
+    batch20_path = os.path.join(ROOT, "research", "data", "questions", "natural_questions_batch20.jsonl")
+    batch30_path = os.path.join(ROOT, "research", "data", "questions", "natural_questions_batch30.jsonl")
+
+    pilot_items = load_benchmark_jsonl(pilot_path)
+    dev_items = load_benchmark_jsonl(dev_pilot_path)
+    batch20_items = load_benchmark_jsonl(batch20_path)
+    batch30_items = load_benchmark_jsonl(batch30_path)
+
+    assert len(batch30_items) == 30
+    assert all(item.annotation_status == AnnotationStatus.DRAFT_UNVERIFIED for item in batch30_items)
+    assert all(item.verified_by == "pending_human_verification" for item in batch30_items)
+    assert sum(1 for item in batch30_items if item.split == DatasetSplit.CALIBRATION) == 10
+    assert sum(1 for item in batch30_items if item.split == DatasetSplit.TEST) == 20
+    assert all(len(item.evidence) >= 1 and all(e.chunk_id for e in item.evidence) for item in batch30_items)
+
+    # New structured benchmark = 60 items (10 dev, 20 calibration, 30 test)
+    structured_benchmark = pilot_items + batch20_items + batch30_items
+    assert len(structured_benchmark) == 60
+    assert len(dev_items) == 12  # Legacy pilot placeholders kept distinct
+
+    # Verify full (ts_number, clause_id) isolation across splits including multi-clause evidence
+    clauses_by_split = {DatasetSplit.DEV: set(), DatasetSplit.CALIBRATION: set(), DatasetSplit.TEST: set()}
+    for item in dev_items:
+        for spec in item.source_specs:
+            for cid in item.gold_clause_ids:
+                clauses_by_split[item.split].add((spec, cid))
+    for item in structured_benchmark:
+        for ev in item.evidence:
+            clauses_by_split[item.split].add((ev.ts_number, ev.clause_id))
+        if len(item.source_specs) == 1:
+            for cid in item.gold_clause_ids:
+                clauses_by_split[item.split].add((item.source_specs[0], cid))
+
+    assert clauses_by_split[DatasetSplit.DEV].isdisjoint(clauses_by_split[DatasetSplit.CALIBRATION])
+    assert clauses_by_split[DatasetSplit.DEV].isdisjoint(clauses_by_split[DatasetSplit.TEST])
+    assert clauses_by_split[DatasetSplit.CALIBRATION].isdisjoint(clauses_by_split[DatasetSplit.TEST])
+
+    rep_structured = validate_benchmark_dataset(structured_benchmark)
+    assert rep_structured["valid"] is True, rep_structured["errors"]
+    assert rep_structured["total_items"] == 60
+    assert rep_structured["split_counts"] == {"dev": 10, "calibration": 20, "test": 30}
+
+    rep_combined = validate_benchmark_dataset(dev_items + structured_benchmark)
+    assert rep_combined["valid"] is True, rep_combined["errors"]
+    assert rep_combined["total_items"] == 72
+    assert rep_combined["split_counts"] == {"dev": 22, "calibration": 20, "test": 30}
