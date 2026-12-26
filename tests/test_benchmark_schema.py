@@ -163,3 +163,48 @@ def test_pilot10_validates_cleanly_and_stays_unverified():
     # Validate pilot10 + dev_pilot together to guarantee zero cross-split leakage
     combined_report = validate_benchmark_dataset(pilot_items + dev_items)
     assert combined_report["valid"] is True, combined_report["errors"]
+
+
+def test_batch20_validates_jointly_without_leakage():
+    pilot_path = os.path.join(ROOT, "research", "data", "questions", "natural_questions_pilot10.jsonl")
+    dev_pilot_path = os.path.join(ROOT, "research", "data", "questions", "dev_pilot.jsonl")
+    batch20_path = os.path.join(ROOT, "research", "data", "questions", "natural_questions_batch20.jsonl")
+
+    pilot_items = load_benchmark_jsonl(pilot_path)
+    dev_items = load_benchmark_jsonl(dev_pilot_path)
+    batch20_items = load_benchmark_jsonl(batch20_path)
+
+    assert len(batch20_items) == 20
+    assert all(item.annotation_status == AnnotationStatus.DRAFT_UNVERIFIED for item in batch20_items)
+    assert all(item.verified_by == "pending_human_verification" for item in batch20_items)
+    assert sum(1 for item in batch20_items if item.split == DatasetSplit.CALIBRATION) == 10
+    assert sum(1 for item in batch20_items if item.split == DatasetSplit.TEST) == 10
+    assert all(len(item.evidence) >= 1 and all(e.chunk_id for e in item.evidence) for item in batch20_items)
+
+    # All 8 specifications must be represented in batch20
+    specs = {spec for item in batch20_items for spec in item.source_specs}
+    assert specs == {"38.211", "38.212", "38.213", "38.214", "38.321", "38.322", "38.323", "38.331"}
+
+    # Ensure zero (ts_number, clause_id) overlap against all dev clauses
+    dev_clauses = {
+        (ev.ts_number, ev.clause_id)
+        for item in pilot_items
+        for ev in item.evidence
+    } | {
+        (spec, cid)
+        for item in dev_items
+        for spec in item.source_specs
+        for cid in item.gold_clause_ids
+    }
+    batch_clauses = {
+        (ev.ts_number, ev.clause_id)
+        for item in batch20_items
+        for ev in item.evidence
+    }
+    assert dev_clauses.isdisjoint(batch_clauses), f"Dev leakage: {dev_clauses & batch_clauses}"
+
+    # Joint validation across all 42 questions guarantees split isolation and uniqueness
+    combined_report = validate_benchmark_dataset(dev_items + pilot_items + batch20_items)
+    assert combined_report["valid"] is True, combined_report["errors"]
+    assert combined_report["total_items"] == 42
+    assert combined_report["split_counts"] == {"dev": 22, "calibration": 10, "test": 10}
