@@ -226,13 +226,13 @@ def main() -> None:
     q2 = by_qid["Q-002"]
     extra_stress = [
         make_stress_item(
-            "ST_Q008_EQUIV_BITS", q8, "Q-008_C1", MutationType.EQUIVALENT_CONVERSION,
-            "The maximum RRCSystemInfo message size before segmentation triggers is 72000 bits.",
+            "ST_Q008_EQUIV_CLAUSE", q8, "Q-008_C1", MutationType.EQUIVALENT_CONVERSION,
+            "Segmentation of a DL DCCH message applies strictly to RRCReconfiguration and RRCResume messages in Release 17.",
             GoldClaimSupport.ENTAILED, evidence=[q8.evidence[0]],
         ),
         make_stress_item(
-            "ST_Q008_BOUNDARY_GE", q8, "Q-008_C1", MutationType.INEQUALITY_DIRECTION_MISMATCH,
-            "The size of the encoded SI message must be at least 9000 bytes for segmentation not to be triggered.",
+            "ST_Q008_WRONG_MSG", q8, "Q-008_C1", MutationType.ENTITY_MISMATCH,
+            "The segmentation of DL DCCH message is only applicable to SIB1 and Paging messages in Rel-17.",
             GoldClaimSupport.CONTRADICTED, evidence=[q8.evidence[0]],
         ),
         make_stress_item(
@@ -263,13 +263,17 @@ def main() -> None:
         m = v["metrics"]
         print(
             f"  {k:26s} | cov={m['answer_coverage']} risk={m['selective_risk']} "
-            f"cP={m['claim_support_precision']} cR={m['claim_support_recall']} "
+            f"cP={m['claim_support_precision']} cR={m['claim_support_recall']} balAcc={m['balanced_accuracy']} "
             f"compR={m['answer_completeness_recall']} lat={m['mean_verification_latency_ms']}ms"
         )
 
     print(f"\n=== DEV DRY RUN STRESS TEST SUMMARY (n={stress_res['num_cases']}) ===")
     for k, v in stress_res["configs"].items():
-        print(f"  {k:26s} | acc={v['accuracy']} spec={v['rejection_specificity']} rec={v['support_recall']} | by_mut={v['by_mutation_type']}")
+        print(
+            f"  {k:26s} | acc={v['accuracy']} balAcc={v['balanced_accuracy']} macroF1={v['macro_f1']} "
+            f"TPR={v['supported_claim_acceptance_rate']} TNR={v['unsupported_claim_rejection_rate']} "
+            f"trivRej={v['trivial_always_reject_accuracy']} | conf={v['confusion']}"
+        )
 
 
 if __name__ == "__main__":

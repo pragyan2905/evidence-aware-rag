@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-12-26T20:07:47.022794+00:00",
+  "timestamp_utc": "2026-12-26T20:24:03.302962+00:00",
   "eval_mode": "natural",
   "evidence_mode": "retrieved",
   "split": "dev",
@@ -30,6 +30,11 @@
         "claim_support_precision_defined": true,
         "claim_support_recall": 1.0,
         "claim_support_f1": 0.875,
+        "balanced_accuracy": 0.5,
+        "macro_f1": null,
+        "supported_claim_acceptance_rate": 1.0,
+        "unsupported_claim_rejection_rate": 0.0,
+        "trivial_always_reject_accuracy": 0.2222,
         "unsupported_claim_rate": 0.2222,
         "unsupported_claim_rate_defined": true,
         "claim_factual_agreement": 0.7778,
@@ -37,9 +42,9 @@
         "citation_precision_defined": true,
         "gold_citation_support_rate": 0.7778,
         "numeric_grounding_error_rate": 0.8889,
-        "mean_verification_latency_ms": 0.02,
+        "mean_verification_latency_ms": 0.03,
         "median_verification_latency_ms": 0.01,
-        "p95_verification_latency_ms": 0.052
+        "p95_verification_latency_ms": 0.078
       },
       "per_query": [
         {
@@ -50,7 +55,7 @@
           "decision": "answer",
           "answer_is_correct": true,
           "gold_claim_recall": 1.0,
-          "latency_ms": 0.06
+          "latency_ms": 0.09
         },
         {
           "question_id": "Q-003",
@@ -80,7 +85,7 @@
           "decision": "answer",
           "answer_is_correct": false,
           "gold_claim_recall": null,
-          "latency_ms": 0.0
+          "latency_ms": 0.01
         },
         {
           "question_id": "Q-010",
@@ -90,7 +95,7 @@
           "decision": "answer",
           "answer_is_correct": false,
           "gold_claim_recall": 0.3333,
-          "latency_ms": 0.02
+          "latency_ms": 0.03
         }
       ]
     },
@@ -114,6 +119,11 @@
         "claim_support_precision_defined": true,
         "claim_support_recall": 0.8571,
         "claim_support_f1": 0.8571,
+        "balanced_accuracy": 0.6785,
+        "macro_f1": 0.6785,
+        "supported_claim_acceptance_rate": 0.8571,
+        "unsupported_claim_rejection_rate": 0.5,
+        "trivial_always_reject_accuracy": 0.2222,
         "unsupported_claim_rate": 0.1429,
         "unsupported_claim_rate_defined": true,
         "claim_factual_agreement": 0.7778,
@@ -121,9 +131,9 @@
         "citation_precision_defined": true,
         "gold_citation_support_rate": 0.7778,
         "numeric_grounding_error_rate": 0.2222,
-        "mean_verification_latency_ms": 0.517,
-        "median_verification_latency_ms": 0.317,
-        "p95_verification_latency_ms": 1.128
+        "mean_verification_latency_ms": 0.578,
+        "median_verification_latency_ms": 0.366,
+        "p95_verification_latency_ms": 1.291
       },
       "risk_coverage": {
         "policy": "min_supported_ratio_with_critical_failure_block",
@@ -182,7 +192,7 @@
           "answer_is_correct": true,
           "gold_claim_recall": 1.0,
           "reason": "All 1 extracted claim(s) passed verification.",
-          "latency_ms": 1.263,
+          "latency_ms": 1.46,
           "num_claims": 1,
           "supported_claims": 1
         },
@@ -195,7 +205,7 @@
           "answer_is_correct": true,
           "gold_claim_recall": 1.0,
           "reason": "All 2 extracted claim(s) passed verification.",
-          "latency_ms": 0.317,
+          "latency_ms": 0.366,
           "num_claims": 2,
           "supported_claims": 2
         },
@@ -208,7 +218,7 @@
           "answer_is_correct": true,
           "gold_claim_recall": 0.6667,
           "reason": "Retained 2/3 supported claim(s); removed 1 (C2: numeric_ungrounded).",
-          "latency_ms": 0.588,
+          "latency_ms": 0.616,
           "num_claims": 3,
           "supported_claims": 2
         },
@@ -221,7 +231,7 @@
           "answer_is_correct": true,
           "gold_claim_recall": null,
           "reason": "No claims passed verification (C1: numeric_ungrounded,entity_missing_in_evidence).",
-          "latency_ms": 0.191,
+          "latency_ms": 0.202,
           "num_claims": 1,
           "supported_claims": 0
         },
@@ -234,7 +244,7 @@
           "answer_is_correct": false,
           "gold_claim_recall": 0.3333,
           "reason": "All 2 extracted claim(s) passed verification.",
-          "latency_ms": 0.227,
+          "latency_ms": 0.246,
           "num_claims": 2,
           "supported_claims": 2
         }
@@ -342,7 +352,7 @@
             "removed_claim_ids": [],
             "final_answer": "A RedCap UE with 1 Rx branch shall start timer T321 with the timer value set to 6 seconds for the measId when reportType is reportCGI, the measObject concerns NR FR2, and useAutonomousGaps is included [EV-002A][EV-002B]."
           },
-          "total_verification_latency_ms": 1.263
+          "total_verification_latency_ms": 1.46
         },
         {
           "config_name": "E1",
@@ -509,7 +519,7 @@
             "removed_claim_ids": [],
             "final_answer": "For slot numbering in the tables, a subcarrier spacing of 15 kHz shall be assumed for FR1 [EV-003]. For slot numbering in the tables, a subcarrier spacing of 60 kHz shall be assumed for FR2 [EV-003]."
           },
-          "total_verification_latency_ms": 0.317
+          "total_verification_latency_ms": 0.366
         },
         {
           "config_name": "E1",
@@ -748,7 +758,7 @@
             ],
             "final_answer": "The network initiates the DL Dedicated Message Segment transfer procedure by sending DLDedicatedMessageSegment whenever the encoded RRC message PDU strictly exceeds the maximum PDCP SDU size. DL DCCH message segmentation in Rel-17 is only applicable to RRCReconfiguration and RRCResume messages."
           },
-          "total_verification_latency_ms": 0.588
+          "total_verification_latency_ms": 0.616
         },
         {
           "config_name": "E1",
@@ -852,7 +862,7 @@
             ],
             "final_answer": ""
           },
-          "total_verification_latency_ms": 0.191
+          "total_verification_latency_ms": 0.202
         },
         {
           "config_name": "E1",
@@ -1011,7 +1021,7 @@
             "removed_claim_ids": [],
             "final_answer": "The network enables dual satellite ephemeris broadcasting by default [EV-010_R17]. In Rel-17 TS 38.331 clause 5.4.3.3, when T316 is running upon MobilityFromNRCommand reception, the UE clears VarRLF-Report unconditionally [EV-010_R17]."
           },
-          "total_verification_latency_ms": 0.227
+          "total_verification_latency_ms": 0.246
         }
       ]
     },
@@ -1035,6 +1045,11 @@
         "claim_support_precision_defined": true,
         "claim_support_recall": 0.4286,
         "claim_support_f1": 0.6,
+        "balanced_accuracy": 0.7143,
+        "macro_f1": 0.55,
+        "supported_claim_acceptance_rate": 0.4286,
+        "unsupported_claim_rejection_rate": 1.0,
+        "trivial_always_reject_accuracy": 0.2222,
         "unsupported_claim_rate": 0.0,
         "unsupported_claim_rate_defined": true,
         "claim_factual_agreement": 0.5556,
@@ -1042,9 +1057,9 @@
         "citation_precision_defined": true,
         "gold_citation_support_rate": 0.7778,
         "numeric_grounding_error_rate": 0.0,
-        "mean_verification_latency_ms": 662.272,
-        "median_verification_latency_ms": 389.693,
-        "p95_verification_latency_ms": 1669.953
+        "mean_verification_latency_ms": 622.672,
+        "median_verification_latency_ms": 349.405,
+        "p95_verification_latency_ms": 1593.802
       },
       "risk_coverage": {
         "policy": "min_supported_ratio_with_critical_failure_block",
@@ -1103,7 +1118,7 @@
           "answer_is_correct": false,
           "gold_claim_recall": 0.0,
           "reason": "No claims passed verification (C1: nli_contradiction).",
-          "latency_ms": 1960.723,
+          "latency_ms": 1878.977,
           "num_claims": 1,
           "supported_claims": 0
         },
@@ -1116,7 +1131,7 @@
           "answer_is_correct": true,
           "gold_claim_recall": 1.0,
           "reason": "All 2 extracted claim(s) passed verification.",
-          "latency_ms": 245.138,
+          "latency_ms": 227.537,
           "num_claims": 2,
           "supported_claims": 2
         },
@@ -1129,7 +1144,7 @@
           "answer_is_correct": false,
           "gold_claim_recall": 0.3333,
           "reason": "Supported claim ratio 0.33 (1/3) is below threshold 0.50.",
-          "latency_ms": 506.872,
+          "latency_ms": 453.103,
           "num_claims": 3,
           "supported_claims": 1
         },
@@ -1142,7 +1157,7 @@
           "answer_is_correct": true,
           "gold_claim_recall": null,
           "reason": "No claims passed verification (C1: nli_neutral_insufficient).",
-          "latency_ms": 208.935,
+          "latency_ms": 204.339,
           "num_claims": 1,
           "supported_claims": 0
         },
@@ -1155,7 +1170,7 @@
           "answer_is_correct": false,
           "gold_claim_recall": 0.0,
           "reason": "No claims passed verification (C1: nli_neutral_insufficient; C2: nli_neutral_insufficient).",
-          "latency_ms": 389.693,
+          "latency_ms": 349.405,
           "num_claims": 2,
           "supported_claims": 0
         }
@@ -1235,7 +1250,7 @@
               "truncated": false,
               "context_window_count": 1,
               "aggregation_strategy": "single_pair",
-              "latency_ms": 979.655
+              "latency_ms": 938.392
             },
             {
               "claim_id": "C1",
@@ -1267,7 +1282,7 @@
               "truncated": false,
               "context_window_count": 1,
               "aggregation_strategy": "single_pair",
-              "latency_ms": 979.655
+              "latency_ms": 938.392
             }
           ],
           "nli_claim_results": [
@@ -1302,7 +1317,7 @@
               "truncated": false,
               "context_window_count": 2,
               "aggregation_strategy": "contradiction_precedence",
-              "latency_ms": 1959.31
+              "latency_ms": 1876.784
             }
           ],
           "deterministic_results": [],
@@ -1316,7 +1331,7 @@
             ],
             "final_answer": ""
           },
-          "total_verification_latency_ms": 1960.723
+          "total_verification_latency_ms": 1878.977
         },
         {
           "config_name": "E2",
@@ -1417,7 +1432,7 @@
               "truncated": false,
               "context_window_count": 1,
               "aggregation_strategy": "single_pair",
-              "latency_ms": 122.312
+              "latency_ms": 113.453
             },
             {
               "claim_id": "C2",
@@ -1449,7 +1464,7 @@
               "truncated": false,
               "context_window_count": 1,
               "aggregation_strategy": "single_pair",
-              "latency_ms": 122.312
+              "latency_ms": 113.453
             }
           ],
           "nli_claim_results": [
@@ -1483,7 +1498,7 @@
               "truncated": false,
               "context_window_count": 1,
               "aggregation_strategy": "single_pair",
-              "latency_ms": 122.312
+              "latency_ms": 113.453
             },
             {
               "claim_id": "C2",
@@ -1515,7 +1530,7 @@
               "truncated": false,
               "context_window_count": 1,
               "aggregation_strategy": "single_pair",
-              "latency_ms": 122.312
+              "latency_ms": 113.453
             }
           ],
           "deterministic_results": [],
@@ -1530,7 +1545,7 @@
             "removed_claim_ids": [],
             "final_answer": "For slot numbering in the tables, a subcarrier spacing of 15 kHz shall be assumed for FR1 [EV-003]. For slot numbering in the tables, a subcarrier spacing of 60 kHz shall be assumed for FR2 [EV-003]."
           },
-          "total_verification_latency_ms": 245.138
+          "total_verification_latency_ms": 227.537
         },
         {
           "config_name": "E2",
@@ -1659,7 +1674,7 @@
               "truncated": false,
               "context_window_count": 1,
               "aggregation_strategy": "single_pair",
-              "latency_ms": 168.674
+              "latency_ms": 150.682
             },
             {
               "claim_id": "C2",
@@ -1691,7 +1706,7 @@
               "truncated": false,
               "context_window_count": 1,
               "aggregation_strategy": "single_pair",
-              "latency_ms": 168.674
+              "latency_ms": 150.682
             },
             {
               "claim_id": "C3",
@@ -1723,7 +1738,7 @@
               "truncated": false,
               "context_window_count": 1,
               "aggregation_strategy": "single_pair",
-              "latency_ms": 168.674
+              "latency_ms": 150.682
             }
           ],
           "nli_claim_results": [
@@ -1757,7 +1772,7 @@
               "truncated": false,
               "context_window_count": 1,
               "aggregation_strategy": "single_pair",
-              "latency_ms": 168.674
+              "latency_ms": 150.682
             },
             {
               "claim_id": "C2",
@@ -1789,7 +1804,7 @@
               "truncated": false,
               "context_window_count": 1,
               "aggregation_strategy": "single_pair",
-              "latency_ms": 168.674
+              "latency_ms": 150.682
             },
             {
               "claim_id": "C3",
@@ -1821,7 +1836,7 @@
               "truncated": false,
               "context_window_count": 1,
               "aggregation_strategy": "single_pair",
-              "latency_ms": 168.674
+              "latency_ms": 150.682
             }
           ],
           "deterministic_results": [],
@@ -1838,7 +1853,7 @@
             ],
             "final_answer": ""
           },
-          "total_verification_latency_ms": 506.872
+          "total_verification_latency_ms": 453.103
         },
         {
           "config_name": "E2",
@@ -1911,7 +1926,7 @@
               "truncated": false,
               "context_window_count": 1,
               "aggregation_strategy": "single_pair",
-              "latency_ms": 208.48
+              "latency_ms": 203.859
             }
           ],
           "nli_claim_results": [
@@ -1945,7 +1960,7 @@
               "truncated": false,
               "context_window_count": 1,
               "aggregation_strategy": "single_pair",
-              "latency_ms": 208.48
+              "latency_ms": 203.859
             }
           ],
           "deterministic_results": [],
@@ -1959,7 +1974,7 @@
             ],
             "final_answer": ""
           },
-          "total_verification_latency_ms": 208.935
+          "total_verification_latency_ms": 204.339
         },
         {
           "config_name": "E2",
@@ -2060,7 +2075,7 @@
               "truncated": false,
               "context_window_count": 1,
               "aggregation_strategy": "single_pair",
-              "latency_ms": 194.551
+              "latency_ms": 174.416
             },
             {
               "claim_id": "C2",
@@ -2092,7 +2107,7 @@
               "truncated": false,
               "context_window_count": 1,
               "aggregation_strategy": "single_pair",
-              "latency_ms": 194.551
+              "latency_ms": 174.416
             }
           ],
           "nli_claim_results": [
@@ -2126,7 +2141,7 @@
               "truncated": false,
               "context_window_count": 1,
               "aggregation_strategy": "single_pair",
-              "latency_ms": 194.551
+              "latency_ms": 174.416
             },
             {
               "claim_id": "C2",
@@ -2158,7 +2173,7 @@
               "truncated": false,
               "context_window_count": 1,
               "aggregation_strategy": "single_pair",
-              "latency_ms": 194.551
+              "latency_ms": 174.416
             }
           ],
           "deterministic_results": [],
@@ -2173,7 +2188,7 @@
             ],
             "final_answer": ""
           },
-          "total_verification_latency_ms": 389.693
+          "total_verification_latency_ms": 349.405
         }
       ]
     },
@@ -2197,6 +2212,11 @@
         "claim_support_precision_defined": true,
         "claim_support_recall": 0.4286,
         "claim_support_f1": 0.6,
+        "balanced_accuracy": 0.7143,
+        "macro_f1": 0.55,
+        "supported_claim_acceptance_rate": 0.4286,
+        "unsupported_claim_rejection_rate": 1.0,
+        "trivial_always_reject_accuracy": 0.2222,
         "unsupported_claim_rate": 0.0,
         "unsupported_claim_rate_defined": true,
         "claim_factual_agreement": 0.5556,
@@ -2204,9 +2224,9 @@
         "citation_precision_defined": true,
         "gold_citation_support_rate": 0.7778,
         "numeric_grounding_error_rate": 0.0,
-        "mean_verification_latency_ms": 16.068,
-        "median_verification_latency_ms": 8.663,
-        "p95_verification_latency_ms": 38.453
+        "mean_verification_latency_ms": 16.3,
+        "median_verification_latency_ms": 8.564,
+        "p95_verification_latency_ms": 39.545
       },
       "risk_coverage": {
         "policy": "min_supported_ratio_with_critical_failure_block",
@@ -2265,7 +2285,7 @@
           "answer_is_correct": true,
           "gold_claim_recall": 1.0,
           "reason": "Abstention disabled; per-claim verification results recorded separately.",
-          "latency_ms": 43.712,
+          "latency_ms": 45.092,
           "num_claims": 1,
           "supported_claims": 1
         },
@@ -2278,7 +2298,7 @@
           "answer_is_correct": false,
           "gold_claim_recall": 0.0,
           "reason": "Abstention disabled; per-claim verification results recorded separately.",
-          "latency_ms": 8.663,
+          "latency_ms": 8.564,
           "num_claims": 2,
           "supported_claims": 0
         },
@@ -2291,7 +2311,7 @@
           "answer_is_correct": true,
           "gold_claim_recall": 0.3333,
           "reason": "Abstention disabled; per-claim verification results recorded separately.",
-          "latency_ms": 17.418,
+          "latency_ms": 17.358,
           "num_claims": 3,
           "supported_claims": 1
         },
@@ -2304,7 +2324,7 @@
           "answer_is_correct": false,
           "gold_claim_recall": null,
           "reason": "Abstention disabled; per-claim verification results recorded separately.",
-          "latency_ms": 4.112,
+          "latency_ms": 4.142,
           "num_claims": 1,
           "supported_claims": 0
         },
@@ -2317,7 +2337,7 @@
           "answer_is_correct": true,
           "gold_claim_recall": 0.3333,
           "reason": "Abstention disabled; per-claim verification results recorded separately.",
-          "latency_ms": 6.433,
+          "latency_ms": 6.346,
           "num_claims": 2,
           "supported_claims": 1
         }
@@ -2495,7 +2515,7 @@
               "scoped_evidence_ids": [],
               "rejected_reasons": [],
               "fusion_rule_triggered": "R14_attribute_only_verified_support",
-              "latency_ms": 43.525
+              "latency_ms": 44.89
             }
           ],
           "abstention_decision": {
@@ -2507,7 +2527,7 @@
             "removed_claim_ids": [],
             "final_answer": "A RedCap UE with 1 Rx branch shall start timer T321 with the timer value set to 6 seconds for the measId when reportType is reportCGI, the measObject concerns NR FR2, and useAutonomousGaps is included [EV-002A][EV-002B]."
           },
-          "total_verification_latency_ms": 43.712
+          "total_verification_latency_ms": 45.092
         },
         {
           "config_name": "E3",
@@ -2700,7 +2720,7 @@
                 "condition:missing_evidence"
               ],
               "fusion_rule_triggered": "R16_attribute_only_missing_evidence",
-              "latency_ms": 4.456
+              "latency_ms": 4.403
             },
             {
               "claim_id": "C2",
@@ -2821,7 +2841,7 @@
                 "condition:missing_evidence"
               ],
               "fusion_rule_triggered": "R16_attribute_only_missing_evidence",
-              "latency_ms": 4.087
+              "latency_ms": 4.047
             }
           ],
           "abstention_decision": {
@@ -2834,7 +2854,7 @@
             ],
             "final_answer": "For slot numbering in the tables, a subcarrier spacing of 15 kHz shall be assumed for FR1 [EV-003]. For slot numbering in the tables, a subcarrier spacing of 60 kHz shall be assumed for FR2 [EV-003]."
           },
-          "total_verification_latency_ms": 8.663
+          "total_verification_latency_ms": 8.564
         },
         {
           "config_name": "E3",
@@ -3053,7 +3073,7 @@
               "scoped_evidence_ids": [],
               "rejected_reasons": [],
               "fusion_rule_triggered": "R14_attribute_only_verified_support",
-              "latency_ms": 5.964
+              "latency_ms": 5.951
             },
             {
               "claim_id": "C2",
@@ -3178,7 +3198,7 @@
                 "condition:missing_evidence"
               ],
               "fusion_rule_triggered": "R16_attribute_only_missing_evidence",
-              "latency_ms": 6.643
+              "latency_ms": 6.642
             },
             {
               "claim_id": "C3",
@@ -3299,7 +3319,7 @@
                 "entity_attribute:extraction_uncertain"
               ],
               "fusion_rule_triggered": "R15_attribute_only_extraction_uncertainty",
-              "latency_ms": 4.623
+              "latency_ms": 4.578
             }
           ],
           "abstention_decision": {
@@ -3314,7 +3334,7 @@
             ],
             "final_answer": "The network initiates the DL Dedicated Message Segment transfer procedure by sending DLDedicatedMessageSegment whenever the encoded RRC message PDU strictly exceeds the maximum PDCP SDU size [EV-008B]. The maximum supported size of a PDCP SDU is 9000 bytes, so segmentation is triggered only when the encoded RRC message PDU exceeds 9000 bytes (> 9000 bytes) [EV-008B]. DL DCCH message segmentation in Rel-17 is only applicable to RRCReconfiguration and RRCResume messages [EV-008A]."
           },
-          "total_verification_latency_ms": 17.418
+          "total_verification_latency_ms": 17.358
         },
         {
           "config_name": "E3",
@@ -3482,7 +3502,7 @@
                 "release:missing_evidence"
               ],
               "fusion_rule_triggered": "R16_attribute_only_missing_evidence",
-              "latency_ms": 4.049
+              "latency_ms": 4.082
             }
           ],
           "abstention_decision": {
@@ -3494,7 +3514,7 @@
             ],
             "final_answer": "In Rel-17, the UE configures autonomous satellite coverage timer T350 to 450 ms [EV-009]."
           },
-          "total_verification_latency_ms": 4.112
+          "total_verification_latency_ms": 4.142
         },
         {
           "config_name": "E3",
@@ -3693,7 +3713,7 @@
                 "condition:extraction_uncertain"
               ],
               "fusion_rule_triggered": "R15_attribute_only_extraction_uncertainty",
-              "latency_ms": 1.905
+              "latency_ms": 1.907
             },
             {
               "claim_id": "C2",
@@ -3814,7 +3834,7 @@
               "scoped_evidence_ids": [],
               "rejected_reasons": [],
               "fusion_rule_triggered": "R14_attribute_only_verified_support",
-              "latency_ms": 4.414
+              "latency_ms": 4.326
             }
           ],
           "abstention_decision": {
@@ -3828,7 +3848,7 @@
             ],
             "final_answer": "The network enables dual satellite ephemeris broadcasting by default [EV-010_R17]. In Rel-17 TS 38.331 clause 5.4.3.3, when T316 is running upon MobilityFromNRCommand reception, the UE clears VarRLF-Report unconditionally [EV-010_R17]."
           },
-          "total_verification_latency_ms": 6.433
+          "total_verification_latency_ms": 6.346
         }
       ]
     },
@@ -3852,6 +3872,11 @@
         "claim_support_precision_defined": true,
         "claim_support_recall": 0.7143,
         "claim_support_f1": 0.8333,
+        "balanced_accuracy": 0.8572,
+        "macro_f1": 0.75,
+        "supported_claim_acceptance_rate": 0.7143,
+        "unsupported_claim_rejection_rate": 1.0,
+        "trivial_always_reject_accuracy": 0.2222,
         "unsupported_claim_rate": 0.0,
         "unsupported_claim_rate_defined": true,
         "claim_factual_agreement": 0.7778,
@@ -3859,9 +3884,9 @@
         "citation_precision_defined": true,
         "gold_citation_support_rate": 0.7778,
         "numeric_grounding_error_rate": 0.0,
-        "mean_verification_latency_ms": 748.097,
-        "median_verification_latency_ms": 514.014,
-        "p95_verification_latency_ms": 1717.211
+        "mean_verification_latency_ms": 660.206,
+        "median_verification_latency_ms": 387.925,
+        "p95_verification_latency_ms": 1553.855
       },
       "risk_coverage": {
         "policy": "min_supported_ratio_with_critical_failure_block",
@@ -3920,7 +3945,7 @@
           "answer_is_correct": false,
           "gold_claim_recall": 0.0,
           "reason": "Abstention disabled; per-claim verification results recorded separately.",
-          "latency_ms": 1985.989,
+          "latency_ms": 1790.664,
           "num_claims": 1,
           "supported_claims": 0
         },
@@ -3933,7 +3958,7 @@
           "answer_is_correct": true,
           "gold_claim_recall": 1.0,
           "reason": "Abstention disabled; per-claim verification results recorded separately.",
-          "latency_ms": 334.161,
+          "latency_ms": 304.608,
           "num_claims": 2,
           "supported_claims": 2
         },
@@ -3946,7 +3971,7 @@
           "answer_is_correct": true,
           "gold_claim_recall": 0.6667,
           "reason": "Abstention disabled; per-claim verification results recorded separately.",
-          "latency_ms": 642.101,
+          "latency_ms": 606.62,
           "num_claims": 3,
           "supported_claims": 2
         },
@@ -3959,7 +3984,7 @@
           "answer_is_correct": false,
           "gold_claim_recall": null,
           "reason": "Abstention disabled; per-claim verification results recorded separately.",
-          "latency_ms": 264.222,
+          "latency_ms": 211.211,
           "num_claims": 1,
           "supported_claims": 0
         },
@@ -3972,7 +3997,7 @@
           "answer_is_correct": true,
           "gold_claim_recall": 0.3333,
           "reason": "Abstention disabled; per-claim verification results recorded separately.",
-          "latency_ms": 514.014,
+          "latency_ms": 387.925,
           "num_claims": 2,
           "supported_claims": 1
         }
@@ -4054,7 +4079,7 @@
               "truncated": false,
               "context_window_count": 2,
               "aggregation_strategy": "unscoped:unscoped",
-              "latency_ms": 1946.806
+              "latency_ms": 1751.426
             }
           ],
           "deterministic_results": [],
@@ -4224,7 +4249,7 @@
                 "truncated": false,
                 "context_window_count": 2,
                 "aggregation_strategy": "unscoped:unscoped",
-                "latency_ms": 1946.806
+                "latency_ms": 1751.426
               },
               "scoped_evidence_ids": [
                 "EV-002A",
@@ -4234,7 +4259,7 @@
                 "nli:scoped_contradiction"
               ],
               "fusion_rule_triggered": "R7_nli_semantic_contradiction",
-              "latency_ms": 1985.842
+              "latency_ms": 1790.523
             }
           ],
           "abstention_decision": {
@@ -4246,7 +4271,7 @@
             ],
             "final_answer": "A RedCap UE with 1 Rx branch shall start timer T321 with the timer value set to 6 seconds for the measId when reportType is reportCGI, the measObject concerns NR FR2, and useAutonomousGaps is included [EV-002A][EV-002B]."
           },
-          "total_verification_latency_ms": 1985.989
+          "total_verification_latency_ms": 1790.664
         },
         {
           "config_name": "E4_unscoped",
@@ -4348,7 +4373,7 @@
               "truncated": false,
               "context_window_count": 1,
               "aggregation_strategy": "single_pair",
-              "latency_ms": 163.18
+              "latency_ms": 146.632
             },
             {
               "claim_id": "C2",
@@ -4380,7 +4405,7 @@
               "truncated": false,
               "context_window_count": 1,
               "aggregation_strategy": "single_pair",
-              "latency_ms": 162.096
+              "latency_ms": 149.23
             }
           ],
           "deterministic_results": [],
@@ -4538,14 +4563,14 @@
                 "truncated": false,
                 "context_window_count": 1,
                 "aggregation_strategy": "single_pair",
-                "latency_ms": 163.18
+                "latency_ms": 146.632
               },
               "scoped_evidence_ids": [
                 "EV-003"
               ],
               "rejected_reasons": [],
               "fusion_rule_triggered": "R9_combined_support",
-              "latency_ms": 167.653
+              "latency_ms": 150.952
             },
             {
               "claim_id": "C2",
@@ -4700,14 +4725,14 @@
                 "truncated": false,
                 "context_window_count": 1,
                 "aggregation_strategy": "single_pair",
-                "latency_ms": 162.096
+                "latency_ms": 149.23
               },
               "scoped_evidence_ids": [
                 "EV-003"
               ],
               "rejected_reasons": [],
               "fusion_rule_triggered": "R9_combined_support",
-              "latency_ms": 166.373
+              "latency_ms": 153.522
             }
           ],
           "abstention_decision": {
@@ -4720,7 +4745,7 @@
             "removed_claim_ids": [],
             "final_answer": "For slot numbering in the tables, a subcarrier spacing of 15 kHz shall be assumed for FR1 [EV-003]. For slot numbering in the tables, a subcarrier spacing of 60 kHz shall be assumed for FR2 [EV-003]."
           },
-          "total_verification_latency_ms": 334.161
+          "total_verification_latency_ms": 304.608
         },
         {
           "config_name": "E4_unscoped",
@@ -4850,7 +4875,7 @@
               "truncated": false,
               "context_window_count": 1,
               "aggregation_strategy": "single_pair",
-              "latency_ms": 199.537
+              "latency_ms": 190.439
             },
             {
               "claim_id": "C2",
@@ -4882,7 +4907,7 @@
               "truncated": false,
               "context_window_count": 1,
               "aggregation_strategy": "single_pair",
-              "latency_ms": 204.687
+              "latency_ms": 187.868
             },
             {
               "claim_id": "C3",
@@ -4914,7 +4939,7 @@
               "truncated": false,
               "context_window_count": 1,
               "aggregation_strategy": "single_pair",
-              "latency_ms": 220.223
+              "latency_ms": 209.973
             }
           ],
           "deterministic_results": [],
@@ -5072,14 +5097,14 @@
                 "truncated": false,
                 "context_window_count": 1,
                 "aggregation_strategy": "single_pair",
-                "latency_ms": 199.537
+                "latency_ms": 190.439
               },
               "scoped_evidence_ids": [
                 "EV-008B"
               ],
               "rejected_reasons": [],
               "fusion_rule_triggered": "R10_structured_match_over_nli_neutral",
-              "latency_ms": 205.734
+              "latency_ms": 197.082
             },
             {
               "claim_id": "C2",
@@ -5236,7 +5261,7 @@
                 "truncated": false,
                 "context_window_count": 1,
                 "aggregation_strategy": "single_pair",
-                "latency_ms": 204.687
+                "latency_ms": 187.868
               },
               "scoped_evidence_ids": [
                 "EV-008B"
@@ -5245,7 +5270,7 @@
                 "missing_evidence:numeric"
               ],
               "fusion_rule_triggered": "R8_nli_entailment_blocked_by_ungrounded_attributes",
-              "latency_ms": 211.122
+              "latency_ms": 194.353
             },
             {
               "claim_id": "C3",
@@ -5400,14 +5425,14 @@
                 "truncated": false,
                 "context_window_count": 1,
                 "aggregation_strategy": "single_pair",
-                "latency_ms": 220.223
+                "latency_ms": 209.973
               },
               "scoped_evidence_ids": [
                 "EV-008A"
               ],
               "rejected_reasons": [],
               "fusion_rule_triggered": "R10_structured_match_over_nli_neutral",
-              "latency_ms": 225.037
+              "latency_ms": 214.958
             }
           ],
           "abstention_decision": {
@@ -5422,7 +5447,7 @@
             ],
             "final_answer": "The network initiates the DL Dedicated Message Segment transfer procedure by sending DLDedicatedMessageSegment whenever the encoded RRC message PDU strictly exceeds the maximum PDCP SDU size [EV-008B]. The maximum supported size of a PDCP SDU is 9000 bytes, so segmentation is triggered only when the encoded RRC message PDU exceeds 9000 bytes (> 9000 bytes) [EV-008B]. DL DCCH message segmentation in Rel-17 is only applicable to RRCReconfiguration and RRCResume messages [EV-008A]."
           },
-          "total_verification_latency_ms": 642.101
+          "total_verification_latency_ms": 606.62
         },
         {
           "config_name": "E4_unscoped",
@@ -5496,7 +5521,7 @@
               "truncated": false,
               "context_window_count": 1,
               "aggregation_strategy": "single_pair",
-              "latency_ms": 259.608
+              "latency_ms": 206.85
             }
           ],
           "deterministic_results": [],
@@ -5654,7 +5679,7 @@
                 "truncated": false,
                 "context_window_count": 1,
                 "aggregation_strategy": "single_pair",
-                "latency_ms": 259.608
+                "latency_ms": 206.85
               },
               "scoped_evidence_ids": [
                 "EV-009"
@@ -5666,7 +5691,7 @@
                 "release:missing_evidence"
               ],
               "fusion_rule_triggered": "R12_insufficient_evidence",
-              "latency_ms": 264.13
+              "latency_ms": 211.122
             }
           ],
           "abstention_decision": {
@@ -5678,7 +5703,7 @@
             ],
             "final_answer": "In Rel-17, the UE configures autonomous satellite coverage timer T350 to 450 ms [EV-009]."
           },
-          "total_verification_latency_ms": 264.222
+          "total_verification_latency_ms": 211.211
         },
         {
           "config_name": "E4_unscoped",
@@ -5780,7 +5805,7 @@
               "truncated": false,
               "context_window_count": 1,
               "aggregation_strategy": "single_pair",
-              "latency_ms": 265.446
+              "latency_ms": 167.4
             },
             {
               "claim_id": "C2",
@@ -5812,7 +5837,7 @@
               "truncated": false,
               "context_window_count": 1,
               "aggregation_strategy": "single_pair",
-              "latency_ms": 241.234
+              "latency_ms": 213.32
             }
           ],
           "deterministic_results": [],
@@ -5974,7 +5999,7 @@
                 "truncated": false,
                 "context_window_count": 1,
                 "aggregation_strategy": "single_pair",
-                "latency_ms": 265.446
+                "latency_ms": 167.4
               },
               "scoped_evidence_ids": [
                 "EV-010_R17"
@@ -5983,7 +6008,7 @@
                 "extraction_uncertainty_with_nli_neutral"
               ],
               "fusion_rule_triggered": "R11_extraction_uncertainty",
-              "latency_ms": 268.195
+              "latency_ms": 169.466
             },
             {
               "claim_id": "C2",
@@ -6140,14 +6165,14 @@
                 "truncated": false,
                 "context_window_count": 1,
                 "aggregation_strategy": "single_pair",
-                "latency_ms": 241.234
+                "latency_ms": 213.32
               },
               "scoped_evidence_ids": [
                 "EV-010_R17"
               ],
               "rejected_reasons": [],
               "fusion_rule_triggered": "R10_structured_match_over_nli_neutral",
-              "latency_ms": 245.664
+              "latency_ms": 218.312
             }
           ],
           "abstention_decision": {
@@ -6161,7 +6186,7 @@
             ],
             "final_answer": "The network enables dual satellite ephemeris broadcasting by default [EV-010_R17]. In Rel-17 TS 38.331 clause 5.4.3.3, when T316 is running upon MobilityFromNRCommand reception, the UE clears VarRLF-Report unconditionally [EV-010_R17]."
           },
-          "total_verification_latency_ms": 514.014
+          "total_verification_latency_ms": 387.925
         }
       ]
     },
@@ -6185,6 +6210,11 @@
         "claim_support_precision_defined": true,
         "claim_support_recall": 0.8571,
         "claim_support_f1": 0.9231,
+        "balanced_accuracy": 0.9285,
+        "macro_f1": 0.8616,
+        "supported_claim_acceptance_rate": 0.8571,
+        "unsupported_claim_rejection_rate": 1.0,
+        "trivial_always_reject_accuracy": 0.2222,
         "unsupported_claim_rate": 0.0,
         "unsupported_claim_rate_defined": true,
         "claim_factual_agreement": 0.8889,
@@ -6192,9 +6222,9 @@
         "citation_precision_defined": true,
         "gold_citation_support_rate": 0.7778,
         "numeric_grounding_error_rate": 0.0,
-        "mean_verification_latency_ms": 362.27,
-        "median_verification_latency_ms": 385.32,
-        "p95_verification_latency_ms": 519.043
+        "mean_verification_latency_ms": 318.515,
+        "median_verification_latency_ms": 329.647,
+        "p95_verification_latency_ms": 468.151
       },
       "risk_coverage": {
         "policy": "min_supported_ratio_with_critical_failure_block",
@@ -6253,7 +6283,7 @@
           "answer_is_correct": true,
           "gold_claim_recall": 1.0,
           "reason": "Abstention disabled; per-claim verification results recorded separately.",
-          "latency_ms": 271.274,
+          "latency_ms": 208.994,
           "num_claims": 1,
           "supported_claims": 1
         },
@@ -6266,7 +6296,7 @@
           "answer_is_correct": true,
           "gold_claim_recall": 1.0,
           "reason": "Abstention disabled; per-claim verification results recorded separately.",
-          "latency_ms": 385.32,
+          "latency_ms": 337.385,
           "num_claims": 2,
           "supported_claims": 2
         },
@@ -6279,7 +6309,7 @@
           "answer_is_correct": true,
           "gold_claim_recall": 0.6667,
           "reason": "Abstention disabled; per-claim verification results recorded separately.",
-          "latency_ms": 552.427,
+          "latency_ms": 500.843,
           "num_claims": 3,
           "supported_claims": 2
         },
@@ -6292,7 +6322,7 @@
           "answer_is_correct": false,
           "gold_claim_recall": null,
           "reason": "Abstention disabled; per-claim verification results recorded separately.",
-          "latency_ms": 216.819,
+          "latency_ms": 215.708,
           "num_claims": 1,
           "supported_claims": 0
         },
@@ -6305,7 +6335,7 @@
           "answer_is_correct": true,
           "gold_claim_recall": 0.3333,
           "reason": "Abstention disabled; per-claim verification results recorded separately.",
-          "latency_ms": 385.508,
+          "latency_ms": 329.647,
           "num_claims": 2,
           "supported_claims": 1
         }
@@ -6386,7 +6416,7 @@
               "truncated": false,
               "context_window_count": 1,
               "aggregation_strategy": "single_pair",
-              "latency_ms": 230.881
+              "latency_ms": 169.249
             }
           ],
           "deterministic_results": [],
@@ -6552,14 +6582,14 @@
                 "truncated": false,
                 "context_window_count": 1,
                 "aggregation_strategy": "single_pair",
-                "latency_ms": 230.881
+                "latency_ms": 169.249
               },
               "scoped_evidence_ids": [
                 "EV-002A"
               ],
               "rejected_reasons": [],
               "fusion_rule_triggered": "R10_structured_match_over_nli_neutral",
-              "latency_ms": 271.108
+              "latency_ms": 208.828
             }
           ],
           "abstention_decision": {
@@ -6571,7 +6601,7 @@
             "removed_claim_ids": [],
             "final_answer": "A RedCap UE with 1 Rx branch shall start timer T321 with the timer value set to 6 seconds for the measId when reportType is reportCGI, the measObject concerns NR FR2, and useAutonomousGaps is included [EV-002A][EV-002B]."
           },
-          "total_verification_latency_ms": 271.274
+          "total_verification_latency_ms": 208.994
         },
         {
           "config_name": "E4",
@@ -6673,7 +6703,7 @@
               "truncated": false,
               "context_window_count": 1,
               "aggregation_strategy": "single_pair",
-              "latency_ms": 204.311
+              "latency_ms": 159.332
             },
             {
               "claim_id": "C2",
@@ -6705,7 +6735,7 @@
               "truncated": false,
               "context_window_count": 1,
               "aggregation_strategy": "single_pair",
-              "latency_ms": 171.657
+              "latency_ms": 168.637
             }
           ],
           "deterministic_results": [],
@@ -6863,14 +6893,14 @@
                 "truncated": false,
                 "context_window_count": 1,
                 "aggregation_strategy": "single_pair",
-                "latency_ms": 204.311
+                "latency_ms": 159.332
               },
               "scoped_evidence_ids": [
                 "EV-003"
               ],
               "rejected_reasons": [],
               "fusion_rule_triggered": "R9_combined_support",
-              "latency_ms": 208.994
+              "latency_ms": 163.913
             },
             {
               "claim_id": "C2",
@@ -7025,14 +7055,14 @@
                 "truncated": false,
                 "context_window_count": 1,
                 "aggregation_strategy": "single_pair",
-                "latency_ms": 171.657
+                "latency_ms": 168.637
               },
               "scoped_evidence_ids": [
                 "EV-003"
               ],
               "rejected_reasons": [],
               "fusion_rule_triggered": "R9_combined_support",
-              "latency_ms": 176.187
+              "latency_ms": 173.343
             }
           ],
           "abstention_decision": {
@@ -7045,7 +7075,7 @@
             "removed_claim_ids": [],
             "final_answer": "For slot numbering in the tables, a subcarrier spacing of 15 kHz shall be assumed for FR1 [EV-003]. For slot numbering in the tables, a subcarrier spacing of 60 kHz shall be assumed for FR2 [EV-003]."
           },
-          "total_verification_latency_ms": 385.32
+          "total_verification_latency_ms": 337.385
         },
         {
           "config_name": "E4",
@@ -7175,7 +7205,7 @@
               "truncated": false,
               "context_window_count": 1,
               "aggregation_strategy": "single_pair",
-              "latency_ms": 172.577
+              "latency_ms": 159.073
             },
             {
               "claim_id": "C2",
@@ -7207,7 +7237,7 @@
               "truncated": false,
               "context_window_count": 1,
               "aggregation_strategy": "single_pair",
-              "latency_ms": 206.29
+              "latency_ms": 186.066
             },
             {
               "claim_id": "C3",
@@ -7239,7 +7269,7 @@
               "truncated": false,
               "context_window_count": 1,
               "aggregation_strategy": "single_pair",
-              "latency_ms": 153.981
+              "latency_ms": 136.521
             }
           ],
           "deterministic_results": [],
@@ -7397,14 +7427,14 @@
                 "truncated": false,
                 "context_window_count": 1,
                 "aggregation_strategy": "single_pair",
-                "latency_ms": 172.577
+                "latency_ms": 159.073
               },
               "scoped_evidence_ids": [
                 "EV-008B"
               ],
               "rejected_reasons": [],
               "fusion_rule_triggered": "R10_structured_match_over_nli_neutral",
-              "latency_ms": 180.03
+              "latency_ms": 165.86
             },
             {
               "claim_id": "C2",
@@ -7561,7 +7591,7 @@
                 "truncated": false,
                 "context_window_count": 1,
                 "aggregation_strategy": "single_pair",
-                "latency_ms": 206.29
+                "latency_ms": 186.066
               },
               "scoped_evidence_ids": [
                 "EV-008B"
@@ -7570,7 +7600,7 @@
                 "missing_evidence:numeric"
               ],
               "fusion_rule_triggered": "R8_nli_entailment_blocked_by_ungrounded_attributes",
-              "latency_ms": 213.186
+              "latency_ms": 193.121
             },
             {
               "claim_id": "C3",
@@ -7725,14 +7755,14 @@
                 "truncated": false,
                 "context_window_count": 1,
                 "aggregation_strategy": "single_pair",
-                "latency_ms": 153.981
+                "latency_ms": 136.521
               },
               "scoped_evidence_ids": [
                 "EV-008A"
               ],
               "rejected_reasons": [],
               "fusion_rule_triggered": "R10_structured_match_over_nli_neutral",
-              "latency_ms": 158.973
+              "latency_ms": 141.638
             }
           ],
           "abstention_decision": {
@@ -7747,7 +7777,7 @@
             ],
             "final_answer": "The network initiates the DL Dedicated Message Segment transfer procedure by sending DLDedicatedMessageSegment whenever the encoded RRC message PDU strictly exceeds the maximum PDCP SDU size [EV-008B]. The maximum supported size of a PDCP SDU is 9000 bytes, so segmentation is triggered only when the encoded RRC message PDU exceeds 9000 bytes (> 9000 bytes) [EV-008B]. DL DCCH message segmentation in Rel-17 is only applicable to RRCReconfiguration and RRCResume messages [EV-008A]."
           },
-          "total_verification_latency_ms": 552.427
+          "total_verification_latency_ms": 500.843
         },
         {
           "config_name": "E4",
@@ -7821,7 +7851,7 @@
               "truncated": false,
               "context_window_count": 1,
               "aggregation_strategy": "single_pair",
-              "latency_ms": 212.118
+              "latency_ms": 210.675
             }
           ],
           "deterministic_results": [],
@@ -7979,7 +8009,7 @@
                 "truncated": false,
                 "context_window_count": 1,
                 "aggregation_strategy": "single_pair",
-                "latency_ms": 212.118
+                "latency_ms": 210.675
               },
               "scoped_evidence_ids": [
                 "EV-009"
@@ -7991,7 +8021,7 @@
                 "release:missing_evidence"
               ],
               "fusion_rule_triggered": "R12_insufficient_evidence",
-              "latency_ms": 216.733
+              "latency_ms": 215.615
             }
           ],
           "abstention_decision": {
@@ -8003,7 +8033,7 @@
             ],
             "final_answer": "In Rel-17, the UE configures autonomous satellite coverage timer T350 to 450 ms [EV-009]."
           },
-          "total_verification_latency_ms": 216.819
+          "total_verification_latency_ms": 215.708
         },
         {
           "config_name": "E4",
@@ -8105,7 +8135,7 @@
               "truncated": false,
               "context_window_count": 1,
               "aggregation_strategy": "single_pair",
-              "latency_ms": 179.122
+              "latency_ms": 171.657
             },
             {
               "claim_id": "C2",
@@ -8137,7 +8167,7 @@
               "truncated": false,
               "context_window_count": 1,
               "aggregation_strategy": "single_pair",
-              "latency_ms": 198.881
+              "latency_ms": 150.633
             }
           ],
           "deterministic_results": [],
@@ -8299,7 +8329,7 @@
                 "truncated": false,
                 "context_window_count": 1,
                 "aggregation_strategy": "single_pair",
-                "latency_ms": 179.122
+                "latency_ms": 171.657
               },
               "scoped_evidence_ids": [
                 "EV-010_R17"
@@ -8308,7 +8338,7 @@
                 "extraction_uncertainty_with_nli_neutral"
               ],
               "fusion_rule_triggered": "R11_extraction_uncertainty",
-              "latency_ms": 181.466
+              "latency_ms": 173.986
             },
             {
               "claim_id": "C2",
@@ -8465,14 +8495,14 @@
                 "truncated": false,
                 "context_window_count": 1,
                 "aggregation_strategy": "single_pair",
-                "latency_ms": 198.881
+                "latency_ms": 150.633
               },
               "scoped_evidence_ids": [
                 "EV-010_R17"
               ],
               "rejected_reasons": [],
               "fusion_rule_triggered": "R10_structured_match_over_nli_neutral",
-              "latency_ms": 203.89
+              "latency_ms": 155.485
             }
           ],
           "abstention_decision": {
@@ -8486,7 +8516,7 @@
             ],
             "final_answer": "The network enables dual satellite ephemeris broadcasting by default [EV-010_R17]. In Rel-17 TS 38.331 clause 5.4.3.3, when T316 is running upon MobilityFromNRCommand reception, the UE clears VarRLF-Report unconditionally [EV-010_R17]."
           },
-          "total_verification_latency_ms": 385.508
+          "total_verification_latency_ms": 329.647
         }
       ]
     },
@@ -8510,6 +8540,11 @@
         "claim_support_precision_defined": true,
         "claim_support_recall": 0.8571,
         "claim_support_f1": 0.9231,
+        "balanced_accuracy": 0.9285,
+        "macro_f1": 0.8616,
+        "supported_claim_acceptance_rate": 0.8571,
+        "unsupported_claim_rejection_rate": 1.0,
+        "trivial_always_reject_accuracy": 0.2222,
         "unsupported_claim_rate": 0.0,
         "unsupported_claim_rate_defined": true,
         "claim_factual_agreement": 0.8889,
@@ -8517,9 +8552,9 @@
         "citation_precision_defined": true,
         "gold_citation_support_rate": 0.7778,
         "numeric_grounding_error_rate": 0.0,
-        "mean_verification_latency_ms": 367.766,
-        "median_verification_latency_ms": 337.608,
-        "p95_verification_latency_ms": 521.987
+        "mean_verification_latency_ms": 312.883,
+        "median_verification_latency_ms": 311.851,
+        "p95_verification_latency_ms": 467.278
       },
       "risk_coverage": {
         "policy": "min_supported_ratio_with_critical_failure_block",
@@ -8578,7 +8613,7 @@
           "answer_is_correct": true,
           "gold_claim_recall": 1.0,
           "reason": "All 1 claim(s) passed combined verification.",
-          "latency_ms": 277.797,
+          "latency_ms": 212.062,
           "num_claims": 1,
           "supported_claims": 1
         },
@@ -8591,7 +8626,7 @@
           "answer_is_correct": true,
           "gold_claim_recall": 1.0,
           "reason": "All 2 claim(s) passed combined verification.",
-          "latency_ms": 337.608,
+          "latency_ms": 311.851,
           "num_claims": 2,
           "supported_claims": 2
         },
@@ -8604,7 +8639,7 @@
           "answer_is_correct": true,
           "gold_claim_recall": 0.6667,
           "reason": "Retained 2/3 verified claim(s); omitted 1 unverified part(s) (C2: missing_evidence [missing_evidence:numeric]).",
-          "latency_ms": 535.556,
+          "latency_ms": 502.166,
           "num_claims": 3,
           "supported_claims": 2
         },
@@ -8617,7 +8652,7 @@
           "answer_is_correct": true,
           "gold_claim_recall": null,
           "reason": "No claims passed combined verification (C1: missing_evidence).",
-          "latency_ms": 220.159,
+          "latency_ms": 210.611,
           "num_claims": 1,
           "supported_claims": 0
         },
@@ -8630,7 +8665,7 @@
           "answer_is_correct": true,
           "gold_claim_recall": 0.3333,
           "reason": "Retained 1/2 verified claim(s); omitted 1 unverified part(s) (C1: extraction_uncertainty [extraction_uncertainty_with_nli_neutral]).",
-          "latency_ms": 467.71,
+          "latency_ms": 327.725,
           "num_claims": 2,
           "supported_claims": 1
         }
@@ -8711,7 +8746,7 @@
               "truncated": false,
               "context_window_count": 1,
               "aggregation_strategy": "single_pair",
-              "latency_ms": 237.963
+              "latency_ms": 171.629
             }
           ],
           "deterministic_results": [],
@@ -8877,14 +8912,14 @@
                 "truncated": false,
                 "context_window_count": 1,
                 "aggregation_strategy": "single_pair",
-                "latency_ms": 237.963
+                "latency_ms": 171.629
               },
               "scoped_evidence_ids": [
                 "EV-002A"
               ],
               "rejected_reasons": [],
               "fusion_rule_triggered": "R10_structured_match_over_nli_neutral",
-              "latency_ms": 277.614
+              "latency_ms": 211.896
             }
           ],
           "abstention_decision": {
@@ -8896,7 +8931,7 @@
             "removed_claim_ids": [],
             "final_answer": "A RedCap UE with 1 Rx branch shall start timer T321 with the timer value set to 6 seconds for the measId when reportType is reportCGI, the measObject concerns NR FR2, and useAutonomousGaps is included [EV-002A][EV-002B]."
           },
-          "total_verification_latency_ms": 277.797
+          "total_verification_latency_ms": 212.062
         },
         {
           "config_name": "E5",
@@ -8998,7 +9033,7 @@
               "truncated": false,
               "context_window_count": 1,
               "aggregation_strategy": "single_pair",
-              "latency_ms": 164.663
+              "latency_ms": 150.309
             },
             {
               "claim_id": "C2",
@@ -9030,7 +9065,7 @@
               "truncated": false,
               "context_window_count": 1,
               "aggregation_strategy": "single_pair",
-              "latency_ms": 163.479
+              "latency_ms": 152.04
             }
           ],
           "deterministic_results": [],
@@ -9188,14 +9223,14 @@
                 "truncated": false,
                 "context_window_count": 1,
                 "aggregation_strategy": "single_pair",
-                "latency_ms": 164.663
+                "latency_ms": 150.309
               },
               "scoped_evidence_ids": [
                 "EV-003"
               ],
               "rejected_reasons": [],
               "fusion_rule_triggered": "R9_combined_support",
-              "latency_ms": 169.308
+              "latency_ms": 154.993
             },
             {
               "claim_id": "C2",
@@ -9350,14 +9385,14 @@
                 "truncated": false,
                 "context_window_count": 1,
                 "aggregation_strategy": "single_pair",
-                "latency_ms": 163.479
+                "latency_ms": 152.04
               },
               "scoped_evidence_ids": [
                 "EV-003"
               ],
               "rejected_reasons": [],
               "fusion_rule_triggered": "R9_combined_support",
-              "latency_ms": 168.157
+              "latency_ms": 156.724
             }
           ],
           "abstention_decision": {
@@ -9370,7 +9405,7 @@
             "removed_claim_ids": [],
             "final_answer": "For slot numbering in the tables, a subcarrier spacing of 15 kHz shall be assumed for FR1 [EV-003]. For slot numbering in the tables, a subcarrier spacing of 60 kHz shall be assumed for FR2 [EV-003]."
           },
-          "total_verification_latency_ms": 337.608
+          "total_verification_latency_ms": 311.851
         },
         {
           "config_name": "E5",
@@ -9500,7 +9535,7 @@
               "truncated": false,
               "context_window_count": 1,
               "aggregation_strategy": "single_pair",
-              "latency_ms": 180.712
+              "latency_ms": 159.229
             },
             {
               "claim_id": "C2",
@@ -9532,7 +9567,7 @@
               "truncated": false,
               "context_window_count": 1,
               "aggregation_strategy": "single_pair",
-              "latency_ms": 195.977
+              "latency_ms": 186.535
             },
             {
               "claim_id": "C3",
@@ -9564,7 +9599,7 @@
               "truncated": false,
               "context_window_count": 1,
               "aggregation_strategy": "single_pair",
-              "latency_ms": 140.128
+              "latency_ms": 137.4
             }
           ],
           "deterministic_results": [],
@@ -9722,14 +9757,14 @@
                 "truncated": false,
                 "context_window_count": 1,
                 "aggregation_strategy": "single_pair",
-                "latency_ms": 180.712
+                "latency_ms": 159.229
               },
               "scoped_evidence_ids": [
                 "EV-008B"
               ],
               "rejected_reasons": [],
               "fusion_rule_triggered": "R10_structured_match_over_nli_neutral",
-              "latency_ms": 187.308
+              "latency_ms": 165.837
             },
             {
               "claim_id": "C2",
@@ -9886,7 +9921,7 @@
                 "truncated": false,
                 "context_window_count": 1,
                 "aggregation_strategy": "single_pair",
-                "latency_ms": 195.977
+                "latency_ms": 186.535
               },
               "scoped_evidence_ids": [
                 "EV-008B"
@@ -9895,7 +9930,7 @@
                 "missing_evidence:numeric"
               ],
               "fusion_rule_triggered": "R8_nli_entailment_blocked_by_ungrounded_attributes",
-              "latency_ms": 202.85
+              "latency_ms": 193.545
             },
             {
               "claim_id": "C3",
@@ -10050,14 +10085,14 @@
                 "truncated": false,
                 "context_window_count": 1,
                 "aggregation_strategy": "single_pair",
-                "latency_ms": 140.128
+                "latency_ms": 137.4
               },
               "scoped_evidence_ids": [
                 "EV-008A"
               ],
               "rejected_reasons": [],
               "fusion_rule_triggered": "R10_structured_match_over_nli_neutral",
-              "latency_ms": 145.162
+              "latency_ms": 142.566
             }
           ],
           "abstention_decision": {
@@ -10072,7 +10107,7 @@
             ],
             "final_answer": "The network initiates the DL Dedicated Message Segment transfer procedure by sending DLDedicatedMessageSegment whenever the encoded RRC message PDU strictly exceeds the maximum PDCP SDU size. DL DCCH message segmentation in Rel-17 is only applicable to RRCReconfiguration and RRCResume messages."
           },
-          "total_verification_latency_ms": 535.556
+          "total_verification_latency_ms": 502.166
         },
         {
           "config_name": "E5",
@@ -10146,7 +10181,7 @@
               "truncated": false,
               "context_window_count": 1,
               "aggregation_strategy": "single_pair",
-              "latency_ms": 215.608
+              "latency_ms": 206.004
             }
           ],
           "deterministic_results": [],
@@ -10304,7 +10339,7 @@
                 "truncated": false,
                 "context_window_count": 1,
                 "aggregation_strategy": "single_pair",
-                "latency_ms": 215.608
+                "latency_ms": 206.004
               },
               "scoped_evidence_ids": [
                 "EV-009"
@@ -10316,7 +10351,7 @@
                 "release:missing_evidence"
               ],
               "fusion_rule_triggered": "R12_insufficient_evidence",
-              "latency_ms": 220.072
+              "latency_ms": 210.513
             }
           ],
           "abstention_decision": {
@@ -10328,7 +10363,7 @@
             ],
             "final_answer": ""
           },
-          "total_verification_latency_ms": 220.159
+          "total_verification_latency_ms": 210.611
         },
         {
           "config_name": "E5",
@@ -10430,7 +10465,7 @@
               "truncated": false,
               "context_window_count": 1,
               "aggregation_strategy": "single_pair",
-              "latency_ms": 237.824
+              "latency_ms": 166.043
             },
             {
               "claim_id": "C2",
@@ -10462,7 +10497,7 @@
               "truncated": false,
               "context_window_count": 1,
               "aggregation_strategy": "single_pair",
-              "latency_ms": 222.447
+              "latency_ms": 154.259
             }
           ],
           "deterministic_results": [],
@@ -10624,7 +10659,7 @@
                 "truncated": false,
                 "context_window_count": 1,
                 "aggregation_strategy": "single_pair",
-                "latency_ms": 237.824
+                "latency_ms": 166.043
               },
               "scoped_evidence_ids": [
                 "EV-010_R17"
@@ -10633,7 +10668,7 @@
                 "extraction_uncertainty_with_nli_neutral"
               ],
               "fusion_rule_triggered": "R11_extraction_uncertainty",
-              "latency_ms": 240.2
+              "latency_ms": 168.468
             },
             {
               "claim_id": "C2",
@@ -10790,14 +10825,14 @@
                 "truncated": false,
                 "context_window_count": 1,
                 "aggregation_strategy": "single_pair",
-                "latency_ms": 222.447
+                "latency_ms": 154.259
               },
               "scoped_evidence_ids": [
                 "EV-010_R17"
               ],
               "rejected_reasons": [],
               "fusion_rule_triggered": "R10_structured_match_over_nli_neutral",
-              "latency_ms": 227.356
+              "latency_ms": 159.1
             }
           ],
           "abstention_decision": {
@@ -10811,7 +10846,7 @@
             ],
             "final_answer": "In Rel-17 TS 38.331 clause 5.4.3.3, when T316 is running upon MobilityFromNRCommand reception, the UE clears VarRLF-Report unconditionally."
           },
-          "total_verification_latency_ms": 467.71
+          "total_verification_latency_ms": 327.725
         }
       ]
     }

@@ -238,7 +238,28 @@ def test_stress_test_builder_isolation_and_runner():
     st_res = evaluate_stress_tests(verified_cands, nli_verifier=nli, split_filter="dev", require_verified=True)
     assert st_res["eval_mode"] == "stress_test"
     assert st_res["num_cases"] == len(verified_cands)
-    assert st_res["configs"]["E3_attribute_only"]["accuracy"] == 1.0
+    e4_st = st_res["configs"]["E4_combined_verification"]
+    assert e4_st["accuracy"] == 1.0
+    assert e4_st["balanced_accuracy"] == 1.0
+    assert e4_st["macro_f1"] == 1.0
+    assert e4_st["supported_claim_acceptance_rate"] == 1.0
+    assert e4_st["unsupported_claim_rejection_rate"] == 1.0
+    assert e4_st["trivial_always_reject_accuracy"] < 0.80  # Balanced stress set contains positives
+    # Weakening preserves information_loss_weakening instead of collapsing to direct_contradiction
+    weak_rows = [r for r in e4_st["per_item"] if r["mutation_type"] == "modality_weakening"]
+    assert weak_rows and weak_rows[0]["verdict"] == "information_loss_weakening"
+
+
+def test_q002_parameter_binding_ignores_trailing_scope_and_condition_identifiers():
+    from research.verification.attribute_extractor import extract_claim_attributes
+
+    q2 = (
+        "A RedCap UE with 1 Rx branch shall start timer T321 with the timer value set to 6 seconds "
+        "for the measId when reportType is reportCGI, the measObject concerns NR FR2, and useAutonomousGaps is included."
+    )
+    bindings = extract_claim_attributes(q2).bindings
+    assert bindings and bindings[0].parameter == "T321"
+    assert bindings[0].value == "6" and bindings[0].unit == "seconds"
 
 
 def test_annotation_cli_progress_excludes_legacy_pilot():

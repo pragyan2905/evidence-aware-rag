@@ -101,10 +101,31 @@ def compute_evaluation_metrics(records: Sequence[EvaluatedQueryRecord]) -> Dict[
     tp = sum(1 for c in all_claims if c.predicted_supported and c.gold_supported)
     fp = sum(1 for c in all_claims if c.predicted_supported and not c.gold_supported)
     fn = sum(1 for c in all_claims if not c.predicted_supported and c.gold_supported)
+    tn = sum(1 for c in all_claims if not c.predicted_supported and not c.gold_supported)
 
     claim_precision = _safe_div(tp, tp + fp)
     claim_recall = _safe_div(tp, tp + fn)
     claim_f1 = _safe_div(2 * claim_precision * claim_recall, claim_precision + claim_recall)
+
+    supp_acc_rate = _safe_div(tp, tp + fn, default=None)  # TPR
+    unsupp_rej_rate = _safe_div(tn, tn + fp, default=None)  # TNR / specificity
+    bal_acc = (
+        round(0.5 * (supp_acc_rate + unsupp_rej_rate), 4)
+        if (supp_acc_rate is not None and unsupp_rej_rate is not None)
+        else None
+    )
+    neg_precision = _safe_div(tn, tn + fn, default=None)
+    neg_f1 = (
+        _safe_div(2 * neg_precision * unsupp_rej_rate, neg_precision + unsupp_rej_rate, default=None)
+        if (neg_precision is not None and unsupp_rej_rate is not None)
+        else None
+    )
+    macro_f1 = (
+        round(0.5 * (claim_f1 + neg_f1), 4)
+        if neg_f1 is not None
+        else None
+    )
+    trivial_always_reject_acc = _safe_div(tn + fp, len(all_claims), default=None)
 
     accepted_claims = [c for c in all_claims if c.predicted_supported]
     unsupported_accepted = sum(1 for c in accepted_claims if not c.gold_supported)
@@ -153,6 +174,11 @@ def compute_evaluation_metrics(records: Sequence[EvaluatedQueryRecord]) -> Dict[
         "claim_support_precision_defined": (tp + fp) > 0,
         "claim_support_recall": claim_recall,
         "claim_support_f1": claim_f1,
+        "balanced_accuracy": bal_acc,
+        "macro_f1": macro_f1,
+        "supported_claim_acceptance_rate": supp_acc_rate,
+        "unsupported_claim_rejection_rate": unsupp_rej_rate,
+        "trivial_always_reject_accuracy": trivial_always_reject_acc,
         "unsupported_claim_rate": unsupported_claim_rate,
         "unsupported_claim_rate_defined": len(accepted_claims) > 0,
         "claim_factual_agreement": factual_acc,

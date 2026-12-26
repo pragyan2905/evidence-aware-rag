@@ -473,12 +473,19 @@ def _extract_bindings_from_segment(
             chosen_param = param
             if len(explicit_local_params) > 1:
                 best_p = None
-                best_p_dist = float("inf")
+                best_p_score = float("inf")
                 for p_tok in explicit_local_params:
                     for pm in re.finditer(re.escape(p_tok), seg, re.IGNORECASE):
+                        # Deprioritize trailing scoping identifiers like "for this measId" that
+                        # appear after a quantity purely as a per-instance key, not the quantity's owner.
+                        is_trailing_for_scope = pm.start() > q_end and (
+                            bool(re.search(r"\bfor\s+(?:this|that|the|each|an?)\s+$", seg[:pm.start()], re.IGNORECASE))
+                            or bool(re.search(r"\b(?:if|when|whenever|while|unless|provided\s+that|where)\b", seg[q_end:pm.start()], re.IGNORECASE))
+                        )
                         dist = abs(q_mid - (pm.start() + pm.end()) / 2.0)
-                        if dist < best_p_dist:
-                            best_p_dist = dist
+                        score = dist + (200.0 if is_trailing_for_scope else 0.0)
+                        if score < best_p_score:
+                            best_p_score = score
                             best_p = p_tok
                 if best_p is not None:
                     chosen_param = best_p

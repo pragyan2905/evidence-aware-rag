@@ -651,17 +651,33 @@ def evaluate_stress_tests(
             })
 
         total_ms = round((time.perf_counter() - t0) * 1000.0, 2)
-        acc = round(sum(ok_flags) / len(ok_flags), 4)
+        n_tot = len(ok_flags)
+        acc = round(sum(ok_flags) / n_tot, 4)
         tp = sum(1 for r in per_item if r["predicted_supported"] and r["gold_supported"])
         fp = sum(1 for r in per_item if r["predicted_supported"] and not r["gold_supported"])
         fn = sum(1 for r in per_item if not r["predicted_supported"] and r["gold_supported"])
         tn = sum(1 for r in per_item if not r["predicted_supported"] and not r["gold_supported"])
 
+        tpr = round(tp / (tp + fn), 4) if (tp + fn) > 0 else None
+        tnr = round(tn / (tn + fp), 4) if (tn + fp) > 0 else None
+        bal_acc = round(0.5 * (tpr + tnr), 4) if (tpr is not None and tnr is not None) else None
+        p_pos = (tp / (tp + fp)) if (tp + fp) > 0 else 0.0
+        f1_pos = (2 * p_pos * (tpr or 0.0) / (p_pos + (tpr or 0.0))) if (p_pos + (tpr or 0.0)) > 0 else 0.0
+        p_neg = (tn / (tn + fn)) if (tn + fn) > 0 else 0.0
+        f1_neg = (2 * p_neg * (tnr or 0.0) / (p_neg + (tnr or 0.0))) if (p_neg + (tnr or 0.0)) > 0 else 0.0
+        macro_f1 = round(0.5 * (f1_pos + f1_neg), 4)
+        trivial_reject = round((tn + fp) / n_tot, 4) if n_tot > 0 else None
+
         correct_vecs[label] = ok_flags
         results_by_mode[label] = {
             "accuracy": acc,
-            "rejection_specificity": round(tn / (tn + fp), 4) if (tn + fp) > 0 else None,
-            "support_recall": round(tp / (tp + fn), 4) if (tp + fn) > 0 else None,
+            "balanced_accuracy": bal_acc,
+            "macro_f1": macro_f1,
+            "supported_claim_acceptance_rate": tpr,
+            "unsupported_claim_rejection_rate": tnr,
+            "rejection_specificity": tnr,
+            "support_recall": tpr,
+            "trivial_always_reject_accuracy": trivial_reject,
             "confusion": {"tp": tp, "fp": fp, "tn": tn, "fn": fn},
             "by_mutation_type": {
                 m: {"count": len(vs), "accuracy": round(sum(vs) / len(vs), 4)}

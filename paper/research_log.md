@@ -381,3 +381,25 @@ Executed real local DeBERTa CPU inference (`rev=6f5cf0a2...`, `load_ms=1874.38`,
 - **Controlled Dev Stress Dry Run (`n=26` dev mutations → `research/results/tables/dev_dry_run_stress.json`):**
   - `E2_nli_only`: `acc=0.8077`, `spec=0.875`, `rec=0.0` (`modality_weakening`: `0.25`).
   - `E3` / `E4_unscoped` / `E4`: `acc=0.9231`, `spec=1.0`, `rec=0.0` (`modality_weakening`, `negation_mismatch`, `numeric_mismatch`, `entity_mismatch`, `release_mismatch`, `condition_omission`, `inequality_direction_mismatch` all `1.0`, while `0/2` on `paraphrase`/`equivalent_conversion` due to lexical phrasing gaps on `EV-002`/`EV-008`).
+
+---
+
+## 16. Controlled Stress-Test Audit, Correctness Fixes & Rebalancing (`[LOG-22]`)
+
+### Root-Cause Audit of Prior `n=26` Zero-Recall Result
+Auditing `dev_dry_run_stress.json` revealed that `92.31%` accuracy with `0%` recall (`TP=0, TN=24, FP=0, FN=2`, `balAcc=0.5000`, `macroF1=0.4800`) matched the **trivial always-reject baseline** (`24/26 = 92.31%`) due to severe class imbalance (`2` positive `entailed` vs `24` negative/weakened) and three concrete defects:
+1. **`attribute_extractor.py` trailing-identifier bug:** In `EV-002B` (`"start timer T321 with the timer value set to 6 seconds for this measId"`) and `Q-002_C1` (`"... for the measId when reportType is reportCGI..."`), proximity matching bound `"6 seconds"` to trailing `"measId"` or `"reportType"` (inside the `when` condition) instead of `"T321"`. Fixed by adding a `+200.0` penalty for candidate identifiers inside trailing `for (this|the|each)` phrases or subordinate `if/when/while/unless/provided that` clauses after the quantity.
+2. **`combined_verifier.py` (`R2` vs `R5`) semantic collapse:** `release_verification.py` mapped non-contradiction single-release strength shifts (`UNSUPPORTED_WEAKENING`, `UNSUPPORTED_GENERALIZATION`) into `SAME_RELEASE_CONFLICT`, causing `R2` to overwrite `R5` (`information_loss_weakening`) with `direct_contradiction`. Fixed `R2` to preserve `R4` (`UNSUPPORTED_STRENGTHENING`) and `R5` (`INFORMATION_LOSS_WEAKENING`) when no factual polarity/entity/parameter/numeric contradiction exists.
+3. **`dev_dry_run.py` `Q-008` evidence fixture bug:** `ST_Q008_EQUIV_BITS` attached `q8.evidence[0]` (`Figure 5.7.6.1-1`, which does not mention `9000 bytes`), guaranteeing `missing_evidence`. Corrected the fixture to use `Q-008`'s actual `TS 38.331` / `5.7.6` DL DCCH passage.
+
+### Rebalanced Controlled Stress-Test Design & Updated Dry Run
+- Updated `research/data/stress_test_builder.py` so every parent entailed claim generates balanced **positive (`entailed`)** variants (`NONE`, `PARAPHRASE` `'shall'->'must'`/`'when'->'provided that'`, `EQUIVALENT_CONVERSION` `'s'<->'ms'`/`'bytes'<->'bits'`) alongside **negative/weakened** mutations (`MODALITY_WEAKENING`, `NEGATION_MISMATCH`, `NUMERIC_MISMATCH`, `ENTITY_MISMATCH`, `RELEASE_MISMATCH`), yielding `56` `dev` stress cases (`32` entailed [`57.1%`] vs `24` negative [`42.9%`]; trivial always-reject accuracy = `0.4286`).
+- Added `balanced_accuracy`, `macro_f1`, `supported_claim_acceptance_rate`, `unsupported_claim_rejection_rate`, and `trivial_always_reject_accuracy` to `metrics.py` and `evaluate_stress_tests()`.
+- **Updated Balanced `dev_dry_run.py` Results (`n=5` manually constructed natural dev probes; `n=56` dev stress cases, local DeBERTa `rev=6f5cf0a2...`, warm inference after load/warmup):**
+  - *Natural `dev` (`n=5`, manually constructed cached-record probes — NOT live LLM generations):* `E0` (`cov=1.0, risk=0.4, balAcc=0.50`), `E2` (`cov=0.2, risk=0.0, cR=0.4286, balAcc=0.7143`), `E3` (`cov=1.0, risk=0.4, cR=0.4286, lat=16.30 ms`), `E4_unscoped` (`cR=0.7143, balAcc=0.8572, compR=0.50, lat=660.21 ms`), **`E4` (scoped)** (`risk=0.20, cP=1.0, cR=0.8571, balAcc=0.9285, compR=0.75, lat=318.52 ms`), **`E5`** (`cov=0.80, risk=0.00, cP=1.0, cR=0.8571, balAcc=0.9285, compR=0.75, lat=312.88 ms`).
+  - *Balanced `dev` stress (`n=56`, trivial always-reject = `0.4286`):*
+    - `E2_nli_only_baseline`: `acc=0.6964, balAcc=0.7188, macroF1=0.6956, TPR=0.5625, TNR=0.8750` (`TP=18, FP=3, TN=21, FN=14`).
+    - `E3_attribute_only`: `acc=0.7857, balAcc=0.8125, macroF1=0.7846, TPR=0.6250, TNR=1.0000` (`TP=20, FP=0, TN=24, FN=12`).
+    - `E4_unscoped_ablation`: `acc=0.8214, balAcc=0.8438, macroF1=0.8212, TPR=0.6875, TNR=1.0000` (`TP=22, FP=0, TN=24, FN=10`).
+    - **`E4_combined_verification`**: `acc=0.8750, balAcc=0.8906, macroF1=0.8749, TPR=0.7812, TNR=1.0000` (`TP=25, FP=0, TN=24, FN=7`).
+    - Weakening verdicts (`ST_Q003_MOD_WEAK`, `ST_Q007_MOD_WEAK`, `ST_Q002_COND_OMIT`) now cleanly report `information_loss_weakening` rather than `direct_contradiction`. Remaining `7` FNs occur where NLI returned `neutral`/`contradiction` on conditional reorderings or bit conversions (`ST_Q010_*_PARA_COND`, `ST_Q001_C2_CONV_BITS`).

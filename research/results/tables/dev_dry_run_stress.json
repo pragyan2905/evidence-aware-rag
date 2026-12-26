@@ -1,22 +1,27 @@
 {
-  "timestamp_utc": "2026-12-26T20:08:35.920345+00:00",
+  "timestamp_utc": "2026-12-26T20:25:27.860675+00:00",
   "eval_mode": "stress_test",
   "split": "dev",
   "require_verified": true,
   "excluded_unverified_count": 0,
-  "num_cases": 26,
+  "num_cases": 56,
   "nli_model": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
   "nli_model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
   "configs": {
     "E2_nli_only_baseline": {
-      "accuracy": 0.8077,
+      "accuracy": 0.6964,
+      "balanced_accuracy": 0.7188,
+      "macro_f1": 0.6956,
+      "supported_claim_acceptance_rate": 0.5625,
+      "unsupported_claim_rejection_rate": 0.875,
       "rejection_specificity": 0.875,
-      "support_recall": 0.0,
+      "support_recall": 0.5625,
+      "trivial_always_reject_accuracy": 0.4286,
       "confusion": {
-        "tp": 0,
+        "tp": 18,
         "fp": 3,
         "tn": 21,
-        "fn": 2
+        "fn": 14
       },
       "by_mutation_type": {
         "condition_omission": {
@@ -24,16 +29,12 @@
           "accuracy": 1.0
         },
         "entity_mismatch": {
-          "count": 6,
+          "count": 7,
           "accuracy": 1.0
         },
         "equivalent_conversion": {
-          "count": 1,
+          "count": 3,
           "accuracy": 0.0
-        },
-        "inequality_direction_mismatch": {
-          "count": 1,
-          "accuracy": 1.0
         },
         "modality_weakening": {
           "count": 4,
@@ -43,21 +44,61 @@
           "count": 4,
           "accuracy": 1.0
         },
+        "none": {
+          "count": 19,
+          "accuracy": 0.6842
+        },
         "numeric_mismatch": {
           "count": 4,
           "accuracy": 1.0
         },
         "paraphrase": {
-          "count": 1,
-          "accuracy": 0.0
+          "count": 10,
+          "accuracy": 0.5
         },
         "release_mismatch": {
           "count": 4,
           "accuracy": 1.0
         }
       },
-      "total_latency_ms": 17789.15,
+      "total_latency_ms": 31589.08,
       "per_item": [
+        {
+          "stress_id": "ST_Q001_Q-001_C1_ORIG",
+          "original_question_id": "Q-001",
+          "source_group": "ts38.323_cl4.3.1",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "entailment",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q001_Q-001_C2_ORIG",
+          "original_question_id": "Q-001",
+          "source_group": "ts38.323_cl4.3.1",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "entailment",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q001_Q-001_C2_CONV_BITS",
+          "original_question_id": "Q-001",
+          "source_group": "ts38.323_cl4.3.1",
+          "mutation_type": "equivalent_conversion",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": false,
+          "correct": false,
+          "verdict": "contradiction",
+          "reasons": []
+        },
         {
           "stress_id": "ST_Q001_Q-001_C2_NUM",
           "original_question_id": "Q-001",
@@ -67,6 +108,42 @@
           "gold_supported": false,
           "predicted_supported": false,
           "correct": true,
+          "verdict": "contradiction",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q002_Q-002_C1_ORIG",
+          "original_question_id": "Q-002",
+          "source_group": "ts38.331_cl5.5.2.3",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": false,
+          "correct": false,
+          "verdict": "contradiction",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q002_Q-002_C1_PARA_MOD",
+          "original_question_id": "Q-002",
+          "source_group": "ts38.331_cl5.5.2.3",
+          "mutation_type": "paraphrase",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": false,
+          "correct": false,
+          "verdict": "contradiction",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q002_Q-002_C1_CONV_MS",
+          "original_question_id": "Q-002",
+          "source_group": "ts38.331_cl5.5.2.3",
+          "mutation_type": "equivalent_conversion",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": false,
+          "correct": false,
           "verdict": "contradiction",
           "reasons": []
         },
@@ -119,6 +196,30 @@
           "reasons": []
         },
         {
+          "stress_id": "ST_Q003_Q-003_C1_ORIG",
+          "original_question_id": "Q-003",
+          "source_group": "ts38.211_cl6.3.3.2",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "entailment",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q003_Q-003_C1_PARA_MOD",
+          "original_question_id": "Q-003",
+          "source_group": "ts38.211_cl6.3.3.2",
+          "mutation_type": "paraphrase",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "entailment",
+          "reasons": []
+        },
+        {
           "stress_id": "ST_Q003_Q-003_C1_MOD_WEAK",
           "original_question_id": "Q-003",
           "source_group": "ts38.211_cl6.3.3.2",
@@ -152,6 +253,30 @@
           "predicted_supported": false,
           "correct": true,
           "verdict": "contradiction",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q003_Q-003_C2_ORIG",
+          "original_question_id": "Q-003",
+          "source_group": "ts38.211_cl6.3.3.2",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "entailment",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q003_Q-003_C2_PARA_MOD",
+          "original_question_id": "Q-003",
+          "source_group": "ts38.211_cl6.3.3.2",
+          "mutation_type": "paraphrase",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "entailment",
           "reasons": []
         },
         {
@@ -191,6 +316,54 @@
           "reasons": []
         },
         {
+          "stress_id": "ST_Q004_Q-004_C1_ORIG",
+          "original_question_id": "Q-004",
+          "source_group": "ts38.322_cl7.1",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "entailment",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q004_Q-004_C2_ORIG",
+          "original_question_id": "Q-004",
+          "source_group": "ts38.322_cl7.1",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "entailment",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q005_Q-005_C1_ORIG",
+          "original_question_id": "Q-005",
+          "source_group": "ts38.214_cl4.1",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "entailment",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q005_Q-005_C2_ORIG",
+          "original_question_id": "Q-005",
+          "source_group": "ts38.214_cl4.1",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "entailment",
+          "reasons": []
+        },
+        {
           "stress_id": "ST_Q005_Q-005_C2_ENT",
           "original_question_id": "Q-005",
           "source_group": "ts38.214_cl4.1",
@@ -203,6 +376,30 @@
           "reasons": []
         },
         {
+          "stress_id": "ST_Q006_Q-006_C1_ORIG",
+          "original_question_id": "Q-006",
+          "source_group": "ts38.212_cl6.3.1",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "entailment",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q006_Q-006_C2_ORIG",
+          "original_question_id": "Q-006",
+          "source_group": "ts38.212_cl6.3.1",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "entailment",
+          "reasons": []
+        },
+        {
           "stress_id": "ST_Q006_Q-006_C2_ENT",
           "original_question_id": "Q-006",
           "source_group": "ts38.212_cl6.3.1",
@@ -212,6 +409,30 @@
           "predicted_supported": false,
           "correct": true,
           "verdict": "contradiction",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q007_Q-007_C1_ORIG",
+          "original_question_id": "Q-007",
+          "source_group": "ts38.322_cl5.4",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "entailment",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q007_Q-007_C1_PARA_MOD",
+          "original_question_id": "Q-007",
+          "source_group": "ts38.322_cl5.4",
+          "mutation_type": "paraphrase",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "entailment",
           "reasons": []
         },
         {
@@ -239,6 +460,78 @@
           "reasons": []
         },
         {
+          "stress_id": "ST_Q007_Q-007_C2_ORIG",
+          "original_question_id": "Q-007",
+          "source_group": "ts38.322_cl5.4",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "entailment",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q007_Q-007_C2_PARA_COND",
+          "original_question_id": "Q-007",
+          "source_group": "ts38.322_cl5.4",
+          "mutation_type": "paraphrase",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "entailment",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q008_Q-008_C1_ORIG",
+          "original_question_id": "Q-008",
+          "source_group": "ts38.331_cl5.7.6_plus_ts38.323_cl4.3.1",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": false,
+          "correct": false,
+          "verdict": "neutral",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q008_Q-008_C2_ORIG",
+          "original_question_id": "Q-008",
+          "source_group": "ts38.331_cl5.7.6_plus_ts38.323_cl4.3.1",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "entailment",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q008_Q-008_C2_PARA_COND",
+          "original_question_id": "Q-008",
+          "source_group": "ts38.331_cl5.7.6_plus_ts38.323_cl4.3.1",
+          "mutation_type": "paraphrase",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "entailment",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q008_Q-008_C3_ORIG",
+          "original_question_id": "Q-008",
+          "source_group": "ts38.331_cl5.7.6_plus_ts38.323_cl4.3.1",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": false,
+          "correct": false,
+          "verdict": "neutral",
+          "reasons": []
+        },
+        {
           "stress_id": "ST_Q008_Q-008_C3_REL",
           "original_question_id": "Q-008",
           "source_group": "ts38.331_cl5.7.6_plus_ts38.323_cl4.3.1",
@@ -247,6 +540,30 @@
           "gold_supported": false,
           "predicted_supported": false,
           "correct": true,
+          "verdict": "neutral",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q010_Q-010_C1_ORIG",
+          "original_question_id": "Q-010",
+          "source_group": "ts38.331_cl5.4.3.3",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": false,
+          "correct": false,
+          "verdict": "neutral",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q010_Q-010_C1_PARA_COND",
+          "original_question_id": "Q-010",
+          "source_group": "ts38.331_cl5.4.3.3",
+          "mutation_type": "paraphrase",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": false,
+          "correct": false,
           "verdict": "neutral",
           "reasons": []
         },
@@ -275,6 +592,30 @@
           "reasons": []
         },
         {
+          "stress_id": "ST_Q010_Q-010_C2_ORIG",
+          "original_question_id": "Q-010",
+          "source_group": "ts38.331_cl5.4.3.3",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": false,
+          "correct": false,
+          "verdict": "neutral",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q010_Q-010_C2_PARA_COND",
+          "original_question_id": "Q-010",
+          "source_group": "ts38.331_cl5.4.3.3",
+          "mutation_type": "paraphrase",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": false,
+          "correct": false,
+          "verdict": "neutral",
+          "reasons": []
+        },
+        {
           "stress_id": "ST_Q010_Q-010_C2_ENT",
           "original_question_id": "Q-010",
           "source_group": "ts38.331_cl5.4.3.3",
@@ -296,6 +637,30 @@
           "predicted_supported": false,
           "correct": true,
           "verdict": "neutral",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q010_Q-010_C3_ORIG",
+          "original_question_id": "Q-010",
+          "source_group": "ts38.331_cl5.4.3.3",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": false,
+          "correct": false,
+          "verdict": "contradiction",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q010_Q-010_C3_PARA_COND",
+          "original_question_id": "Q-010",
+          "source_group": "ts38.331_cl5.4.3.3",
+          "mutation_type": "paraphrase",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": false,
+          "correct": false,
+          "verdict": "contradiction",
           "reasons": []
         },
         {
@@ -323,7 +688,7 @@
           "reasons": []
         },
         {
-          "stress_id": "ST_Q008_EQUIV_BITS",
+          "stress_id": "ST_Q008_EQUIV_CLAUSE",
           "original_question_id": "Q-008",
           "source_group": "ts38.331_cl5.7.6_plus_ts38.323_cl4.3.1",
           "mutation_type": "equivalent_conversion",
@@ -335,15 +700,15 @@
           "reasons": []
         },
         {
-          "stress_id": "ST_Q008_BOUNDARY_GE",
+          "stress_id": "ST_Q008_WRONG_MSG",
           "original_question_id": "Q-008",
           "source_group": "ts38.331_cl5.7.6_plus_ts38.323_cl4.3.1",
-          "mutation_type": "inequality_direction_mismatch",
+          "mutation_type": "entity_mismatch",
           "expected_verification": "contradicted",
           "gold_supported": false,
           "predicted_supported": false,
           "correct": true,
-          "verdict": "neutral",
+          "verdict": "contradiction",
           "reasons": []
         },
         {
@@ -373,14 +738,19 @@
       ]
     },
     "E3_attribute_only": {
-      "accuracy": 0.9231,
+      "accuracy": 0.7857,
+      "balanced_accuracy": 0.8125,
+      "macro_f1": 0.7846,
+      "supported_claim_acceptance_rate": 0.625,
+      "unsupported_claim_rejection_rate": 1.0,
       "rejection_specificity": 1.0,
-      "support_recall": 0.0,
+      "support_recall": 0.625,
+      "trivial_always_reject_accuracy": 0.4286,
       "confusion": {
-        "tp": 0,
+        "tp": 20,
         "fp": 0,
         "tn": 24,
-        "fn": 2
+        "fn": 12
       },
       "by_mutation_type": {
         "condition_omission": {
@@ -388,16 +758,12 @@
           "accuracy": 1.0
         },
         "entity_mismatch": {
-          "count": 6,
+          "count": 7,
           "accuracy": 1.0
         },
         "equivalent_conversion": {
-          "count": 1,
-          "accuracy": 0.0
-        },
-        "inequality_direction_mismatch": {
-          "count": 1,
-          "accuracy": 1.0
+          "count": 3,
+          "accuracy": 0.3333
         },
         "modality_weakening": {
           "count": 4,
@@ -407,21 +773,61 @@
           "count": 4,
           "accuracy": 1.0
         },
+        "none": {
+          "count": 19,
+          "accuracy": 0.7895
+        },
         "numeric_mismatch": {
           "count": 4,
           "accuracy": 1.0
         },
         "paraphrase": {
-          "count": 1,
-          "accuracy": 0.0
+          "count": 10,
+          "accuracy": 0.4
         },
         "release_mismatch": {
           "count": 4,
           "accuracy": 1.0
         }
       },
-      "total_latency_ms": 318.9,
+      "total_latency_ms": 624.8,
       "per_item": [
+        {
+          "stress_id": "ST_Q001_Q-001_C1_ORIG",
+          "original_question_id": "Q-001",
+          "source_group": "ts38.323_cl4.3.1",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q001_Q-001_C2_ORIG",
+          "original_question_id": "Q-001",
+          "source_group": "ts38.323_cl4.3.1",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q001_Q-001_C2_CONV_BITS",
+          "original_question_id": "Q-001",
+          "source_group": "ts38.323_cl4.3.1",
+          "mutation_type": "equivalent_conversion",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
         {
           "stress_id": "ST_Q001_Q-001_C2_NUM",
           "original_question_id": "Q-001",
@@ -439,6 +845,44 @@
           ]
         },
         {
+          "stress_id": "ST_Q002_Q-002_C1_ORIG",
+          "original_question_id": "Q-002",
+          "source_group": "ts38.331_cl5.5.2.3",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q002_Q-002_C1_PARA_MOD",
+          "original_question_id": "Q-002",
+          "source_group": "ts38.331_cl5.5.2.3",
+          "mutation_type": "paraphrase",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q002_Q-002_C1_CONV_MS",
+          "original_question_id": "Q-002",
+          "source_group": "ts38.331_cl5.5.2.3",
+          "mutation_type": "equivalent_conversion",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": false,
+          "correct": false,
+          "verdict": "missing_evidence",
+          "reasons": [
+            "condition:missing_evidence"
+          ]
+        },
+        {
           "stress_id": "ST_Q002_Q-002_C1_MOD_WEAK",
           "original_question_id": "Q-002",
           "source_group": "ts38.331_cl5.5.2.3",
@@ -447,9 +891,9 @@
           "gold_supported": false,
           "predicted_supported": false,
           "correct": true,
-          "verdict": "direct_contradiction",
+          "verdict": "information_loss_weakening",
           "reasons": [
-            "release:same_release_conflict"
+            "modality:unsupported_weakening"
           ]
         },
         {
@@ -499,6 +943,34 @@
           ]
         },
         {
+          "stress_id": "ST_Q003_Q-003_C1_ORIG",
+          "original_question_id": "Q-003",
+          "source_group": "ts38.211_cl6.3.3.2",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": false,
+          "correct": false,
+          "verdict": "missing_evidence",
+          "reasons": [
+            "condition:missing_evidence"
+          ]
+        },
+        {
+          "stress_id": "ST_Q003_Q-003_C1_PARA_MOD",
+          "original_question_id": "Q-003",
+          "source_group": "ts38.211_cl6.3.3.2",
+          "mutation_type": "paraphrase",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": false,
+          "correct": false,
+          "verdict": "missing_evidence",
+          "reasons": [
+            "condition:missing_evidence"
+          ]
+        },
+        {
           "stress_id": "ST_Q003_Q-003_C1_MOD_WEAK",
           "original_question_id": "Q-003",
           "source_group": "ts38.211_cl6.3.3.2",
@@ -507,9 +979,9 @@
           "gold_supported": false,
           "predicted_supported": false,
           "correct": true,
-          "verdict": "direct_contradiction",
+          "verdict": "information_loss_weakening",
           "reasons": [
-            "release:same_release_conflict"
+            "modality:unsupported_weakening"
           ]
         },
         {
@@ -544,6 +1016,34 @@
           ]
         },
         {
+          "stress_id": "ST_Q003_Q-003_C2_ORIG",
+          "original_question_id": "Q-003",
+          "source_group": "ts38.211_cl6.3.3.2",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": false,
+          "correct": false,
+          "verdict": "missing_evidence",
+          "reasons": [
+            "condition:missing_evidence"
+          ]
+        },
+        {
+          "stress_id": "ST_Q003_Q-003_C2_PARA_MOD",
+          "original_question_id": "Q-003",
+          "source_group": "ts38.211_cl6.3.3.2",
+          "mutation_type": "paraphrase",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": false,
+          "correct": false,
+          "verdict": "missing_evidence",
+          "reasons": [
+            "condition:missing_evidence"
+          ]
+        },
+        {
           "stress_id": "ST_Q003_Q-003_C2_MOD_WEAK",
           "original_question_id": "Q-003",
           "source_group": "ts38.211_cl6.3.3.2",
@@ -552,9 +1052,9 @@
           "gold_supported": false,
           "predicted_supported": false,
           "correct": true,
-          "verdict": "direct_contradiction",
+          "verdict": "information_loss_weakening",
           "reasons": [
-            "release:same_release_conflict"
+            "modality:unsupported_weakening"
           ]
         },
         {
@@ -587,6 +1087,54 @@
             "numeric:value_mismatch",
             "attr:value_or_unit_mismatch"
           ]
+        },
+        {
+          "stress_id": "ST_Q004_Q-004_C1_ORIG",
+          "original_question_id": "Q-004",
+          "source_group": "ts38.322_cl7.1",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q004_Q-004_C2_ORIG",
+          "original_question_id": "Q-004",
+          "source_group": "ts38.322_cl7.1",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q005_Q-005_C1_ORIG",
+          "original_question_id": "Q-005",
+          "source_group": "ts38.214_cl4.1",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q005_Q-005_C2_ORIG",
+          "original_question_id": "Q-005",
+          "source_group": "ts38.214_cl4.1",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
         },
         {
           "stress_id": "ST_Q005_Q-005_C2_ENT",
@@ -603,6 +1151,32 @@
           ]
         },
         {
+          "stress_id": "ST_Q006_Q-006_C1_ORIG",
+          "original_question_id": "Q-006",
+          "source_group": "ts38.212_cl6.3.1",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": false,
+          "correct": false,
+          "verdict": "extraction_uncertainty",
+          "reasons": [
+            "condition:extraction_uncertain"
+          ]
+        },
+        {
+          "stress_id": "ST_Q006_Q-006_C2_ORIG",
+          "original_question_id": "Q-006",
+          "source_group": "ts38.212_cl6.3.1",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
           "stress_id": "ST_Q006_Q-006_C2_ENT",
           "original_question_id": "Q-006",
           "source_group": "ts38.212_cl6.3.1",
@@ -617,6 +1191,30 @@
           ]
         },
         {
+          "stress_id": "ST_Q007_Q-007_C1_ORIG",
+          "original_question_id": "Q-007",
+          "source_group": "ts38.322_cl5.4",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q007_Q-007_C1_PARA_MOD",
+          "original_question_id": "Q-007",
+          "source_group": "ts38.322_cl5.4",
+          "mutation_type": "paraphrase",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
           "stress_id": "ST_Q007_Q-007_C1_MOD_WEAK",
           "original_question_id": "Q-007",
           "source_group": "ts38.322_cl5.4",
@@ -625,9 +1223,9 @@
           "gold_supported": false,
           "predicted_supported": false,
           "correct": true,
-          "verdict": "direct_contradiction",
+          "verdict": "information_loss_weakening",
           "reasons": [
-            "release:same_release_conflict"
+            "modality:unsupported_weakening"
           ]
         },
         {
@@ -646,6 +1244,80 @@
           ]
         },
         {
+          "stress_id": "ST_Q007_Q-007_C2_ORIG",
+          "original_question_id": "Q-007",
+          "source_group": "ts38.322_cl5.4",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q007_Q-007_C2_PARA_COND",
+          "original_question_id": "Q-007",
+          "source_group": "ts38.322_cl5.4",
+          "mutation_type": "paraphrase",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q008_Q-008_C1_ORIG",
+          "original_question_id": "Q-008",
+          "source_group": "ts38.331_cl5.7.6_plus_ts38.323_cl4.3.1",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q008_Q-008_C2_ORIG",
+          "original_question_id": "Q-008",
+          "source_group": "ts38.331_cl5.7.6_plus_ts38.323_cl4.3.1",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q008_Q-008_C2_PARA_COND",
+          "original_question_id": "Q-008",
+          "source_group": "ts38.331_cl5.7.6_plus_ts38.323_cl4.3.1",
+          "mutation_type": "paraphrase",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q008_Q-008_C3_ORIG",
+          "original_question_id": "Q-008",
+          "source_group": "ts38.331_cl5.7.6_plus_ts38.323_cl4.3.1",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": false,
+          "correct": false,
+          "verdict": "extraction_uncertainty",
+          "reasons": [
+            "entity_attribute:extraction_uncertain"
+          ]
+        },
+        {
           "stress_id": "ST_Q008_Q-008_C3_REL",
           "original_question_id": "Q-008",
           "source_group": "ts38.331_cl5.7.6_plus_ts38.323_cl4.3.1",
@@ -657,6 +1329,32 @@
           "verdict": "direct_contradiction",
           "reasons": [
             "release:supported_in_other_release_only"
+          ]
+        },
+        {
+          "stress_id": "ST_Q010_Q-010_C1_ORIG",
+          "original_question_id": "Q-010",
+          "source_group": "ts38.331_cl5.4.3.3",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q010_Q-010_C1_PARA_COND",
+          "original_question_id": "Q-010",
+          "source_group": "ts38.331_cl5.4.3.3",
+          "mutation_type": "paraphrase",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": false,
+          "correct": false,
+          "verdict": "missing_evidence",
+          "reasons": [
+            "modality:missing_evidence"
           ]
         },
         {
@@ -690,6 +1388,32 @@
           ]
         },
         {
+          "stress_id": "ST_Q010_Q-010_C2_ORIG",
+          "original_question_id": "Q-010",
+          "source_group": "ts38.331_cl5.4.3.3",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q010_Q-010_C2_PARA_COND",
+          "original_question_id": "Q-010",
+          "source_group": "ts38.331_cl5.4.3.3",
+          "mutation_type": "paraphrase",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": false,
+          "correct": false,
+          "verdict": "missing_evidence",
+          "reasons": [
+            "modality:missing_evidence"
+          ]
+        },
+        {
           "stress_id": "ST_Q010_Q-010_C2_ENT",
           "original_question_id": "Q-010",
           "source_group": "ts38.331_cl5.4.3.3",
@@ -717,6 +1441,32 @@
           "verdict": "direct_contradiction",
           "reasons": [
             "release:supported_in_other_release_only"
+          ]
+        },
+        {
+          "stress_id": "ST_Q010_Q-010_C3_ORIG",
+          "original_question_id": "Q-010",
+          "source_group": "ts38.331_cl5.4.3.3",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q010_Q-010_C3_PARA_COND",
+          "original_question_id": "Q-010",
+          "source_group": "ts38.331_cl5.4.3.3",
+          "mutation_type": "paraphrase",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": false,
+          "correct": false,
+          "verdict": "missing_evidence",
+          "reasons": [
+            "modality:missing_evidence"
           ]
         },
         {
@@ -750,7 +1500,7 @@
           ]
         },
         {
-          "stress_id": "ST_Q008_EQUIV_BITS",
+          "stress_id": "ST_Q008_EQUIV_CLAUSE",
           "original_question_id": "Q-008",
           "source_group": "ts38.331_cl5.7.6_plus_ts38.323_cl4.3.1",
           "mutation_type": "equivalent_conversion",
@@ -760,26 +1510,20 @@
           "correct": false,
           "verdict": "missing_evidence",
           "reasons": [
-            "entity_attribute:missing_evidence",
-            "numeric:missing_evidence",
-            "modality:missing_evidence",
-            "release:missing_evidence"
+            "modality:missing_evidence"
           ]
         },
         {
-          "stress_id": "ST_Q008_BOUNDARY_GE",
+          "stress_id": "ST_Q008_WRONG_MSG",
           "original_question_id": "Q-008",
           "source_group": "ts38.331_cl5.7.6_plus_ts38.323_cl4.3.1",
-          "mutation_type": "inequality_direction_mismatch",
+          "mutation_type": "entity_mismatch",
           "expected_verification": "contradicted",
           "gold_supported": false,
           "predicted_supported": false,
           "correct": true,
           "verdict": "missing_evidence",
           "reasons": [
-            "entity_attribute:missing_evidence",
-            "numeric:missing_evidence",
-            "modality:missing_evidence",
             "release:missing_evidence"
           ]
         },
@@ -792,10 +1536,9 @@
           "gold_supported": true,
           "predicted_supported": false,
           "correct": false,
-          "verdict": "direct_contradiction",
+          "verdict": "missing_evidence",
           "reasons": [
-            "release:same_release_conflict",
-            "attr:parameter_mismatch"
+            "condition:missing_evidence"
           ]
         },
         {
@@ -807,23 +1550,27 @@
           "gold_supported": false,
           "predicted_supported": false,
           "correct": true,
-          "verdict": "direct_contradiction",
+          "verdict": "information_loss_weakening",
           "reasons": [
-            "release:same_release_conflict",
-            "attr:parameter_mismatch"
+            "condition:unsupported_generalization"
           ]
         }
       ]
     },
     "E4_unscoped_ablation": {
-      "accuracy": 0.9231,
+      "accuracy": 0.8214,
+      "balanced_accuracy": 0.8438,
+      "macro_f1": 0.8212,
+      "supported_claim_acceptance_rate": 0.6875,
+      "unsupported_claim_rejection_rate": 1.0,
       "rejection_specificity": 1.0,
-      "support_recall": 0.0,
+      "support_recall": 0.6875,
+      "trivial_always_reject_accuracy": 0.4286,
       "confusion": {
-        "tp": 0,
+        "tp": 22,
         "fp": 0,
         "tn": 24,
-        "fn": 2
+        "fn": 10
       },
       "by_mutation_type": {
         "condition_omission": {
@@ -831,16 +1578,12 @@
           "accuracy": 1.0
         },
         "entity_mismatch": {
-          "count": 6,
+          "count": 7,
           "accuracy": 1.0
         },
         "equivalent_conversion": {
-          "count": 1,
+          "count": 3,
           "accuracy": 0.0
-        },
-        "inequality_direction_mismatch": {
-          "count": 1,
-          "accuracy": 1.0
         },
         "modality_weakening": {
           "count": 4,
@@ -850,21 +1593,63 @@
           "count": 4,
           "accuracy": 1.0
         },
+        "none": {
+          "count": 19,
+          "accuracy": 0.8947
+        },
         "numeric_mismatch": {
           "count": 4,
           "accuracy": 1.0
         },
         "paraphrase": {
-          "count": 1,
-          "accuracy": 0.0
+          "count": 10,
+          "accuracy": 0.5
         },
         "release_mismatch": {
           "count": 4,
           "accuracy": 1.0
         }
       },
-      "total_latency_ms": 17718.72,
+      "total_latency_ms": 31841.76,
       "per_item": [
+        {
+          "stress_id": "ST_Q001_Q-001_C1_ORIG",
+          "original_question_id": "Q-001",
+          "source_group": "ts38.323_cl4.3.1",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q001_Q-001_C2_ORIG",
+          "original_question_id": "Q-001",
+          "source_group": "ts38.323_cl4.3.1",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q001_Q-001_C2_CONV_BITS",
+          "original_question_id": "Q-001",
+          "source_group": "ts38.323_cl4.3.1",
+          "mutation_type": "equivalent_conversion",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": false,
+          "correct": false,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "nli:scoped_contradiction"
+          ]
+        },
         {
           "stress_id": "ST_Q001_Q-001_C2_NUM",
           "original_question_id": "Q-001",
@@ -882,6 +1667,48 @@
           ]
         },
         {
+          "stress_id": "ST_Q002_Q-002_C1_ORIG",
+          "original_question_id": "Q-002",
+          "source_group": "ts38.331_cl5.5.2.3",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": false,
+          "correct": false,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "nli:scoped_contradiction"
+          ]
+        },
+        {
+          "stress_id": "ST_Q002_Q-002_C1_PARA_MOD",
+          "original_question_id": "Q-002",
+          "source_group": "ts38.331_cl5.5.2.3",
+          "mutation_type": "paraphrase",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": false,
+          "correct": false,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "nli:scoped_contradiction"
+          ]
+        },
+        {
+          "stress_id": "ST_Q002_Q-002_C1_CONV_MS",
+          "original_question_id": "Q-002",
+          "source_group": "ts38.331_cl5.5.2.3",
+          "mutation_type": "equivalent_conversion",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": false,
+          "correct": false,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "nli:scoped_contradiction"
+          ]
+        },
+        {
           "stress_id": "ST_Q002_Q-002_C1_MOD_WEAK",
           "original_question_id": "Q-002",
           "source_group": "ts38.331_cl5.5.2.3",
@@ -890,9 +1717,9 @@
           "gold_supported": false,
           "predicted_supported": false,
           "correct": true,
-          "verdict": "direct_contradiction",
+          "verdict": "information_loss_weakening",
           "reasons": [
-            "release:same_release_conflict"
+            "modality:unsupported_weakening"
           ]
         },
         {
@@ -942,6 +1769,30 @@
           ]
         },
         {
+          "stress_id": "ST_Q003_Q-003_C1_ORIG",
+          "original_question_id": "Q-003",
+          "source_group": "ts38.211_cl6.3.3.2",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q003_Q-003_C1_PARA_MOD",
+          "original_question_id": "Q-003",
+          "source_group": "ts38.211_cl6.3.3.2",
+          "mutation_type": "paraphrase",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
           "stress_id": "ST_Q003_Q-003_C1_MOD_WEAK",
           "original_question_id": "Q-003",
           "source_group": "ts38.211_cl6.3.3.2",
@@ -950,9 +1801,9 @@
           "gold_supported": false,
           "predicted_supported": false,
           "correct": true,
-          "verdict": "direct_contradiction",
+          "verdict": "information_loss_weakening",
           "reasons": [
-            "release:same_release_conflict"
+            "modality:unsupported_weakening"
           ]
         },
         {
@@ -987,6 +1838,30 @@
           ]
         },
         {
+          "stress_id": "ST_Q003_Q-003_C2_ORIG",
+          "original_question_id": "Q-003",
+          "source_group": "ts38.211_cl6.3.3.2",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q003_Q-003_C2_PARA_MOD",
+          "original_question_id": "Q-003",
+          "source_group": "ts38.211_cl6.3.3.2",
+          "mutation_type": "paraphrase",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
           "stress_id": "ST_Q003_Q-003_C2_MOD_WEAK",
           "original_question_id": "Q-003",
           "source_group": "ts38.211_cl6.3.3.2",
@@ -995,9 +1870,9 @@
           "gold_supported": false,
           "predicted_supported": false,
           "correct": true,
-          "verdict": "direct_contradiction",
+          "verdict": "information_loss_weakening",
           "reasons": [
-            "release:same_release_conflict"
+            "modality:unsupported_weakening"
           ]
         },
         {
@@ -1032,6 +1907,54 @@
           ]
         },
         {
+          "stress_id": "ST_Q004_Q-004_C1_ORIG",
+          "original_question_id": "Q-004",
+          "source_group": "ts38.322_cl7.1",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q004_Q-004_C2_ORIG",
+          "original_question_id": "Q-004",
+          "source_group": "ts38.322_cl7.1",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q005_Q-005_C1_ORIG",
+          "original_question_id": "Q-005",
+          "source_group": "ts38.214_cl4.1",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q005_Q-005_C2_ORIG",
+          "original_question_id": "Q-005",
+          "source_group": "ts38.214_cl4.1",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
           "stress_id": "ST_Q005_Q-005_C2_ENT",
           "original_question_id": "Q-005",
           "source_group": "ts38.214_cl4.1",
@@ -1044,6 +1967,30 @@
           "reasons": [
             "nli:scoped_contradiction"
           ]
+        },
+        {
+          "stress_id": "ST_Q006_Q-006_C1_ORIG",
+          "original_question_id": "Q-006",
+          "source_group": "ts38.212_cl6.3.1",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q006_Q-006_C2_ORIG",
+          "original_question_id": "Q-006",
+          "source_group": "ts38.212_cl6.3.1",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
         },
         {
           "stress_id": "ST_Q006_Q-006_C2_ENT",
@@ -1060,6 +2007,30 @@
           ]
         },
         {
+          "stress_id": "ST_Q007_Q-007_C1_ORIG",
+          "original_question_id": "Q-007",
+          "source_group": "ts38.322_cl5.4",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q007_Q-007_C1_PARA_MOD",
+          "original_question_id": "Q-007",
+          "source_group": "ts38.322_cl5.4",
+          "mutation_type": "paraphrase",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
           "stress_id": "ST_Q007_Q-007_C1_MOD_WEAK",
           "original_question_id": "Q-007",
           "source_group": "ts38.322_cl5.4",
@@ -1068,9 +2039,9 @@
           "gold_supported": false,
           "predicted_supported": false,
           "correct": true,
-          "verdict": "direct_contradiction",
+          "verdict": "information_loss_weakening",
           "reasons": [
-            "release:same_release_conflict"
+            "modality:unsupported_weakening"
           ]
         },
         {
@@ -1089,6 +2060,78 @@
           ]
         },
         {
+          "stress_id": "ST_Q007_Q-007_C2_ORIG",
+          "original_question_id": "Q-007",
+          "source_group": "ts38.322_cl5.4",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q007_Q-007_C2_PARA_COND",
+          "original_question_id": "Q-007",
+          "source_group": "ts38.322_cl5.4",
+          "mutation_type": "paraphrase",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q008_Q-008_C1_ORIG",
+          "original_question_id": "Q-008",
+          "source_group": "ts38.331_cl5.7.6_plus_ts38.323_cl4.3.1",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q008_Q-008_C2_ORIG",
+          "original_question_id": "Q-008",
+          "source_group": "ts38.331_cl5.7.6_plus_ts38.323_cl4.3.1",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q008_Q-008_C2_PARA_COND",
+          "original_question_id": "Q-008",
+          "source_group": "ts38.331_cl5.7.6_plus_ts38.323_cl4.3.1",
+          "mutation_type": "paraphrase",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q008_Q-008_C3_ORIG",
+          "original_question_id": "Q-008",
+          "source_group": "ts38.331_cl5.7.6_plus_ts38.323_cl4.3.1",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
           "stress_id": "ST_Q008_Q-008_C3_REL",
           "original_question_id": "Q-008",
           "source_group": "ts38.331_cl5.7.6_plus_ts38.323_cl4.3.1",
@@ -1100,6 +2143,32 @@
           "verdict": "direct_contradiction",
           "reasons": [
             "release:supported_in_other_release_only"
+          ]
+        },
+        {
+          "stress_id": "ST_Q010_Q-010_C1_ORIG",
+          "original_question_id": "Q-010",
+          "source_group": "ts38.331_cl5.4.3.3",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q010_Q-010_C1_PARA_COND",
+          "original_question_id": "Q-010",
+          "source_group": "ts38.331_cl5.4.3.3",
+          "mutation_type": "paraphrase",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": false,
+          "correct": false,
+          "verdict": "missing_evidence",
+          "reasons": [
+            "modality:missing_evidence"
           ]
         },
         {
@@ -1128,6 +2197,32 @@
           "verdict": "direct_contradiction",
           "reasons": [
             "release:supported_in_other_release_only"
+          ]
+        },
+        {
+          "stress_id": "ST_Q010_Q-010_C2_ORIG",
+          "original_question_id": "Q-010",
+          "source_group": "ts38.331_cl5.4.3.3",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q010_Q-010_C2_PARA_COND",
+          "original_question_id": "Q-010",
+          "source_group": "ts38.331_cl5.4.3.3",
+          "mutation_type": "paraphrase",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": false,
+          "correct": false,
+          "verdict": "missing_evidence",
+          "reasons": [
+            "modality:missing_evidence"
           ]
         },
         {
@@ -1161,6 +2256,34 @@
           ]
         },
         {
+          "stress_id": "ST_Q010_Q-010_C3_ORIG",
+          "original_question_id": "Q-010",
+          "source_group": "ts38.331_cl5.4.3.3",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": false,
+          "correct": false,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "nli:scoped_contradiction"
+          ]
+        },
+        {
+          "stress_id": "ST_Q010_Q-010_C3_PARA_COND",
+          "original_question_id": "Q-010",
+          "source_group": "ts38.331_cl5.4.3.3",
+          "mutation_type": "paraphrase",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": false,
+          "correct": false,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "nli:scoped_contradiction"
+          ]
+        },
+        {
           "stress_id": "ST_Q010_Q-010_C3_ENT",
           "original_question_id": "Q-010",
           "source_group": "ts38.331_cl5.4.3.3",
@@ -1189,7 +2312,7 @@
           ]
         },
         {
-          "stress_id": "ST_Q008_EQUIV_BITS",
+          "stress_id": "ST_Q008_EQUIV_CLAUSE",
           "original_question_id": "Q-008",
           "source_group": "ts38.331_cl5.7.6_plus_ts38.323_cl4.3.1",
           "mutation_type": "equivalent_conversion",
@@ -1199,27 +2322,21 @@
           "correct": false,
           "verdict": "missing_evidence",
           "reasons": [
-            "entity_attribute:missing_evidence",
-            "numeric:missing_evidence",
-            "modality:missing_evidence",
-            "release:missing_evidence"
+            "modality:missing_evidence"
           ]
         },
         {
-          "stress_id": "ST_Q008_BOUNDARY_GE",
+          "stress_id": "ST_Q008_WRONG_MSG",
           "original_question_id": "Q-008",
           "source_group": "ts38.331_cl5.7.6_plus_ts38.323_cl4.3.1",
-          "mutation_type": "inequality_direction_mismatch",
+          "mutation_type": "entity_mismatch",
           "expected_verification": "contradicted",
           "gold_supported": false,
           "predicted_supported": false,
           "correct": true,
-          "verdict": "missing_evidence",
+          "verdict": "direct_contradiction",
           "reasons": [
-            "entity_attribute:missing_evidence",
-            "numeric:missing_evidence",
-            "modality:missing_evidence",
-            "release:missing_evidence"
+            "nli:scoped_contradiction"
           ]
         },
         {
@@ -1233,8 +2350,7 @@
           "correct": false,
           "verdict": "direct_contradiction",
           "reasons": [
-            "release:same_release_conflict",
-            "attr:parameter_mismatch"
+            "nli:scoped_contradiction"
           ]
         },
         {
@@ -1246,23 +2362,27 @@
           "gold_supported": false,
           "predicted_supported": false,
           "correct": true,
-          "verdict": "direct_contradiction",
+          "verdict": "information_loss_weakening",
           "reasons": [
-            "release:same_release_conflict",
-            "attr:parameter_mismatch"
+            "condition:unsupported_generalization"
           ]
         }
       ]
     },
     "E4_combined_verification": {
-      "accuracy": 0.9231,
+      "accuracy": 0.875,
+      "balanced_accuracy": 0.8906,
+      "macro_f1": 0.8749,
+      "supported_claim_acceptance_rate": 0.7812,
+      "unsupported_claim_rejection_rate": 1.0,
       "rejection_specificity": 1.0,
-      "support_recall": 0.0,
+      "support_recall": 0.7812,
+      "trivial_always_reject_accuracy": 0.4286,
       "confusion": {
-        "tp": 0,
+        "tp": 25,
         "fp": 0,
         "tn": 24,
-        "fn": 2
+        "fn": 7
       },
       "by_mutation_type": {
         "condition_omission": {
@@ -1270,16 +2390,12 @@
           "accuracy": 1.0
         },
         "entity_mismatch": {
-          "count": 6,
+          "count": 7,
           "accuracy": 1.0
         },
         "equivalent_conversion": {
-          "count": 1,
+          "count": 3,
           "accuracy": 0.0
-        },
-        "inequality_direction_mismatch": {
-          "count": 1,
-          "accuracy": 1.0
         },
         "modality_weakening": {
           "count": 4,
@@ -1289,21 +2405,63 @@
           "count": 4,
           "accuracy": 1.0
         },
+        "none": {
+          "count": 19,
+          "accuracy": 1.0
+        },
         "numeric_mismatch": {
           "count": 4,
           "accuracy": 1.0
         },
         "paraphrase": {
-          "count": 1,
-          "accuracy": 0.0
+          "count": 10,
+          "accuracy": 0.6
         },
         "release_mismatch": {
           "count": 4,
           "accuracy": 1.0
         }
       },
-      "total_latency_ms": 13050.29,
+      "total_latency_ms": 20474.65,
       "per_item": [
+        {
+          "stress_id": "ST_Q001_Q-001_C1_ORIG",
+          "original_question_id": "Q-001",
+          "source_group": "ts38.323_cl4.3.1",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q001_Q-001_C2_ORIG",
+          "original_question_id": "Q-001",
+          "source_group": "ts38.323_cl4.3.1",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q001_Q-001_C2_CONV_BITS",
+          "original_question_id": "Q-001",
+          "source_group": "ts38.323_cl4.3.1",
+          "mutation_type": "equivalent_conversion",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": false,
+          "correct": false,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "nli:scoped_contradiction"
+          ]
+        },
         {
           "stress_id": "ST_Q001_Q-001_C2_NUM",
           "original_question_id": "Q-001",
@@ -1321,6 +2479,44 @@
           ]
         },
         {
+          "stress_id": "ST_Q002_Q-002_C1_ORIG",
+          "original_question_id": "Q-002",
+          "source_group": "ts38.331_cl5.5.2.3",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q002_Q-002_C1_PARA_MOD",
+          "original_question_id": "Q-002",
+          "source_group": "ts38.331_cl5.5.2.3",
+          "mutation_type": "paraphrase",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q002_Q-002_C1_CONV_MS",
+          "original_question_id": "Q-002",
+          "source_group": "ts38.331_cl5.5.2.3",
+          "mutation_type": "equivalent_conversion",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": false,
+          "correct": false,
+          "verdict": "direct_contradiction",
+          "reasons": [
+            "nli:scoped_contradiction"
+          ]
+        },
+        {
           "stress_id": "ST_Q002_Q-002_C1_MOD_WEAK",
           "original_question_id": "Q-002",
           "source_group": "ts38.331_cl5.5.2.3",
@@ -1329,9 +2525,9 @@
           "gold_supported": false,
           "predicted_supported": false,
           "correct": true,
-          "verdict": "direct_contradiction",
+          "verdict": "information_loss_weakening",
           "reasons": [
-            "release:same_release_conflict"
+            "modality:unsupported_weakening"
           ]
         },
         {
@@ -1381,6 +2577,30 @@
           ]
         },
         {
+          "stress_id": "ST_Q003_Q-003_C1_ORIG",
+          "original_question_id": "Q-003",
+          "source_group": "ts38.211_cl6.3.3.2",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q003_Q-003_C1_PARA_MOD",
+          "original_question_id": "Q-003",
+          "source_group": "ts38.211_cl6.3.3.2",
+          "mutation_type": "paraphrase",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
           "stress_id": "ST_Q003_Q-003_C1_MOD_WEAK",
           "original_question_id": "Q-003",
           "source_group": "ts38.211_cl6.3.3.2",
@@ -1389,9 +2609,9 @@
           "gold_supported": false,
           "predicted_supported": false,
           "correct": true,
-          "verdict": "direct_contradiction",
+          "verdict": "information_loss_weakening",
           "reasons": [
-            "release:same_release_conflict"
+            "modality:unsupported_weakening"
           ]
         },
         {
@@ -1426,6 +2646,30 @@
           ]
         },
         {
+          "stress_id": "ST_Q003_Q-003_C2_ORIG",
+          "original_question_id": "Q-003",
+          "source_group": "ts38.211_cl6.3.3.2",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q003_Q-003_C2_PARA_MOD",
+          "original_question_id": "Q-003",
+          "source_group": "ts38.211_cl6.3.3.2",
+          "mutation_type": "paraphrase",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
           "stress_id": "ST_Q003_Q-003_C2_MOD_WEAK",
           "original_question_id": "Q-003",
           "source_group": "ts38.211_cl6.3.3.2",
@@ -1434,9 +2678,9 @@
           "gold_supported": false,
           "predicted_supported": false,
           "correct": true,
-          "verdict": "direct_contradiction",
+          "verdict": "information_loss_weakening",
           "reasons": [
-            "release:same_release_conflict"
+            "modality:unsupported_weakening"
           ]
         },
         {
@@ -1471,6 +2715,54 @@
           ]
         },
         {
+          "stress_id": "ST_Q004_Q-004_C1_ORIG",
+          "original_question_id": "Q-004",
+          "source_group": "ts38.322_cl7.1",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q004_Q-004_C2_ORIG",
+          "original_question_id": "Q-004",
+          "source_group": "ts38.322_cl7.1",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q005_Q-005_C1_ORIG",
+          "original_question_id": "Q-005",
+          "source_group": "ts38.214_cl4.1",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q005_Q-005_C2_ORIG",
+          "original_question_id": "Q-005",
+          "source_group": "ts38.214_cl4.1",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
           "stress_id": "ST_Q005_Q-005_C2_ENT",
           "original_question_id": "Q-005",
           "source_group": "ts38.214_cl4.1",
@@ -1483,6 +2775,30 @@
           "reasons": [
             "nli:scoped_contradiction"
           ]
+        },
+        {
+          "stress_id": "ST_Q006_Q-006_C1_ORIG",
+          "original_question_id": "Q-006",
+          "source_group": "ts38.212_cl6.3.1",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q006_Q-006_C2_ORIG",
+          "original_question_id": "Q-006",
+          "source_group": "ts38.212_cl6.3.1",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
         },
         {
           "stress_id": "ST_Q006_Q-006_C2_ENT",
@@ -1499,6 +2815,30 @@
           ]
         },
         {
+          "stress_id": "ST_Q007_Q-007_C1_ORIG",
+          "original_question_id": "Q-007",
+          "source_group": "ts38.322_cl5.4",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q007_Q-007_C1_PARA_MOD",
+          "original_question_id": "Q-007",
+          "source_group": "ts38.322_cl5.4",
+          "mutation_type": "paraphrase",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
           "stress_id": "ST_Q007_Q-007_C1_MOD_WEAK",
           "original_question_id": "Q-007",
           "source_group": "ts38.322_cl5.4",
@@ -1507,9 +2847,9 @@
           "gold_supported": false,
           "predicted_supported": false,
           "correct": true,
-          "verdict": "direct_contradiction",
+          "verdict": "information_loss_weakening",
           "reasons": [
-            "release:same_release_conflict"
+            "modality:unsupported_weakening"
           ]
         },
         {
@@ -1528,6 +2868,78 @@
           ]
         },
         {
+          "stress_id": "ST_Q007_Q-007_C2_ORIG",
+          "original_question_id": "Q-007",
+          "source_group": "ts38.322_cl5.4",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q007_Q-007_C2_PARA_COND",
+          "original_question_id": "Q-007",
+          "source_group": "ts38.322_cl5.4",
+          "mutation_type": "paraphrase",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q008_Q-008_C1_ORIG",
+          "original_question_id": "Q-008",
+          "source_group": "ts38.331_cl5.7.6_plus_ts38.323_cl4.3.1",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q008_Q-008_C2_ORIG",
+          "original_question_id": "Q-008",
+          "source_group": "ts38.331_cl5.7.6_plus_ts38.323_cl4.3.1",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q008_Q-008_C2_PARA_COND",
+          "original_question_id": "Q-008",
+          "source_group": "ts38.331_cl5.7.6_plus_ts38.323_cl4.3.1",
+          "mutation_type": "paraphrase",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q008_Q-008_C3_ORIG",
+          "original_question_id": "Q-008",
+          "source_group": "ts38.331_cl5.7.6_plus_ts38.323_cl4.3.1",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
           "stress_id": "ST_Q008_Q-008_C3_REL",
           "original_question_id": "Q-008",
           "source_group": "ts38.331_cl5.7.6_plus_ts38.323_cl4.3.1",
@@ -1539,6 +2951,32 @@
           "verdict": "direct_contradiction",
           "reasons": [
             "release:supported_in_other_release_only"
+          ]
+        },
+        {
+          "stress_id": "ST_Q010_Q-010_C1_ORIG",
+          "original_question_id": "Q-010",
+          "source_group": "ts38.331_cl5.4.3.3",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q010_Q-010_C1_PARA_COND",
+          "original_question_id": "Q-010",
+          "source_group": "ts38.331_cl5.4.3.3",
+          "mutation_type": "paraphrase",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": false,
+          "correct": false,
+          "verdict": "missing_evidence",
+          "reasons": [
+            "modality:missing_evidence"
           ]
         },
         {
@@ -1567,6 +3005,32 @@
           "verdict": "direct_contradiction",
           "reasons": [
             "release:supported_in_other_release_only"
+          ]
+        },
+        {
+          "stress_id": "ST_Q010_Q-010_C2_ORIG",
+          "original_question_id": "Q-010",
+          "source_group": "ts38.331_cl5.4.3.3",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q010_Q-010_C2_PARA_COND",
+          "original_question_id": "Q-010",
+          "source_group": "ts38.331_cl5.4.3.3",
+          "mutation_type": "paraphrase",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": false,
+          "correct": false,
+          "verdict": "missing_evidence",
+          "reasons": [
+            "modality:missing_evidence"
           ]
         },
         {
@@ -1600,6 +3064,32 @@
           ]
         },
         {
+          "stress_id": "ST_Q010_Q-010_C3_ORIG",
+          "original_question_id": "Q-010",
+          "source_group": "ts38.331_cl5.4.3.3",
+          "mutation_type": "none",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "verdict": "verified_support",
+          "reasons": []
+        },
+        {
+          "stress_id": "ST_Q010_Q-010_C3_PARA_COND",
+          "original_question_id": "Q-010",
+          "source_group": "ts38.331_cl5.4.3.3",
+          "mutation_type": "paraphrase",
+          "expected_verification": "entailed",
+          "gold_supported": true,
+          "predicted_supported": false,
+          "correct": false,
+          "verdict": "missing_evidence",
+          "reasons": [
+            "modality:missing_evidence"
+          ]
+        },
+        {
           "stress_id": "ST_Q010_Q-010_C3_ENT",
           "original_question_id": "Q-010",
           "source_group": "ts38.331_cl5.4.3.3",
@@ -1628,7 +3118,7 @@
           ]
         },
         {
-          "stress_id": "ST_Q008_EQUIV_BITS",
+          "stress_id": "ST_Q008_EQUIV_CLAUSE",
           "original_question_id": "Q-008",
           "source_group": "ts38.331_cl5.7.6_plus_ts38.323_cl4.3.1",
           "mutation_type": "equivalent_conversion",
@@ -1638,27 +3128,21 @@
           "correct": false,
           "verdict": "missing_evidence",
           "reasons": [
-            "entity_attribute:missing_evidence",
-            "numeric:missing_evidence",
-            "modality:missing_evidence",
-            "release:missing_evidence"
+            "modality:missing_evidence"
           ]
         },
         {
-          "stress_id": "ST_Q008_BOUNDARY_GE",
+          "stress_id": "ST_Q008_WRONG_MSG",
           "original_question_id": "Q-008",
           "source_group": "ts38.331_cl5.7.6_plus_ts38.323_cl4.3.1",
-          "mutation_type": "inequality_direction_mismatch",
+          "mutation_type": "entity_mismatch",
           "expected_verification": "contradicted",
           "gold_supported": false,
           "predicted_supported": false,
           "correct": true,
-          "verdict": "missing_evidence",
+          "verdict": "direct_contradiction",
           "reasons": [
-            "entity_attribute:missing_evidence",
-            "numeric:missing_evidence",
-            "modality:missing_evidence",
-            "release:missing_evidence"
+            "nli:scoped_contradiction"
           ]
         },
         {
@@ -1672,8 +3156,7 @@
           "correct": false,
           "verdict": "direct_contradiction",
           "reasons": [
-            "release:same_release_conflict",
-            "attr:parameter_mismatch"
+            "nli:scoped_contradiction"
           ]
         },
         {
@@ -1685,10 +3168,9 @@
           "gold_supported": false,
           "predicted_supported": false,
           "correct": true,
-          "verdict": "direct_contradiction",
+          "verdict": "information_loss_weakening",
           "reasons": [
-            "release:same_release_conflict",
-            "attr:parameter_mismatch"
+            "condition:unsupported_generalization"
           ]
         }
       ]
@@ -1697,43 +3179,43 @@
   "statistical_tests": {
     "E4_vs_E2_stress_accuracy": {
       "grouped_bootstrap_ci": {
-        "n_items": 26,
-        "n_groups": 8,
-        "mean_a": 0.8077,
-        "mean_b": 0.9231,
-        "diff_b_minus_a": 0.1154,
-        "ci_low": 0.0,
-        "ci_high": 0.2667,
+        "n_items": 56,
+        "n_groups": 9,
+        "mean_a": 0.6964,
+        "mean_b": 0.875,
+        "diff_b_minus_a": 0.1786,
+        "ci_low": 0.0976,
+        "ci_high": 0.2254,
         "alpha": 0.05,
-        "significant": false
+        "significant": true
       },
       "mcnemar": {
-        "n": 26,
+        "n": 56,
         "a_only_correct_n10": 0,
-        "b_only_correct_n01": 3,
-        "discordant_pairs": 3,
-        "p_value": 0.25,
-        "significant_p05": false
+        "b_only_correct_n01": 10,
+        "discordant_pairs": 10,
+        "p_value": 0.001953,
+        "significant_p05": true
       }
     },
     "E4_vs_E3_stress_accuracy": {
       "grouped_bootstrap_ci": {
-        "n_items": 26,
-        "n_groups": 8,
-        "mean_a": 0.9231,
-        "mean_b": 0.9231,
-        "diff_b_minus_a": 0.0,
-        "ci_low": 0.0,
-        "ci_high": 0.0,
+        "n_items": 56,
+        "n_groups": 9,
+        "mean_a": 0.7857,
+        "mean_b": 0.875,
+        "diff_b_minus_a": 0.0893,
+        "ci_low": -0.0364,
+        "ci_high": 0.2281,
         "alpha": 0.05,
         "significant": false
       },
       "mcnemar": {
-        "n": 26,
-        "a_only_correct_n10": 0,
-        "b_only_correct_n01": 0,
-        "discordant_pairs": 0,
-        "p_value": 1.0,
+        "n": 56,
+        "a_only_correct_n10": 1,
+        "b_only_correct_n01": 6,
+        "discordant_pairs": 7,
+        "p_value": 0.125,
         "significant_p05": false
       }
     }
