@@ -111,15 +111,24 @@ def main() -> None:
 
     for sc in scenarios:
         per_cfg: Dict[str, Any] = {}
-        for cfg_id in ("E1", "E2", "E3", "E4", "E5"):
+        run_specs = [
+            ("E1", "E1", True),
+            ("E2", "E2", True),
+            ("E3", "E3", True),
+            ("E4_unscoped", "E4", False),
+            ("E4", "E4", True),
+            ("E5", "E5", True),
+        ]
+        for key_id, cfg_id, scoping in run_specs:
             rep = run_pipeline_config(
                 answer=sc["answer"],
                 evidence_chunks=sc["chunks"],
                 config_id=cfg_id,
                 nli_verifier=nli if cfg_id in {"E2", "E4", "E5"} else None,
                 question_context=sc["question_context"],
+                enable_nli_scoping=scoping,
             )
-            per_cfg[cfg_id] = {
+            per_cfg[key_id] = {
                 "decision": rep.abstention_decision.decision.value,
                 "supported_ids": rep.abstention_decision.supported_claim_ids,
                 "removed_ids": rep.abstention_decision.removed_claim_ids,
@@ -163,9 +172,10 @@ def main() -> None:
         e1 = row["configs"]["E1"]["decision"]
         e2 = row["configs"]["E2"]["decision"]
         e3_acc = f"{len(row['configs']['E3']['supported_ids'])}/{len(row['configs']['E3']['supported_ids'])+len(row['configs']['E3']['removed_ids'])}"
+        e4u_acc = f"{len(row['configs']['E4_unscoped']['supported_ids'])}/{len(row['configs']['E4_unscoped']['supported_ids'])+len(row['configs']['E4_unscoped']['removed_ids'])}"
         e4_acc = f"{len(row['configs']['E4']['supported_ids'])}/{len(row['configs']['E4']['supported_ids'])+len(row['configs']['E4']['removed_ids'])}"
         e5 = row["configs"]["E5"]["decision"]
-        print(f"{row['scenario_id']:24s} | exp={row['expected']:14s} | E1={e1:7s} E2={e2:7s} | E3={e3_acc} E4={e4_acc} | E5={e5}")
+        print(f"{row['scenario_id']:24s} | exp={row['expected']:14s} | E1={e1:7s} E2={e2:7s} | E3={e3_acc} E4u={e4u_acc} E4={e4_acc} | E5={e5}")
 
 
 if __name__ == "__main__":

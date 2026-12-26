@@ -711,6 +711,7 @@ def verify_claims_combined(
     use_nli: bool = True,
     question_context: Optional[str] = None,
     nli_entailment_threshold: float = DEFAULT_NLI_ENTAILMENT_THRESHOLD,
+    enable_nli_scoping: bool = True,
 ) -> List[CombinedClaimVerification]:
     """
     Runs Steps 1-5 deterministic verifiers + scope-filtered Step 6 NLI and fuses
@@ -767,13 +768,26 @@ def verify_claims_combined(
         nli_agg: Optional[NLIVerificationResult] = None
         scoped_eids: List[str] = []
         if use_nli and verifier is not None and cit_res["citation_valid"]:
-            aligned_span = _extract_aligned_branch_span(cond_res)
-            scoped_inputs, scope_note = _scope_passages_for_nli(
-                claim.text,
-                mapped_passages,
-                cond_res_matched_span=aligned_span,
-                question_context=question_context,
-            )
+            if enable_nli_scoping:
+                aligned_span = _extract_aligned_branch_span(cond_res)
+                scoped_inputs, scope_note = _scope_passages_for_nli(
+                    claim.text,
+                    mapped_passages,
+                    cond_res_matched_span=aligned_span,
+                    question_context=question_context,
+                )
+            else:
+                scoped_inputs = [
+                    (
+                        p.text.strip(),
+                        p.evidence_id,
+                        [p.ts_number] if p.ts_number else [],
+                        [p.release_version] if p.release_version else [],
+                    )
+                    for p in mapped_passages
+                    if p.text and p.text.strip()
+                ]
+                scope_note = "unscoped"
             scoped_eids = [x[1] for x in scoped_inputs if x[1]]
             pair_nli = [
                 verifier.verify_pair(
@@ -786,7 +800,10 @@ def verify_claims_combined(
                 )
                 for prem, eid, specs, rels in scoped_inputs
             ]
-            nli_agg = aggregate_claim_nli(pair_nli, strategy=f"scoped:{scope_note}")
+            nli_agg = aggregate_claim_nli(
+                pair_nli,
+                strategy=f"{'scoped' if enable_nli_scoping else 'unscoped'}:{scope_note}",
+            )
         elif use_nli and not cit_res["citation_valid"]:
             nli_agg = NLIVerificationResult(
                 claim_id=claim.claim_id,

@@ -1,9 +1,9 @@
 {
   "model_name": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
   "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
-  "load_ms": 1874.38,
-  "total_eval_ms": 29558.14,
-  "peak_rss_mb": 1013.22,
+  "load_ms": 2056.86,
+  "total_eval_ms": 29028.27,
+  "peak_rss_mb": 930.7,
   "scenarios": [
     {
       "scenario_id": "Q-001_gold",
@@ -16,7 +16,7 @@
             "C2"
           ],
           "removed_ids": [],
-          "latency_ms": 0.84,
+          "latency_ms": 0.79,
           "claims": []
         },
         "E2": {
@@ -26,7 +26,7 @@
             "C2"
           ],
           "removed_ids": [],
-          "latency_ms": 561.606,
+          "latency_ms": 588.591,
           "claims": []
         },
         "E3": {
@@ -36,7 +36,7 @@
             "C2"
           ],
           "removed_ids": [],
-          "latency_ms": 16.7,
+          "latency_ms": 16.249,
           "claims": [
             {
               "claim_id": "C1",
@@ -58,6 +58,35 @@
             }
           ]
         },
+        "E4_unscoped": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1",
+            "C2"
+          ],
+          "removed_ids": [],
+          "latency_ms": 468.279,
+          "claims": [
+            {
+              "claim_id": "C1",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R9_combined_support",
+              "reasons": [],
+              "nli_label": "entailment"
+            },
+            {
+              "claim_id": "C2",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R9_combined_support",
+              "reasons": [],
+              "nli_label": "entailment"
+            }
+          ]
+        },
         "E4": {
           "decision": "answer",
           "supported_ids": [
@@ -65,7 +94,7 @@
             "C2"
           ],
           "removed_ids": [],
-          "latency_ms": 354.717,
+          "latency_ms": 358.236,
           "claims": [
             {
               "claim_id": "C1",
@@ -94,7 +123,7 @@
             "C2"
           ],
           "removed_ids": [],
-          "latency_ms": 358.443,
+          "latency_ms": 356.107,
           "claims": [
             {
               "claim_id": "C1",
@@ -125,47 +154,31 @@
         "E1": {
           "decision": "answer",
           "supported_ids": [
-            "C1",
-            "C2"
+            "C1"
           ],
           "removed_ids": [],
-          "latency_ms": 1.528,
+          "latency_ms": 1.598,
           "claims": []
         },
         "E2": {
           "decision": "abstain",
-          "supported_ids": [
-            "C2"
-          ],
+          "supported_ids": [],
           "removed_ids": [
             "C1"
           ],
-          "latency_ms": 3686.489,
+          "latency_ms": 1918.18,
           "claims": []
         },
         "E3": {
           "decision": "answer",
           "supported_ids": [
-            "C2"
-          ],
-          "removed_ids": [
             "C1"
           ],
-          "latency_ms": 57.565,
+          "removed_ids": [],
+          "latency_ms": 41.27,
           "claims": [
             {
               "claim_id": "C1",
-              "verdict": "direct_contradiction",
-              "accepted": false,
-              "compensated": false,
-              "rule": "R2_deterministic_direct_contradiction",
-              "reasons": [
-                "release:same_release_conflict"
-              ],
-              "nli_label": null
-            },
-            {
-              "claim_id": "C2",
               "verdict": "verified_support",
               "accepted": true,
               "compensated": false,
@@ -175,67 +188,62 @@
             }
           ]
         },
-        "E4": {
+        "E4_unscoped": {
           "decision": "answer",
-          "supported_ids": [
-            "C2"
-          ],
+          "supported_ids": [],
           "removed_ids": [
             "C1"
           ],
-          "latency_ms": 3540.789,
+          "latency_ms": 1895.535,
           "claims": [
             {
               "claim_id": "C1",
               "verdict": "direct_contradiction",
               "accepted": false,
               "compensated": false,
-              "rule": "R2_deterministic_direct_contradiction",
+              "rule": "R7_nli_semantic_contradiction",
               "reasons": [
-                "release:same_release_conflict"
+                "nli:scoped_contradiction"
               ],
               "nli_label": "contradiction"
-            },
+            }
+          ]
+        },
+        "E4": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1"
+          ],
+          "removed_ids": [],
+          "latency_ms": 216.49,
+          "claims": [
             {
-              "claim_id": "C2",
+              "claim_id": "C1",
               "verdict": "verified_support",
               "accepted": true,
-              "compensated": true,
-              "rule": "R9_nli_compensated_uncertainty",
+              "compensated": false,
+              "rule": "R10_structured_match_over_nli_neutral",
               "reasons": [],
-              "nli_label": "entailment"
+              "nli_label": "neutral"
             }
           ]
         },
         "E5": {
-          "decision": "abstain",
+          "decision": "answer",
           "supported_ids": [
-            "C2"
-          ],
-          "removed_ids": [
             "C1"
           ],
-          "latency_ms": 3672.35,
+          "removed_ids": [],
+          "latency_ms": 212.522,
           "claims": [
             {
               "claim_id": "C1",
-              "verdict": "direct_contradiction",
-              "accepted": false,
-              "compensated": false,
-              "rule": "R2_deterministic_direct_contradiction",
-              "reasons": [
-                "release:same_release_conflict"
-              ],
-              "nli_label": "contradiction"
-            },
-            {
-              "claim_id": "C2",
               "verdict": "verified_support",
               "accepted": true,
-              "compensated": true,
-              "rule": "R9_nli_compensated_uncertainty",
+              "compensated": false,
+              "rule": "R10_structured_match_over_nli_neutral",
               "reasons": [],
-              "nli_label": "entailment"
+              "nli_label": "neutral"
             }
           ]
         }
@@ -252,7 +260,7 @@
             "C2"
           ],
           "removed_ids": [],
-          "latency_ms": 0.37,
+          "latency_ms": 0.363,
           "claims": []
         },
         "E2": {
@@ -262,7 +270,7 @@
             "C2"
           ],
           "removed_ids": [],
-          "latency_ms": 251.614,
+          "latency_ms": 248.029,
           "claims": []
         },
         "E3": {
@@ -272,7 +280,7 @@
             "C1",
             "C2"
           ],
-          "latency_ms": 8.894,
+          "latency_ms": 8.537,
           "claims": [
             {
               "claim_id": "C1",
@@ -298,6 +306,35 @@
             }
           ]
         },
+        "E4_unscoped": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1",
+            "C2"
+          ],
+          "removed_ids": [],
+          "latency_ms": 322.725,
+          "claims": [
+            {
+              "claim_id": "C1",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R9_combined_support",
+              "reasons": [],
+              "nli_label": "entailment"
+            },
+            {
+              "claim_id": "C2",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R9_combined_support",
+              "reasons": [],
+              "nli_label": "entailment"
+            }
+          ]
+        },
         "E4": {
           "decision": "answer",
           "supported_ids": [
@@ -305,7 +342,7 @@
             "C2"
           ],
           "removed_ids": [],
-          "latency_ms": 357.883,
+          "latency_ms": 323.588,
           "claims": [
             {
               "claim_id": "C1",
@@ -334,7 +371,7 @@
             "C2"
           ],
           "removed_ids": [],
-          "latency_ms": 329.054,
+          "latency_ms": 342.312,
           "claims": [
             {
               "claim_id": "C1",
@@ -369,7 +406,7 @@
             "C2"
           ],
           "removed_ids": [],
-          "latency_ms": 0.302,
+          "latency_ms": 0.31,
           "claims": []
         },
         "E2": {
@@ -379,7 +416,7 @@
             "C2"
           ],
           "removed_ids": [],
-          "latency_ms": 363.164,
+          "latency_ms": 358.211,
           "claims": []
         },
         "E3": {
@@ -389,7 +426,7 @@
             "C2"
           ],
           "removed_ids": [],
-          "latency_ms": 17.457,
+          "latency_ms": 16.941,
           "claims": [
             {
               "claim_id": "C1",
@@ -411,6 +448,35 @@
             }
           ]
         },
+        "E4_unscoped": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1",
+            "C2"
+          ],
+          "removed_ids": [],
+          "latency_ms": 425.791,
+          "claims": [
+            {
+              "claim_id": "C1",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R9_combined_support",
+              "reasons": [],
+              "nli_label": "entailment"
+            },
+            {
+              "claim_id": "C2",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R9_combined_support",
+              "reasons": [],
+              "nli_label": "entailment"
+            }
+          ]
+        },
         "E4": {
           "decision": "answer",
           "supported_ids": [
@@ -418,7 +484,7 @@
             "C2"
           ],
           "removed_ids": [],
-          "latency_ms": 334.136,
+          "latency_ms": 331.699,
           "claims": [
             {
               "claim_id": "C1",
@@ -447,7 +513,7 @@
             "C2"
           ],
           "removed_ids": [],
-          "latency_ms": 332.934,
+          "latency_ms": 332.925,
           "claims": [
             {
               "claim_id": "C1",
@@ -482,7 +548,7 @@
             "C2"
           ],
           "removed_ids": [],
-          "latency_ms": 0.686,
+          "latency_ms": 0.675,
           "claims": []
         },
         "E2": {
@@ -492,7 +558,7 @@
             "C2"
           ],
           "removed_ids": [],
-          "latency_ms": 1174.358,
+          "latency_ms": 1182.349,
           "claims": []
         },
         "E3": {
@@ -502,7 +568,7 @@
             "C2"
           ],
           "removed_ids": [],
-          "latency_ms": 33.269,
+          "latency_ms": 32.776,
           "claims": [
             {
               "claim_id": "C1",
@@ -524,6 +590,35 @@
             }
           ]
         },
+        "E4_unscoped": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1",
+            "C2"
+          ],
+          "removed_ids": [],
+          "latency_ms": 1272.474,
+          "claims": [
+            {
+              "claim_id": "C1",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R9_combined_support",
+              "reasons": [],
+              "nli_label": "entailment"
+            },
+            {
+              "claim_id": "C2",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R9_combined_support",
+              "reasons": [],
+              "nli_label": "entailment"
+            }
+          ]
+        },
         "E4": {
           "decision": "answer",
           "supported_ids": [
@@ -531,7 +626,7 @@
             "C2"
           ],
           "removed_ids": [],
-          "latency_ms": 350.599,
+          "latency_ms": 348.593,
           "claims": [
             {
               "claim_id": "C1",
@@ -560,7 +655,7 @@
             "C2"
           ],
           "removed_ids": [],
-          "latency_ms": 350.35,
+          "latency_ms": 504.998,
           "claims": [
             {
               "claim_id": "C1",
@@ -595,7 +690,7 @@
             "C2"
           ],
           "removed_ids": [],
-          "latency_ms": 0.672,
+          "latency_ms": 0.629,
           "claims": []
         },
         "E2": {
@@ -605,25 +700,28 @@
             "C2"
           ],
           "removed_ids": [],
-          "latency_ms": 1013.022,
+          "latency_ms": 1021.061,
           "claims": []
         },
         "E3": {
           "decision": "answer",
           "supported_ids": [
-            "C1",
             "C2"
           ],
-          "removed_ids": [],
-          "latency_ms": 21.262,
+          "removed_ids": [
+            "C1"
+          ],
+          "latency_ms": 21.345,
           "claims": [
             {
               "claim_id": "C1",
-              "verdict": "verified_support",
-              "accepted": true,
+              "verdict": "extraction_uncertainty",
+              "accepted": false,
               "compensated": false,
-              "rule": "R14_attribute_only_verified_support",
-              "reasons": [],
+              "rule": "R15_attribute_only_extraction_uncertainty",
+              "reasons": [
+                "condition:extraction_uncertain"
+              ],
               "nli_label": null
             },
             {
@@ -637,6 +735,35 @@
             }
           ]
         },
+        "E4_unscoped": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1",
+            "C2"
+          ],
+          "removed_ids": [],
+          "latency_ms": 1125.173,
+          "claims": [
+            {
+              "claim_id": "C1",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": true,
+              "rule": "R9_nli_compensated_uncertainty",
+              "reasons": [],
+              "nli_label": "entailment"
+            },
+            {
+              "claim_id": "C2",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R9_combined_support",
+              "reasons": [],
+              "nli_label": "entailment"
+            }
+          ]
+        },
         "E4": {
           "decision": "answer",
           "supported_ids": [
@@ -644,7 +771,7 @@
             "C2"
           ],
           "removed_ids": [],
-          "latency_ms": 833.445,
+          "latency_ms": 831.95,
           "claims": [
             {
               "claim_id": "C1",
@@ -673,7 +800,7 @@
             "C2"
           ],
           "removed_ids": [],
-          "latency_ms": 841.138,
+          "latency_ms": 833.38,
           "claims": [
             {
               "claim_id": "C1",
@@ -708,7 +835,7 @@
             "C2"
           ],
           "removed_ids": [],
-          "latency_ms": 0.562,
+          "latency_ms": 0.583,
           "claims": []
         },
         "E2": {
@@ -718,7 +845,7 @@
             "C2"
           ],
           "removed_ids": [],
-          "latency_ms": 543.04,
+          "latency_ms": 540.864,
           "claims": []
         },
         "E3": {
@@ -728,7 +855,7 @@
             "C2"
           ],
           "removed_ids": [],
-          "latency_ms": 15.805,
+          "latency_ms": 15.067,
           "claims": [
             {
               "claim_id": "C1",
@@ -750,6 +877,35 @@
             }
           ]
         },
+        "E4_unscoped": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1",
+            "C2"
+          ],
+          "removed_ids": [],
+          "latency_ms": 609.595,
+          "claims": [
+            {
+              "claim_id": "C1",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": true,
+              "rule": "R9_nli_compensated_uncertainty",
+              "reasons": [],
+              "nli_label": "entailment"
+            },
+            {
+              "claim_id": "C2",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R9_combined_support",
+              "reasons": [],
+              "nli_label": "entailment"
+            }
+          ]
+        },
         "E4": {
           "decision": "answer",
           "supported_ids": [
@@ -757,7 +913,7 @@
             "C2"
           ],
           "removed_ids": [],
-          "latency_ms": 440.429,
+          "latency_ms": 429.195,
           "claims": [
             {
               "claim_id": "C1",
@@ -786,7 +942,7 @@
             "C2"
           ],
           "removed_ids": [],
-          "latency_ms": 440.072,
+          "latency_ms": 437.727,
           "claims": [
             {
               "claim_id": "C1",
@@ -822,7 +978,7 @@
             "C3"
           ],
           "removed_ids": [],
-          "latency_ms": 0.843,
+          "latency_ms": 0.848,
           "claims": []
         },
         "E2": {
@@ -834,18 +990,19 @@
             "C1",
             "C3"
           ],
-          "latency_ms": 893.316,
+          "latency_ms": 870.133,
           "claims": []
         },
         "E3": {
           "decision": "answer",
           "supported_ids": [
             "C1",
-            "C2",
+            "C2"
+          ],
+          "removed_ids": [
             "C3"
           ],
-          "removed_ids": [],
-          "latency_ms": 24.029,
+          "latency_ms": 23.449,
           "claims": [
             {
               "claim_id": "C1",
@@ -867,12 +1024,53 @@
             },
             {
               "claim_id": "C3",
+              "verdict": "extraction_uncertainty",
+              "accepted": false,
+              "compensated": false,
+              "rule": "R15_attribute_only_extraction_uncertainty",
+              "reasons": [
+                "entity_attribute:extraction_uncertain"
+              ],
+              "nli_label": null
+            }
+          ]
+        },
+        "E4_unscoped": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1",
+            "C2",
+            "C3"
+          ],
+          "removed_ids": [],
+          "latency_ms": 952.208,
+          "claims": [
+            {
+              "claim_id": "C1",
               "verdict": "verified_support",
               "accepted": true,
               "compensated": false,
-              "rule": "R14_attribute_only_verified_support",
+              "rule": "R10_structured_match_over_nli_neutral",
               "reasons": [],
-              "nli_label": null
+              "nli_label": "neutral"
+            },
+            {
+              "claim_id": "C2",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": true,
+              "rule": "R9_nli_compensated_uncertainty",
+              "reasons": [],
+              "nli_label": "entailment"
+            },
+            {
+              "claim_id": "C3",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R10_structured_match_over_nli_neutral",
+              "reasons": [],
+              "nli_label": "neutral"
             }
           ]
         },
@@ -884,7 +1082,7 @@
             "C3"
           ],
           "removed_ids": [],
-          "latency_ms": 496.997,
+          "latency_ms": 493.594,
           "claims": [
             {
               "claim_id": "C1",
@@ -923,7 +1121,7 @@
             "C3"
           ],
           "removed_ids": [],
-          "latency_ms": 491.032,
+          "latency_ms": 492.913,
           "claims": [
             {
               "claim_id": "C1",
@@ -966,7 +1164,7 @@
             "C1"
           ],
           "removed_ids": [],
-          "latency_ms": 0.152,
+          "latency_ms": 0.144,
           "claims": []
         },
         "E2": {
@@ -975,7 +1173,7 @@
           "removed_ids": [
             "C1"
           ],
-          "latency_ms": 271.912,
+          "latency_ms": 270.922,
           "claims": []
         },
         "E3": {
@@ -984,7 +1182,7 @@
           "removed_ids": [
             "C1"
           ],
-          "latency_ms": 4.802,
+          "latency_ms": 4.92,
           "claims": [
             {
               "claim_id": "C1",
@@ -1000,13 +1198,35 @@
             }
           ]
         },
+        "E4_unscoped": {
+          "decision": "answer",
+          "supported_ids": [],
+          "removed_ids": [
+            "C1"
+          ],
+          "latency_ms": 275.015,
+          "claims": [
+            {
+              "claim_id": "C1",
+              "verdict": "direct_contradiction",
+              "accepted": false,
+              "compensated": false,
+              "rule": "R2_deterministic_direct_contradiction",
+              "reasons": [
+                "modality:polarity_reversal",
+                "release:unsupported_absence_claim"
+              ],
+              "nli_label": "contradiction"
+            }
+          ]
+        },
         "E4": {
           "decision": "answer",
           "supported_ids": [],
           "removed_ids": [
             "C1"
           ],
-          "latency_ms": 277.721,
+          "latency_ms": 278.457,
           "claims": [
             {
               "claim_id": "C1",
@@ -1028,7 +1248,7 @@
           "removed_ids": [
             "C1"
           ],
-          "latency_ms": 276.51,
+          "latency_ms": 276.846,
           "claims": [
             {
               "claim_id": "C1",
@@ -1055,37 +1275,32 @@
           "supported_ids": [
             "C1",
             "C2",
-            "C3",
-            "C4"
+            "C3"
           ],
           "removed_ids": [],
-          "latency_ms": 1.179,
+          "latency_ms": 1.01,
           "claims": []
         },
         "E2": {
           "decision": "abstain",
-          "supported_ids": [
-            "C3"
-          ],
+          "supported_ids": [],
           "removed_ids": [
             "C1",
             "C2",
-            "C4"
+            "C3"
           ],
-          "latency_ms": 1278.017,
+          "latency_ms": 1215.426,
           "claims": []
         },
         "E3": {
           "decision": "answer",
           "supported_ids": [
-            "C1"
-          ],
-          "removed_ids": [
+            "C1",
             "C2",
-            "C3",
-            "C4"
+            "C3"
           ],
-          "latency_ms": 28.23,
+          "removed_ids": [],
+          "latency_ms": 25.209,
           "claims": [
             {
               "claim_id": "C1",
@@ -1098,37 +1313,63 @@
             },
             {
               "claim_id": "C2",
-              "verdict": "missing_evidence",
-              "accepted": false,
+              "verdict": "verified_support",
+              "accepted": true,
               "compensated": false,
-              "rule": "R16_attribute_only_missing_evidence",
-              "reasons": [
-                "modality:missing_evidence",
-                "condition:missing_evidence"
-              ],
+              "rule": "R14_attribute_only_verified_support",
+              "reasons": [],
               "nli_label": null
             },
             {
               "claim_id": "C3",
-              "verdict": "missing_evidence",
-              "accepted": false,
+              "verdict": "verified_support",
+              "accepted": true,
               "compensated": false,
-              "rule": "R16_attribute_only_missing_evidence",
-              "reasons": [
-                "modality:missing_evidence"
-              ],
+              "rule": "R14_attribute_only_verified_support",
+              "reasons": [],
               "nli_label": null
+            }
+          ]
+        },
+        "E4_unscoped": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1",
+            "C2"
+          ],
+          "removed_ids": [
+            "C3"
+          ],
+          "latency_ms": 1221.736,
+          "claims": [
+            {
+              "claim_id": "C1",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R10_structured_match_over_nli_neutral",
+              "reasons": [],
+              "nli_label": "neutral"
             },
             {
-              "claim_id": "C4",
-              "verdict": "missing_evidence",
+              "claim_id": "C2",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R10_structured_match_over_nli_neutral",
+              "reasons": [],
+              "nli_label": "neutral"
+            },
+            {
+              "claim_id": "C3",
+              "verdict": "direct_contradiction",
               "accepted": false,
               "compensated": false,
-              "rule": "R16_attribute_only_missing_evidence",
+              "rule": "R7_nli_semantic_contradiction",
               "reasons": [
-                "modality:missing_evidence"
+                "nli:scoped_contradiction"
               ],
-              "nli_label": null
+              "nli_label": "contradiction"
             }
           ]
         },
@@ -1136,13 +1377,11 @@
           "decision": "answer",
           "supported_ids": [
             "C1",
+            "C2",
             "C3"
           ],
-          "removed_ids": [
-            "C2",
-            "C4"
-          ],
-          "latency_ms": 1419.441,
+          "removed_ids": [],
+          "latency_ms": 585.196,
           "claims": [
             {
               "claim_id": "C1",
@@ -1155,48 +1394,33 @@
             },
             {
               "claim_id": "C2",
-              "verdict": "direct_contradiction",
-              "accepted": false,
+              "verdict": "verified_support",
+              "accepted": true,
               "compensated": false,
-              "rule": "R7_nli_semantic_contradiction",
-              "reasons": [
-                "nli:scoped_contradiction"
-              ],
-              "nli_label": "contradiction"
+              "rule": "R10_structured_match_over_nli_neutral",
+              "reasons": [],
+              "nli_label": "neutral"
             },
             {
               "claim_id": "C3",
               "verdict": "verified_support",
               "accepted": true,
-              "compensated": true,
-              "rule": "R9_nli_compensated_uncertainty",
-              "reasons": [],
-              "nli_label": "entailment"
-            },
-            {
-              "claim_id": "C4",
-              "verdict": "missing_evidence",
-              "accepted": false,
               "compensated": false,
-              "rule": "R12_insufficient_evidence",
-              "reasons": [
-                "modality:missing_evidence"
-              ],
+              "rule": "R10_structured_match_over_nli_neutral",
+              "reasons": [],
               "nli_label": "neutral"
             }
           ]
         },
         "E5": {
-          "decision": "abstain",
+          "decision": "answer",
           "supported_ids": [
             "C1",
+            "C2",
             "C3"
           ],
-          "removed_ids": [
-            "C2",
-            "C4"
-          ],
-          "latency_ms": 1412.922,
+          "removed_ids": [],
+          "latency_ms": 594.032,
           "claims": [
             {
               "claim_id": "C1",
@@ -1209,33 +1433,20 @@
             },
             {
               "claim_id": "C2",
-              "verdict": "direct_contradiction",
-              "accepted": false,
+              "verdict": "verified_support",
+              "accepted": true,
               "compensated": false,
-              "rule": "R7_nli_semantic_contradiction",
-              "reasons": [
-                "nli:scoped_contradiction"
-              ],
-              "nli_label": "contradiction"
+              "rule": "R10_structured_match_over_nli_neutral",
+              "reasons": [],
+              "nli_label": "neutral"
             },
             {
               "claim_id": "C3",
               "verdict": "verified_support",
               "accepted": true,
-              "compensated": true,
-              "rule": "R9_nli_compensated_uncertainty",
-              "reasons": [],
-              "nli_label": "entailment"
-            },
-            {
-              "claim_id": "C4",
-              "verdict": "missing_evidence",
-              "accepted": false,
               "compensated": false,
-              "rule": "R12_insufficient_evidence",
-              "reasons": [
-                "modality:missing_evidence"
-              ],
+              "rule": "R10_structured_match_over_nli_neutral",
+              "reasons": [],
               "nli_label": "neutral"
             }
           ]
@@ -1252,7 +1463,7 @@
             "C1"
           ],
           "removed_ids": [],
-          "latency_ms": 0.477,
+          "latency_ms": 0.447,
           "claims": []
         },
         "E2": {
@@ -1261,7 +1472,7 @@
             "C1"
           ],
           "removed_ids": [],
-          "latency_ms": 812.865,
+          "latency_ms": 797.476,
           "claims": []
         },
         "E3": {
@@ -1270,7 +1481,7 @@
           "removed_ids": [
             "C1"
           ],
-          "latency_ms": 10.421,
+          "latency_ms": 10.364,
           "claims": [
             {
               "claim_id": "C1",
@@ -1285,13 +1496,34 @@
             }
           ]
         },
+        "E4_unscoped": {
+          "decision": "answer",
+          "supported_ids": [],
+          "removed_ids": [
+            "C1"
+          ],
+          "latency_ms": 709.609,
+          "claims": [
+            {
+              "claim_id": "C1",
+              "verdict": "direct_contradiction",
+              "accepted": false,
+              "compensated": false,
+              "rule": "R2_deterministic_direct_contradiction",
+              "reasons": [
+                "release:supported_in_other_release_only"
+              ],
+              "nli_label": "entailment"
+            }
+          ]
+        },
         "E4": {
           "decision": "answer",
           "supported_ids": [],
           "removed_ids": [
             "C1"
           ],
-          "latency_ms": 216.774,
+          "latency_ms": 202.879,
           "claims": [
             {
               "claim_id": "C1",
@@ -1312,7 +1544,7 @@
           "removed_ids": [
             "C1"
           ],
-          "latency_ms": 206.371,
+          "latency_ms": 201.586,
           "claims": [
             {
               "claim_id": "C1",
@@ -1341,7 +1573,7 @@
           "removed_ids": [
             "C2"
           ],
-          "latency_ms": 0.381,
+          "latency_ms": 0.386,
           "claims": []
         },
         "E2": {
@@ -1351,7 +1583,7 @@
             "C1",
             "C2"
           ],
-          "latency_ms": 395.8,
+          "latency_ms": 389.594,
           "claims": []
         },
         "E3": {
@@ -1362,7 +1594,7 @@
           "removed_ids": [
             "C2"
           ],
-          "latency_ms": 6.272,
+          "latency_ms": 6.451,
           "claims": [
             {
               "claim_id": "C1",
@@ -1387,6 +1619,39 @@
             }
           ]
         },
+        "E4_unscoped": {
+          "decision": "answer",
+          "supported_ids": [
+            "C1"
+          ],
+          "removed_ids": [
+            "C2"
+          ],
+          "latency_ms": 425.059,
+          "claims": [
+            {
+              "claim_id": "C1",
+              "verdict": "verified_support",
+              "accepted": true,
+              "compensated": false,
+              "rule": "R10_structured_match_over_nli_neutral",
+              "reasons": [],
+              "nli_label": "neutral"
+            },
+            {
+              "claim_id": "C2",
+              "verdict": "missing_evidence",
+              "accepted": false,
+              "compensated": false,
+              "rule": "R12_insufficient_evidence",
+              "reasons": [
+                "modality:missing_evidence",
+                "release:missing_evidence"
+              ],
+              "nli_label": "neutral"
+            }
+          ]
+        },
         "E4": {
           "decision": "answer",
           "supported_ids": [
@@ -1395,7 +1660,7 @@
           "removed_ids": [
             "C2"
           ],
-          "latency_ms": 358.433,
+          "latency_ms": 353.467,
           "claims": [
             {
               "claim_id": "C1",
@@ -1428,7 +1693,7 @@
           "removed_ids": [
             "C2"
           ],
-          "latency_ms": 361.842,
+          "latency_ms": 347.244,
           "claims": [
             {
               "claim_id": "C1",
@@ -1465,7 +1730,7 @@
           "removed_ids": [
             "C1"
           ],
-          "latency_ms": 0.132,
+          "latency_ms": 0.133,
           "claims": []
         },
         "E2": {
@@ -1474,7 +1739,7 @@
           "removed_ids": [
             "C1"
           ],
-          "latency_ms": 0.072,
+          "latency_ms": 0.079,
           "claims": []
         },
         "E3": {
@@ -1483,7 +1748,7 @@
           "removed_ids": [
             "C1"
           ],
-          "latency_ms": 1.644,
+          "latency_ms": 1.709,
           "claims": [
             {
               "claim_id": "C1",
@@ -1498,13 +1763,34 @@
             }
           ]
         },
+        "E4_unscoped": {
+          "decision": "answer",
+          "supported_ids": [],
+          "removed_ids": [
+            "C1"
+          ],
+          "latency_ms": 1.572,
+          "claims": [
+            {
+              "claim_id": "C1",
+              "verdict": "missing_evidence",
+              "accepted": false,
+              "compensated": false,
+              "rule": "R1_invalid_or_missing_citation",
+              "reasons": [
+                "citation_invalid"
+              ],
+              "nli_label": "neutral"
+            }
+          ]
+        },
         "E4": {
           "decision": "answer",
           "supported_ids": [],
           "removed_ids": [
             "C1"
           ],
-          "latency_ms": 1.522,
+          "latency_ms": 1.683,
           "claims": [
             {
               "claim_id": "C1",
@@ -1525,7 +1811,7 @@
           "removed_ids": [
             "C1"
           ],
-          "latency_ms": 1.47,
+          "latency_ms": 1.59,
           "claims": [
             {
               "claim_id": "C1",

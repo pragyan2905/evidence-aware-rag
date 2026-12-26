@@ -175,51 +175,156 @@ def _ensure_period(text: str) -> str:
     return text + "."
 
 
+_COND_SUBORD_RE = re.compile(
+    r"\b(?:if|when|whenever|while|unless|except|provided\s+that|only\s+if|in\s+case(?:\s+that)?|upon)\b",
+    re.IGNORECASE,
+)
+_LEADING_SCOPE_PREFIX_RE = re.compile(
+    r"^((?:In|Under|Per|According\s+to|For)\s+(?:3GPP\s+|Rel(?:ease)?[-\s]*\d+\s+|TS\s*\d+\.\d+[^,]*|[^,]{2,60}?),\s+)",
+    re.IGNORECASE,
+)
+_LEADING_COND_INTRO_RE = re.compile(
+    r"^((?:if|when|whenever|while|unless|except(?:\s+for|\s+when|\s+if)?|provided\s+that|only\s+if|in\s+case(?:\s+that)?|upon)\b[^,]{3,140},\s+)",
+    re.IGNORECASE,
+)
+_NORMATIVE_MODAL_RE = re.compile(r"\b(?:shall|must|may|should|can|cannot)\b", re.IGNORECASE)
+_CONTRAST_OR_EXCEPTION_JOIN_RE = re.compile(r"^\s*(?:rather\s+than|instead\s+of|unless|except|otherwise)\b", re.IGNORECASE)
+_REL_TAG_RE = re.compile(r"\b(?:Rel(?:ease)?[-\s]*\d{2}|TS\s*\d{2}\.\d{3})\b", re.IGNORECASE)
+
+
 def _extract_leading_subject(clause: str) -> str:
     """
-    Extracts the leading noun phrase subject before the first known finite verb,
-    used to re-attach the subject on simple shared-subject splits:
-      'The UE supports X and uses Y.' -> 'The UE supports X.' + 'The UE uses Y.'
-    Returns empty string if no clean subject boundary is found.
+    Extracts the full leading scope (optional doc/release intro, optional leading
+    conditional antecedent, subject NP, and shared normative modal) before the
+    first main finite verb so shared-subject splits preserve scope and modality:
+      'In Rel-17, when T316 is running, the UE shall stop T316 and clear VarRLF-Report'
+      -> prefix 'In Rel-17, when T316 is running, the UE shall'
     """
-    tokens = clause.split()
+    prefix_parts: List[str] = []
+    work = clause.strip()
+
+    sm = _LEADING_SCOPE_PREFIX_RE.match(work)
+    if sm:
+        prefix_parts.append(sm.group(1).strip())
+        work = work[sm.end():].strip()
+
+    cm = _LEADING_COND_INTRO_RE.match(work)
+    if cm:
+        prefix_parts.append(cm.group(1).strip())
+        work = work[cm.end():].strip()
+
+    tokens = work.split()
     for idx, tok in enumerate(tokens):
         clean = re.sub(r"^[^A-Za-z0-9]+|[^A-Za-z0-9_-]+$", "", tok).lower()
         if clean in _CLAUSE_VERBS:
-            if 1 <= idx <= 6:
-                return " ".join(tokens[:idx]).strip()
+            if 1 <= idx <= 8:
+                subj = " ".join(tokens[:idx]).strip()
+                # If the finite verb is a shared normative auxiliary ('shall', 'must', etc.)
+                # followed by a bare infinitive verb, include the modal so 'shall X and Y'
+                # preserves 'shall' on both claims.
+                if clean in {"shall", "must", "should", "may", "can"} and idx + 1 < len(tokens):
+                    next_w = re.sub(r"^[^A-Za-z0-9]+|[^A-Za-z0-9_-]+$", "", tokens[idx + 1]).lower()
+                    if next_w in _CLAUSE_VERBS:
+                        subj = f"{subj} {tokens[idx]}".strip()
+                return " ".join(prefix_parts + [subj]).strip()
             return ""
     return ""
+
+
+def _should_block_conditional_split(left: str, right: str, connector: str) -> bool:
+    """
+    Prevents splitting inside compound conditional antecedents, trailing multi-part
+    conditions, exceptions, or 'rather than' alternatives, which would detach
+    conditions/scopes from their main action.
+    """
+    if _CONTRAST_OR_EXCEPTION_JOIN_RE.search(right):
+        return True
+
+    # Strip doc/release intro to inspect the grammatical start of left
+    body_left = _LEADING_SCOPE_PREFIX_RE.sub("", left.strip()).strip()
+    conn_low = connector.lower().strip()
+
+    # 1. Left starts with a conditional/exception marker: only split if left already
+    #    contains a complete main action (comma + main clause subject/verb) AND isn't
+    #    just the first half of "when cond1 and cond2, main_action" (e.g. Q-010 C2/C3).
+    if re.match(r"^(?:if|when|whenever|while|unless|except|provided\s+that|only\s+if|in\s+case|upon)\b", body_left, re.IGNORECASE):
+        if "," not in body_left:
+            # No comma yet separating antecedent from main action -> still inside antecedent!
+            return True
+        if not _NORMATIVE_MODAL_RE.search(body_left) and "," in right:
+            return True
+
+    # 2. Trailing compound condition ("... shall start T321 ... when A, B, and C", e.g. Q-002 C1):
+    #    If left already contains a conditional/exception keyword AFTER a main verb, and right
+    #    has no standalone normative modal/new top-level condition, right is part of the
+    #    trailing condition list — do NOT tear it off as an independent assertion!
+    if conn_low in {"and", "while"} and _COND_SUBORD_RE.search(body_left):
+        # Check whether subordinator appears after at least one main verb in body_left
+        sub_m = _COND_SUBORD_RE.search(body_left)
+        if sub_m and _has_finite_verb(body_left[:sub_m.start()]):
+            if not _NORMATIVE_MODAL_RE.search(right) and not re.match(
+                r"^(?:in|under|for|whereas)\b", right.strip(), re.IGNORECASE
+            ):
+                return True
+
+    # 3. Subordinate ", while ..." guard modifying a conditional/normative clause
+    if conn_low == "while" and (_COND_SUBORD_RE.search(body_left) or _NORMATIVE_MODAL_RE.search(body_left)):
+        if not _REL_TAG_RE.search(right):
+            return True
+
+    return False
 
 
 def _split_compound_clause(sentence: str) -> List[str]:
     """
     Conservatively splits a sentence into atomic clauses only when each side
-    is substantive and expresses an independent statement.
+    is substantive, expresses an independent statement, and splitting preserves
+    conditional antecedents, release qualifiers, and exception scopes.
     """
     base = sentence.strip().rstrip(".")
     if not base:
         return []
 
-    # 1. Semicolons between substantive clauses
+    # 1. Semicolons between substantive clauses (preserve leading scope prefix if right omits it)
     semi_parts = [p.strip() for p in base.split(";") if p.strip()]
     if len(semi_parts) > 1 and all(len(p.split()) >= 4 and _has_finite_verb(p) for p in semi_parts):
+        sm = _LEADING_SCOPE_PREFIX_RE.match(semi_parts[0])
+        lead_scope = sm.group(1).strip() if sm else ""
         out: List[str] = []
-        for p in semi_parts:
-            out.extend(_split_compound_clause(p))
+        for idx_p, p in enumerate(semi_parts):
+            p_clean = re.sub(r"^(?:whereas|while|however)\s+", "", p, flags=re.IGNORECASE).strip() if idx_p > 0 else p
+            if idx_p > 0 and lead_scope and not _LEADING_SCOPE_PREFIX_RE.match(p_clean) and not _REL_TAG_RE.search(p_clean):
+                p_with_scope = f"{lead_scope} {p_clean}"
+            else:
+                p_with_scope = p_clean
+            out.extend(_split_compound_clause(p_with_scope))
         return out
 
     # 2. Contrast/conjunction boundaries with comma: ", whereas ", ", while ", ", but ", ", and "
     comma_conj = re.split(r",\s+(?=(?:whereas|while|but|and)\b)", base, maxsplit=1, flags=re.IGNORECASE)
     if len(comma_conj) == 2:
         left = comma_conj[0].strip()
-        right = re.sub(r"^(?:whereas|while|but|and)\s+", "", comma_conj[1].strip(), flags=re.IGNORECASE)
-        if len(left.split()) >= 4 and len(right.split()) >= 4 and _has_finite_verb(left) and _has_finite_verb(right):
+        right_raw = comma_conj[1].strip()
+        conn_m = re.match(r"^(whereas|while|but|and)\b\s*", right_raw, flags=re.IGNORECASE)
+        conn = conn_m.group(1) if conn_m else ""
+        right = right_raw[conn_m.end():].strip() if conn_m else right_raw
+        if (
+            len(left.split()) >= 4
+            and len(right.split()) >= 4
+            and _has_finite_verb(left)
+            and _has_finite_verb(right)
+            and not _should_block_conditional_split(left, right, conn)
+        ):
             first_word_right = re.sub(r"^[^A-Za-z0-9]+|[^A-Za-z0-9_-]+$", "", right.split()[0]).lower()
             if first_word_right in _CLAUSE_VERBS:
                 subj = _extract_leading_subject(left)
                 if subj:
                     right = f"{subj} {right}"
+            else:
+                # Re-attach leading release/spec scope if right lacks its own release/scope intro
+                sm = _LEADING_SCOPE_PREFIX_RE.match(left)
+                if sm and not _LEADING_SCOPE_PREFIX_RE.match(right) and not _REL_TAG_RE.search(right):
+                    right = f"{sm.group(1).strip()} {right}"
             return _split_compound_clause(left) + _split_compound_clause(right)
 
     # 3. Shared-subject verb-phrase split without comma: "... <subj> <verb1> ... and <verb2> ..."
@@ -227,7 +332,13 @@ def _split_compound_clause(sentence: str) -> List[str]:
     if and_match:
         left = base[:and_match.start()].strip()
         right = base[and_match.end():].strip()
-        if len(left.split()) >= 4 and len(right.split()) >= 4 and _has_finite_verb(left) and _has_finite_verb(right):
+        if (
+            len(left.split()) >= 4
+            and len(right.split()) >= 4
+            and _has_finite_verb(left)
+            and _has_finite_verb(right)
+            and not _should_block_conditional_split(left, right, "and")
+        ):
             first_word_right = re.sub(r"^[^A-Za-z0-9]+|[^A-Za-z0-9_-]+$", "", right.split()[0]).lower()
             # Only split when right begins directly with a verb (avoids splitting noun lists like "A and B are supported")
             if first_word_right in _CLAUSE_VERBS:
@@ -239,6 +350,9 @@ def _split_compound_clause(sentence: str) -> List[str]:
             elif _has_finite_verb(" ".join(right.split()[1:])):
                 # Avoid false splits when "and" only joins items inside a prepositional/object list
                 if len(left.split()) >= 4 and not left.lower().endswith(("between", "both", "including", "such as")):
+                    sm = _LEADING_SCOPE_PREFIX_RE.match(left)
+                    if sm and not _LEADING_SCOPE_PREFIX_RE.match(right) and not _REL_TAG_RE.search(right):
+                        right = f"{sm.group(1).strip()} {right}"
                     return [left, right]
 
     return [base]

@@ -147,6 +147,13 @@ def test_irrelevant_conditional_branch_scoped_out_for_nli():
     rep_e2 = run_pipeline_config(claim_str, [c2a, c2b], "E2", nli_verifier=nli)
     assert rep_e2.abstention_decision.decision == DecisionType.ABSTAIN
 
+    # E4_unscoped ablation disables scope-aware NLI filtering while keeping Steps 1-5 active
+    rep_e4u = run_pipeline_config(
+        claim_str, [c2a, c2b], "E4", nli_verifier=nli, question_context=q2["question"], enable_nli_scoping=False
+    )
+    assert rep_e4u.config_name == "E4_unscoped"
+    assert rep_e4u.combined_claim_results[0].claim_accepted is False
+
     # E5 scopes NLI to Step-4-aligned branch -> avoids false contradiction and answers
     rep_e5 = run_pipeline_config(
         claim_str,

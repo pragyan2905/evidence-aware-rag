@@ -71,6 +71,7 @@ def verify_answer(
     question_context: Optional[str] = None,
     min_supported_ratio: float = DEFAULT_MIN_SUPPORTED_RATIO,
     abstain_on_critical_failure: bool = True,
+    enable_nli_scoping: bool = True,
 ) -> VerificationReport:
     """
     Runs the selected verification and selective-answering configuration on one
@@ -98,6 +99,7 @@ def verify_answer(
             nli_verifier=nli_verifier,
             use_nli=use_nli,
             question_context=question_context,
+            enable_nli_scoping=enable_nli_scoping,
         )
         nli_claim_results = [cv.nli_result for cv in combined_results if cv.nli_result is not None]
         if use_abstention:
@@ -168,15 +170,21 @@ def run_pipeline_config(
     question_context: Optional[str] = None,
     min_supported_ratio: float = DEFAULT_MIN_SUPPORTED_RATIO,
     abstain_on_critical_failure: bool = True,
+    enable_nli_scoping: bool = True,
 ) -> VerificationReport:
-    """Executes one of the named E0-E5 Step 7 experimental configurations."""
+    """Executes one of the named E0-E5 Step 7 experimental configurations (with optional scoping ablation)."""
     if config_id not in EXPERIMENT_CONFIGS:
         raise ValueError(f"Unknown config_id {config_id!r}; expected one of {sorted(EXPERIMENT_CONFIGS)}")
     cfg = EXPERIMENT_CONFIGS[config_id]
+    cfg_label = (
+        f"{config_id}_unscoped"
+        if (not enable_nli_scoping and cfg["use_attribute_verifier"] and cfg["use_nli"])
+        else config_id
+    )
     return verify_answer(
         answer=answer,
         evidence_chunks=evidence_chunks,
-        config_name=config_id,
+        config_name=cfg_label,
         use_nli=cfg["use_nli"],
         use_deterministic=cfg["use_deterministic"],
         use_attribute_verifier=cfg["use_attribute_verifier"],
@@ -185,4 +193,5 @@ def run_pipeline_config(
         question_context=question_context,
         min_supported_ratio=min_supported_ratio,
         abstain_on_critical_failure=abstain_on_critical_failure,
+        enable_nli_scoping=enable_nli_scoping,
     )

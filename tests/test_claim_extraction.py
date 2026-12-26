@@ -97,3 +97,55 @@ def test_empty_answer_and_reproducibility():
     assert r1.model_dump() == r2.model_dump()
     # Confirm clean JSON serialization
     assert json.loads(r1.model_dump_json())["claims"][0]["claim_id"] == "C1"
+
+
+def test_preserves_q002_trailing_compound_condition():
+    # Regression test: Q-002 trailing "when A, B, and C" must NOT split C off as an independent claim
+    q2_ans = (
+        "A RedCap UE with 1 Rx branch shall start timer T321 with the timer value set to 6 seconds "
+        "for the measId when reportType is reportCGI, the measObject concerns NR FR2, and "
+        f"useAutonomousGaps is included [{UUID_1}][{UUID_2}]."
+    )
+    res = extract_claims(q2_ans)
+    assert len(res.claims) == 1
+    assert "when reportType is reportCGI" in res.claims[0].text
+    assert "useAutonomousGaps is included" in res.claims[0].text
+    assert res.claims[0].inline_citations == [UUID_1, UUID_2]
+
+
+def test_preserves_q010_leading_compound_condition_and_release_scope():
+    # Regression test: Q-010 compound "when T316 is running ... and RLF-Report ... is supported, the UE ..."
+    q10_ans = (
+        "In Rel-17 TS 38.331 clause 5.4.3.3, when T316 is running upon MobilityFromNRCommand reception, "
+        f"the UE clears VarRLF-Report unconditionally [{UUID_1}]. "
+        "In Rel-18 TS 38.331 clause 5.4.3.3, when T316 is running upon MobilityFromNRCommand reception and "
+        "RLF-Report for fast MCG recovery is supported, the UE sets elapsedTimeT316 and pSCellId in "
+        f"VarRLF-Report rather than clearing it [{UUID_2}]."
+    )
+    res = extract_claims(q10_ans)
+    assert len(res.claims) == 2
+    assert "In Rel-17 TS 38.331 clause 5.4.3.3" in res.claims[0].text
+    assert "when T316 is running" in res.claims[0].text
+    assert "In Rel-18 TS 38.331 clause 5.4.3.3" in res.claims[1].text
+    assert "when T316 is running" in res.claims[1].text
+    assert "RLF-Report for fast MCG recovery is supported" in res.claims[1].text
+    assert "rather than clearing it" in res.claims[1].text
+
+
+def test_preserves_scope_modal_and_exceptions_across_conditional_statements():
+    # Leading conditional + modal shared-subject action split preserves BOTH condition & modal
+    ans_shared = f"When T316 is running, the UE shall stop timer T316 and clear VarRLF-Report [{UUID_1}]."
+    res_shared = extract_claims(ans_shared)
+    for cl in res_shared.claims:
+        assert "When T316 is running" in cl.text
+        assert "shall" in cl.text
+
+    # Exceptions ("unless") and compound ", while" guards are never detached
+    ans_exc = (
+        f"The UE shall release the RRC connection, unless T311 is running [{UUID_1}]. "
+        f"If T310 expires, the UE shall initiate re-establishment, while T300 is not running [{UUID_2}]."
+    )
+    res_exc = extract_claims(ans_exc)
+    assert len(res_exc.claims) == 2
+    assert "unless T311 is running" in res_exc.claims[0].text
+    assert "while T300 is not running" in res_exc.claims[1].text

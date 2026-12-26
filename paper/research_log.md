@@ -310,5 +310,40 @@ Ran actual local DeBERTa CPU inference on all `20` `dev` gold claims (`Q-001`–
 ### End-to-End `dev` Diagnostics (`diagnose_step7_e2e.py` -> `research/results/raw/step7_combined_dev_diagnostics.json`)
 Executed real local DeBERTa CPU inference (`rev=6f5cf0a2...`, `load_ms=1874.38`, `total_ms=29558.14` across 13 multi-config scenarios, `peak_rss=1013.22 MB`):
 - **Successes:** `DEV_MUT_wrong_release` fooled `E1` (`answer`) and `E2` (`answer`), whereas `E3`/`E4` rejected (`0/1`) and `E5` returned `abstain`. `Q-003_gold` showed `E3=0/2` -> `E4=2/2`, `E5=answer` (NLI compensating uncertainty). `Q-008_gold` showed `E2=abstain` -> `E3=3/3`, `E4=3/3`, `E5=answer` (structured match overcoming NLI neutral). `Q-009_gold` (`E1=answer` -> `E5=abstain`) and `DEV_MUT_partial_answer` (`E2=abstain` -> `E5=partial_answer`) both succeeded.
-- **Failed approach & honest limitation observed on `dev`:** Originally `R14` (`E3`) required `det_uncertain == 0` while `R10` (`E4`) did not, creating an inconsistency (`Q-008_gold`: `E3=0/3` vs `E4=3/3`); aligned `R14` to the same $\ge 2$-matched structural criterion. On `Q-002_gold` (`E5=abstain`, `1/2`) and `Q-010_gold` (`E5=abstain`, `2/4`), Component A regex splitting (`claim_extraction.py`) tore comma/conjunction-heavy conditional antecedents away from their main action clause, causing downstream verification on split fragments to fail — an important upstream segmentation limitation to address before/during paper evaluation analysis.
-- **Core Verification Freeze:** With Step 7 complete (`combined_verifier.py`, `pipeline.py`, `tests/test_combined_verifier.py`), all core verification modules (`Steps 1–7`) are frozen prior to experimental evaluation.
+- **Failed approach & honest limitation observed on `dev`:** Originally `R14` (`E3`) required `det_uncertain == 0` while `R10` (`R10` in `E4`) did not, creating an inconsistency (`Q-008_gold`: `E3=0/3` vs `E4=3/3`); aligned `R14` to the same $\ge 2$-matched structural criterion (refined in `[LOG-20]` to require $\ge 3$ core checks when an attribute extractor is uncertain). Prior to `[LOG-20]`, Component A regex splitting (`claim_extraction.py`) tore comma/conjunction-heavy conditional antecedents in `Q-002` and `Q-010` away from their main action clause — resolved in Section 14 (`[LOG-20]`).
+
+---
+
+## 14. Final Readiness Phase: Claim Extraction Fix, Fairness Ablation & Methodology Freeze (`[LOG-20]`)
+
+### Part A: Atomic Claim Extraction Fix (`research/verification/claim_extraction.py`)
+- **Root Cause:** `_split_compound_clause()` split on `, and ` inside trailing conditional lists (`Q-002`: `"when reportType is reportCGI, the measObject concerns NR FR2, and useAutonomousGaps is included"`) and on `and` inside leading conditional antecedents (`Q-010`: `"when T316 is running ... and RLF-Report for fast MCG recovery is supported, the UE sets ..."`). Additionally, `_extract_leading_subject()` ignored leading release/spec intros and conditional clauses (`"In Rel-17, when T316 is running, the UE shall ..."`).
+- **Generalizable Corrections:**
+  1. Added `_should_block_conditional_split()` so subordinating antecedents (`if`/`when`/`whenever`/`while`/`unless`/`except`/`provided that`/`only if`/`in case`/`upon`), trailing multi-part conditions, `, while` subordinate guards, and `rather than` / `instead of` / `unless` phrases are never detached from their main action.
+  2. Upgraded `_extract_leading_subject()` and semicolon/comma-split handlers to preserve `(release/spec intro, conditional antecedent, subject NP, shared normative modal)` across legitimate shared-subject splits and across `;` splits whose right clause omits the scope prefix.
+- **Unresolved Extraction Limitations:** Without a full constituency/dependency parser, three-way nested relative clauses containing embedded finite verbs (or multi-sentence coreference via bare pronouns `"It sets..."`) remain atomic sentences or pass downstream as `extraction_uncertain`.
+- **Regression Tests:** `10/10` passing in `tests/test_claim_extraction.py` (including `Q-002`, `Q-010`, shared conditional+modal splits, and `unless`/`, while` preservation).
+
+### Parts B–C: Methodology Freeze (`Steps 1–7`) & Scoping Ablation Results (`E4_unscoped` vs `E4`)
+- **Frozen Implementation & Model Revision:**
+  - Verification modules (`claim_extraction.py`, `evidence_mapping.py`, `attribute_extractor.py`, `numeric_consistency.py`, `modality_verification.py`, `condition_verification.py`, `release_verification.py`, `nli_verifier.py`, `combined_verifier.py`, `pipeline.py`, `schemas.py`) frozen after this commit; prior Step 7 baseline commit was `335abef`.
+  - NLI checkpoint locked to `MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli` (`6f5cf0a2b59cabb106aca4c287eed12e357e90eb`, MIT, CPU/Apple Silicon local).
+- **Fairness & `enable_nli_scoping` Ablation:** Added `enable_nli_scoping: bool = True` to `verify_claims_combined()` and `run_pipeline_config()` so `E4_unscoped` runs the exact same Steps 1–5 + NLI fusion WITHOUT `_scope_passages_for_nli()`.
+- **Post-Fix Step 7 Dev Diagnostics (`diagnose_step7_e2e.py` -> `research/results/raw/step7_combined_dev_diagnostics.json`):**
+  - Runtime: `13` scenarios, `load_ms = 2056.86`, `total_ms = 29028.27`, `peak_rss = 930.7 MB`.
+  - `Q-002_gold`: `E1=answer`, `E2=abstain`, `E3=1/1`, **`E4u=0/1` → `E4=1/1`**, `E5=answer`.
+  - `Q-010_gold`: `E1=answer`, `E2=abstain`, `E3=3/3`, **`E4u=2/3` → `E4=3/3`**, `E5=answer`.
+  - `DEV_MUT_wrong_release`: `E1=answer`, `E2=answer`, `E3=0/1`, `E4u=0/1`, `E4=0/1`, `E5=abstain`.
+  - `DEV_MUT_partial_answer`: `E2=abstain`, `E3=1/2`, `E4=1/2`, `E5=partial_answer`.
+  - `Q-003_gold` (`E3=0/2` → `E4=2/2`), `Q-008_gold` (`E2=abstain` → `E4=3/3`, `E5=answer`), `Q-009_gold` (`E1=answer` → `E5=abstain`), and `DEV_MUT_numeric_error` (`E5=abstain`) all behaved as intended on `dev`.
+
+### Part D: `run_experiments.py` Audit & Pre-Evaluation Implementation Plan
+1. **Fix Positional Claim-Matching Bug:** Replace `gold.gold_claims[idx]` index pairing (`run_experiments.py` line 136) with claim-ID-keyed independent annotations exported from frozen `extract_claims()` outputs over `e0_generations.jsonl`.
+2. **Legacy Label Compatibility:** Map both legacy `supported`/`entailed` cleanly in `GoldClaimSupport` while reporting `partially_supported`, `not_stated`, `contradicted`, and `ambiguous` distinctly.
+3. **Exclude `draft_unverified` Items:** Add strict `--require-verified` enforcement so unverified draft items (`60/60` currently `draft_unverified`) cannot enter reported experimental tables.
+4. **Independent Claim Annotation:** Export generated claims (including unexpected/hallucinated ones) to an annotation sheet for human verification against source 3GPP clauses prior to scoring; gold-answer verification remains strictly separate from RAG-generated end-to-end runs.
+5. **Completeness, Oracle vs Retrieved & Stress vs Natural Isolation:** Add `gold_claim_recall` alongside factual precision, `--eval-mode {natural, stress_test}`, and `--evidence-mode {retrieved, oracle}` flags; preserve `E0`–`E5` + `E4_unscoped` with paired bootstrap CIs, McNemar tests, risk-coverage curves, and per-stage verification latency breakdowns.
+
+### Part E: Benchmark & Stress-Test Readiness
+- **Current Counts (verified cleanly without reading held-out text):** `0` human-verified items; `60` `draft_unverified` structured items (`10` `dev` in `pilot10`, `20` `calibration` and `30` `test` across `batch20`+`batch30`), plus `12` legacy `dev_pilot.jsonl` items.
+- **Controlled Stress-Test Plan:** After human verification of `calibration` and `test` source clauses, construct ~105–140 controlled pairs (`1` paraphrase + `6–7` near-miss mutations across entity/parameter, numeric/unit, range/inequality, modality, negation, conditional scope, and release attribution) keeping each clause's mutations strictly inside its parent `(split, source_group)`.
