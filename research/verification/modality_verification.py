@@ -270,7 +270,7 @@ def _extract_descriptive_verb_tail(seg: str) -> Tuple[Optional[str], Optional[st
 
     # Common indicative verb scan
     verb_m = re.search(
-        r"\b(determines?|provides?|clears?|sets?|starts?|stops?|resets?|uses?|applies?|"
+        r"\b(determines?|provides?|clears?|sets?|starts?|stops?|resets?|uses?|appl(?:y|ies)|"
         r"replaces?|supports?|configures?|indicates?|triggers?|discards?|segments?|"
         r"includes?|introduces?|ignores?|maintains?|selects?|transmits?|receives?|"
         r"decodes?|assumes?|establishes?|releases?|suspends?|consists?\s+of|exceeds?|is|are)\b\s*(.*)$",

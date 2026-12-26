@@ -155,7 +155,8 @@
 | Verifier Step 1 (`attribute_extractor.py`: extraction & entity-parameter-value binding) | Yes | Yes (`4/4` tests in `tests/test_attribute_extractor.py` + `dev` diagnostics) | **No** — not yet integrated into `pipeline.py` or evaluated on `calibration`/`test`. |
 | Verifier Step 2 & Part B review (`numeric_consistency.py`: conversions, dimensions vs missing units, ranges, inequalities, roles, math uncertainty) | Yes | Yes (`5/5` tests in `tests/test_numeric_consistency.py` on `dev` + mutations) | **No** — `90`-char prefix window uncalibrated; awaits Step 6/7 evaluation. |
 | Verifier Step 3 (`modality_verification.py`: action-bound `shall`/`shall not`/`should`/`may`/`can`/`expected`, strengthening/weakening/reversal/scope) | Yes | Yes (`4/4` tests in `tests/test_modality_verification.py` on `dev` + mutations; `68/68` total suite passing) | **No** — `_ACTION_MATCH_THRESHOLD=0.50` uncalibrated; awaits Step 6/7 evaluation. |
-| Verifier Steps 4–7 (nested conditions, release rules, NLI fusion, calibrated abstention) | **No (Planned in `paper/verifier_implementation_plan.md`)** | **No** | **No** |
+| Verifier Step 4 (`condition_verification.py`: `if`/`when`/`while`/`provided that`/`only if`/`unless`/`except`, `1>`..`7>` + `else`, AND/OR, applicability, context-established guards) | Yes | Yes (`tests/test_condition_verification.py` on `dev` + synthetic mutations) | **No** — `_COND_MATCH_THRESHOLD=0.50`, `_ACTION_MATCH_THRESHOLD=0.45`, and `0.70` context-coverage gate uncalibrated; awaits Step 6/7 evaluation. |
+| Verifier Steps 5–7 (release rules, NLI fusion, calibrated abstention) | **No (Planned in `paper/verifier_implementation_plan.md`)** | **No** | **No** |
 
 ---
 
@@ -167,8 +168,40 @@
 3. **Missing Units vs. Incompatible Dimensions:** Fixed during Part B audit (`missing_unit` when one side is `"unitless"` vs physical unit; `dimension_mismatch` reserved exclusively for conflicting physical dimensions such as `time_ms` vs `freq_mhz`).
 4. **Exact Values vs. Permissible Ranges/Extrema:** Ranges (`[a, b]`, `(a, b]`, `0 <= SN <= 4095`), extrema (`<= M`, `>= m`), and fixed values (`= v`) carry distinct `NumericConstraintKind` and `NumericRole` enums so exact vs bound and closed vs half-open intervals are never equated.
 
+### Step 4 Methodological Clarification (Part A): Entailment, Attribute Fidelity, Specificity Loss, Strengthening, and Contradiction
+
+To avoid conflating distinct semantic failure modes before Step 6–7 fusion and abstention:
+1. **Logical Entailment:** A claim is logically entailed if every assignment satisfying the evidence also satisfies the claim (e.g., an exact value `10 ms` logically entails the upper bound `<= 10 ms`, and `shall` logically entails `may`).
+2. **Technical Attribute Fidelity:** In 3GPP specifications, logical entailment alone is insufficient for faithful reporting: replacing an exact parameter value (`10 ms`) with a weaker bound (`<= 10 ms`), or weakening `shall` to `may`, loses technical precision even though it is not a factual contradiction.
+3. **Loss of Information / Specificity:** Omitting a non-contradictory parent condition that is not established by the question context (`unsupported_generalization`), or loosening an exact value/mandatory modality, is recorded as a distinct relation (`unsupported_generalization`, `weakening`, or `role_or_extremum_mismatch`) rather than collapsed into `contradiction`.
+4. **Unsupported Strengthening:** Upgrading `may` to `shall`, widening `if A and B` to `if A or B` (or narrowing `if A or B` to `if A and B`), or adding ungrounded scope restrictions (`overspecification`) introduces claims not licensed by the evidence.
+5. **Genuine Contradiction:** Polarity flips (`shall` vs `shall not`, `if T310 is running` vs `if T310 is not running`), `else`-branch inversions (`branch_misattribution`), and mutually exclusive numeric/unit conflicts are preserved as direct contradictions so downstream abstention (Step 7) can treat genuine contradictions, omissions, and weakening differently.
+
+---
+
+## 10. Step 4 Conditional Scope Verification (`[LOG-16]`)
+
+### Design Decisions & Supported Patterns
+- **Module:** `research/verification/condition_verification.py` with schema types `ConditionRelationType`, `ConditionAtom`, `ConditionScopeClause`, `ConditionComparisonDetail`, and `ConditionVerificationResult` in `research/verification/schemas.py`.
+- **Explicit Condition & Exception Markers:** Leading and trailing guards introduced by `if`, `when`, `whenever`, `while`, `provided that`, `only if`, `in case (that)`, `upon`, `by assuming`, and `assuming`; exceptions introduced by `unless`, `except (for/when/if)`, and `unless otherwise specified`.
+- **Nested 3GPP `1>`..`7>` Procedures & `else` Branches:** Evidence passages are parsed line-by-line while maintaining a level-indexed guard stack (`1>`..`7>`). Sibling `1> else:` / `otherwise` branches inherit the negated immediate parent guard (`else_branch` atom) and the outer ancestor guards, allowing exact branch-attribution checks (e.g., `Q-010` Rel-18 `VarRLF-Report` clearing vs storing).
+- **Compound Booleans & Applicability:** Supports `AND`, `OR`, `while`-conjunctions, and `neither X nor Y` -> `(not X) AND (not Y)`, plus implicit applicability restrictions (`RedCap UE`, `FR1`/`FR2`, `RRC_IDLE`/`RRC_INACTIVE`/`RRC_CONNECTED`).
+- **Context-Established Conditions:** `verify_conditional_scope(..., question_context=...)` avoids penalizing claims that omit a parent condition already stated in the question (e.g., `Q-002`, `Q-010`), provided the context does not negate the guard.
+- **Conservative Uncertainty (`EXTRACTION_UNCERTAIN`):** Unparenthesized mixed `AND`+`OR` (`A and B or C`), nested double exceptions (`unless ... except ...`), unresolved bare pronouns (`if it is configured`), and stripped math placeholders return `EXTRACTION_UNCERTAIN` rather than guessing.
+
+### Uncalibrated Heuristics (Pending Sensitivity Analysis)
+- `_COND_MATCH_THRESHOLD = 0.50`: Minimum topic-token overlap for aligning two `ConditionAtom` objects.
+- `_ACTION_MATCH_THRESHOLD = 0.45`: Minimum `(entity, verb, object)` overlap for aligning a claim clause to an evidence clause.
+- `_is_established_by_context` coverage `>= 0.70`: Minimum topic-token coverage to treat an omitted guard as established by `question_context`.
+
+### Known Limitations & Failed Approaches Caught on `dev`
+- **Comma-separated AND clauses (`Q-002`):** Initial regex only split on `and`/`or`, leaving `"reportType is reportCGI, the measObject concerns NR FR2"` merged; fixed by splitting comma-separated predicate clauses inside `AND` lists.
+- **Subset-similarity tie (`Q-007`):** `neither X nor Y` produced two negated atoms that tied at `1.0` overlap with a single compound evidence guard; fixed with Jaccard + unmatched-guard tie-breaking.
+- **Implicit participial conditions (`Q-006`):** `EV-006` expresses its condition via `"by assuming uci-MuxWithDiffPrio..."`; added `by assuming` / `assuming` to `_TRAILING_COND_RE`.
+- **Equation-heavy claims (`Q-006_C1`):** Claims containing stripped math expressions conservatively return `EXTRACTION_UNCERTAIN` (`Q-006_C1`) rather than risking false mismatch/match.
+
 ### Pending Sensitivity Analyses (Scheduled on `dev` / `calibration` After Step 7 Wiring)
 1. **Extraction Confidence Gate (`DEFAULT_CONFIDENCE_THRESHOLD = 0.6`):** Sweep `{0.4, 0.5, 0.6, 0.7, 0.8}` on `dev` + stress mutations to quantify `EXTRACTION_UNCERTAIN` vs `MISMATCH` false-positive trade-offs.
-2. **Action Alignment Cutoff (`_ACTION_MATCH_THRESHOLD = 0.50`):** Sweep `{0.35, 0.50, 0.65, 0.75}` to measure `missing_evidence` vs spurious action-alignment errors.
-3. **Prefix Scan Horizon (`90` chars in `numeric_consistency.py`) & Window Size (`55` chars in `entity_check.py` baseline):** Compare syntactic vs fixed-window bounds.
+2. **Action Alignment Cutoff (`_ACTION_MATCH_THRESHOLD = 0.50` / `0.45`) & Condition Threshold (`_COND_MATCH_THRESHOLD = 0.50`):** Sweep `{0.35, 0.50, 0.65, 0.75}` to measure `missing_evidence` vs spurious alignment errors.
+3. **Context-Established Gate (`0.70`), Prefix Scan Horizon (`90` chars in `numeric_consistency.py`), & Window Size (`55` chars in `entity_check.py`):** Evaluate sensitivity on `dev`.
 4. **Abstention Threshold (`min_supported_ratio`) & DeBERTa Risk-Coverage Curve:** Sweep on the `20`-item `calibration` split strictly after all verifier rules freeze and human `Q-001`–`Q-060` verification completes.

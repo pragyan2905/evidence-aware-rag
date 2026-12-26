@@ -304,3 +304,70 @@ class ModalityVerificationResult(BaseModel):
     comparisons: List[ModalityComparisonDetail] = Field(default_factory=list)
     flags: List[str] = Field(default_factory=list)
     summary: str = ""
+
+
+class ConditionRelationType(str, Enum):
+    """Distinguishes condition equivalence, omission, overspecification, branch swap, and contradiction."""
+
+    EQUIVALENT = "equivalent"
+    UNSUPPORTED_GENERALIZATION = "unsupported_generalization"
+    OVERSPECIFICATION = "overspecification"
+    BRANCH_MISATTRIBUTION = "branch_misattribution"
+    EXCEPTION_OMISSION = "exception_omission"
+    CONDITION_CONTRADICTION = "condition_contradiction"
+    MISSING_EVIDENCE = "missing_evidence"
+    EXTRACTION_UNCERTAIN = "extraction_uncertain"
+
+
+class ConditionAtom(BaseModel):
+    """A single atomic guard, exception, else-negation, or applicability restriction."""
+
+    raw_text: str
+    kind: str = "guard"  # "guard" | "exception" | "else_branch" | "applicability"
+    negated: bool = False
+    subject_or_param: Optional[str] = None
+    state_or_value: Optional[str] = None
+    scope_level: Optional[int] = None
+    confidence: float = 1.0
+    uncertain_reason: Optional[str] = None
+
+
+class ConditionScopeClause(BaseModel):
+    """An action/parameter assertion paired with its full conditional and exception scope."""
+
+    entity: Optional[str] = None
+    action_verb: Optional[str] = None
+    action_object: Optional[str] = None
+    guards: List[ConditionAtom] = Field(default_factory=list)
+    exceptions: List[ConditionAtom] = Field(default_factory=list)
+    compound_operator: Optional[str] = None  # "AND" | "OR" | "MIXED" | None
+    source_span: str = ""
+    confidence: float = 1.0
+    uncertain_reason: Optional[str] = None
+
+
+class ConditionComparisonDetail(BaseModel):
+    """Explains how one claim ConditionScopeClause compared against aligned evidence."""
+
+    claim_clause: ConditionScopeClause
+    status: BindingStatus
+    relation_type: ConditionRelationType
+    matched_evidence_clause: Optional[ConditionScopeClause] = None
+    omitted_conditions: List[str] = Field(default_factory=list)
+    omitted_exceptions: List[str] = Field(default_factory=list)
+    added_conditions: List[str] = Field(default_factory=list)
+    context_established_conditions: List[str] = Field(default_factory=list)
+    reason: str = ""
+
+
+class ConditionVerificationResult(BaseModel):
+    """Claim-level verdict for Step 4 conditional scope verification."""
+
+    claim_id: str
+    status: BindingStatus
+    relation_type: ConditionRelationType
+    claim_clauses: List[ConditionScopeClause] = Field(default_factory=list)
+    evidence_clause_count: int = 0
+    comparisons: List[ConditionComparisonDetail] = Field(default_factory=list)
+    flags: List[str] = Field(default_factory=list)
+    summary: str = ""
