@@ -403,3 +403,30 @@ Auditing `dev_dry_run_stress.json` revealed that `92.31%` accuracy with `0%` rec
     - `E4_unscoped_ablation`: `acc=0.8214, balAcc=0.8438, macroF1=0.8212, TPR=0.6875, TNR=1.0000` (`TP=22, FP=0, TN=24, FN=10`).
     - **`E4_combined_verification`**: `acc=0.8750, balAcc=0.8906, macroF1=0.8749, TPR=0.7812, TNR=1.0000` (`TP=25, FP=0, TN=24, FN=7`).
     - Weakening verdicts (`ST_Q003_MOD_WEAK`, `ST_Q007_MOD_WEAK`, `ST_Q002_COND_OMIT`) now cleanly report `information_loss_weakening` rather than `direct_contradiction`. Remaining `7` FNs occur where NLI returned `neutral`/`contradiction` on conditional reorderings or bit conversions (`ST_Q010_*_PARA_COND`, `ST_Q001_C2_CONV_BITS`).
+
+---
+
+## 17. Experimental Data Preparation & Verifier Freeze (`b013551` → `[LOG-23]`)
+
+### Core Verifier Freeze & Methodological Transparency (Preserving Observed Limitations)
+- **Frozen Verifier Commit:** `b013551` (`research/verification/*` untouched since `b013551`).
+- **Uncalibrated `+200.0` Parameter-Scope Penalty (`attribute_extractor.py` line 481):** Applied during proximity tie-breaking when multiple parameters appear in one clause so identifiers inside trailing `for (this|that|the|each)` phrases or subordinate `if/when/while/unless/provided that` conditions are deprioritized relative to the quantity's direct owner (e.g., `"T321"` over `"measId"`/`"reportType"` in `Q-002`). *Limitation:* purely positional syntactic heuristic; could mis-penalize valid parameters in unusual passive constructions (`"configured for the cellOffset when ..."`).
+- **Exact `7` False Negatives Documented in `n=56` Dev Stress Test (`E4_combined_verification`):**
+  1. `ST_Q001_Q-001_C2_CONV_BITS` (`72000 bits` vs `9000 bytes`, `equivalent_conversion`): `numeric` matched, **but DeBERTa NLI predicted `contradiction`**, and `R7` rejected.
+  2. `ST_Q002_Q-002_C1_CONV_MS` (`6000 ms` vs `6 seconds`, `equivalent_conversion`): `numeric` matched, **but DeBERTa NLI predicted `contradiction`**, and `R7` rejected.
+  3–5. `ST_Q010_Q-010_C1/C2/C3_PARA_COND` (`"when "` → `"provided that "`, `paraphrase`): `modality:missing_evidence` + DeBERTa `neutral` on `1>`/`2>`/`3>` procedural steps.
+  6. `ST_Q008_EQUIV_CLAUSE` (`"applies strictly to..."`, `equivalent_conversion`): `modality:missing_evidence` + DeBERTa `neutral`.
+  7. `ST_Q002_PARA` (`"Provided that ..., a RedCap UE ..."`): `attr` & `num` matched, **but DeBERTa NLI predicted `contradiction`** on clause-reordered paraphrase.
+  *Decision:* Per freeze policy, these `7` FNs are retained transparently as empirical limitations of zero-shot DeBERTa + strict `R7` contradiction precedence rather than repeatedly tuning rules against `dev`.
+
+### Generator Audit & `Q-001`–`Q-010` Development RAG Pilot
+- **Local Machine Runtime:** macOS `arm64`, Apple Silicon M4, `16 GB` unified memory. No local quantized LLM server (`ollama`, `llama-cli`, `mlx_lm`) is currently installed and no conversational HF weights are pre-cached locally.
+- **Selected Generator Workflow:** Retained `existing_application/services/llm_gemini.py` (`GeminiGenerator`, `gemini-3.5-flash-lite`, external API with JSON structured output `GenerationResponse` and `step11_generation.py` `[UUID]` inline citation prompt; fallback string bug documented cleanly), paired **strictly** with offline one-pass caching (`research/experiments/baseline_cache.py`) so generation executes **once** and all `E0`–`E5` + `E4_unscoped` verification experiments run `100%` offline with zero API calls (`HF_HUB_OFFLINE=1` added to `baseline_cache.py` to avoid Hub HEAD retry delays).
+- **Real `dev` Pilot (`Q-001`–`Q-010`):**
+  - Local retrieval (`BAAI/bge-m3` + `BAAI/bge-reranker-v2-m3` + `Qdrant`, `top_k=5`, `max_context_tokens=4000`, `enable_hyde=False`, `web_fallback=False`) → `research/results/raw/dev_retrieval_only.jsonl` (`~15.4s` warm mean latency/query in sandbox).
+  - Live `gemini-3.5-flash-lite` generation (`Q-001`–`Q-010`) → `research/results/raw/dev_e0_generations.jsonl` (`mean_gen_ms = 1403.9`, `0` API errors; notably `Q-009` unanswerable item triggered `answered_from_general_knowledge=True` and emitted `624` chars instead of abstaining).
+  - Blind claim export (zero verifier predictions attached) → `research/data/gold_labels/dev_claim_audit_draft.jsonl` (`30` claims extracted via `claim_audit.py`).
+
+### Stress-Test Reporting & Pre-Execution Readiness
+- Added explicit `always_reject` and `always_accept` `trivial_baselines` plus separate `contradiction_rejection_rate`, `weakening_rejection_rate`, and `weakening_fidelity_exact_rate` to `evaluate_stress_tests()`.
+- Added blind generated-claim annotation CLI (`python3 -m research.evaluation.claim_audit progress/show/verify`) and consolidated the full execution runbook in `paper/experimental_protocol.md`.

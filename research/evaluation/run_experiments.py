@@ -668,6 +668,22 @@ def evaluate_stress_tests(
         macro_f1 = round(0.5 * (f1_pos + f1_neg), 4)
         trivial_reject = round((tn + fp) / n_tot, 4) if n_tot > 0 else None
 
+        # Separate contradiction detection vs technical fidelity/weakening awareness from strict support
+        contra_items = [r for r in per_item if r["expected_verification"] == "contradicted"]
+        contra_rej_rate = (
+            round(sum(1 for r in contra_items if not r["predicted_supported"]) / len(contra_items), 4)
+            if contra_items else None
+        )
+        weak_items = [r for r in per_item if r["expected_verification"] == "partially_supported"]
+        weak_rej_rate = (
+            round(sum(1 for r in weak_items if not r["predicted_supported"]) / len(weak_items), 4)
+            if weak_items else None
+        )
+        weak_exact_rate = (
+            round(sum(1 for r in weak_items if r["verdict"] == "information_loss_weakening") / len(weak_items), 4)
+            if weak_items else None
+        )
+
         correct_vecs[label] = ok_flags
         results_by_mode[label] = {
             "accuracy": acc,
@@ -675,6 +691,9 @@ def evaluate_stress_tests(
             "macro_f1": macro_f1,
             "supported_claim_acceptance_rate": tpr,
             "unsupported_claim_rejection_rate": tnr,
+            "contradiction_rejection_rate": contra_rej_rate,
+            "weakening_rejection_rate": weak_rej_rate,
+            "weakening_fidelity_exact_rate": weak_exact_rate,
             "rejection_specificity": tnr,
             "support_recall": tpr,
             "trivial_always_reject_accuracy": trivial_reject,
@@ -708,15 +727,41 @@ def evaluate_stress_tests(
         },
     }
 
+    n_cases = len(filtered)
+    n_pos = sum(1 for it in filtered if is_claim_supported_label(it.expected_verification))
+    n_neg = n_cases - n_pos
+    acc_rej = round(n_neg / n_cases, 4) if n_cases else 0.0
+    acc_acc = round(n_pos / n_cases, 4) if n_cases else 0.0
+    trivial_baselines = {
+        "always_reject": {
+            "accuracy": acc_rej,
+            "balanced_accuracy": 0.5,
+            "macro_f1": round((2 * acc_rej / (1.0 + acc_rej)) * 0.5, 4) if acc_rej > 0 else 0.0,
+            "supported_claim_acceptance_rate": 0.0,
+            "unsupported_claim_rejection_rate": 1.0 if n_neg > 0 else None,
+            "confusion": {"tp": 0, "fp": 0, "tn": n_neg, "fn": n_pos},
+        },
+        "always_accept": {
+            "accuracy": acc_acc,
+            "balanced_accuracy": 0.5,
+            "macro_f1": round((2 * acc_acc / (1.0 + acc_acc)) * 0.5, 4) if acc_acc > 0 else 0.0,
+            "supported_claim_acceptance_rate": 1.0 if n_pos > 0 else None,
+            "unsupported_claim_rejection_rate": 0.0,
+            "confusion": {"tp": n_pos, "fp": n_neg, "tn": 0, "fn": 0},
+        },
+    }
+
     return {
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "eval_mode": "stress_test",
         "split": split_filter or "all",
         "require_verified": require_verified,
         "excluded_unverified_count": len(excluded_ids),
-        "num_cases": len(filtered),
+        "num_cases": n_cases,
+        "class_distribution": {"supported_positive": n_pos, "unsupported_or_weakened_negative": n_neg},
         "nli_model": nli.model_name,
         "nli_model_revision": getattr(nli, "model_revision", None),
+        "trivial_baselines": trivial_baselines,
         "configs": results_by_mode,
         "statistical_tests": stat_tests,
     }

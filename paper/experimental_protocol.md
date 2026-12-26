@@ -46,3 +46,26 @@ All configurations run on **identical cached RAG generations** (`e0_generations.
 - **Latency accounting:** Report **cold-start load latency** (`nli.load()`), **warm per-query verification latency** (after warmup), and **E0 cached generation/guardrail latency** separately.
 - **Risk-coverage AURC:** Trapezoidal integral of selective risk over coverage across `min_supported_ratio` $\in \{0.0, 0.25, 0.50, 0.75, 1.0\}$ using uncalibrated `heuristic_reliability_score` / `decide_combined_abstention`.
 - **Statistical inference:** Cluster-grouped paired bootstrap `95%` confidence intervals (`n_boot = 2000`, `seed = 42`) resampled over whole `source_group` / `question_id` clusters to respect within-question and within-clause correlations, paired with exact two-sided McNemar tests on binary per-query (`E5` vs `E0`/`E1`/`E2`) and per-claim (`E4` vs `E2`/`E3`/`E4_unscoped`) outcomes.
+- **Controlled stress-test separation:** Report strict support classification (`accuracy`, `balanced_accuracy`, `macro_f1`, `TPR`, `TNR`, `trivial_baselines.always_reject`, `trivial_baselines.always_accept`) separately from `contradiction_rejection_rate` and `weakening_fidelity_exact_rate`.
+
+---
+
+## 5. Frozen RAG Generation & Hardware Specifications
+- **Generator:** `gemini-3.5-flash-lite` via `existing_application/services/llm_gemini.py` (`google-genai` SDK, `response_mime_type="application/json"`, `step11_generation.py` strict `[chunk_id]` UUID citation prompt). Zero paid/external APIs are called during verification — generation runs once into `CachedGenerationRecord` JSONL and is reused identically across `E0`–`E5` + `E4_unscoped`.
+- **Note on local quantized LLM fallback:** No local quantized model (`ollama`, `llama-cli`, `mlx_lm`) is currently pre-installed on the `16 GB` M4 MacBook Air (`~1.04 GB` peak RSS used by DeBERTa + Python verification alone, leaving ~`15 GB` headroom if an external local `Qwen2.5-3B-Instruct` GGUF/MLX model is ever needed offline).
+- **Dev Pilot Telemetry (`Q-001`–`Q-010`):** Retrieval mean ~`16.4s/query` (`22.7s` cold, `BAAI/bge-m3` + `BAAI/bge-reranker-v2-m3` + Qdrant `top_k=5`), `gemini-3.5-flash-lite` generation mean `1,403.9 ms/query` (`30` claims extracted).
+
+---
+
+## 6. Complete Pre-Execution Runbook (Calibration & Held-Out Stages)
+
+| Stage | Exact Command | Required Inputs | Expected Output | Est. Time | Prerequisites |
+|---|---|---|---|---|---|
+| 1. Verify Natural Questions | `python3 -m research.data.annotation_cli interactive --split dev --reviewer pragyan` (then `calibration`, `test`) | `natural_questions_{pilot10,batch20,batch30}.jsonl` | Updated `verified` entries (`60/60`) | Manual (~1–2 hrs) | Human inspection vs 3GPP specs |
+| 2. Cache Real RAG Answers | `HF_HUB_OFFLINE=1 python3 -m research.experiments.baseline_cache --questions <merged_verified.jsonl> --out research/results/raw/e0_generations.jsonl --qdrant-path ./qdrant_storage` | Verified questions JSONL + `./qdrant_storage` + `.env` | `e0_generations.jsonl` (`selected_evidence`, `generated_answer`) | ~18 min (`60` q × ~18s) | Stage 1 + valid `GEMINI_API_KEY` |
+| 3. Export & Blind-Label RAG Claims | `python3 -m research.evaluation.claim_audit progress/show/verify --claims research/data/gold_labels/generated_claim_audit.jsonl --cache research/results/raw/e0_generations.jsonl` | `e0_generations.jsonl` (claims exported via `export_generated_claims_for_audit`) | Verified `generated_claim_audit.jsonl` (blind to verifier) | Manual (~1 hr) | Stage 2 complete |
+| 4. Calibration & Sensitivity Sweep | *(Run strictly on `--split calibration` prior to Stage 5)* via `run_e0_to_e5(..., split_filter="calibration")` + `ClaimConfidenceCalibrator` | `e0_generations.jsonl`, `merged_verified.jsonl`, `generated_claim_audit.jsonl` | `calibration_results.json` & frozen thresholds | ~1.5 min | Stages 1–3 complete |
+| 5. Main Natural Experiments (`E0`–`E5` + `E4_unscoped`) | `HF_HUB_OFFLINE=1 python3 -m research.evaluation.run_experiments --eval-mode natural --evidence-mode retrieved --cache research/results/raw/e0_generations.jsonl --gold <merged_verified.jsonl> --claim-annotations research/data/gold_labels/generated_claim_audit.jsonl --split test --out research/results/tables/natural_test_results.json` | Cached `e0_generations.jsonl`, verified gold + claim audit | `natural_test_results.json` (all 7 configs + raw traces + grouped CIs) | ~2–3 min (`30–60` q) | Stages 1–4 complete + user approval |
+| 6. Controlled Stress-Test Eval | `HF_HUB_OFFLINE=1 python3 -m research.evaluation.run_experiments --eval-mode stress_test --stress research/data/questions/stress_tests.jsonl --split test --out research/results/tables/stress_test_results.json` | Human-verified balanced `stress_tests.jsonl` | `stress_test_results.json` (`E2`–`E4` + trivial baselines + per-mutation) | ~1.5 min | Human-verified `stress_tests.jsonl` |
+| 7. Oracle-Evidence Diagnostic | Same as Stage 5 with `--evidence-mode oracle --out research/results/tables/oracle_test_results.json` | Same as Stage 5 | `oracle_test_results.json` | ~2 min | Stage 5 complete |
+| 8. Plots & Tables Generation | `python3 -m research.evaluation.plots --input research/results/tables/natural_test_results.json --out-dir research/results/figures` | `natural_test_results.json` | Publication figures & summary tables | ~3 s | Stages 5–7 complete |

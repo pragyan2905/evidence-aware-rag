@@ -134,3 +134,87 @@ def index_claim_annotations(
             continue
         idx[(ann.question_id, ann.claim_id)] = ann
     return idx
+
+
+def _main() -> None:
+    """Blind CLI workflow to annotate extracted RAG claims without verifier predictions."""
+    import argparse
+    from collections import Counter
+    from research.experiments.baseline_cache import load_cached_generations_jsonl
+
+    parser = argparse.ArgumentParser(description="Blind generated-claim annotation CLI (zero verifier output shown).")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+
+    p_prog = sub.add_parser("progress")
+    p_prog.add_argument("--claims", required=True)
+
+    p_show = sub.add_parser("show")
+    p_show.add_argument("--claims", required=True)
+    p_show.add_argument("--cache", required=True)
+    p_show.add_argument("question_id")
+    p_show.add_argument("claim_id")
+
+    p_ver = sub.add_parser("verify")
+    p_ver.add_argument("--claims", required=True)
+    p_ver.add_argument("question_id")
+    p_ver.add_argument("claim_id")
+    p_ver.add_argument("--reviewer", required=True)
+    p_ver.add_argument("--factually-correct", choices=["true", "false"], required=True)
+    p_ver.add_argument("--evidence-support", choices=[g.value for g in GoldClaimSupport], required=True)
+    p_ver.add_argument("--citation-supported", choices=["true", "false"], required=True)
+    p_ver.add_argument("--completeness", choices=["essential_gold_match", "auxiliary", "unexpected_extra"], default="essential_gold_match")
+    p_ver.add_argument("--gold-claim-id", default=None)
+    p_ver.add_argument("--notes", default="")
+
+    args = parser.parse_args()
+    anns = load_claim_annotations_jsonl(args.claims)
+
+    if args.cmd == "progress":
+        st = Counter(a.annotation_status.value for a in anns)
+        print(f"Total generated claims: {len(anns)} | verified={st.get('verified', 0)} | draft_unverified={st.get('draft_unverified', 0)}")
+    elif args.cmd == "show":
+        cache_by_id = {c.question_id: c for c in load_cached_generations_jsonl(args.cache)}
+        ann = next((a for a in anns if a.question_id == args.question_id and a.claim_id == args.claim_id), None)
+        if not ann:
+            raise SystemExit(f"Claim ({args.question_id}, {args.claim_id}) not found.")
+        rec = cache_by_id.get(args.question_id)
+        print("=" * 72)
+        print(f"QID: {ann.question_id} | Claim: {ann.claim_id} | Status: {ann.annotation_status.value}")
+        if rec:
+            print(f"Question: {rec.question}")
+            print(f"Full RAG Answer: {rec.generated_answer}")
+            print("Retrieved Evidence Chunks:")
+            for ch in rec.selected_evidence:
+                print(f"  [{ch.metadata.chunk_id}] TS {ch.metadata.ts_number} ({ch.metadata.release_version}) cl.{ch.metadata.clause_id}:")
+                print(f"    {ch.text[:400]}{'...' if len(ch.text) > 400 else ''}")
+        print("-" * 72)
+        print(f"Extracted Claim: {ann.claim_text}")
+        print(f"Citations:       {ann.inline_citations}")
+        print("=" * 72)
+    elif args.cmd == "verify":
+        updated: List[GeneratedClaimAnnotation] = []
+        hit = False
+        for a in anns:
+            if a.question_id == args.question_id and a.claim_id == args.claim_id:
+                hit = True
+                a = a.model_copy(
+                    update={
+                        "factually_correct": args.factually_correct == "true",
+                        "retrieved_evidence_supported": GoldClaimSupport(args.evidence_support),
+                        "citation_supported": args.citation_supported == "true",
+                        "completeness_tag": args.completeness,
+                        "matched_gold_claim_id": args.gold_claim_id,
+                        "annotated_by": args.reviewer.strip(),
+                        "annotation_status": AnnotationStatus.VERIFIED,
+                        "notes": args.notes,
+                    }
+                )
+            updated.append(a)
+        if not hit:
+            raise SystemExit(f"Claim ({args.question_id}, {args.claim_id}) not found.")
+        save_claim_annotations_jsonl(updated, args.claims)
+        print(f"Verified ({args.question_id}, {args.claim_id}) by {args.reviewer!r}.")
+
+
+if __name__ == "__main__":
+    _main()

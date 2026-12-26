@@ -98,6 +98,9 @@ def run_retrieval_and_optional_generation(
     from services.rerank_bge import BGEReranker
 
     load_dotenv(os.path.join(REPO_ROOT, ".env"))
+    # Avoid Hugging Face Hub HTTP HEAD retry stalls (~23s per model) during local-only retrieval
+    os.environ.setdefault("HF_HUB_OFFLINE", "1")
+    os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
 
     generator = None
     gen_model_name = "retrieval_only"

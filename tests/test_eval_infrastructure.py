@@ -245,6 +245,10 @@ def test_stress_test_builder_isolation_and_runner():
     assert e4_st["supported_claim_acceptance_rate"] == 1.0
     assert e4_st["unsupported_claim_rejection_rate"] == 1.0
     assert e4_st["trivial_always_reject_accuracy"] < 0.80  # Balanced stress set contains positives
+    assert "always_reject" in st_res["trivial_baselines"]
+    assert "always_accept" in st_res["trivial_baselines"]
+    assert e4_st["contradiction_rejection_rate"] == 1.0
+    assert e4_st["weakening_fidelity_exact_rate"] == 1.0
     # Weakening preserves information_loss_weakening instead of collapsing to direct_contradiction
     weak_rows = [r for r in e4_st["per_item"] if r["mutation_type"] == "modality_weakening"]
     assert weak_rows and weak_rows[0]["verdict"] == "information_loss_weakening"
