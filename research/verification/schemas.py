@@ -105,3 +105,67 @@ class AbstentionDecision(BaseModel):
     supported_claim_ids: List[str] = Field(default_factory=list)
     removed_claim_ids: List[str] = Field(default_factory=list)
     final_answer: str = ""
+
+
+class BindingStatus(str, Enum):
+    """Four-way verification outcome distinguishing genuine conflicts from uncertainty/gaps."""
+
+    MATCHED = "matched"
+    MISMATCH = "mismatch"
+    MISSING_EVIDENCE = "missing_evidence"
+    EXTRACTION_UNCERTAIN = "extraction_uncertain"
+
+
+class EntityParameterBinding(BaseModel):
+    """
+    A single extracted (entity, parameter, value, unit) relationship tuple
+    with normalized quantities and explicit extraction confidence.
+    """
+
+    entity: Optional[str] = None
+    scope_entities: List[str] = Field(default_factory=list)
+    parameter: Optional[str] = None
+    relation: Optional[str] = None
+    value: Optional[str] = None
+    unit: Optional[str] = None
+    canonical_dim: Optional[str] = None
+    canonical_value: Optional[float] = None
+    range_bounds: Optional[List[float]] = None
+    is_negated: bool = False
+    source_span: str = ""
+    confidence: float = 1.0
+    uncertain_reason: Optional[str] = None
+
+
+class AttributeExtractionResult(BaseModel):
+    """Structured output of attribute and binding extraction on a claim or passage."""
+
+    text: str
+    entities: List[str] = Field(default_factory=list)
+    parameters: List[str] = Field(default_factory=list)
+    bindings: List[EntityParameterBinding] = Field(default_factory=list)
+    extraction_uncertain: bool = False
+    uncertainty_reasons: List[str] = Field(default_factory=list)
+
+
+class BindingComparisonDetail(BaseModel):
+    """Explains how a claim binding compared against evidence bindings."""
+
+    claim_binding: EntityParameterBinding
+    status: BindingStatus
+    mismatch_type: Optional[str] = None  # entity_mismatch | parameter_mismatch | value_or_unit_mismatch
+    matched_evidence_binding: Optional[EntityParameterBinding] = None
+    conflicting_evidence_binding: Optional[EntityParameterBinding] = None
+    reason: str = ""
+
+
+class BindingVerificationResult(BaseModel):
+    """Claim-level verdict for Step 1 entity-parameter-value binding verification."""
+
+    claim_id: str
+    status: BindingStatus
+    claim_extraction: AttributeExtractionResult
+    evidence_binding_count: int = 0
+    comparisons: List[BindingComparisonDetail] = Field(default_factory=list)
+    flags: List[str] = Field(default_factory=list)
+    summary: str = ""
