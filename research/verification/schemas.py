@@ -70,12 +70,31 @@ class NLIVerificationResult(BaseModel):
 
     claim_id: str
     evidence_chunk_id: Optional[str] = None
+    evidence_chunk_ids: List[str] = Field(
+        default_factory=list,
+        description="All evidence chunk/passage IDs evaluated for this claim.",
+    )
+    source_specs: List[str] = Field(default_factory=list)
+    releases: List[str] = Field(default_factory=list)
     label: NLILabel
     scores: Dict[str, float] = Field(
         default_factory=dict,
         description="Raw softmax model scores (not assumed to be calibrated probabilities).",
     )
+    raw_logits: Dict[str, float] = Field(
+        default_factory=dict,
+        description="Unnormalized model logits per NLI label prior to softmax.",
+    )
     model_name: str = ""
+    model_revision: Optional[str] = None
+    inference_status: str = Field(
+        default="ok",
+        description="'ok' | 'skipped_no_mapped_evidence' | 'skipped_empty_premise' | 'inference_error'",
+    )
+    error_message: Optional[str] = None
+    truncated: bool = False
+    context_window_count: int = 1
+    aggregation_strategy: str = "single_pair"
     latency_ms: float = 0.0
 
 

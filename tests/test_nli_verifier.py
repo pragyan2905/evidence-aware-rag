@@ -130,3 +130,69 @@ def test_unassigned_claim_skips_nli_model_and_returns_neutral():
     assert agg_res[0].label == NLILabel.ENTAILMENT
     assert agg_res[1].label == NLILabel.NEUTRAL
     assert agg_res[1].model_name == "skipped_no_mapped_evidence"
+    assert agg_res[1].inference_status == "skipped_no_mapped_evidence"
+
+
+def test_inference_error_separated_from_contradiction_and_metadata_preserved():
+    def failing_scorer(_pairs):
+        raise RuntimeError("simulated runtime OOM")
+
+    verifier = LocalNLIVerifier(model_name="mock-nli", score_pairs_fn=failing_scorer)
+    res = verifier.verify_pair(
+        claim_id="C_err",
+        premise="The UE stops T300.",
+        hypothesis="The UE stops T300.",
+        evidence_chunk_id="c1",
+        source_specs=["38.331"],
+        releases=["Rel-17"],
+    )
+    assert res.inference_status == "inference_error"
+    assert "RuntimeError" in (res.error_message or "")
+    assert res.label == NLILabel.NEUTRAL  # Never misclassified as contradiction
+    assert res.evidence_chunk_ids == ["c1"]
+    assert res.source_specs == ["38.331"]
+    assert res.releases == ["Rel-17"]
+
+
+def test_real_cached_deberta_inference_logits_revision_and_sliding_window():
+    from research.verification.nli_verifier import DEFAULT_NLI_MODEL, _resolve_local_hf_snapshot
+
+    snap_path, rev = _resolve_local_hf_snapshot(DEFAULT_NLI_MODEL)
+    if not os.path.isdir(snap_path):
+        pytest.skip("Cached DeBERTa NLI snapshot not present locally")
+
+    v1 = LocalNLIVerifier(local_files_only=True)
+    v2 = LocalNLIVerifier(local_files_only=True)
+    v1.load()
+    v2.load()
+    assert v1._model is v2._model  # Reuses singleton cache cleanly
+    assert v1.model_revision == rev
+
+    # Verify real raw logits + softmax scores on dev-style entailment
+    r_ent = v1.verify_pair(
+        claim_id="C_live_ent",
+        premise="Upon expiry of T300, the UE shall stop timer T300.",
+        hypothesis="When T300 expires, the UE stops T300.",
+        evidence_chunk_id="ev1",
+        source_specs=["38.331"],
+        releases=["Rel-17"],
+    )
+    assert r_ent.inference_status == "ok"
+    assert r_ent.label == NLILabel.ENTAILMENT
+    assert set(r_ent.raw_logits.keys()) == {"entailment", "neutral", "contradiction"}
+    assert abs(sum(r_ent.scores.values()) - 1.0) < 1e-4
+
+    # Verify sliding-window rescues supporting clause placed at the tail (> max_length tokens)
+    long_premise = (
+        "The UE checks intermediate carrier configurations and band combinations. " * 90
+    ) + "In Rel-17 TS 38.331 clause 5.4.3.3, upon expiry of T316, the UE clears VarRLF-Report unconditionally."
+    r_win = v1.verify_pair(
+        claim_id="C_live_tail",
+        premise=long_premise,
+        hypothesis="Upon expiry of T316, the UE clears VarRLF-Report unconditionally in Rel-17.",
+        evidence_chunk_id="ev_long",
+    )
+    assert r_win.context_window_count >= 2
+    assert r_win.truncated is False
+    assert r_win.aggregation_strategy == "sliding_window_max"
+    assert r_win.label == NLILabel.ENTAILMENT

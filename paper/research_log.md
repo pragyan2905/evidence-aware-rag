@@ -233,3 +233,30 @@ To avoid conflating distinct semantic failure modes before Step 6–7 fusion and
 
 ### Core Deterministic Verifier Milestone
 - With Steps 1–5 complete (`attribute_extractor.py`, `numeric_consistency.py`, `modality_verification.py`, `condition_verification.py`, `release_verification.py`), the core deterministic attribute-aware verifier is **feature-complete** for the initial paper; nonessential enhancements are deferred until after `E0`–`E3` experimental evaluation.
+
+---
+
+## 12. Step 6 Local NLI Integration (`[LOG-18]`)
+
+### Audit Findings, Hardware & Model Selection
+- **Model & Exact Revision:** Reused cached `MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli` (`184M` params, MIT license), Hugging Face snapshot revision `6f5cf0a2b59cabb106aca4c287eed12e357e90eb`, `id2label = {0: 'entailment', 1: 'neutral', 2: 'contradiction'}`.
+- **Runtime & Hardware Environment:** macOS `15.5` (`arm64`, Apple Silicon M4, `16 GB` unified memory), `PyTorch 2.10.0`. Inside the isolated terminal sandbox `torch.backends.mps.is_available()` returns `False`, so local audit benchmarks ran on Apple Silicon CPU. Peak RSS reached `763.4 MB` on the initial standalone load benchmark and `1,019.42 MB` during the `30`-case diagnostic suite (`<= 6.5%` of `16 GB` unified memory).
+- **Offline Retry Bottleneck Fixed:** Auditing discovered that `AutoModelForSequenceClassification.from_pretrained(..., local_files_only=True)` still triggered `huggingface_hub` HTTP HEAD retries (`adapter_config.json`), stalling loads for `24.517s`. Adding `_resolve_local_hf_snapshot()` to pass the local snapshot directory directly and caching loaded weights in `_MODEL_CACHE` reduced cold load latency to `1.13s–2.04s` and amortized subsequent instantiations to `0 ms`.
+
+### Input Construction, Sliding Windows, Batching & Failure Handling
+- **Premise/Hypothesis Order & Raw Outputs:** Preserves `(premise=evidence_chunk, hypothesis=claim)` order and records both unnormalized `raw_logits` and softmax `scores` alongside `evidence_chunk_ids`, `source_specs`, `releases`, `model_revision`, `truncated`, and `context_window_count`. Raw NLI softmax scores are explicitly never treated as calibrated probabilities.
+- **No Silent Truncation:** `max_length = 768` (`tok.model_max_length` unbounded; DeBERTa disentangled relative attention) with `batch_size = 16`. When `len(premise_ids) > max_length - len(hypothesis_ids) - 4`, `_expand_pair_windows()` splits the premise into overlapping windows (`stride = avail // 4`, capped at `max_windows_per_pair = 8`) so tail passages are evaluated rather than silently dropped (`truncated=True` is flagged only if the `8`-window safety cap is hit).
+- **Failure Separation & Experimental Independence:** Runtime inference exceptions populate `inference_status = "inference_error"` and `error_message` with `label = NEUTRAL`, preventing runtime failures from masquerading as contradictions. `nli_verifier.py` imports zero deterministic verification modules, keeping `E1`, `E2`, and `E3` strictly independent prior to Step 7 fusion.
+- **Aggregation Strategy & Limitation:** `aggregate_claim_nli()` applies `error/contradiction > entailment > neutral` precedence. Known limitation: per-passage entailment max-pooling cannot verify conjunctive multi-clause claims spanning multiple separate passages (documented in module docstring and observed on `P_multi_clause_split_evidence`).
+
+### Diagnostic Suite (`diagnose_nli_dev.py` -> `research/results/raw/step6_nli_dev_diagnostics.json`)
+Ran actual local DeBERTa CPU inference on all `20` `dev` gold claims (`Q-001`–`Q-010`) + `10` synthetic probes (`30` total cases: `load_ms = 2043.0`, `total_eval_ms = 16956.19`, `mean = 565.21 ms/case`, `peak_rss_mb = 1019.42`):
+- **Where NLI succeeded & deterministic was conservative/missing:** On `Q-006_C1` (`extraction_uncertain` in `cond`), `Q-007_C1` (`extraction_uncertain` in `attr`), and `Q-001_C1`/`Q-003_C1`/`Q-003_C2` (`missing_evidence` in `cond`), DeBERTa predicted `entailment` (`0.977–0.996`). On `P_long_premise_sliding_window`, sliding-window chunking (`win=2`) recovered `entailment` (`0.989`) from the passage tail.
+- **Where deterministic caught errors missed by NLI:**
+  - `P_release_wrong_attribution` (attributing `Rel-18` `elapsedTimeT316` to `Rel-17`): DeBERTa predicted `entailment` (`0.802`), blind to release metadata; Step 5 `release_verification` rejected (`rel: mismatch`).
+  - `P_entity_parameter_swap` (`T321` vs `T316`): DeBERTa predicted `neutral` (`0.923`); Step 4 caught `cond: mismatch`.
+  - `Q-010_C1`–`C3` (3GPP `1>`/`2>`/`3>` procedural steps): DeBERTa struggled with indented pseudocode (`neutral 0.695`, `neutral 0.567`, `contradiction 0.549` on `C3`), whereas deterministic `num/mod/cond/rel` matched all three.
+- **Honest limitations observed on both sides:** Neither NLI (`neutral 0.982` / `0.999`) nor deterministic (`missing_evidence` due to differing phrase wording for `"size of the encoded SI message"`) resolved `P_numeric_wrong_value` (`8000` vs `9000 bytes`) or `P_numeric_unit_conversion` (`72000 bits`); and NLI predicted `neutral (0.899)` on `P_paraphrase_semantic_equivalence` and `neutral (0.965)` on `P_multi_clause_split_evidence`. On `Q-002_C1`, DeBERTa flagged `contradiction (0.950)` because `EV-002` contains an alternative `6 seconds` branch in another window.
+
+### Pending Empirical Validation
+- Combined NLI + deterministic fusion weights, risk-coverage trade-offs, and MPS vs CPU speedups outside the sandbox remain deferred until Step 7 wiring and verified benchmark runs on `calibration`/`test`.
