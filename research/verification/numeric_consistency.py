@@ -81,7 +81,8 @@ _PLAIN_RANGE_RE = re.compile(
     re.IGNORECASE,
 )
 
-# Inequality / extremum patterns ordered longest & negated-first so "does not exceed" is never misparsed as "exceed".
+# Inequality / extremum patterns ordered longest & negated-first so "does not exceed"
+# is never misparsed as "exceed". Initial heuristic cue inventory; see paper/research_log.md [LOG-14].
 _INEQ_CUES: List[Tuple[re.Pattern, NumericConstraintKind, NumericRole, bool]] = [
     # <= cues (upper bound, inclusive)
     (
@@ -694,9 +695,21 @@ def _derive_exceeds_bounds(ev_constraints: Sequence[NumericConstraint]) -> List[
 
 
 def _compare_pair(cc: NumericConstraint, ec: NumericConstraint) -> Tuple[BindingStatus, Optional[str], str]:
-    """Compares one claim NumericConstraint against a candidate aligned evidence NumericConstraint."""
+    """
+    Compares one claim NumericConstraint against a candidate aligned evidence NumericConstraint.
+    Separates missing units ('unitless' vs physical unit) from incompatible physical dimensions
+    (e.g., time_ms vs freq_mhz), and notes unsupported strengthening vs weakening on exact-vs-bound shifts.
+    See paper/research_log.md [LOG-14].
+    """
     # 1. Dimension / unit compatibility
     if cc.canonical_dim != ec.canonical_dim:
+        if "unitless" in (cc.canonical_dim, ec.canonical_dim):
+            return (
+                BindingStatus.MISMATCH,
+                "missing_unit",
+                f"Missing or dropped unit: claim uses {cc.canonical_dim!r} ({cc.unit or 'unitless'}), "
+                f"evidence uses {ec.canonical_dim!r} ({ec.unit or 'unitless'}).",
+            )
         return (
             BindingStatus.MISMATCH,
             "dimension_mismatch",
@@ -773,15 +786,13 @@ def _compare_pair(cc: NumericConstraint, ec: NumericConstraint) -> Tuple[Binding
             f"evidence specifies {ec.kind.value} ({ec.raw_expression}).",
         )
 
-    # Exact vs Bound: allow neutral copula exact ONLY when evidence was maximum/minimum AND claim literally shares the same noun phrase?
-    # Better: if claim explicitly says 'exactly'/'precisely' against max/min, OR turns exact evidence into at-most/at-least -> MISMATCH!
     if cc.kind == NumericConstraintKind.EXACT and ec.kind in (NumericConstraintKind.UPPER_BOUND, NumericConstraintKind.LOWER_BOUND):
         if cc.role == NumericRole.EXACT or not _close(cc.lower, ec.upper if ec.upper is not None else ec.lower):
             return (
                 BindingStatus.MISMATCH,
                 "role_or_extremum_mismatch",
-                f"Exact-vs-bound mismatch: claim states {cc.raw_expression!r} (role={cc.role.value}) "
-                f"while evidence defines {ec.role.value} ({ec.raw_expression!r}).",
+                f"Unsupported strengthening / exact-vs-bound mismatch: claim states {cc.raw_expression!r} "
+                f"(role={cc.role.value}) while evidence defines {ec.role.value} ({ec.raw_expression!r}).",
             )
         return BindingStatus.MATCHED, None, "Value matches evidence extremum without conflicting exact modifier."
 
@@ -789,7 +800,7 @@ def _compare_pair(cc: NumericConstraint, ec: NumericConstraint) -> Tuple[Binding
         return (
             BindingStatus.MISMATCH,
             "role_or_extremum_mismatch",
-            f"Bound-vs-exact mismatch: claim imposes {cc.role.value} ({cc.raw_expression!r}) "
+            f"Unsupported weakening / bound-vs-exact mismatch: claim imposes {cc.role.value} ({cc.raw_expression!r}) "
             f"whereas evidence defines an exact value ({ec.raw_expression!r}).",
         )
 

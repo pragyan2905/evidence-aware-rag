@@ -233,3 +233,74 @@ class NumericVerificationResult(BaseModel):
     comparisons: List[NumericComparisonDetail] = Field(default_factory=list)
     flags: List[str] = Field(default_factory=list)
     summary: str = ""
+
+
+class NormativeCategory(str, Enum):
+    """Normalized normative force & polarity categories (Step 3)."""
+
+    MANDATORY = "mandatory"                     # shall, must, is required to
+    PROHIBITION = "prohibition"                 # shall not, must not, is prohibited from
+    RECOMMENDATION_POS = "recommendation_pos"   # should, is recommended to
+    RECOMMENDATION_NEG = "recommendation_neg"   # should not, is not recommended to
+    PERMISSION = "permission"                   # may, is permitted to, is allowed to
+    CAPABILITY_POS = "capability_pos"           # can, is capable of, supports
+    CAPABILITY_NEG = "capability_neg"           # cannot, is unable to, does not support
+    EXPECTATION_POS = "expectation_pos"         # is expected to, expects to
+    EXPECTATION_NEG = "expectation_neg"         # is not expected to, does not expect
+    DESCRIPTIVE_POS = "descriptive_pos"         # factual indicative assertion
+    DESCRIPTIVE_NEG = "descriptive_neg"         # negated indicative assertion
+    UNCERTAIN = "uncertain"
+
+
+class ModalityRelationType(str, Enum):
+    """Distinguishes exact alignment, weakening, strengthening, scope swaps, and polarity reversal."""
+
+    MATCHED = "matched"
+    POLARITY_REVERSAL = "polarity_reversal"
+    UNSUPPORTED_STRENGTHENING = "unsupported_strengthening"
+    UNSUPPORTED_WEAKENING = "unsupported_weakening"
+    NEGATION_SCOPE_MISMATCH = "negation_scope_mismatch"
+    MODALITY_MISMATCH = "modality_mismatch"
+    MISSING_EVIDENCE = "missing_evidence"
+    EXTRACTION_UNCERTAIN = "extraction_uncertain"
+
+
+class ModalityStatement(BaseModel):
+    """
+    A single action-bound modality assertion extracted from a claim or evidence clause,
+    tying normative force and negation specifically to (entity, action, object, condition).
+    """
+
+    entity: Optional[str] = None
+    category: NormativeCategory
+    polarity: str = "positive"  # "positive" | "negative" | "ambiguous"
+    modal_phrase: Optional[str] = None
+    action_verb: Optional[str] = None
+    action_object: Optional[str] = None
+    condition_hint: Optional[str] = None
+    source_span: str = ""
+    confidence: float = 1.0
+    uncertain_reason: Optional[str] = None
+
+
+class ModalityComparisonDetail(BaseModel):
+    """Explains how one claim ModalityStatement compared against mapped evidence."""
+
+    claim_statement: ModalityStatement
+    status: BindingStatus
+    relation_type: ModalityRelationType
+    matched_evidence_statement: Optional[ModalityStatement] = None
+    conflicting_evidence_statement: Optional[ModalityStatement] = None
+    reason: str = ""
+
+
+class ModalityVerificationResult(BaseModel):
+    """Claim-level verdict for Step 3 normative modality and negation verification."""
+
+    claim_id: str
+    status: BindingStatus
+    claim_statements: List[ModalityStatement] = Field(default_factory=list)
+    evidence_statement_count: int = 0
+    comparisons: List[ModalityComparisonDetail] = Field(default_factory=list)
+    flags: List[str] = Field(default_factory=list)
+    summary: str = ""

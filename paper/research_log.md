@@ -1,0 +1,174 @@
+# Research Log and Methodology Decision Ledger (`evidence-aware-rag`)
+
+> **Purpose:** Central, continuously updated trace of all architectural decisions, heuristics, thresholds, assumptions, limitations, experimental controls, failed attempts, and validation states from initial baseline audit (`a12582b`) through Verifier Step 3 (`modality_verification.py`).
+>
+> **Methodological Commitment:** All numeric thresholds and confidence heuristics below are documented **honestly as observed**—where a constant is a manually chosen initial heuristic rather than a statistically calibrated parameter, this log explicitly marks it as uncalibrated and identifies the required validation/sensitivity experiment.
+
+---
+
+## 1. Design Decisions (`LOG-01` – `LOG-07`)
+
+### `LOG-01` Separate Research Repository + Read-Only `legacy-baseline` Preservation (`a12582b`–`62d79e6`)
+- **Decision:** Forked the original project (`pragyan2905/domain_adapted_rag`, commit `25c220405dd8d77ac9ddaadb243042855da40eb2`) into a clean research repository with original backend modules under `existing_application/` and all new verification, benchmark, and evaluation code isolated under `research/` and `paper/`.
+- **Why chosen:** Preserves the exact original retrieval (`BAAI/bge-m3`, hybrid dense/sparse Qdrant, RRF, `BAAI/bge-reranker-v2-m3`) and baseline guardrail path (`step12_guardrails.py`) so `E0` vs `E1`–`E3` ablations isolate only the verification contribution.
+- **Alternatives rejected:** Rebuilding the RAG retriever or rewriting `existing_application/` in place, which would confound verification improvements with retrieval changes and destroy reproducibility against the reported baseline.
+
+### `LOG-02` Dual-Release Indexed Corpus (`Rel-17` + `Rel-18`, Excluding External Specs) (`2f96a0b`)
+- **Decision:** Expanded the eight 3GPP 38-series specifications (`TS 38.211`–`38.214`, `38.321`–`38.323`, `38.331`) to include both `Rel-17` and `Rel-18` (16 `.txt` files, `12,181,376` chars, `10,373` chunks), while intentionally keeping core network (`TS 23.501`/`23.502`), security (`TS 33.501`), RF (`TS 38.101-1`, `38.133`), and measurement (`TS 38.215`, `37.324`) specs out of the index.
+- **Why chosen:** Provides controlled within-corpus release evolution pairs (`Rel-17` vs `Rel-18`) plus realistic out-of-index cross-references for testing evidence insufficiency and release leakage.
+- **Alternatives rejected:** Indexing the entire 3GPP archive (would require hardware/latency overhead outside MacBook Air M4 16 GB budget and remove natural external-spec abstention test cases).
+
+### `LOG-03` Deterministic Zero-Cost Claim Extraction & Strict Citation Mapping (`a1d9328`, `db5e418`)
+- **Decision:** Implemented rule-based atomic claim extraction (`research/verification/claim_extraction.py`) preserving decimal clause IDs, abbreviations, and inline UUID citations, paired with strict per-claim evidence mapping (`research/verification/evidence_mapping.py`) that binds each claim **only** to its cited chunk(s).
+- **Why chosen:** Zero paid API dependency, bit-for-bit reproducibility across verification runs, and prevents masking citation misattribution by feeding the entire retrieved context window to downstream NLI.
+- **Alternatives rejected:** LLM-based claim decomposition (introduces paid API / non-determinism and circular LLM-judge dependency). *Note:* `claim_extraction.py` retains `method` extensibility for future offline comparison.
+
+### `LOG-04` Local Pretrained NLI Model Selection (`77068c4`, `35b3cae`)
+- **Decision:** Selected `MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli` (`~184M` params, MIT license, `mps`/CPU execution) with strict `premise = evidence_chunk`, `hypothesis = claim_text`, `max_length = 768`, and `truncation = "only_first"`. Label indices are dynamically mapped via `resolve_label_map(id2label)`.
+- **Why chosen:** Already cached locally (`~/.cache/huggingface/hub/`), fits comfortably in 16 GB unified memory alongside retrieval models, trained on factual + adversarial NLI (`MNLI + FEVER + ANLI`), and avoids unverified NLI checkpoints.
+- **Alternatives rejected:**
+  - Paying/calling a second LLM as a judge (violates non-circular, zero-cost verification principle).
+  - Fine-tuning a domain NLI model (explicitly excluded from research scope; would require labeled NLI training pairs and risk overfitting the small corpus).
+  - `cross-encoder/nli-deberta-v3-small` (`~44M`): retained in plan (`paper/verifier_implementation_plan.md`) only as an optional latency ablation if needed, avoiding speculative downloads.
+
+### `LOG-05` Preservation of Original `E1` Deterministic Verifier Alongside Incremental 6-Attribute Verifier (`4ce117a`, `22a4dfe`)
+- **Decision:** Retained the initial heuristic verifier (`citation_check.py`, `numeric_check.py`, `entity_check.py`, `version_check.py`, `deterministic_checks.py`) intact as the `E1` baseline, while implementing the upgraded 6-attribute verifier (`entity`, `parameter`, `value`, `unit`, `condition`, `modality`) incrementally (`attribute_extractor.py` in Step 1 `22a4dfe`, Steps 2–7 following sequentially).
+- **Why chosen:** Allows clean ablation between naive entity/number co-occurrence (`E1`), NLI-only (`E2`), and relational attribute-aware verification.
+
+### `LOG-06` Four-Way Attribute Binding Verdict Taxonomy (`22a4dfe`)
+- **Decision:** `verify_entity_parameter_binding()` (`research/verification/attribute_extractor.py`) outputs a 4-way `BindingStatus` (`matched`, `mismatch`, `missing_evidence`, `extraction_uncertain`) rather than a binary pass/fail.
+- **Why chosen:** Distinguishes real factual contradictions (entity swap, parameter swap, conflicting value/unit) from unstated parameters (`T319` absent in evidence) and syntactic extraction uncertainty (stripped `.docx` equations, leading pronouns, unsplit competing entities+quantities), preventing uncertain parses from generating spurious mismatch abstentions.
+
+### `LOG-07` Representing Release-Unqualified Ambiguous Queries via `partial_answer` (`27e63f0`, `5fbae2e`)
+- **Decision:** Kept `DecisionType` at `{answer, partial_answer, abstain}` (`research/verification/schemas.py`) and annotated release-unqualified evolution items (`Q-010`, `Q-019`, `Q-029`, `Q-049`) as `evidence_sufficiency = "ambiguous"`, `expected_behavior = "partial_answer"`, and `secondary_tags = ["release_version_sensitive", ...]` with `version_difference = True`.
+- **Why chosen:** Avoids schema churn across downstream abstention/evaluation modules before Step 7, while explicitly documenting the semantic limitation in `research/data/gold_labels/annotation_guidelines.md` (namely that `partial_answer` stands in for a dedicated `clarify` / release-qualified comparison response).
+
+---
+
+## 2. Heuristics, Thresholds, and Scoring Parameters (`LOG-08` – `LOG-13`)
+
+> **Important:** None of the thresholds or weights below have been statistically calibrated on a held-out calibration set yet. Every manually selected value is listed with its honest rationale.
+
+| Log ID | Constant / Parameter | Value | Location | Rationale & Justification Type | Calibration / Validation Status |
+|---|---|---|---|---|---|
+| `LOG-08` | `max_tokens`, `min_tokens`, char/token heuristic | `400`, `30`, `len(text)//4` | `existing_application/utils/chunking.py:31-38` | Original baseline design budget (`400` tokens target per clause, merge `<30` token stubs; fast heuristic avoids tokenizer overhead during chunking). | Post-fix Rel-17+18 chunk distribution verified (`max=400`, `0` oversized chunks); retrieval quality vs chunk size not ablated. |
+| `LOG-08` | `MIN_FUSION_SCORE`, `MAX_CANDIDATES`, RRF `k` | `0.013`, `25`, `60` | `existing_application/pipeline/step05_filtering.py:5-8` | Standard RRF `k=60`; `0.013 > 1/(60+20)=0.0125` prunes tail hits appearing in only 1 retriever (`ranks 17–20`) while keeping all dual-list hits (`>=0.025`). | Manual analytical fix for dead `0.005` threshold; unit-tested (`test_step05_filtering.py`); retrieval recall impact not re-tuned. |
+| `LOG-08` | Selection `score_threshold`, sigmoid scale | `-2.0`, `0.5`, fallback `{0.75, 0.70, 0.50}` | `existing_application/pipeline/step07_selection.py:10,56`, `step11_generation.py:83-87` | Retained from original baseline (`BAAI/bge-reranker-v2-m3` logit cutoff `-2.0`; `sigmoid(0.5 * mean_logit)`). | **Uncalibrated heuristic retrieval score** (relabeled in `45d2f89` so it is never claimed as a probability). |
+| `LOG-08` | Numeric match `rel_tol`, `abs_tol` | `1e-4`, `1e-9` | `research/verification/numeric_check.py:155` | Tolerates floating-point representation drift during unit conversions (e.g., `0.1 s == 100 ms`) while rejecting genuine numeric differences (`15` vs `15.1`). | Unit-tested on conversion cases (`test_deterministic_checks.py`, `test_attribute_extractor.py`). |
+| `LOG-08` | `_BINDING_WINDOW_CHARS` | `55` | `research/verification/entity_check.py:39` | Manually chosen local character window for original baseline `entity_check.py` (approx. 8–10 words around an entity inside a split clause). **Arbitrary initial choice.** | Unit-tested on `dev` adversarial pairs; not swept (superseded in Step 1 by syntactic clause + list + stack binding in `attribute_extractor.py`). |
+| `LOG-09` | NLI `max_length`, `truncation` | `768`, `"only_first"` | `research/verification/nli_verifier.py:130,175` | Raised from `512` (where long 3GPP premises truncated claims) to `768` tokens (~2x chunk size) with premise-only truncation so the claim hypothesis is never cut off. | Verified empirically during `dev_pilot` inspection (`35b3cae`); fits DeBERTa-v3 relative positional embeddings on M4 16 GB. |
+| `LOG-09` | Claim-level NLI aggregation precedence | `CONTRADICTION > ENTAILMENT > NEUTRAL` | `research/verification/nli_verifier.py:72-96` | Conservative reliability design choice: if any cited chunk directly contradicts a claim, contradiction takes precedence over another chunk's entailment. | Unit-tested (`test_nli_verifier.py`); does not yet disambiguate `Rel-17` vs `Rel-18` across two cited chunks (handled in Step 5). |
+| `LOG-10` | `version_check` multi-release policy | Informational only (`version_conflict_evidence` not emitted automatically) | `research/verification/version_check.py:61-75` | Observed in `dev_pilot` (`35b3cae`): retrieving both `Rel-17` and `Rel-18` chunks that state the **same** rule is valid corroboration, not a conflict. Automatic flagging would cause unnecessary abstentions. | Tested in `test_deterministic_checks.py`; release-aware conflict detection when claims/evidence actually diverge is deferred to Step 5. |
+| `LOG-11` | `min_supported_ratio`, `abstain_on_critical_failure` | `0.5`, `True` | `research/verification/abstention.py:74-75`, `pipeline.py:45-46` | Default selective answering cutoffs: abstain immediately on any contradicted/swapped critical claim; otherwise require `>= 50%` supported claims for `partial_answer`. **Manually chosen initial cutoff.** | Unit-tested (`test_abstention.py`); `risk_coverage.py` sweeps `{0.0, 0.25, 0.5, 0.75, 1.0}` for empirical selection strictly on `calibration` in Stage 4. |
+| `LOG-12` | `DEFAULT_CONFIDENCE_THRESHOLD` & binding confidence formula | `0.6`, `base=0.90`, penalties `{-0.45, -0.40, -0.35}`, actor-inherit `0.85` | `research/verification/attribute_extractor.py:139,409-424,598` | **Manually chosen, uncalibrated extraction-certainty gate** (NOT a calibrated probability of factual correctness). Separates clean parses (`0.85–0.90`) from uncertain parses (`<= 0.50`, e.g., stripped equations `-0.45`, leading pronouns `-0.45`, unsplit competing entity+quantity ties `-0.40`, actorless/paramless `-0.35`) so uncertain parses return `EXTRACTION_UNCERTAIN` instead of false `MISMATCH`. | Tuned/verified on `dev` `Q-001`–`Q-005` + synthetic mutations (`test_attribute_extractor.py`). **Requires sensitivity analysis** in Step 7 on `dev`/`calibration` (must not be called calibrated). |
+| `LOG-12` | Lexical compatibility thresholds (`_entities_compatible`, `_parameters_compatible`, `_values_compatible`) | `>= 0.75`, `>= 0.65`, `>= 0.75` | `research/verification/attribute_extractor.py:216,238,655` | Minimum non-stopword token overlap ratios (`|A∩B| / min(|A|,|B|)` for entity/parameter phrases after contrasting-qualifier veto; `|A∩B| / max(|A|,|B|)` for symbolic RHS values). **Manually chosen initial heuristics.** | Tested on `dev` phrasing variations (`Q-001`–`Q-005`); subject to sensitivity check during Step 7. |
+| `LOG-13` | `near_dup_threshold` (`validate_benchmark_dataset`) | `0.85` | `research/data/benchmark_schema.py:195` | Token-Jaccard similarity warning threshold to flag near-duplicate benchmark questions across or within splits. **Initial heuristic choice.** | Run across all `60` structured + `12` legacy questions (`0` warnings/errors). |
+| `LOG-13` | `alpha_ratio >= 0.65`, `0.45 <= sim <= 0.98` | `0.65`, `[0.45, 0.98]` | `research/data/extract_benchmark_candidates.py:64,94` | Filters TOC stubs/ASN.1 punctuation blocks (`alpha_ratio`) and excludes either identical (`>0.98`) or renumbered/unrelated (`<0.45`) clauses when mining `Rel-17` vs `Rel-18` diffs. | Heuristic data-mining filter; all mined items are manually reviewed before inclusion in `Q-001`–`Q-060`. |
+| `LOG-13` | `n_bins=10` (ECE), `n_boot=2000`, `alpha=0.05` | `10`, `2000`, `0.05` | `research/evaluation/calibration.py:25`, `statistical_tests.py:16-17` | Standard 10-bin ECE, 2,000 paired bootstrap resamples (`seed=42`), 95% two-sided confidence intervals. | Unit-tested with synthetic binary inputs (`test_calibration_and_runner.py`, `test_evaluation_metrics.py`). |
+| `LOG-14` | `_INEQ_CUES` prefix scan (`90` chars), `rel_tol=1e-4`, Part B `missing_unit` vs `dimension_mismatch` | `90` chars, `1e-4`, `abs_tol=1e-9` | `research/verification/numeric_consistency.py:92,475,695` | Longest/negated-first cue priority (`does not exceed` before `exceed`) within `90` chars left of a quantity (truncated at `:`), distinguishing `missing_unit` (`unitless` vs physical unit) from true `dimension_mismatch` (`time_ms` vs `freq_mhz`), and exact-vs-bound strengthening/weakening. **Initial heuristic window (`90` chars) is uncalibrated.** | Unit-tested (`test_numeric_consistency.py`, `5/5` tests on `dev` + mutations). Pending sensitivity sweep on window width and boundary strictness in Step 7. |
+| `LOG-15` | `_ACTION_MATCH_THRESHOLD`, modality confidence gate, deontic strength ranks | `0.50`, `0.60`, pos `{1,2,3}` / neg `{1,2,3}` | `research/verification/modality_verification.py:204,782` | Action-bound `(entity, modal_category, polarity, verb, object)` matching with verb morphology normalization; ranks action similarity strictly before agreement status; separates `polarity_reversal`, `unsupported_strengthening`, `unsupported_weakening`, and `negation_scope_mismatch`. **Cutoffs `0.50`/`0.60` and heuristic ordinal ranks are uncalibrated initial choices.** | Unit-tested (`test_modality_verification.py`, `4/4` tests on `dev` + mutations). Pending sensitivity sweep on `_ACTION_MATCH_THRESHOLD` in Step 7. |
+
+---
+
+## 3. Assumptions
+
+1. **Corpus Text Extraction:** Assumes `existing_application/scripts/fetch_3gpp.py` `.docx` -> `.txt` extraction preserves plain prose, numbered RRC sub-steps (`1>`, `2>`, ...), and bullet lists cleanly, while Word OMML equations may be silently dropped leaving double whitespace (`_STRIPPED_EQUATION_RE`). Clauses reliant on missing OMML equations were excluded from `Q-001`–`Q-060` and flagged as `EXTRACTION_UNCERTAIN` if encountered.
+2. **Closed-World Corpus Boundary:** Assumes answerability and insufficiency are judged strictly against the **indexed 8 specs in Rel-17 and Rel-18**, so external normative deferrals (`TS 38.133`, `38.101-1`, `38.215`, `38.306`, `37.324`, `23.501`, `33.501`) are legitimately unanswerable (`insufficient_evidence`).
+3. **Citation Fidelity at Claim Level:** Assumes verifiable answers attach chunk UUIDs (`[uuid]`) inline or sentence-finally; uncited claims are treated as `UNASSIGNED` (`evidence_mapping.py`) rather than credited to uncited passages in the context window.
+4. **3GPP Technical Grammar in Step 1:** `attribute_extractor.py` assumes entities/parameters appear via known 3GPP naming conventions (timers `T\d{3,4}`, `SRB/DRB/FR/BWP`, hyphenated camelCase IEs, listed actor tokens) and that list headers ending in `:` scope subsequent `-`/`*`/`•` items until the next non-bullet sentence period.
+5. **Version Evolution Semantics:** Assumes differences between `Rel-17` and `Rel-18` on the same `(ts_number, clause_id)` reflect **standard specification evolution**, not factual self-contradictions—requiring release qualification rather than binary contradiction labeling.
+6. **Zero Contradiction Fabrication:** Assumes a technical standard corpus may contain `0` genuine within-release factual self-contradictions; natural benchmark evaluation reports `contradictory_evidence = 0` while controlled contradiction testing is handled separately in synthetic `StressTestItem` suites.
+
+---
+
+## 4. Limitations
+
+1. **Benchmark Annotation Status (`CRITICAL`):** All `60` natural benchmark questions (`Q-001`–`Q-060` across `pilot10`, `batch20`, `batch30`) and the `12` legacy `dev_pilot` items currently hold `annotation_status = "draft_unverified"` (`verified_by = "pending_human_verification"`). Quantitative evaluation metrics on the real RAG pipeline remain blocked on manual verification against official 3GPP specs.
+2. **Stepwise Pending Verifier Capabilities (Steps 4–7):**
+   - `attribute_extractor.py`, `numeric_consistency.py`, and `modality_verification.py` (Steps 1–3) do **not** yet perform full nested conditional-scope completeness verification (`except`, `unless`, `else` omission checks beyond `condition_hint` tracking) or cross-release semantic conflict rules; those remain scheduled for Steps 4–5 before NLI + combined abstention integration in Steps 6–7.
+   - Worded number quantities without digits (`"one octet"`, `"four bandwidth parts"`) and multi-hop symbolic algebraic substitution (`CEIL(N/2)`, `6+Y bits`) are intentionally classified as unparsed / `EXTRACTION_UNCERTAIN` in Step 2 rather than guessed.
+   - In Step 3, `DESCRIPTIVE_POS` indicative summaries (`"UE clears VarRLF-Report"`) are allowed to align with `MANDATORY` evidence (`"UE shall: 2> clear VarRLF-Report"`) to avoid false positives on accurate technical summaries (e.g. `Q-010_C1`), meaning plain indicative omissions of optional/conditional cues rely on Step 4 (`condition_check`) and Step 6 (`NLI`) when relevant.
+   - `run_experiments.py` lines `74` & `137` still compare `gc.support_label == GoldClaimSupport.SUPPORTED`, which does not match `GoldClaimSupport.ENTAILED` used in `Q-001`–`Q-060` (tracked in `paper/verifier_implementation_plan.md` for Step 6/7 wiring).
+3. **Rule/Regex Extraction Coverage:** Complex passive paraphrases or multi-clause coordination outside Step 1's syntactic rules conservatively abstain as `EXTRACTION_UNCERTAIN` rather than extracting brittle triples, limiting recall of deterministic attribute checks until combined with local NLI in Step 6.
+4. **No Dedicated `clarify` Action Yet:** Release-ambiguous questions (`Q-010`, `Q-019`, `Q-029`, `Q-049`) currently map to `DecisionType.PARTIAL_ANSWER` as documented in `annotation_guidelines.md`.
+5. **Hardware & Compute Budget:** Running on Apple Silicon M4 (`16.0 GB` unified memory) restricts retrieval+reranking+NLI to compact local checkpoints (`BGE-M3`, `BGE-reranker-v2-m3`, `DeBERTa-v3-base` ~184M params) and prevents running large local LLMs (`7B+`) cleanly alongside full retrieval indices.
+
+---
+
+## 5. Implementation & Commit Provenance
+
+- **Pinned Dependencies (`requirements.txt`):** `torch==2.10.0`, `transformers==5.27.1`, `sentencepiece==0.2.3`, `protobuf==6.33.4`, `safetensors==0.8.0`, `FlagEmbedding==1.4.2`, `qdrant-client==1.20.1`, `google-genai==3.12.0`, `pydantic==2.13.4`, `numpy==2.5.5`, `scipy==1.17.0`, `scikit-learn==1.8.0`, `matplotlib==3.10.8`, `pytest==8.3.4`.
+- **Models Recorded:** Embeddings `BAAI/bge-m3`, Reranker `BAAI/bge-reranker-v2-m3`, NLI `MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli`, Baseline Generator `gemini-3.5-flash-lite` (cached to JSONL).
+
+| Phase / Commit(s) | Scope & Key Changes |
+|---|---|
+| `a12582b`–`62d79e6`, `0543940` | Baseline import (`existing_application/`), Rel-17 corpus + historical eval snapshots, `research/` & `paper/` scaffolding. |
+| `e64280c`–`be06041` | Baseline bug fixes: recursive chunker splitting (`max=400`, `0` >400t chunks), deterministic UUIDv5 chunk IDs, dead RRF `0.013` fix, `strict_local=True` BGE loaders, corpus-only `step12_guardrails` release check, clarified heuristic retrieval score, `GEMINI_MODEL` env support, `paper/baseline_audit.md`. |
+| `2f96a0b`, `cf3fc84`, `9e5e178` | Added Rel-18 3GPP corpus (`manifest_rel18.json`, total `10,373` chunks), `benchmark_schema.py` leakage validation, `extract_benchmark_candidates.py`, `requirements.txt`. |
+| `a1d9328`, `db5e418`, `77068c4`, `4ce117a`, `3147c1d` | Implemented original Components A–E (`claim_extraction.py`, `evidence_mapping.py`, `nli_verifier.py`, `citation_check.py`, `numeric_check.py`, `entity_check.py`, `version_check.py`, `deterministic_checks.py`, `abstention.py`, `pipeline.py`). |
+| `91fd526`, `96f7738`, `79f7758`, `2f5e91c`, `35b3cae` | Metrics, bootstrap/McNemar, risk-coverage AURC, 12-case synthetic adversarial check, calibration module, `E0`–`E3` runner, literature/methodology/setup docs, and `12`-item `dev_pilot` Gemini 3.5 Flash-Lite run (`dev_pilot_e0.jsonl`). |
+| `58fb683`, `27e63f0`, `5fbae2e` | Upgraded `benchmark_schema.py` (6 claim attributes, 5-way support, `AMBIGUOUS`), wrote `annotation_guidelines.md`, created and refined `Q-001`–`Q-010` (`natural_questions_pilot10.jsonl`) locked into `split="dev"`. |
+| `a8fdde0`, `bf556db` | Drafted clause-isolated `batch20` (`Q-011`–`Q-030`: `10 cal`, `10 test`) and `batch30` (`Q-031`–`Q-060`: `10 cal`, `20 test`; Rel-18 & underrepresented categories), consolidated `annotation_review_sheet.md`, and saved `verifier_implementation_plan.md`. |
+| `22a4dfe` | Implemented Verifier Step 1: `attribute_extractor.py` + `schemas.py` binding models + `tests/test_attribute_extractor.py` (`59/59` pytest passing). |
+| `f0cf8cf` | Implemented Verifier Step 2: `numeric_consistency.py` (unit conversions, ranges, inequalities, max/min/exact roles, math uncertainty) + `tests/test_numeric_consistency.py` (`64/64` pytest passing). |
+| Current Step 2/B + Step 3 commit | Refined Step 2 (`missing_unit` vs `dimension_mismatch`, strengthening/weakening notes in `_compare_pair`), documented Steps 1–3 in `paper/research_log.md`, and implemented Step 3 (`modality_verification.py` + `tests/test_modality_verification.py`, `68/68` pytest passing). |
+
+---
+
+## 6. Experimental Decisions & Bias Controls
+
+1. **Dataset Inventory Separation:**
+   - **Legacy Pilot (`dev_pilot.jsonl`):** `12` items (`dev-01`–`dev-12`, coarse placeholder gold labels) kept strictly in `dev` and **reported separately** from the primary benchmark.
+   - **New Structured Benchmark (`Q-001`–`Q-060`):** `60` natural questions (`dev = 10`, `calibration = 20`, `test = 30`) across all 8 specifications (`38.321`: `13`, `38.331`: `12`, `38.323`: `8`, `38.322`: `8`, `38.213`: `8`, `38.214`: `6`, `38.212`: `5`, `38.211`: `3`; `Rel-17`: `33`, `Rel-18`: `31`).
+2. **Strict Clause-Level Split Isolation:** Enforced programmatically via `validate_benchmark_dataset()` and `tests/test_benchmark_schema.py::test_batch30_and_full_benchmark_60_isolated` so zero `(ts_number, clause_id)` or `source_group` overlaps exist between `dev`, `calibration`, and `test`—including all evidence clauses of multi-clause questions.
+3. **Developer Isolation Rule:** Only `dev` (`Q-001`–`Q-010`, `dev_pilot.jsonl`) and synthetic mutations are inspected while building Steps 1–7 of the verifier; `calibration` (`20`) and `test` (`30`) remain untouched until verifier rules are frozen.
+4. **Controlled Synthetic vs. Natural Reporting:** Synthetic adversarial mutations (`StressTestItem`, `adversarial_eval.py`) are always reported separately from natural RAG benchmark runs to avoid inflating real-world hallucination detection claims.
+5. **Known Sources of Bias to Monitor:** Single-annotator risk during manual verification (mitigated via verbatim passage logging and `annotation_review_sheet.md` audit trail), `.docx`-induced exclusion of equation-heavy PHY clauses, and fixed single-generator (`gemini-3.5-flash-lite`) output style.
+
+---
+
+## 7. Failed Approaches, Defects Caught, and Revisions
+
+| Artifact / Commit | Initial Defect or Failed Attempt | What Exposed It | Corrective Change |
+|---|---|---|---|
+| `existing_application/utils/chunking.py` (`e64280c`) | Split only on `\n\n` while `fetch_3gpp.py` joined DOCX paragraphs with `\n` → `493` chunks > `400` tokens, `20` > `8,192` tokens (`max = 140,246`). | Baseline audit + `validate_corpus.py`. | Added recursive `\n\n` → `\n` → sentence → word → hard cap splitting + deterministic UUIDv5 IDs. |
+| `step05_filtering.py` (`a387b70`) | `MIN_FUSION_SCORE = 0.005` pruned `0` candidates because minimum possible RRF (`k=60, top-20`) is `0.0125`. | Pipeline code audit. | Raised threshold to `0.013` and capped at `MAX_CANDIDATES = 25`. |
+| `embed_bge.py`, `rerank_bge.py` (`c62803d`) | Silently returned zero embeddings / CRC32 hashes / word-overlap scores if BGE load failed. | Pipeline audit. | Added `strict_local=True` to fail loudly with `RuntimeError`. |
+| `step12_guardrails.py` (`1cadea1`) | Web fallback chunks (`release_version="Unknown"`) triggered false release conflict warnings with `Rel-17` chunks. | Audit + `test_step12_guardrails.py`. | Restricted release conflict checks strictly to `SourceType.CORPUS` chunks. |
+| `claim_extraction.py` (`35b3cae`) | Trailing-colon lead-in headers (e.g., `"Summary:"`) were extracted as uncited atomic claims, triggering false abstentions. | Inspecting `dev_pilot` Gemini 3.5 Flash-Lite outputs. | Added `_is_heading_or_leadin()` filter (`:` termination / `_LEAD_IN_RE`). |
+| `version_check.py` (`35b3cae`) | Automatically flagged any multi-release (`Rel-17` + `Rel-18`) evidence set as a conflict even when both releases agreed. | `dev_pilot` inspection. | Made `multi_release_evidence` informational metadata pending claim-level semantic diff checks (Step 5). |
+| `nli_verifier.py` (`35b3cae`) | Default `max_length=512` with default symmetric truncation clipped long 3GPP premises and claims. | `dev_pilot` verification debugging. | Raised `max_length=768` with `truncation="only_first"`. |
+| `pilot10` `Q-010`, `Q-004`, `Q-002`, `Q-008` (`27e63f0`, `5fbae2e`) | `Q-010` initially labeled `contradictory_evidence`; `Q-004` labeled `entity_relationship`; `Q-002`/`Q-005` truncated ellipses; `Q-008` lacked explicit strict `>9000` framing. | Manual schema/pilot review. | Reclassified `Q-010` as `conditional_requirement` + `release_version_sensitive` (`Rel-17` clearing vs `Rel-18` fast-MCG `VarRLF-Report` + `else`), expanded full verbatim context, added `Q-010_C3`. |
+| `attribute_extractor.py` Step 1 (`22a4dfe`) | Initial draft: (a) skipped sentence before colon on line 0 (`Q-001`); (b) counted `"1 Rx branch"` as competing numeric quantity (`Q-002`); (c) let unqualified `E-UTRA 200 ms` branch match `FR2` (`Q-002`); (d) didn't narrow `UM` vs `AM` range bit-widths (`Q-004`); (e) bound `200 ms` to first timer `T300` instead of nearest `T321`; (f) returned `extraction_uncertain` instead of `missing_evidence` when named timer `T319` was absent. | `dev` (`Q-001`–`Q-005`) + synthetic diagnostic run. | Split segments before checking trailing `:`; excluded `Rx`/`bit SN` actor counts before ambiguity scoring; carried branch RAT/band/IE stacks (`E-UTRA`/`NR`/`FR1`/`FR2`/`RedCap`/`N-bit`); bound nearest explicit parameter ID; checked named explicit parameter absence before uncertain fallback. |
+| `numeric_consistency.py` Step 2 & Part B review (`f0cf8cf` → Step 3) | (a) `_UNITLESS_SIGNED_RE` lookahead `(?![A-Za-z0-9_.])` skipped sentence-final unitless numbers (`is 9000.`); (b) `_ALGEBRAIC_INEQ_RE` flagged numeric chain `0 <= SN <= 4095` as symbolic uncertainty; (c) collapsing double spaces before `_STRIPPED_MATH_RE` masked stripped DOCX equations; (d) `Figure 5.7.6.1-1` left `-1` unmasked; (e) dropped units returned `dimension_mismatch` instead of `missing_unit`. | `test_numeric_consistency.py` + Part B audit. | Updated lookahead to `(?![A-Za-z0-9_]|\.\d)`, excluded `_CHAIN_INEQ_RE` matches before symbolic uncertainty check, inspected raw text before whitespace normalization, masked figure/NOTE/X-bit-SN tokens first, and separated `missing_unit` from `dimension_mismatch` in `_compare_pair`. |
+| `modality_verification.py` Step 3 | (a) `_ABBREV_DOT_RE` only protected the second dot in `(e.g. PDCP)` (`Q-007`); (b) compound subjects `"entity A or entity B shall discard"` split prematurely; (c) `NOTE 1:` inside `The UE shall:` (`Q-002`) cleared inherited `shall`; (d) `_COND_PREFIX_RE` stopped at commas inside `"For the purpose of SS-RSRP, SS-RSRQ..."`; (e) sorting `MATCHED` before `-sim` matched `"shall not submit"` to `"shall not segment RLC SDUs"`. | `dev` (`Q-001`–`Q-010`) + `test_modality_verification.py` (`N1`). | Masked all dots inside abbreviations, limited inline splitting to verb/modal boundaries, preserved active block modals across `NOTE` lines, anchored condition stripping to main-clause boundary, and sorted by `(-sim, verb_match, matched)` so action alignment overrides spurious modal agreement. |
+
+---
+
+## 8. Validation Status Ledger (Strictly Separated Tiers)
+
+| Artifact / Capability | Implemented | Unit-Tested | Empirically Validated (Verified Research Result) |
+|---|---|---|---|
+| Chunker fix, deterministic UUIDv5, `strict_local` BGE, RRF `0.013` filter, corpus `Rel-17+18` stats | Yes | Yes (`tests/test_chunking.py`, `test_step05_filtering.py`, `test_strict_local.py`, `test_step12_guardrails.py`) | Corpus properties validated (`10,373` chunks, `0` oversized); **retrieval accuracy impact not yet benchmarked**. |
+| Baseline `E0`–`E3` pipeline (`claim_extraction`, `evidence_mapping`, `DeBERTa` NLI, original `deterministic_checks`, `abstention`) | Yes | Yes (`55/55` prior tests with mocked NLI scores + `12`-case synthetic adversarial suite + `12`-item unverified `dev_pilot` smoke run) | **No** — real DeBERTa + Gemini end-to-end metrics on human-verified natural benchmark not yet run. |
+| Benchmark Dataset (`Q-001`–`Q-060` across `dev`/`calibration`/`test` + `review_sheet`) | Yes | Yes (`test_benchmark_schema.py`: `0` schema errors, `0` split/clause leakage across `72` items) | **No** — all `60` items remain `draft_unverified` awaiting human spec check. |
+| Verifier Step 1 (`attribute_extractor.py`: extraction & entity-parameter-value binding) | Yes | Yes (`4/4` tests in `tests/test_attribute_extractor.py` + `dev` diagnostics) | **No** — not yet integrated into `pipeline.py` or evaluated on `calibration`/`test`. |
+| Verifier Step 2 & Part B review (`numeric_consistency.py`: conversions, dimensions vs missing units, ranges, inequalities, roles, math uncertainty) | Yes | Yes (`5/5` tests in `tests/test_numeric_consistency.py` on `dev` + mutations) | **No** — `90`-char prefix window uncalibrated; awaits Step 6/7 evaluation. |
+| Verifier Step 3 (`modality_verification.py`: action-bound `shall`/`shall not`/`should`/`may`/`can`/`expected`, strengthening/weakening/reversal/scope) | Yes | Yes (`4/4` tests in `tests/test_modality_verification.py` on `dev` + mutations; `68/68` total suite passing) | **No** — `_ACTION_MATCH_THRESHOLD=0.50` uncalibrated; awaits Step 6/7 evaluation. |
+| Verifier Steps 4–7 (nested conditions, release rules, NLI fusion, calibrated abstention) | **No (Planned in `paper/verifier_implementation_plan.md`)** | **No** | **No** |
+
+---
+
+## 9. Step 2 Methodological Review & Pending Sensitivity Analyses
+
+### Step 2 Methodological Distinctions Checked
+1. **Numerical Equivalence vs. Logical Entailment:** `1000 ms == 1 s` (`0.015 MHz == 15 kHz`, `72000 bits == 9000 bytes`) checks algebraic equivalence after canonical scaling (`numeric_check.normalize_unit`). Logical entailment is enforced on `exceeds` thresholds (`> 9000 bytes` derived when evidence specifies triggering upon exceeding maximum `9000 bytes`), whereas sub-interval existential claims (e.g., `"size can be 4000 bytes"` when `max = 9000 bytes`) remain conservative and are not falsely inferred as bounds without explicit modal/bound syntax.
+2. **Contradiction vs. Unsupported Strengthening/Weakening:** Reversing inequality direction (`min 9000` vs `max 9000`) is flagged as `inequality_direction_mismatch`; narrowing an open/max bound into a fixed exact claim (`"fixed exact size 9000"` from `max 9000`) vs loosening exact evidence into a bound (`"at most 15 kHz"` from `15 kHz`) are flagged under `role_or_extremum_mismatch` with explicit strengthening vs. weakening diagnostics in `reason`.
+3. **Missing Units vs. Incompatible Dimensions:** Fixed during Part B audit (`missing_unit` when one side is `"unitless"` vs physical unit; `dimension_mismatch` reserved exclusively for conflicting physical dimensions such as `time_ms` vs `freq_mhz`).
+4. **Exact Values vs. Permissible Ranges/Extrema:** Ranges (`[a, b]`, `(a, b]`, `0 <= SN <= 4095`), extrema (`<= M`, `>= m`), and fixed values (`= v`) carry distinct `NumericConstraintKind` and `NumericRole` enums so exact vs bound and closed vs half-open intervals are never equated.
+
+### Pending Sensitivity Analyses (Scheduled on `dev` / `calibration` After Step 7 Wiring)
+1. **Extraction Confidence Gate (`DEFAULT_CONFIDENCE_THRESHOLD = 0.6`):** Sweep `{0.4, 0.5, 0.6, 0.7, 0.8}` on `dev` + stress mutations to quantify `EXTRACTION_UNCERTAIN` vs `MISMATCH` false-positive trade-offs.
+2. **Action Alignment Cutoff (`_ACTION_MATCH_THRESHOLD = 0.50`):** Sweep `{0.35, 0.50, 0.65, 0.75}` to measure `missing_evidence` vs spurious action-alignment errors.
+3. **Prefix Scan Horizon (`90` chars in `numeric_consistency.py`) & Window Size (`55` chars in `entity_check.py` baseline):** Compare syntactic vs fixed-window bounds.
+4. **Abstention Threshold (`min_supported_ratio`) & DeBERTa Risk-Coverage Curve:** Sweep on the `20`-item `calibration` split strictly after all verifier rules freeze and human `Q-001`–`Q-060` verification completes.

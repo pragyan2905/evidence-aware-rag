@@ -105,14 +105,15 @@ def test_incompatible_units_and_physical_dimensions_fail():
     assert res_db.status == BindingStatus.MISMATCH
     assert "dimension_mismatch" in res_db.flags
 
-    # Dropped unit ("9000" unitless vs "9000 bytes")
+    # Dropped unit ("9000" unitless vs "9000 bytes") must be distinguished from physical dimension mismatch
     res_dropped_unit = verify_numeric_consistency(
         "D4",
         "The maximum supported size of a PDCP SDU is 9000.",
         [e["text"] for e in dev["Q-001"]["evidence"]],
     )
     assert res_dropped_unit.status == BindingStatus.MISMATCH
-    assert "dimension_mismatch" in res_dropped_unit.flags
+    assert "missing_unit" in res_dropped_unit.flags
+    assert "dimension_mismatch" not in res_dropped_unit.flags
 
 
 def test_ranges_and_inclusive_exclusive_boundaries():
