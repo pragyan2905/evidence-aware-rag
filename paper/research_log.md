@@ -483,3 +483,27 @@ Auditing `dev_dry_run_stress.json` revealed that `92.31%` accuracy with `0%` rec
 - Added `@pytest.mark.xfail(strict=True)` on the actual verified `Q-010_C3` wording in `tests/test_release_verification.py` alongside the retained `Q-010_C3_baseline_phrasing` test; frozen `release_verification.py` remains untouched.
 - **Research test suite (`pytest tests/ -q`):** `100 passed, 0 failed, 1 xfailed` (`8.26s`).
 - **Original application test suite (`existing_application/tests/run_pipeline_test.py`):** blocked at collection when running bare `pytest` due to missing optional `ddgs` package (`ModuleNotFoundError: No module named 'ddgs'`).
+
+---
+
+## 20. Verified `27`-Claim Development Blind Audit (`[LOG-26]`)
+
+### Provenance & Summary Counts (`dev_claim_audit_draft.jsonl`)
+- **Archived pre-import snapshot:** Saved unverified `27`-claim file to `research/results/raw/dev_claim_audit_pre_import_27_draft.jsonl`.
+- **Annotation process (truthfully recorded):** Single human reviewer (`annotated_by: "pragyan"`) with AI-assisted evidence auditing—explicitly **not** independent multi-annotator validation.
+- **Observed verified counts (`27 / 27` verified):**
+  - `factually_correct`: `true=24`, `false=0`, `unknown=3` (`Q-009` `C3`, `Q-010` `C1`, `Q-010` `C6`).
+  - `retrieved_evidence_supported`: `entailed=22`, `partially_supported=2` (`Q-008` `C1`, `Q-010` `C5`), `not_stated=1` (`Q-009` `C3`), `ambiguous=2` (`Q-010` `C1`, `Q-010` `C6`), `contradicted=0`.
+  - `citation_supported`: `true=20`, `false=7`.
+  - `completeness_tag`: `essential_gold_match=16`, `auxiliary=8`, `unexpected_extra=3`.
+
+### Preserved Methodological Judgments & Schema Limitations
+- **Acronym expansions (`Q-001`, `Q-005`):** Accurate acronym expansions (`PDCP`/`RRC`/`SDAP`, `EPRE`) accepted as valid semantic paraphrases.
+- **Evidence vs. inline citation gap (`Q-002` `C1`):** Complete retrieved evidence supports the claim, but the single inline-cited chunk (`EV-002B`) omits parent `1>`–`5>` conditions (`retrieved_evidence_supported="entailed"`, `citation_supported=false`).
+- **Auxiliary & cross-mapped claims (`Q-004`):** Generated `C3` maps to gold `Q-004_C2`; AM/UM modulus claims (`C2`, `C4`) are valid `auxiliary`.
+- **Inherited clause context (`Q-006`):** Judged preserving inherited `TS 38.212` cl. `6.3.1` context.
+- **Partial matches & omission of numeric thresholds (`Q-008`):** Generated answer omits the `9000`-byte numerical threshold, and `C1` attributes the threshold definition to `TS 38.323` without explicit retrieved support in its cited chunk (`partially_supported`, `citation_supported=false`). Do not award full `essential_gold_match` credit for partially satisfied gold claims.
+- **Abstention failure & unindexed cross-reference (`Q-009`):** `C1` lacks an inline citation (`citation_supported=false`); `C2` establishes delegation to `TS 38.133` (`Q-009_C1`); `C3` remains `factually_correct="unknown"` (`not_stated`) because `TS 38.133` is absent from the corpus; the overall `E0` answer fails the expected `abstain` behavior.
+- **Release omission & fallback priority loss (`Q-010`):** `Rel-17` is omitted at the answer level; `C3` satisfies `Rel-18` conditional clearing under inherited context and cited `Rel-18` passage without establishing a complete release-qualified answer; `C4` only partially satisfies gold `Q-010_C2` (`auxiliary`); `C5` drops the mandatory identifier fallback priority (`partially_supported`, `citation_supported=false`); `C1` and `C6` remain `unknown`/`ambiguous` because they state unqualified conclusions.
+- **Completeness schema limitation (`partial_gold_match` absent):** Because `GeneratedClaimAnnotation.completeness_tag` currently supports only `essential_gold_match`, `auxiliary`, and `unexpected_extra`, correct but incomplete claims (`Q-008` `C1`/`C2`, `Q-010` `C4`/`C5`) are conservatively assigned `auxiliary` without full gold credit.
+

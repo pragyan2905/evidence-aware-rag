@@ -82,3 +82,9 @@ All configurations run on **identical cached RAG generations** (`e0_generations.
 - **Factual correctness 3-way annotation (`FactualCorrectness`):** `true` | `false` | `unknown`. Claims whose factual truth cannot be independently verified from the indexed 16-file corpus or authoritative 3GPP source (e.g., unindexed `TS 38.133` default values in `Q-009`) must be labeled `"unknown"` rather than forced to `"false"`.
 - **Metric handling:** `unknown` maps to `None` in `EvaluatedClaimRecord.gold_factually_correct`, so `claim_factual_agreement` is computed strictly over `{true, false}` claims while `factual_unknown_count` reports the number of excluded `unknown` claims.
 - **Test scope:** Research test suite (`pytest tests/ -q`) reports passed, failed, and strict `xfail` counts separately (`100 passed, 0 failed, 1 xfailed`); `existing_application/tests/run_pipeline_test.py` is tracked separately due to optional `ddgs` dependency.
+
+---
+
+## 9. Verified `dev` Claim-Audit State & Completeness Schema Limitation (`[LOG-26]`)
+- **Verified `dev` claim audit (`27 / 27` in `research/data/gold_labels/dev_claim_audit_draft.jsonl`):** Completed by single reviewer (`pragyan`) with AI-assisted evidence auditing (not independent multi-annotator validation): `factually_correct` (`true=24`, `unknown=3`), `retrieved_evidence_supported` (`entailed=22`, `partially_supported=2`, `not_stated=1`, `ambiguous=2`), `citation_supported` (`true=20`, `false=7`), `completeness_tag` (`essential_gold_match=16`, `auxiliary=8`, `unexpected_extra=3`).
+- **Completeness schema limitation:** No `partial_gold_match` enum value exists yet in `GeneratedClaimAnnotation`; partially satisfied claims (omitting thresholds or fallback priorities in `Q-008`/`Q-010`) are conservatively assigned `auxiliary` without full `essential_gold_match` credit, and single-chunk citation gaps (`Q-002` `C1`, `Q-008` `C1`, `Q-009` `C1`, `Q-010` `C5`) are preserved via `citation_supported: false`.
