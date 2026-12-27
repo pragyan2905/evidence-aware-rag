@@ -69,3 +69,9 @@ All configurations run on **identical cached RAG generations** (`e0_generations.
 | 6. Controlled Stress-Test Eval | `HF_HUB_OFFLINE=1 python3 -m research.evaluation.run_experiments --eval-mode stress_test --stress research/data/questions/stress_tests.jsonl --split test --out research/results/tables/stress_test_results.json` | Human-verified balanced `stress_tests.jsonl` | `stress_test_results.json` (`E2`–`E4` + trivial baselines + per-mutation) | ~1.5 min | Human-verified `stress_tests.jsonl` |
 | 7. Oracle-Evidence Diagnostic | Same as Stage 5 with `--evidence-mode oracle --out research/results/tables/oracle_test_results.json` | Same as Stage 5 | `oracle_test_results.json` | ~2 min | Stage 5 complete |
 | 8. Plots & Tables Generation | `python3 -m research.evaluation.plots --input research/results/tables/natural_test_results.json --out-dir research/results/figures` | `natural_test_results.json` | Publication figures & summary tables | ~3 s | Stages 5–7 complete |
+
+---
+
+## 7. Annotation Provenance & Current Verification State (`[LOG-24]`)
+- **Annotation protocol clarification:** `Q-001`–`Q-010` (`dev` split) were verified by a single human reviewer (`pragyan`) using verbatim corpus evidence with ChatGPT-assisted auditing, not independent multi-annotator validation.
+- **Current verification counts:** `10 / 60` natural benchmark items `verified` (`dev`: `10/10`, `calibration`: `0/20`, `test`: `0/30`); `0 / 31` `dev` generated RAG claims verified in `research/data/gold_labels/dev_claim_audit_draft.jsonl` (updated from `30` to `31` after `Q-002` question-wording update and regeneration).

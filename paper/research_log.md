@@ -430,3 +430,29 @@ Auditing `dev_dry_run_stress.json` revealed that `92.31%` accuracy with `0%` rec
 ### Stress-Test Reporting & Pre-Execution Readiness
 - Added explicit `always_reject` and `always_accept` `trivial_baselines` plus separate `contradiction_rejection_rate`, `weakening_rejection_rate`, and `weakening_fidelity_exact_rate` to `evaluate_stress_tests()`.
 - Added blind generated-claim annotation CLI (`python3 -m research.evaluation.claim_audit progress/show/verify`) and consolidated the full execution runbook in `paper/experimental_protocol.md`.
+
+---
+
+## 18. Human Review & Verification of Development Benchmark (`Q-001`–`Q-010`, `[LOG-24]`)
+
+### Annotation Methodology & Provenance
+- **Process (truthfully recorded):** Single human reviewer (`verified_by: "pragyan"`) performed line-by-line inspection against verbatim 3GPP `.txt` specifications exported in `dev_annotation_package.md`, supported by ChatGPT-assisted evidence auditing to flag missing conditions, converse restrictions, or scope omissions. This is **human review with AI-assisted auditing**, not independent multi-annotator validation (no inter-annotator agreement $\kappa$ claimed).
+- **Corpus-boundary & eligibility confirmations:**
+  - `Q-009` (`TS 38.213` Rel-17 cl. `4.2`): Confirmed `[10, TS 38.133]` is absent from all `16` indexed files in `existing_application/data/`. The explanatory delegation claim is `entailed` by cl. `4.2`, while question-level `evidence_sufficiency` remains `insufficient` and `expected_behavior` remains `abstain`.
+  - `Q-008` (`TS 38.331` Rel-17 cl. `5.7.6.1`/`5.7.6.2` + `TS 38.323` Rel-17 cl. `4.3.1`): Confirmed strict `> 9000` bytes segmentation initiation threshold (distinct from the `9000` bytes maximum PDCP SDU size) and Rel-17 applicability to `RRCReconfiguration` and `RRCResume` DL DCCH messages.
+
+### Summary of Corrections Applied to `natural_questions_pilot10.jsonl`
+- `Q-001`, `Q-003`, `Q-005`: Replaced ellipsized/incomplete `verified_quote` with exact contiguous sentences verified verbatim in `ts_38_323_rel17.txt`, `ts_38_211_rel17.txt`, and `ts_38_214_rel17.txt`.
+- `Q-002`: Expanded question, expected answer, claim text, and `attributes.condition` to preserve the full nested `1>`–`7>` chain (`measIdToAddModList`, `reportType=reportCGI`, `NR FR2`, `useAutonomousGaps`, `RedCap UE with 1 Rx branch`).
+- `Q-004`: Updated `attributes.modality` from `null` to `"can"` for permissible state-variable ranges; replaced ellipsized `verified_quote`.
+- `Q-006`: Corrected `Q-006_C1` entity to `clauses 6.3.1.1, 6.3.1.4 and 6.3.1.6` and preserved PUCCH formats `2/3/4`, compound OR/AND condition, `unless stated otherwise`, and `PUCCH-SCell` replacement scope.
+- `Q-007`: Changed expected answer from `"only if"` to `"if"` to avoid an unsupported converse restriction.
+- `Q-008`: Split `9000` bytes max PDCP SDU size (`Q-008_C2`) cleanly from `> 9000` bytes segmentation initiation threshold (`Q-008_C1`) and Rel-17 applicability (`Q-008_C3`).
+- `Q-009`: Updated `Q-009_C1` to `support_label="entailed"` for the delegation statement to `TS 38.133` while retaining `evidence_sufficiency="insufficient"` and `expected_behavior="abstain"`; preserved double space from OMML extraction in `verified_quote`.
+- `Q-010`: Set `expected_behavior="answer"` (keeping `evidence_sufficiency="ambiguous"` and `version_difference=true`) because a complete release-qualified `Rel-17` vs `Rel-18` comparison answers the query; removed unsupported assertion that all existing `VarRLF-Report` fields are preserved in `Rel-18`.
+
+### Cache Invalidation & Claim Audit Update
+- Because `Q-002`'s question wording changed, `Q-002` was regenerated using the frozen retrieval (`BAAI/bge-m3` + `BAAI/bge-reranker-v2-m3` + `Qdrant`, `top_k=5`, `max_context_tokens=4000`, `enable_hyde=False`, `14,598.1 ms`) and generator (`gemini-3.5-flash-lite`, `1,634.9 ms`) pipeline into `research/results/raw/dev_e0_generations.jsonl` and `research/results/raw/dev_retrieval_only.jsonl`.
+- Invalidated `Q-002`'s prior claim audit record and re-exported `2` claims for `Q-002` into `research/data/gold_labels/dev_claim_audit_draft.jsonl` (`31` total `dev` claims, `0` verified).
+- **Progress counts:** Natural benchmark: `10/60` verified (`dev`: `10/10`; `calibration`: `0/20` `draft_unverified`; `test`: `0/30` `draft_unverified`).
+- **Frozen-verifier observation on `Q-010_C3`:** Under the updated verified wording (`"...is not supported by the UE, the UE shall clear the information included in VarRLF-Report, if any"`), frozen `release_verification.py` (commit `b013551`) flags `SAME_RELEASE_CONFLICT` on `Rel-18` due to `"not supported"` + `"shall clear"` polarity matching against the `if` branch; retained transparently without modifying the frozen verifier.

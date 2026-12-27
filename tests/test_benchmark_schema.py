@@ -137,7 +137,7 @@ def test_valid_dataset_roundtrip_and_stress_test_schema(tmp_path):
     assert stress.annotation_status == AnnotationStatus.DRAFT_UNVERIFIED
 
 
-def test_pilot10_validates_cleanly_and_stays_unverified():
+def test_pilot10_validates_cleanly_and_is_verified():
     pilot_path = os.path.join(ROOT, "research", "data", "questions", "natural_questions_pilot10.jsonl")
     dev_pilot_path = os.path.join(ROOT, "research", "data", "questions", "dev_pilot.jsonl")
 
@@ -145,7 +145,8 @@ def test_pilot10_validates_cleanly_and_stays_unverified():
     dev_items = load_benchmark_jsonl(dev_pilot_path)
 
     assert len(pilot_items) == 10
-    assert all(item.annotation_status == AnnotationStatus.DRAFT_UNVERIFIED for item in pilot_items)
+    assert all(item.annotation_status == AnnotationStatus.VERIFIED for item in pilot_items)
+    assert all(item.verified_by == "pragyan" for item in pilot_items)
     assert all(item.split == DatasetSplit.DEV for item in pilot_items)
 
     by_id = {item.question_id: item for item in pilot_items}
@@ -156,7 +157,7 @@ def test_pilot10_validates_cleanly_and_stays_unverified():
     assert by_id["Q-010"].category == BenchmarkCategory.CONDITIONAL_REQUIREMENT
     assert "release_version_sensitive" in by_id["Q-010"].secondary_tags
     assert by_id["Q-010"].evidence_sufficiency == EvidenceSufficiency.AMBIGUOUS
-    assert by_id["Q-010"].expected_behavior == DecisionType.PARTIAL_ANSWER
+    assert by_id["Q-010"].expected_behavior == DecisionType.ANSWER
     assert len(by_id["Q-010"].gold_claims) == 3
     assert by_id["Q-010"].version_difference is True
 

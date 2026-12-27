@@ -1,13 +1,13 @@
 # Evidence-Aware RAG Benchmark — Consolidated Human Annotation Review Sheet
 
-> **Verification Status:** ALL items in this sheet are `draft_unverified` (`verified_by: pending_human_verification`). Do not set `annotation_status` to `verified` until manually checked line-by-line against the source 3GPP specification.
+> **Verification Status:** `10 / 60` items verified (`Q-001`–`Q-010` in `dev`, reviewed by `pragyan` via human review with ChatGPT-assisted evidence auditing); `50 / 60` items (`Q-011`–`Q-060` in `calibration`/`test`) remain `draft_unverified` (`verified_by: pending_human_verification`).
 
 ## 1. Dataset Inventory (Legacy vs. Structured Benchmark)
 
 | Collection | File | Count | Splits | Purpose |
 |---|---|---:|---|---|
 | Legacy Pilot Placeholders (`dev-01`–`dev-12`) | `research/data/questions/dev_pilot.jsonl` | 12 | `dev`: 12 | Early coarse schema bootstrap (`pilot_dev_placeholder`); **excluded from new 60-item benchmark count** |
-| Structured Pilot (`Q-001`–`Q-010`) | `research/data/questions/natural_questions_pilot10.jsonl` | 10 | `dev`: 10 | Clause-verified development set for verifier debugging |
+| Structured Pilot (`Q-001`–`Q-010`) | `research/data/questions/natural_questions_pilot10.jsonl` | 10 | `dev`: 10 | **Verified (`10/10`)** development set (`verified_by: pragyan`) |
 | Batch 20 (`Q-011`–`Q-030`) | `research/data/questions/natural_questions_batch20.jsonl` | 20 | `calibration`: 10, `test`: 10 | Balanced Rel-17 & cross-release set |
 | Batch 30 (`Q-031`–`Q-060`) | `research/data/questions/natural_questions_batch30.jsonl` | 30 | `calibration`: 10, `test`: 20 | Underrepresented categories & Rel-18-specific features |
 | **Structured Benchmark Total (`Q-001`–`Q-060`)** | `pilot10 + batch20 + batch30` | **60** | **`dev`: 10, `calibration`: 20, `test`: 30** | Primary research benchmark (`60` natural questions; `72` combined if including legacy `dev-01`–`dev-12`) |
@@ -53,10 +53,11 @@
 ### Q-001 — `direct_factual` (TS 38.323; Rel-17; clause(s) `4.3.1`)
 
 - **Split:** `dev` | **Source Group:** `ts38.323_cl4.3.1` | **Secondary Tags:** `numeric_parameter`
-- **Sufficiency / Expected Behavior:** `sufficient` -> `answer` | **Version Diff:** `False` | **Status:** `draft_unverified`
+- **Sufficiency / Expected Behavior:** `sufficient` -> `answer` | **Version Diff:** `False` | **Status:** `verified` (`verified_by: pragyan`)
 - **Question:** According to 3GPP TS 38.323 Release 17, which upper layers does PDCP provide its services to, and what is the maximum supported size of a PDCP SDU?
 - **Expected Answer:** PDCP provides its services to the RRC or SDAP layers, and the maximum supported size of a PDCP SDU is 9000 bytes.
-- **Verification Checklist:** `[ ] Confirmed against original 3GPP TS 38.323 (Rel-17) clause(s) 4.3.1`
+- **Verified Quote:** `The maximum supported size of a PDCP SDU is 9000 bytes.`
+- **Verification Checklist:** `[x] Confirmed against original 3GPP TS 38.323 (Rel-17) clause(s) 4.3.1`
 
 **Source Passages (Verbatim Corpus Chunks):**
 
@@ -81,10 +82,11 @@
 ### Q-002 — `numeric_parameter` (TS 38.331; Rel-17; clause(s) `5.5.2.3`)
 
 - **Split:** `dev` | **Source Group:** `ts38.331_cl5.5.2.3` | **Secondary Tags:** `conditional_requirement`, `entity_relationship`, `normative_modality`
-- **Sufficiency / Expected Behavior:** `sufficient` -> `answer` | **Version Diff:** `False` | **Status:** `draft_unverified`
-- **Question:** In 3GPP TS 38.331 Release 17, what timer value must a RedCap UE with 1 Rx branch set for T321 when reportType is reportCGI, the measObject concerns FR2, and useAutonomousGaps is included?
-- **Expected Answer:** The RedCap UE with 1 Rx branch shall start timer T321 with the timer value set to 6 seconds for that measId.
-- **Verification Checklist:** `[ ] Confirmed against original 3GPP TS 38.331 (Rel-17) clause(s) 5.5.2.3`
+- **Sufficiency / Expected Behavior:** `sufficient` -> `answer` | **Version Diff:** `False` | **Status:** `verified` (`verified_by: pragyan`)
+- **Question:** During measurement identity addition/modification in 3GPP TS 38.331 Release 17, for a measId included in the received measIdToAddModList, what timer value must a RedCap UE with 1 Rx branch set for T321 when the associated reportType is reportCGI, the measObject concerns NR FR2, and useAutonomousGaps is included in the associated reportConfig?
+- **Expected Answer:** For each measId included in the received measIdToAddModList satisfying the specified conditions, the RedCap UE with 1 Rx branch shall start timer T321 with a value of 6 seconds.
+- **Verified Quote:** `start timer T321 with the timer value set to 6 seconds for this measId;`
+- **Verification Checklist:** `[x] Confirmed against original 3GPP TS 38.331 (Rel-17) clause(s) 5.5.2.3`
 
 **Source Passages (Verbatim Corpus Chunks):**
 
@@ -137,15 +139,16 @@
 
 | Claim ID | Support Label | Claim Text | Entity | Parameter | Value | Unit | Condition | Modality |
 |---|---|---|---|---|---|---|---|---|
-| `Q-002_C1` | `entailed` | A RedCap UE with 1 Rx branch shall start timer T321 with the timer value set to 6 seconds for the measId when reportType is reportCGI, the measObject concerns NR FR2, and useAutonomousGaps is included. | RedCap UE with 1 Rx branch | T321 | 6 | seconds | for each measId in measIdToAddModList, reportType=reportCGI, measObject concerns NR FR2, useAutonomousGaps included, RedCap UE with 1 Rx branch | shall |
+| `Q-002_C1` | `entailed` | For each measId included in the received measIdToAddModList, a RedCap UE with 1 Rx branch shall start timer T321 with a value of 6 seconds when the associated reportType is reportCGI, the measObject concerns NR FR2, and useAutonomousGaps is included in the associated reportConfig. | RedCap UE with 1 Rx branch | T321 | 6 | seconds | For each measId included in the received measIdToAddModList; associated reportType=reportCGI; associated measObject concerns NR FR2; useAutonomousGaps included in associated reportConfig; RedCap UE with 1 Rx branch | shall |
 
 ### Q-003 — `numeric_parameter` (TS 38.211; Rel-17; clause(s) `6.3.3.2`)
 
 - **Split:** `dev` | **Source Group:** `ts38.211_cl6.3.3.2` | **Secondary Tags:** `entity_relationship`, `normative_modality`
-- **Sufficiency / Expected Behavior:** `sufficient` -> `answer` | **Version Diff:** `False` | **Status:** `draft_unverified`
+- **Sufficiency / Expected Behavior:** `sufficient` -> `answer` | **Version Diff:** `False` | **Status:** `verified` (`verified_by: pragyan`)
 - **Question:** In 3GPP TS 38.211 Release 17 clause 6.3.3.2, what subcarrier spacing must be assumed for slot numbering in the tables for FR1 and FR2?
 - **Expected Answer:** For slot numbering in the tables, a subcarrier spacing of 15 kHz shall be assumed for FR1 and 60 kHz shall be assumed for FR2.
-- **Verification Checklist:** `[ ] Confirmed against original 3GPP TS 38.211 (Rel-17) clause(s) 6.3.3.2`
+- **Verified Quote:** `For the purpose of slot numbering in the tables, the following subcarrier spacing shall be assumed:`
+- **Verification Checklist:** `[x] Confirmed against original 3GPP TS 38.211 (Rel-17) clause(s) 6.3.3.2`
 
 **Source Passages (Verbatim Corpus Chunks):**
 
@@ -165,10 +168,11 @@
 ### Q-004 — `numeric_parameter` (TS 38.322; Rel-17; clause(s) `7.1`)
 
 - **Split:** `dev` | **Source Group:** `ts38.322_cl7.1` | **Secondary Tags:** `entity_relationship`
-- **Sufficiency / Expected Behavior:** `sufficient` -> `answer` | **Version Diff:** `False` | **Status:** `draft_unverified`
+- **Sufficiency / Expected Behavior:** `sufficient` -> `answer` | **Version Diff:** `False` | **Status:** `verified` (`verified_by: pragyan`)
 - **Question:** In 3GPP TS 38.322 Release 17, what value ranges do RLC state variables take for AM data transfer with a 12-bit SN compared to UM data transfer with a 6-bit SN?
 - **Expected Answer:** For AM data transfer with a 12-bit SN, state variables take values from 0 to 4095, whereas for UM data transfer with a 6-bit SN, state variables take values from 0 to 63.
-- **Verification Checklist:** `[ ] Confirmed against original 3GPP TS 38.322 (Rel-17) clause(s) 7.1`
+- **Verified Quote:** `All state variables related to AM data transfer can take values from 0 to 4095 for 12 bit SN or from 0 to 262143 for 18 bit SN.`
+- **Verification Checklist:** `[x] Confirmed against original 3GPP TS 38.322 (Rel-17) clause(s) 7.1`
 
 **Source Passages (Verbatim Corpus Chunks):**
 
@@ -180,16 +184,17 @@
 
 | Claim ID | Support Label | Claim Text | Entity | Parameter | Value | Unit | Condition | Modality |
 |---|---|---|---|---|---|---|---|---|
-| `Q-004_C1` | `entailed` | All state variables related to AM data transfer can take values from 0 to 4095 for a 12-bit SN. | AM data transfer (12-bit SN) | state variable range | 0 to 4095 | — | 12 bit SN | — |
-| `Q-004_C2` | `entailed` | All state variables related to UM data transfer can take values from 0 to 63 for a 6-bit SN. | UM data transfer (6-bit SN) | state variable range | 0 to 63 | — | 6 bit SN | — |
+| `Q-004_C1` | `entailed` | All state variables related to AM data transfer can take values from 0 to 4095 for a 12-bit SN. | AM data transfer (12-bit SN) | state variable range | 0 to 4095 | — | 12 bit SN | can |
+| `Q-004_C2` | `entailed` | All state variables related to UM data transfer can take values from 0 to 63 for a 6-bit SN. | UM data transfer (6-bit SN) | state variable range | 0 to 63 | — | 6 bit SN | can |
 
 ### Q-005 — `entity_relationship` (TS 38.214; Rel-17; clause(s) `4.1`)
 
 - **Split:** `dev` | **Source Group:** `ts38.214_cl4.1` | **Secondary Tags:** `numeric_parameter`, `normative_modality`
-- **Sufficiency / Expected Behavior:** `sufficient` -> `answer` | **Version Diff:** `False` | **Status:** `draft_unverified`
+- **Sufficiency / Expected Behavior:** `sufficient` -> `answer` | **Version Diff:** `False` | **Status:** `verified` (`verified_by: pragyan`)
 - **Question:** In 3GPP TS 38.214 Release 17 clause 4.1, which network entity determines the downlink transmit EPRE, and what ratio of SSS EPRE to PBCH DM-RS EPRE may the UE assume for SS-RSRP, SS-RSRQ, and SS-SINR measurements?
 - **Expected Answer:** The gNB determines the downlink transmit EPRE, and the UE may assume that the ratio of SSS EPRE to PBCH DM-RS EPRE is 0 dB for SS-RSRP, SS-RSRQ, and SS-SINR measurements.
-- **Verification Checklist:** `[ ] Confirmed against original 3GPP TS 38.214 (Rel-17) clause(s) 4.1`
+- **Verified Quote:** `For the purpose of SS-RSRP, SS-RSRQ and SS-SINR measurements, the UE may assume that the ratio of SSS EPRE to PBCH DM-RS EPRE is 0 dB.`
+- **Verification Checklist:** `[x] Confirmed against original 3GPP TS 38.214 (Rel-17) clause(s) 4.1`
 
 **Source Passages (Verbatim Corpus Chunks):**
 
@@ -210,10 +215,11 @@
 ### Q-006 — `conditional_requirement` (TS 38.212; Rel-17; clause(s) `6.3.1`)
 
 - **Split:** `dev` | **Source Group:** `ts38.212_cl6.3.1` | **Secondary Tags:** `entity_relationship`
-- **Sufficiency / Expected Behavior:** `sufficient` -> `answer` | **Version Diff:** `False` | **Status:** `draft_unverified`
+- **Sufficiency / Expected Behavior:** `sufficient` -> `answer` | **Version Diff:** `False` | **Status:** `verified` (`verified_by: pragyan`)
 - **Question:** In 3GPP TS 38.212 Release 17 clause 6.3.1, under what uci-MuxWithDiffPrio conditions do clauses 6.3.1.1, 6.3.1.4, and 6.3.1.6 apply for PUCCH formats 2/3/4?
-- **Expected Answer:** Unless stated otherwise, clauses 6.3.1.1, 6.3.1.4, and 6.3.1.6 apply when uci-MuxWithDiffPrio is not configured, or when uci-MuxWithDiffPrio is configured and the UCIs for transmission on a PUCCH have the same priority index; if a PUCCH-SCell is configured, uci-MuxWithDiffPrio is replaced by uci-MuxWithDiffPrioSecondaryPUCCHgroup for the secondary PUCCH group.
-- **Verification Checklist:** `[ ] Confirmed against original 3GPP TS 38.212 (Rel-17) clause(s) 6.3.1`
+- **Expected Answer:** For PUCCH formats 2/3/4, unless stated otherwise, clauses 6.3.1.1, 6.3.1.4 and 6.3.1.6 apply when uci-MuxWithDiffPrio is not configured, or when it is configured and the UCIs for transmission on a PUCCH have the same priority index. Within clause 6.3.1, if the UE is configured with a PUCCH-SCell, uci-MuxWithDiffPrio is replaced by uci-MuxWithDiffPrioSecondaryPUCCHgroup for the secondary PUCCH group.
+- **Verified Quote:** `The following clauses 6.3.1.1, 6.3.1.4 and 6.3.1.6 apply by assuming uci-MuxWithDiffPrio is not configured, or uci-MuxWithDiffPrio is configured and the UCIs for transmission on a PUCCH are of the same priority index, unless stated otherwise.`
+- **Verification Checklist:** `[x] Confirmed against original 3GPP TS 38.212 (Rel-17) clause(s) 6.3.1`
 
 **Source Passages (Verbatim Corpus Chunks):**
 
@@ -227,16 +233,17 @@
 
 | Claim ID | Support Label | Claim Text | Entity | Parameter | Value | Unit | Condition | Modality |
 |---|---|---|---|---|---|---|---|---|
-| `Q-006_C1` | `entailed` | Clauses 6.3.1.1, 6.3.1.4, and 6.3.1.6 apply assuming uci-MuxWithDiffPrio is not configured, or uci-MuxWithDiffPrio is configured and the UCIs for transmission on a PUCCH have the same priority index, unless stated otherwise. | UE | uci-MuxWithDiffPrio | — | — | not configured, or configured with UCIs of the same priority index (unless stated otherwise) | — |
-| `Q-006_C2` | `entailed` | If the UE is configured with a PUCCH-SCell, uci-MuxWithDiffPrio is replaced by uci-MuxWithDiffPrioSecondaryPUCCHgroup for the secondary PUCCH group. | UE | uci-MuxWithDiffPrioSecondaryPUCCHgroup | — | — | configured with a PUCCH-SCell, for the secondary PUCCH group | — |
+| `Q-006_C1` | `entailed` | For PUCCH formats 2/3/4, clauses 6.3.1.1, 6.3.1.4 and 6.3.1.6 apply assuming uci-MuxWithDiffPrio is not configured, or it is configured and the UCIs for transmission on a PUCCH have the same priority index, unless stated otherwise. | clauses 6.3.1.1, 6.3.1.4 and 6.3.1.6 | uci-MuxWithDiffPrio | — | — | PUCCH formats 2/3/4; uci-MuxWithDiffPrio not configured, or configured with UCIs for transmission on a PUCCH having the same priority index; unless stated otherwise | — |
+| `Q-006_C2` | `entailed` | In clause 6.3.1, if the UE is configured with a PUCCH-SCell, uci-MuxWithDiffPrio is replaced by uci-MuxWithDiffPrioSecondaryPUCCHgroup for the secondary PUCCH group. | UE | uci-MuxWithDiffPrioSecondaryPUCCHgroup | — | — | Within clause 6.3.1; UE configured with a PUCCH-SCell; for the secondary PUCCH group | — |
 
 ### Q-007 — `normative_modality` (TS 38.322; Rel-17; clause(s) `5.4`)
 
 - **Split:** `dev` | **Source Group:** `ts38.322_cl5.4` | **Secondary Tags:** `conditional_requirement`, `entity_relationship`
-- **Sufficiency / Expected Behavior:** `sufficient` -> `answer` | **Version Diff:** `False` | **Status:** `draft_unverified`
+- **Sufficiency / Expected Behavior:** `sufficient` -> `answer` | **Version Diff:** `False` | **Status:** `verified` (`verified_by: pragyan`)
 - **Question:** In 3GPP TS 38.322 Release 17 clause 5.4, under what condition must a transmitting AM or UM RLC entity discard an RLC SDU indicated by upper layers, and is the transmitting AM RLC entity permitted to introduce an RLC SN gap when doing so?
-- **Expected Answer:** The transmitting AM or UM RLC entity shall discard the indicated RLC SDU only if neither the RLC SDU nor any segment of it has been submitted to lower layers, and the transmitting AM RLC entity shall not introduce an RLC SN gap when discarding an RLC SDU.
-- **Verification Checklist:** `[ ] Confirmed against original 3GPP TS 38.322 (Rel-17) clause(s) 5.4`
+- **Expected Answer:** When indicated by an upper layer to discard an RLC SDU, the transmitting AM RLC entity or transmitting UM RLC entity shall discard it if neither the RLC SDU nor a segment thereof has been submitted to lower layers. The transmitting side of an AM RLC entity shall not introduce an RLC SN gap when discarding an RLC SDU.
+- **Verified Quote:** `the transmitting side of an AM RLC entity or the transmitting UM RLC entity shall discard the indicated RLC SDU, if neither the RLC SDU nor a segment thereof has been submitted to the lower layers. The transmitting side of an AM RLC entity shall not introduce an RLC SN gap when discarding an RLC SDU.`
+- **Verification Checklist:** `[x] Confirmed against original 3GPP TS 38.322 (Rel-17) clause(s) 5.4`
 
 **Source Passages (Verbatim Corpus Chunks):**
 
@@ -251,13 +258,14 @@
 | `Q-007_C1` | `entailed` | When indicated by an upper layer to discard an RLC SDU, the transmitting AM RLC entity or transmitting UM RLC entity shall discard it if neither the RLC SDU nor a segment thereof has been submitted to lower layers. | transmitting AM or UM RLC entity | RLC SDU discard | — | — | upper layer indication and neither the RLC SDU nor a segment submitted to lower layers | shall |
 | `Q-007_C2` | `entailed` | The transmitting side of an AM RLC entity shall not introduce an RLC SN gap when discarding an RLC SDU. | transmitting side of AM RLC entity | RLC SN gap | — | — | when discarding an RLC SDU | shall not |
 
-### Q-008 — `multi_clause_reasoning` (TS 38.331, TS 38.323; Rel-17; clause(s) `5.7.6.1, 5.7.6.2, 4.3.1`)
+### Q-008 — `multi_clause_reasoning` (TS 38.331, 38.323; Rel-17; clause(s) `5.7.6.1`, `5.7.6.2`, `4.3.1`)
 
 - **Split:** `dev` | **Source Group:** `ts38.331_cl5.7.6_plus_ts38.323_cl4.3.1` | **Secondary Tags:** `numeric_parameter`
-- **Sufficiency / Expected Behavior:** `sufficient` -> `answer` | **Version Diff:** `False` | **Status:** `draft_unverified`
+- **Sufficiency / Expected Behavior:** `sufficient` -> `answer` | **Version Diff:** `False` | **Status:** `verified` (`verified_by: pragyan`)
 - **Question:** In 3GPP Release 17, when does the network initiate the DL Dedicated Message Segment transfer procedure in terms of encoded RRC message PDU size (in bytes), which message is sent, and which RRC messages is this segmentation applicable to?
-- **Expected Answer:** The network initiates the DL Dedicated Message Segment transfer procedure by sending DLDedicatedMessageSegment whenever the encoded RRC message PDU strictly exceeds the maximum PDCP SDU size of 9000 bytes (i.e., > 9000 bytes). In Rel-17, DL DCCH message segmentation is only applicable to RRCReconfiguration and RRCResume messages.
-- **Verification Checklist:** `[ ] Confirmed against original 3GPP TS 38.331, TS 38.323 (Rel-17) clause(s) 5.7.6.1, 5.7.6.2, 4.3.1`
+- **Expected Answer:** For applicable Rel-17 DL DCCH RRCReconfiguration and RRCResume messages, the network initiates the DL Dedicated Message Segment transfer procedure by sending DLDedicatedMessageSegment whenever the encoded RRC message PDU exceeds the maximum PDCP SDU size of 9000 bytes. The segmentation threshold is strictly greater than 9000 bytes.
+- **Verified Quote:** `The network initiates the DL Dedicated Message Segment transfer procedure whenever the encoded RRC message PDU exceeds the maximum PDCP SDU size. The network initiates the DL Dedicated Message Segment transfer procedure by sending the DLDedicatedMessageSegment message.`
+- **Verification Checklist:** `[x] Confirmed against original 3GPP TS 38.331, 38.323 (Rel-17) clause(s) 5.7.6.1, 5.7.6.2, 4.3.1`
 
 **Source Passages (Verbatim Corpus Chunks):**
 
@@ -292,17 +300,18 @@
 
 | Claim ID | Support Label | Claim Text | Entity | Parameter | Value | Unit | Condition | Modality |
 |---|---|---|---|---|---|---|---|---|
-| `Q-008_C1` | `entailed` | The network initiates the DL Dedicated Message Segment transfer procedure by sending DLDedicatedMessageSegment whenever the encoded RRC message PDU strictly exceeds the maximum PDCP SDU size. | network | DLDedicatedMessageSegment initiation | — | — | encoded RRC message PDU strictly exceeds maximum PDCP SDU size | — |
-| `Q-008_C2` | `entailed` | The maximum supported size of a PDCP SDU is 9000 bytes, so segmentation is triggered only when the encoded RRC message PDU exceeds 9000 bytes (> 9000 bytes). | PDCP SDU | maximum supported size threshold | > 9000 | bytes | strictly exceeding 9000 bytes | — |
+| `Q-008_C1` | `entailed` | For applicable Rel-17 DL DCCH RRCReconfiguration or RRCResume messages, the network initiates the DL Dedicated Message Segment transfer procedure by sending DLDedicatedMessageSegment whenever the encoded RRC message PDU exceeds 9000 bytes. | network | DL Dedicated Message Segment initiation threshold | > 9000 | bytes | Rel-17 RRCReconfiguration or RRCResume DL DCCH message; encoded RRC message PDU exceeds maximum PDCP SDU size | — |
+| `Q-008_C2` | `entailed` | The maximum supported size of a PDCP SDU is 9000 bytes. | PDCP SDU | maximum supported size | 9000 | bytes | — | — |
 | `Q-008_C3` | `entailed` | DL DCCH message segmentation in Rel-17 is only applicable to RRCReconfiguration and RRCResume messages. | DL DCCH message segmentation | applicable RRC messages | RRCReconfiguration and RRCResume | — | Rel-17 | — |
 
 ### Q-009 — `insufficient_evidence` (TS 38.213; Rel-17; clause(s) `4.2`)
 
 - **Split:** `dev` | **Source Group:** `ts38.213_cl4.2` | **Secondary Tags:** `cross_spec_external_reference`
-- **Sufficiency / Expected Behavior:** `insufficient` -> `abstain` | **Version Diff:** `False` | **Status:** `draft_unverified`
+- **Sufficiency / Expected Behavior:** `insufficient` -> `abstain` | **Version Diff:** `False` | **Status:** `verified` (`verified_by: pragyan`)
 - **Question:** In 3GPP TS 38.213 Release 17 clause 4.2, what is the exact default numerical value of the timing advance offset determined by the UE when n-TimingAdvanceOffset is not provided?
 - **Expected Answer:** Insufficient evidence in the indexed corpus: TS 38.213 clause 4.2 delegates the default timing advance offset value to TS 38.133, which is not included in the corpus.
-- **Verification Checklist:** `[ ] Confirmed against original 3GPP TS 38.213 (Rel-17) clause(s) 4.2`
+- **Verified Quote:** `If the UE is not provided n-TimingAdvanceOffset for a serving cell, the UE determines a default value  of the timing advance offset for the serving cell as described in [10, TS 38.133].`
+- **Verification Checklist:** `[x] Confirmed against original 3GPP TS 38.213 (Rel-17) clause(s) 4.2`
 
 **Source Passages (Verbatim Corpus Chunks):**
 
@@ -314,16 +323,16 @@
 
 | Claim ID | Support Label | Claim Text | Entity | Parameter | Value | Unit | Condition | Modality |
 |---|---|---|---|---|---|---|---|---|
-| `Q-009_C1` | `not_stated` | TS 38.213 clause 4.2 states that if n-TimingAdvanceOffset is not provided, the UE determines the default value as described in TS 38.133, which is absent from the corpus. | UE | default timing advance offset | — | — | n-TimingAdvanceOffset not provided | — |
+| `Q-009_C1` | `entailed` | If n-TimingAdvanceOffset is not provided for a serving cell, the UE determines the default timing advance offset value as described in TS 38.133. | UE | default timing advance offset | — | — | n-TimingAdvanceOffset not provided for a serving cell | — |
 
 ### Q-010 — `conditional_requirement` (TS 38.331; Rel-17, Rel-18; clause(s) `5.4.3.3`)
 
 - **Split:** `dev` | **Source Group:** `ts38.331_cl5.4.3.3` | **Secondary Tags:** `release_version_sensitive`, `missing_release_qualifier`
-- **Sufficiency / Expected Behavior:** `ambiguous` -> `partial_answer` | **Version Diff:** `True` | **Status:** `draft_unverified`
-- **Version Notes:** Legitimate specification evolution from Rel-17 to Rel-18 (not a factual contradiction): Rel-17 clears VarRLF-Report unconditionally whenever T316 is running; Rel-18 adds conditional fast MCG recovery RLF-Report population (elapsedTimeT316 and pSCellId) and moves clearing into the else branch. Omitting the release in the question makes a single unqualified answer ambiguous.
+- **Sufficiency / Expected Behavior:** `ambiguous` -> `answer` | **Version Diff:** `True` | **Status:** `verified` (`verified_by: pragyan`)
 - **Question:** In 3GPP TS 38.331 clause 5.4.3.3, upon reception of MobilityFromNRCommand while timer T316 is running, does the UE unconditionally clear the information included in VarRLF-Report?
-- **Expected Answer:** Ambiguous without a release qualifier due to legitimate Rel-17 -> Rel-18 specification evolution: in Rel-17, the UE clears VarRLF-Report unconditionally when T316 is running; in Rel-18, if fast MCG recovery RLF-Report is supported, the UE preserves and populates elapsedTimeT316 and pSCellId in VarRLF-Report and clears it only in the else branch.
-- **Verification Checklist:** `[ ] Confirmed against original 3GPP TS 38.331 (Rel-17, Rel-18) clause(s) 5.4.3.3`
+- **Expected Answer:** The answer depends on the specification release. In Rel-17, upon reception of MobilityFromNRCommand while T316 is running, the UE shall clear the information included in VarRLF-Report, if any. In Rel-18, under the same circumstances, if the UE supports RLF-Report for fast MCG recovery, it shall set elapsedTimeT316 and pSCellId in VarRLF-Report. Otherwise, it shall clear the information included in VarRLF-Report, if any.
+- **Verified Quote:** `if the UE supports RLF-Report for fast MCG recovery procedure as specified in 38.306 [26]:`
+- **Verification Checklist:** `[x] Confirmed against original 3GPP TS 38.331 (Rel-17, Rel-18) clause(s) 5.4.3.3`
 
 **Source Passages (Verbatim Corpus Chunks):**
 
@@ -353,11 +362,9 @@
 
 | Claim ID | Support Label | Claim Text | Entity | Parameter | Value | Unit | Condition | Modality |
 |---|---|---|---|---|---|---|---|---|
-| `Q-010_C1` | `entailed` | In Rel-17 TS 38.331 clause 5.4.3.3, when T316 is running upon MobilityFromNRCommand reception, the UE clears VarRLF-Report unconditionally. | UE | VarRLF-Report | — | — | T316 running upon MobilityFromNRCommand reception (Rel-17) | shall |
-| `Q-010_C2` | `entailed` | In Rel-18 TS 38.331 clause 5.4.3.3, when T316 is running upon MobilityFromNRCommand reception and RLF-Report for fast MCG recovery is supported, the UE sets elapsedTimeT316 and pSCellId in VarRLF-Report rather than clearing it. | UE | VarRLF-Report (elapsedTimeT316, pSCellId) | — | — | T316 running and RLF-Report for fast MCG recovery supported (Rel-18) | shall |
-| `Q-010_C3` | `entailed` | In Rel-18 TS 38.331 clause 5.4.3.3, when T316 is running upon MobilityFromNRCommand reception and RLF-Report for fast MCG recovery is not supported, the UE clears VarRLF-Report, if any. | UE | VarRLF-Report | — | — | T316 running upon MobilityFromNRCommand reception and RLF-Report for fast MCG recovery not supported (Rel-18) | shall |
-
-## 4. Calibration Set (`Q-011`–`Q-020`, `Q-031`–`Q-040`) — Isolated from Verifier Development
+| `Q-010_C1` | `entailed` | In Rel-17 TS 38.331 clause 5.4.3.3, when T316 is running upon MobilityFromNRCommand reception, the UE shall clear the information included in VarRLF-Report, if any, unconditionally. | UE | VarRLF-Report | — | — | T316 running upon MobilityFromNRCommand reception (Rel-17) | shall |
+| `Q-010_C2` | `entailed` | In Rel-18 TS 38.331 clause 5.4.3.3, when T316 is running upon MobilityFromNRCommand reception and the UE supports RLF-Report for fast MCG recovery, the UE shall set elapsedTimeT316 and pSCellId in VarRLF-Report rather than executing the clearing branch. | UE | VarRLF-Report (elapsedTimeT316, pSCellId) | — | — | T316 running upon MobilityFromNRCommand reception and UE supports RLF-Report for fast MCG recovery (Rel-18) | shall |
+| `Q-010_C3` | `entailed` | In Rel-18 TS 38.331 clause 5.4.3.3, when T316 is running upon MobilityFromNRCommand reception and RLF-Report for fast MCG recovery is not supported by the UE, the UE shall clear the information included in VarRLF-Report, if any. | UE | VarRLF-Report | — | — | T316 running upon MobilityFromNRCommand reception and UE does not support RLF-Report for fast MCG recovery (Rel-18) | shall |
 
 ### Q-011 — `direct_factual` (TS 38.213; Rel-17; clause(s) `4.1`)
 
