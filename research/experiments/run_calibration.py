@@ -11,6 +11,7 @@ Never accesses the `test` split, never calls external APIs, and never modifies
 `research/verification/*`.
 """
 
+import argparse
 import hashlib
 import json
 import os
@@ -190,6 +191,7 @@ def _evaluate_e5_point(
                 answer_is_correct=ans_ok,
                 gold_claim_recall=comp_recall,
                 verification_latency_ms=trace["total_verification_latency_ms"],
+                retained_claim_ids=[] if dec.decision == DecisionType.ABSTAIN else sorted(sup_set),
                 claims=eval_claims,
             )
         )
@@ -256,6 +258,11 @@ def _plot_threshold_sweep(points: List[Dict[str, Any]], selected: Dict[str, Any]
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Run calibration split evaluation and threshold sweep.")
+    parser.add_argument("--tag", default="", help="Optional suffix tag for outputs (e.g., 'v2').")
+    args = parser.parse_args()
+    sfx = f"_{args.tag.strip()}" if args.tag.strip() else ""
+
     tables_dir = REPO_ROOT / "research" / "results" / "tables"
     figs_dir = REPO_ROOT / "research" / "results" / "figures"
     tables_dir.mkdir(parents=True, exist_ok=True)
@@ -387,7 +394,7 @@ def main() -> None:
     summary["provenance"] = provenance
 
     # Save complete raw results
-    res_path = tables_dir / "calibration_e0_e5_results.json"
+    res_path = tables_dir / f"calibration{sfx}_e0_e5_results.json"
     with open(res_path, "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2)
 
@@ -408,12 +415,13 @@ def main() -> None:
             for p in sweep_points
         ],
     }
-    sweep_path = tables_dir / "calibration_threshold_sweep.json"
+    sweep_path = tables_dir / f"calibration{sfx}_threshold_sweep.json"
     with open(sweep_path, "w", encoding="utf-8") as f:
         json.dump(sweep_out, f, indent=2)
 
     frozen_cfg = {
         "frozen_at_utc": provenance["timestamp_utc"],
+        "version_tag": args.tag.strip() or "v1",
         "calibration_split_size": 20,
         "calibration_claims_size": 79,
         "git_head": provenance["git_head"],
@@ -424,24 +432,28 @@ def main() -> None:
         "selected_min_supported_ratio": selected["min_supported_ratio"],
         "selected_abstain_on_critical_failure": selected["abstain_on_critical_failure"],
         "selection_note": selection_note,
-        "warning": "Empirical target on n=20 calibration split; NOT a statistically guaranteed finite-sample risk bound.",
+        "warning": (
+            "Empirical target on n=20 calibration split; NOT a statistically guaranteed finite-sample risk bound. "
+            + ("Calibration split informed v2 development; it is no longer an independent assessment of v2 performance." if args.tag.strip() == "v2" else "")
+        ).strip(),
     }
-    frozen_path = REPO_ROOT / "research" / "results" / "frozen_calibration_config.json"
+    frozen_path = REPO_ROOT / "research" / "results" / f"frozen_calibration{sfx}_config.json"
     with open(frozen_path, "w", encoding="utf-8") as f:
         json.dump(frozen_cfg, f, indent=2)
 
     # Generate plots
+    plot_title_sfx = f" ({args.tag.strip()})" if args.tag.strip() else ""
     plot_metric_comparison(
         summary["configs"],
-        str(figs_dir / "calibration_metric_comparison.png"),
-        title="Calibration Split (n=20): E0-E5 & E4_unscoped",
+        str(figs_dir / f"calibration{sfx}_metric_comparison.png"),
+        title=f"Calibration Split (n=20){plot_title_sfx}: E0-E5 & E4_unscoped",
     )
     plot_risk_coverage(
         summary["configs"],
-        str(figs_dir / "calibration_risk_coverage.png"),
-        title="Calibration Split Risk-Coverage Curves",
+        str(figs_dir / f"calibration{sfx}_risk_coverage.png"),
+        title=f"Calibration Split Risk-Coverage Curves{plot_title_sfx}",
     )
-    _plot_threshold_sweep(sweep_points, selected, figs_dir / "calibration_threshold_sweep.png")
+    _plot_threshold_sweep(sweep_points, selected, figs_dir / f"calibration{sfx}_threshold_sweep.png")
 
     print(f"Saved {res_path}")
     print(f"Saved {sweep_path}")

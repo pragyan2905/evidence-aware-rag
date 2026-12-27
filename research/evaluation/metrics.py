@@ -44,6 +44,7 @@ class EvaluatedQueryRecord(BaseModel):
     answer_is_correct: bool
     gold_claim_recall: Optional[float] = None
     verification_latency_ms: float = 0.0
+    retained_claim_ids: Optional[List[str]] = None
     claims: List[EvaluatedClaimRecord] = Field(default_factory=list)
 
 
@@ -155,6 +156,12 @@ def compute_evaluation_metrics(records: Sequence[EvaluatedQueryRecord]) -> Dict[
         if cit_sup_claims
         else None
     )
+    acc_cit_claims = [c for c in accepted_claims if c.gold_citation_supported is not None]
+    acc_cit_rate = (
+        _safe_div(sum(1 for c in acc_cit_claims if c.gold_citation_supported), len(acc_cit_claims), default=None)
+        if acc_cit_claims
+        else None
+    )
 
     return {
         "total_queries": total_queries,
@@ -187,6 +194,9 @@ def compute_evaluation_metrics(records: Sequence[EvaluatedQueryRecord]) -> Dict[
         "citation_precision": citation_precision,
         "citation_precision_defined": total_cits > 0,
         "gold_citation_support_rate": cit_sup_rate,
+        "input_claim_citation_support_rate": cit_sup_rate,
+        "accepted_claim_citation_support_rate": acc_cit_rate,
+        "accepted_claim_citation_support_defined": len(acc_cit_claims) > 0,
         "numeric_grounding_error_rate": numeric_grounding_error_rate,
         "mean_verification_latency_ms": round(statistics.mean(latencies), 3),
         "median_verification_latency_ms": round(statistics.median(latencies), 3),

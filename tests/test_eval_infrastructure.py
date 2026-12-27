@@ -337,3 +337,94 @@ def test_factual_correctness_unknown_is_supported_and_excluded_from_binary_denom
     m = compute_evaluation_metrics([qrec])
     assert m["claim_factual_agreement"] == 1.0
     assert m["factual_unknown_count"] == 1
+
+
+def test_v2_eval_correctness_retained_content_aurc_and_accepted_citations():
+    from research.evaluation.joint_coverage import GoldClaimCoverageEntry
+    from research.evaluation.risk_coverage import compute_aurc
+
+    # 1. AURC must return None when < 2 defined points exist (never deceptive 0.0)
+    pts_one_def = [
+        {"threshold": 0.0, "coverage": 0.1, "selective_risk": 0.0, "selective_risk_defined": True},
+        {"threshold": 0.5, "coverage": 0.0, "selective_risk": None, "selective_risk_defined": False},
+        {"threshold": 1.0, "coverage": 0.0, "selective_risk": None, "selective_risk_defined": False},
+    ]
+    assert compute_aurc(pts_one_def) is None
+
+    # Defined points only -> exact trapezoid
+    pts_two_def = [
+        {"threshold": 0.0, "coverage": 1.0, "selective_risk": 0.4, "selective_risk_defined": True},
+        {"threshold": 0.5, "coverage": 0.5, "selective_risk": 0.2, "selective_risk_defined": True},
+        {"threshold": 1.0, "coverage": 0.0, "selective_risk": None, "selective_risk_defined": False},
+    ]
+    assert compute_aurc(pts_two_def) == 0.15
+
+    # 2. Accepted-claim citation support differs from constant input-claim citation support
+    qrec = EvaluatedQueryRecord(
+        query_id="Q-1",
+        config_name="E5",
+        gold_answerable=True,
+        predicted_decision=DecisionType.ANSWER,
+        answer_is_correct=True,
+        retained_claim_ids=["C1"],
+        claims=[
+            EvaluatedClaimRecord(claim_id="C1", gold_supported=True, predicted_supported=True, gold_citation_supported=True),
+            EvaluatedClaimRecord(claim_id="C2", gold_supported=False, predicted_supported=False, gold_citation_supported=False),
+        ],
+    )
+    m = compute_evaluation_metrics([qrec])
+    assert m["input_claim_citation_support_rate"] == 0.5
+    assert m["accepted_claim_citation_support_rate"] == 1.0
+    assert m["accepted_claim_citation_support_defined"] is True
+
+    # 3. Non-abstaining configs (E0, E3, E4, E4_unscoped) share identical retained-content metrics
+    c1 = _chunk("c1", "The UE shall configure timer T300 to 100 ms.")
+    cached = [
+        CachedGenerationRecord(
+            question_id="Q-TST-1",
+            question="What timer value shall the UE configure for T300?",
+            split="dev",
+            category="numeric_parameter",
+            selected_evidence=[c1],
+            generated_answer="The UE shall configure timer T300 to 100 ms [c1].",
+            citations=["c1"],
+        )
+    ]
+    ver_item = _sample_benchmark(AnnotationStatus.VERIFIED)
+    exported = export_generated_claims_for_audit(cached)
+    anns = [
+        exported[0].model_copy(
+            update={
+                "factually_correct": True,
+                "retrieved_evidence_supported": GoldClaimSupport.ENTAILED,
+                "citation_supported": True,
+                "completeness_tag": "essential_gold_match",
+                "matched_gold_claim_id": "C1",
+                "annotated_by": "pragyan",
+                "annotation_status": AnnotationStatus.VERIFIED,
+            }
+        )
+    ]
+    jc_map = {"Q-TST-1": [GoldClaimCoverageEntry(gold_claim_id="C1", sufficient_claim_sets=[["C1"]])]}
+    # Force NLI contradiction so E4 rejects C1 at claim-level while still returning full unfiltered answer
+    nli = LocalNLIVerifier(
+        model_name="mock-nli",
+        score_pairs_fn=lambda ps: [{"entailment": 0.02, "neutral": 0.03, "contradiction": 0.95} for _ in ps],
+    )
+    res = run_e0_to_e5(
+        cached,
+        [ver_item],
+        claim_annotations=anns,
+        joint_coverage_map=jc_map,
+        require_verified=True,
+        allow_positional_fallback=False,
+        nli_verifier=nli,
+    )
+    e0 = res["configs"]["E0_baseline"]
+    e4 = res["configs"]["E4_combined_verification"]
+    assert e4["metrics"]["accepted_claims"] == 0
+    assert e4["metrics"]["answer_coverage"] == e0["metrics"]["answer_coverage"] == 1.0
+    assert e4["metrics"]["selective_risk"] == e0["metrics"]["selective_risk"] == 0.0
+    assert e4["metrics"]["answer_completeness_recall"] == e0["metrics"]["answer_completeness_recall"] == 1.0
+    assert e4["joint_gold_claim_coverage"]["micro_joint_coverage"] == e0["joint_gold_claim_coverage"]["micro_joint_coverage"] == 1.0
+    assert res["statistical_tests"]["E4_vs_E2_claim_verification"]["assumption_note"].startswith("mcnemar_exploratory_unadjusted")

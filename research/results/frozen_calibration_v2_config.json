@@ -1,0 +1,19 @@
+{
+  "frozen_at_utc": "2026-12-27T20:55:50.883394+00:00",
+  "version_tag": "v2",
+  "calibration_split_size": 20,
+  "calibration_claims_size": 79,
+  "git_head": "531027d8b8537bbdb5487de30845b34bcb96eedb",
+  "verifier_code_sha256": "8ab8267d4ef6550eac6f6e70a595c51d6e733dff20eb5c6d856a6da9bd594b14",
+  "inputs_sha256": {
+    "calibration_e0_generations.jsonl": "c12f769fe619e58ae09320cdb557e237f082f39491eb67e7b238bb4d9d52f72c",
+    "calibration_claim_audit_draft.jsonl": "794b21a6ed115a2ea91fe51aba7762107db9a4f434096af43d7a73d5580d97c9",
+    "calibration_joint_gold_coverage.json": "bceb1e840b25d024b5a18d63e686b05205a55e6735afe21e2c5d24b661c63750"
+  },
+  "risk_target_empirical": 0.1,
+  "target_met_on_calibration": true,
+  "selected_min_supported_ratio": 1.0,
+  "selected_abstain_on_critical_failure": true,
+  "selection_note": "Selected highest-coverage feasible operating point meeting empirical <=10% risk target.",
+  "warning": "Empirical target on n=20 calibration split; NOT a statistically guaranteed finite-sample risk bound. Calibration split informed v2 development; it is no longer an independent assessment of v2 performance."
+}

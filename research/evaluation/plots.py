@@ -105,11 +105,17 @@ def plot_risk_coverage(configs: Dict[str, Any], out_path: str, title: str = "Ris
         rc = payload.get("risk_coverage")
         if not rc or not rc.get("points"):
             continue
-        pts = sorted(rc["points"], key=lambda p: p["coverage"])
+        pts = sorted(
+            [p for p in rc["points"] if p.get("selective_risk_defined", True) and p.get("selective_risk") is not None],
+            key=lambda p: p["coverage"],
+        )
+        if not pts:
+            continue
         covs = [p["coverage"] for p in pts]
         risks = [p["selective_risk"] for p in pts]
-        aurc = rc.get("aurc", 0.0)
-        ax.plot(covs, risks, marker="o", label=f"{cname} (AURC={aurc:.3f})")
+        aurc = rc.get("aurc")
+        aurc_str = f"{aurc:.3f}" if aurc is not None else "N/A"
+        ax.plot(covs, risks, marker="o", label=f"{cname} (AURC={aurc_str})")
         plotted = True
 
     if not plotted:

@@ -241,6 +241,7 @@ def _eval_e0_record(
         answer_is_correct=answer_ok,
         gold_claim_recall=completeness_recall,
         verification_latency_ms=lat_ms,
+        retained_claim_ids=[] if pred_decision == DecisionType.ABSTAIN else [cl.claim_id for cl in shared_claims],
         claims=claims_eval,
     )
 
@@ -282,6 +283,17 @@ def _eval_config_record(
 
         dec = rep.abstention_decision
         supported_set = set(dec.supported_claim_ids)
+        # Non-abstaining verification-only configs (E3/E4/E4_unscoped) return the FULL
+        # unfiltered answer verbatim, so retained-content answer-quality metrics
+        # (`answer_is_correct`, `gold_claim_recall`, `joint_gold_claim_coverage`) must
+        # evaluate what was actually returned (`retained_set`), while claim verification
+        # metrics (`predicted_supported`) evaluate the verifier (`supported_set`).
+        uses_abstention = config_id in {"E1", "E2", "E5"}
+        all_claim_ids = [cl.claim_id for cl in rep.claim_extraction.claims]
+        if uses_abstention:
+            retained_set = set() if dec.decision == DecisionType.ABSTAIN else set(supported_set)
+        else:
+            retained_set = set(all_claim_ids)
         det_by_id = {d.claim_id: d for d in rep.deterministic_results}
         comb_by_id = {cv.claim_id: cv for cv in rep.combined_claim_results}
         map_by_id = {m.claim_id: m for m in rep.evidence_mappings}
@@ -305,7 +317,7 @@ def _eval_config_record(
             elif cv is not None and "numeric" in cv.verifier_outputs:
                 num_err = cv.verifier_outputs["numeric"].status == "mismatch"
 
-            if dec.decision != DecisionType.ABSTAIN and pred_sup and comp_rel and mg_id:
+            if dec.decision != DecisionType.ABSTAIN and (cl.claim_id in retained_set) and comp_rel and mg_id:
                 matched_gold_ids.add(mg_id)
 
             eval_claims.append(
@@ -334,12 +346,18 @@ def _eval_config_record(
             answer_ok = dec.decision == DecisionType.ABSTAIN
             correct_if_ans = False
         else:
-            retained_ok = (
+            # For counterfactual risk-coverage sweep (`sweep_risk_coverage`),
+            # `correct_if_ans` evaluates the subset retained IF abstention is enabled.
+            verifier_retained_ok = (
                 all(c.gold_supported for c in eval_claims if c.claim_id in supported_set)
                 and len(supported_set) > 0
             )
-            correct_if_ans = retained_ok
-            answer_ok = (dec.decision != DecisionType.ABSTAIN) and retained_ok
+            actual_retained_ok = (
+                (all(c.gold_supported for c in eval_claims if c.claim_id in retained_set) if eval_claims else True)
+                and (len(retained_set) > 0 if eval_claims else True)
+            )
+            correct_if_ans = verifier_retained_ok
+            answer_ok = (dec.decision != DecisionType.ABSTAIN) and actual_retained_ok
 
         gold_answerable_flags.append(gold_ans)
         gold_correct_if_answered.append(correct_if_ans)
@@ -356,6 +374,7 @@ def _eval_config_record(
                 answer_is_correct=answer_ok,
                 gold_claim_recall=completeness_recall,
                 verification_latency_ms=rep.total_verification_latency_ms,
+                retained_claim_ids=sorted(retained_set),
                 claims=eval_claims,
             )
         )
@@ -493,28 +512,40 @@ def run_e0_to_e5(
 
     stat_tests = {
         "E5_vs_E0_answer_accuracy": {
+            "unit": "question",
             "grouped_bootstrap_ci": grouped_paired_bootstrap_ci(groups, e0_acc, e5_acc),
             "mcnemar": mcnemar_test([bool(x) for x in e0_acc], [bool(x) for x in e5_acc]),
+            "assumption_note": "question_level_paired",
         },
         "E5_vs_E1_answer_accuracy": {
+            "unit": "question",
             "grouped_bootstrap_ci": grouped_paired_bootstrap_ci(groups, e1_acc, e5_acc),
             "mcnemar": mcnemar_test([bool(x) for x in e1_acc], [bool(x) for x in e5_acc]),
+            "assumption_note": "question_level_paired",
         },
         "E5_vs_E2_answer_accuracy": {
+            "unit": "question",
             "grouped_bootstrap_ci": grouped_paired_bootstrap_ci(groups, e2_acc, e5_acc),
             "mcnemar": mcnemar_test([bool(x) for x in e2_acc], [bool(x) for x in e5_acc]),
+            "assumption_note": "question_level_paired",
         },
         "E4_vs_E2_claim_verification": {
+            "unit": "claim_clustered_by_source_group",
             "grouped_bootstrap_ci": grouped_paired_bootstrap_ci(c_groups, e2_claim_ok, e4_claim_ok),
             "mcnemar": mcnemar_test([bool(x) for x in e2_claim_ok], [bool(x) for x in e4_claim_ok]),
+            "assumption_note": "mcnemar_exploratory_unadjusted_for_clustering; prefer grouped_bootstrap_ci",
         },
         "E4_vs_E3_claim_verification": {
+            "unit": "claim_clustered_by_source_group",
             "grouped_bootstrap_ci": grouped_paired_bootstrap_ci(c_groups, e3_claim_ok, e4_claim_ok),
             "mcnemar": mcnemar_test([bool(x) for x in e3_claim_ok], [bool(x) for x in e4_claim_ok]),
+            "assumption_note": "mcnemar_exploratory_unadjusted_for_clustering; prefer grouped_bootstrap_ci",
         },
         "E4_vs_E4unscoped_claim_verification": {
+            "unit": "claim_clustered_by_source_group",
             "grouped_bootstrap_ci": grouped_paired_bootstrap_ci(c_groups, e4u_claim_ok, e4_claim_ok),
             "mcnemar": mcnemar_test([bool(x) for x in e4u_claim_ok], [bool(x) for x in e4_claim_ok]),
+            "assumption_note": "mcnemar_exploratory_unadjusted_for_clustering; prefer grouped_bootstrap_ci",
         },
     }
 

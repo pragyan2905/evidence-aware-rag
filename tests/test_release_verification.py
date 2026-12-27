@@ -56,11 +56,12 @@ def test_q010_correct_release_attribution_and_mixed_retrieval_not_conflict():
     assert "Rel-18" in res_c3_canonical.supporting_releases
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="Known frozen-verifier polarity heuristic false SAME_RELEASE_CONFLICT on Q-010_C3 updated wording (research_log.md [LOG-24]); frozen verifier untouched.",
-)
-def test_q010_c3_verified_wording_known_false_conflict():
+def test_q010_c3_verified_wording_fixed_in_v2():
+    """
+    Verified Q-010_C3 wording previously triggered a false SAME_RELEASE_CONFLICT in v1
+    (LOG-24) due to global bag-of-words verb pooling ('clear' vs 'set' across different
+    targets). Fixed in v2 via local clause-fragment verb-to-identifier binding (LOG-32).
+    """
     q10 = _load_q10()
     evs = q10["evidence"]
     c3 = q10["gold_claims"][2]
@@ -71,6 +72,65 @@ def test_q010_c3_verified_wording_known_false_conflict():
     assert res.status == BindingStatus.MATCHED
     assert res.relation_type == ReleaseRelationType.SUPPORTED_IN_REQUESTED_RELEASE
     assert "Rel-18" in res.supporting_releases
+
+
+def test_local_verb_binding_positive_negative_and_echo_separation():
+    from research.verification.combined_verifier import verify_claims_combined
+    from research.verification.evidence_mapping import map_claims_to_evidence
+    from research.verification.release_verification import _local_verbs_for_identifier
+    from research.verification.schemas import ExtractedClaim, FusionVerdictType
+
+    # Positive: 'set' governs elapsedTimeT316, NOT T316 (intervening identifier + distance > 6)
+    line_r18 = "3> set the elapsedTimeT316 in the VarRLF-Report to the value of the elapsed time of the timer T316;"
+    assert "set" not in _local_verbs_for_identifier(line_r18, "t316")
+    assert "set" in _local_verbs_for_identifier(line_r18, "elapsedtimet316")
+
+    # Positive: 'clear' in another clause does NOT bind to 'T316'
+    claim_c3 = "when T316 is running, the UE shall clear the information included in VarRLF-Report."
+    assert _local_verbs_for_identifier(claim_c3, "t316") == set()
+    assert "clear" in _local_verbs_for_identifier(claim_c3, "varrlf-report")
+
+    # Negative: direct verb opposition on same identifier triggers action_verb_antonym_conflict
+    ev_r17 = [{"evidence_id": "EV-17", "ts_number": "38.331", "clause_id": "5.4.3.3", "release_version": "Rel-17", "text": "2> stop timer T316;"}]
+    res_ant = verify_release_consistency("neg_ant", "In Rel-17 TS 38.331 clause 5.4.3.3, the UE shall start timer T316.", ev_r17)
+    assert res_ant.status == BindingStatus.MISMATCH
+    assert res_ant.relation_type == ReleaseRelationType.SAME_RELEASE_CONFLICT
+    assert "action_verb_antonym_conflict" in res_ant.flags
+
+    # Separation: pure entity_mismatch sets subverifier_mismatch_echo and does NOT escalate
+    # to direct_contradiction inside combined_verifier.py.
+    class _Meta:
+        chunk_id = "EV-17"
+        ts_number = "38.331"
+        release_version = "Rel-17"
+        clause_id = "5.3.3.7"
+        source_type = "corpus"
+
+    class _Chunk:
+        text = "The gNB shall configure timer T300 to 100 ms."
+        metadata = _Meta()
+
+    claim = ExtractedClaim(
+        claim_id="C1",
+        text="The UE shall configure timer T300 to 100 ms.",
+        source_sentence="The UE shall configure timer T300 to 100 ms [EV-17].",
+        inline_citations=["EV-17"],
+    )
+    chunks = [_Chunk()]
+    mappings = map_claims_to_evidence([claim], chunks)
+    res_echo = verify_release_consistency(
+        "C1",
+        claim.text,
+        [{"evidence_id": "EV-17", "ts_number": "38.331", "clause_id": "5.3.3.7", "release_version": "Rel-17", "text": chunks[0].text}],
+    )
+    assert "subverifier_mismatch_echo" in res_echo.flags
+    assert "action_verb_antonym_conflict" not in res_echo.flags
+
+    comb = verify_claims_combined([claim], mappings, chunks, use_nli=False)
+    assert len(comb) == 1
+    assert comb[0].claim_accepted is False
+    assert comb[0].verdict == FusionVerdictType.TECHNICAL_ATTRIBUTE_MISMATCH
+    assert comb[0].fusion_rule_triggered == "R3_deterministic_attribute_mismatch"
 
 
 def test_q010_incorrect_release_attribution_and_missing_qualifier():
@@ -138,6 +198,7 @@ def test_same_release_conflict_vs_spec_and_clause_mismatch():
     )
     assert res_conflict.status == BindingStatus.MISMATCH
     assert res_conflict.relation_type == ReleaseRelationType.SAME_RELEASE_CONFLICT
+    assert "action_verb_antonym_conflict" in res_conflict.flags
     assert "Rel-17" in res_conflict.conflicting_releases
 
     # Spec metadata mismatch (claim cites TS 38.213 while evidence is TS 38.331)

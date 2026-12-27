@@ -500,9 +500,13 @@ def fuse_claim_verdicts(
         }:
             direct_contra_reasons.append(f"release:{rt.value}")
         elif rt == ReleaseRelationType.SAME_RELEASE_CONFLICT:
-            # Preserve R4 (strengthening) / R5 (weakening) distinctions when single-release
-            # conflict came strictly from modality/scope/extremum strength shifts rather than
-            # a factual polarity, entity, parameter, condition, or numeric value contradiction.
+            # v2 fix ([LOG-32]): Do not double-escalate echoed sub-verifier mismatches
+            # (attr/num/mod/cond) into release:same_release_conflict direct contradictions;
+            # let the triggering sub-verifier determine R2/R3/R4/R5 directly.
+            is_pure_subverifier_echo = (
+                "subverifier_mismatch_echo" in (rel_res.flags or [])
+                and "action_verb_antonym_conflict" not in (rel_res.flags or [])
+            )
             only_strength_or_weakening_shift = (
                 bool(strengthening_reasons or weakening_reasons)
                 and not direct_contra_reasons
@@ -510,7 +514,7 @@ def fuse_claim_verdicts(
                 and (num_res.status != BindingStatus.MISMATCH or all((d.mismatch_type == "role_or_extremum_mismatch") for d in num_res.comparisons if d.status == BindingStatus.MISMATCH))
                 and not rel_res.multi_release_evidence
             )
-            if not only_strength_or_weakening_shift:
+            if not is_pure_subverifier_echo and not only_strength_or_weakening_shift:
                 direct_contra_reasons.append(f"release:{rt.value}")
         elif rt == ReleaseRelationType.MISSING_RELEASE_QUALIFIER:
             attr_mismatch_reasons.append("release:missing_release_qualifier")

@@ -68,7 +68,38 @@ _ANTONYM_VERB_PAIRS = [
     ({"start", "initiate", "trigger", "activate", "enable", "set", "store", "include", "add", "increment"},
      {"stop", "terminate", "abort", "deactivate", "disable", "clear", "discard", "exclude", "remove", "reset"}),
 ]
+_ALL_ACTION_VERBS = set().union(*[p | n for p, n in _ANTONYM_VERB_PAIRS])
+_CLAUSE_SPLIT_RE = re.compile(r"[,;:]|\b(?:if|when|while|and|or|then|whereas|unless|except|but)\b", re.IGNORECASE)
+_LOCAL_VERB_MAX_TOKENS = 6  # uncalibrated heuristic for verb->identifier adjacency; see [LOG-32]
 _TECH_ID_RE = re.compile(r"\b(?:[a-z]+[A-Z][A-Za-z0-9-]*|[A-Za-z]+-[A-Za-z0-9-]+|T\d{3,4}|SIB\d+|FR[12]|RRC_[A-Z]+)\b")
+
+
+def _local_verbs_for_identifier(text: str, target_sid_lower: str) -> Set[str]:
+    """
+    Extracts action verbs from `_ALL_ACTION_VERBS` that locally govern `target_sid_lower`
+    within the same clause fragment. Requires the verb to appear BEFORE the identifier
+    within `_LOCAL_VERB_MAX_TOKENS` word tokens, with no intervening distinct technical
+    identifier acting as a closer direct object (prevents e.g. 'set elapsedTimeT316 ...
+    of timer T316' from binding 'set' to 'T316', or 'when T316 is running ... clear
+    VarRLF-Report' from binding 'clear' to 'T316').
+    """
+    sid_re = re.compile(rf"\b{re.escape(target_sid_lower)}\b", re.IGNORECASE)
+    found: Set[str] = set()
+    for frag in _CLAUSE_SPLIT_RE.split(text or ""):
+        for m in sid_re.finditer(frag):
+            prefix = frag[:m.start()]
+            # If another technical identifier appears immediately between a verb and target_sid,
+            # only inspect tokens after that last intervening identifier.
+            other_ids = [
+                om for om in _TECH_ID_RE.finditer(prefix)
+                if om.group(0).lower() != target_sid_lower
+            ]
+            if other_ids:
+                prefix = prefix[other_ids[-1].end():]
+            tokens = re.findall(r"[a-z]+", prefix.lower())
+            window = tokens[-_LOCAL_VERB_MAX_TOKENS:]
+            found.update(tok for tok in window if tok in _ALL_ACTION_VERBS)
+    return found
 
 
 def normalize_release_label(raw: Optional[str]) -> Optional[str]:
@@ -199,27 +230,34 @@ def _evaluate_claim_against_release_group(
     if missing_ids:
         return "missing", [f"ungrounded_identifiers:{','.join(sorted(missing_ids))}"]
 
-    # Check direct action-verb opposition on a shared parameter/timer line (e.g., start T316 vs stop T316)
-    claim_words = set(re.findall(r"[a-z]+", clean_claim.lower()))
+    # Check direct action-verb opposition on a shared parameter/timer target using LOCAL
+    # verb-to-identifier binding within each clause fragment (v2 fix; see [LOG-32]).
     shared_ids = [tid.lower() for tid in claim_tech_ids if tid.lower() in ev_low]
     if shared_ids:
-        ev_lines = [ln.lower() for txt in ev_texts for ln in txt.splitlines() if ln.strip()]
+        ev_lines = [ln for txt in ev_texts for ln in txt.splitlines() if ln.strip()]
         for sid in shared_ids:
-            sid_re = re.compile(rf"\b{re.escape(sid)}\b")
+            claim_local_verbs = _local_verbs_for_identifier(clean_claim, sid)
+            if not claim_local_verbs:
+                continue
+            sid_re = re.compile(rf"\b{re.escape(sid)}\b", re.IGNORECASE)
             matching_lines = [ln for ln in ev_lines if sid_re.search(ln)]
             if not matching_lines:
                 continue
+            line_verb_sets = [_local_verbs_for_identifier(ln, sid) for ln in matching_lines]
+            line_verb_sets = [vs for vs in line_verb_sets if vs]
+            if not line_verb_sets:
+                continue
             for pos_set, neg_set in _ANTONYM_VERB_PAIRS:
-                c_pos = claim_words & pos_set
-                c_neg = claim_words & neg_set
+                c_pos = claim_local_verbs & pos_set
+                c_neg = claim_local_verbs & neg_set
                 if c_pos and not c_neg:
-                    has_same = any(set(re.findall(r"[a-z]+", ln)) & c_pos for ln in matching_lines)
-                    has_opp = any((set(re.findall(r"[a-z]+", ln)) & neg_set) and not (set(re.findall(r"[a-z]+", ln)) & pos_set) for ln in matching_lines)
+                    has_same = any(vs & c_pos for vs in line_verb_sets)
+                    has_opp = any((vs & neg_set) and not (vs & pos_set) for vs in line_verb_sets)
                     if has_opp and not has_same:
                         return "conflict", ["action_verb_antonym_conflict"]
                 elif c_neg and not c_pos:
-                    has_same = any(set(re.findall(r"[a-z]+", ln)) & c_neg for ln in matching_lines)
-                    has_opp = any((set(re.findall(r"[a-z]+", ln)) & pos_set) and not (set(re.findall(r"[a-z]+", ln)) & neg_set) for ln in matching_lines)
+                    has_same = any(vs & c_neg for vs in line_verb_sets)
+                    has_opp = any((vs & pos_set) and not (vs & neg_set) for vs in line_verb_sets)
                     if has_opp and not has_same:
                         return "conflict", ["action_verb_antonym_conflict"]
 
@@ -499,11 +537,19 @@ def verify_release_consistency(
 
     # 3. Evaluate the claim independently against each release group in evidence
     verdicts: Dict[str, str] = {}
+    verdict_reasons: Dict[str, List[str]] = {}
     for r in present_releases:
-        verdict, _ = _evaluate_claim_against_release_group(
+        verdict, v_reasons = _evaluate_claim_against_release_group(
             claim_id, claim_text, by_release[r], question_context
         )
         verdicts[r] = verdict
+        verdict_reasons[r] = list(v_reasons)
+
+    def _conflict_flags(rels: Sequence[str]) -> List[str]:
+        all_reasons = [rr for r in rels for rr in verdict_reasons.get(r, [])]
+        if "action_verb_antonym_conflict" in all_reasons:
+            return ["same_release_conflict", "action_verb_antonym_conflict"]
+        return ["same_release_conflict", "subverifier_mismatch_echo"]
 
     supporting_rels = sorted([r for r, v in verdicts.items() if v == "supported"])
     conflicting_rels = sorted([r for r, v in verdicts.items() if v == "conflict"])
@@ -576,7 +622,7 @@ def verify_release_consistency(
                 conflicting_releases=target_conflicts,
                 evidence_releases_present=present_releases,
                 multi_release_evidence=multi_release,
-                flags=["same_release_conflict"],
+                flags=_conflict_flags(target_conflicts),
                 summary=f"Claim conflicts with evidence within release(s) {target_conflicts}.",
             )
 
@@ -707,7 +753,7 @@ def verify_release_consistency(
                 conflicting_releases=conflicting_rels,
                 evidence_releases_present=present_releases,
                 multi_release_evidence=True,
-                flags=["same_release_conflict"],
+                flags=_conflict_flags(conflicting_rels),
                 summary=f"Claim conflicts with evidence across {conflicting_rels}.",
             )
 
@@ -740,7 +786,7 @@ def verify_release_consistency(
             conflicting_releases=conflicting_rels,
             evidence_releases_present=present_releases,
             multi_release_evidence=multi_release,
-            flags=["same_release_conflict"],
+            flags=_conflict_flags(conflicting_rels),
             summary=f"Claim conflicts with evidence in {conflicting_rels}.",
         )
 

@@ -5,7 +5,7 @@ Sweeps `min_supported_ratio` across verification reports to quantify the trade-o
 between answer coverage (fraction answered) and selective risk (error rate among answered).
 """
 
-from typing import Dict, List, Sequence, Tuple
+from typing import Dict, List, Optional, Sequence, Tuple
 import numpy as np
 
 from research.verification.abstention import decide_abstention
@@ -14,16 +14,21 @@ from research.verification.pipeline import VerificationReport
 from research.verification.schemas import DecisionType
 
 
-def compute_aurc(points: Sequence[Dict[str, float]]) -> float:
+def compute_aurc(points: Sequence[Dict[str, object]]) -> Optional[float]:
     """
     Computes Area Under the Risk-Coverage Curve using trapezoidal integration
-    over coverage points sorted ascending.
+    strictly over points where `selective_risk_defined` is True (sorted by coverage).
+    Returns None when fewer than 2 defined points exist so undefined zero-coverage
+    points are never coerced into a deceptive AURC=0.0.
     """
-    if len(points) < 2:
-        return 0.0
-    sorted_pts = sorted(points, key=lambda p: p["coverage"])
-    coverages = [p["coverage"] for p in sorted_pts]
-    risks = [p["selective_risk"] for p in sorted_pts]
+    defined = [p for p in points if p.get("selective_risk_defined", True) and p.get("selective_risk") is not None]
+    if len(defined) < 2:
+        return None
+    sorted_pts = sorted(defined, key=lambda p: float(p["coverage"]))
+    coverages = [float(p["coverage"]) for p in sorted_pts]
+    risks = [float(p["selective_risk"]) for p in sorted_pts]
+    if coverages[-1] == coverages[0]:
+        return None
     if hasattr(np, "trapezoid"):
         area = float(np.trapezoid(risks, coverages))
     else:
@@ -82,15 +87,20 @@ def sweep_risk_coverage(
         curve.append({
             "threshold": float(thr),
             "coverage": coverage,
-            "selective_risk": 0.0 if risk is None else risk,
+            "selective_risk": risk,
             "selective_risk_defined": risk is not None,
             "answered": answered_count,
             "errors": answered_errors,
         })
 
+    defined_covs = [float(p["coverage"]) for p in curve if p["selective_risk_defined"]]
+    cov_span = [min(defined_covs), max(defined_covs)] if defined_covs else None
+
     return {
         "policy": "min_supported_ratio_with_critical_failure_block",
         "reliability_score_note": "heuristic_uncalibrated",
         "aurc": compute_aurc(curve),
+        "aurc_num_defined_points": len(defined_covs),
+        "aurc_coverage_span": cov_span,
         "points": curve,
     }

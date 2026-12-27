@@ -105,10 +105,16 @@ def compute_joint_gold_claim_coverage(
         # claim_id to be supported before treating the claim_id as retained & supported.
         retained_supported: set[str] = set()
         if rec.predicted_decision != DecisionType.ABSTAIN:
+            retained_filter = set(rec.retained_claim_ids) if rec.retained_claim_ids is not None else None
             by_cid: Dict[str, List[bool]] = {}
             for cl in rec.claims:
+                is_retained = (
+                    (cl.claim_id in retained_filter)
+                    if retained_filter is not None
+                    else bool(cl.predicted_supported)
+                )
                 is_ok = (
-                    bool(cl.predicted_supported)
+                    is_retained
                     and bool(cl.gold_supported)
                     and (cl.gold_factually_correct is not False)
                 )
