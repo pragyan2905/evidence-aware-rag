@@ -1,12 +1,12 @@
-# Blind Development Claim-Audit Package (`31` Generated Claims across `Q-001`–`Q-010`)
+# Blind Development Claim-Audit Package (`27` Generated Claims across `Q-001`–`Q-010`)
 
-> **Blind Review Rule:** This package contains **zero** verifier predictions (`E1`–`E5`, NLI scores, or deterministic checks). All `31` extracted RAG claims are currently `draft_unverified`. Judge each claim strictly against the **Verified Gold Reference** and **Retrieved Evidence Chunks** shown below.
+> **Blind Review Rule:** This package contains **zero** verifier predictions (`E1`–`E5`, NLI scores, or deterministic checks). All `27` extracted RAG claims are currently `draft_unverified`. Judge each claim strictly against the **Verified Gold Reference** and **Retrieved Evidence Chunks** shown below.
 
 ## Permitted Claim-Audit Values (`research/evaluation/claim_audit.py`)
 
 | Field | Permitted Values | Meaning |
 |---|---|---|
-| `factually_correct` | `true` \| `false` | Is the claim factually true according to the verified 3GPP specification? |
+| `factually_correct` | `true` \| `false` \| `unknown` | Is the claim factually true per the verified 3GPP spec? Use `unknown` when it cannot be independently verified (e.g., external `TS 38.133` claims); `unknown` is excluded from the binary factual-accuracy denominator rather than marked false. |
 | `retrieved_evidence_supported` | `entailed`, `contradicted`, `not_stated`, `partially_supported`, `ambiguous` | Does the **retrieved evidence** (Section 2 below) support, contradict, or omit this claim? |
 | `citation_supported` | `true` \| `false` | Do the claim inline citations `[chunk_id]` actually support the claim? (`false` if uncited or cited chunk does not support it.) |
 | `completeness_tag` | `essential_gold_match`, `auxiliary`, `unexpected_extra` | `essential_gold_match`: matches a verified gold claim; `auxiliary`: true extra context; `unexpected_extra`: unrequested/off-target or wrong claim. |
@@ -104,7 +104,7 @@
 ```yaml
 question_id: Q-001
 claim_id: C1
-factually_correct: null  # true | false
+factually_correct: ""  # true | false | unknown
 retrieved_evidence_supported: ""  # entailed | contradicted | not_stated | partially_supported | ambiguous
 citation_supported: null  # true | false
 completeness_tag: ""  # essential_gold_match | auxiliary | unexpected_extra
@@ -122,7 +122,7 @@ notes: ""
 ```yaml
 question_id: Q-001
 claim_id: C2
-factually_correct: null  # true | false
+factually_correct: ""  # true | false | unknown
 retrieved_evidence_supported: ""  # entailed | contradicted | not_stated | partially_supported | ambiguous
 citation_supported: null  # true | false
 completeness_tag: ""  # essential_gold_match | auxiliary | unexpected_extra
@@ -134,7 +134,7 @@ notes: ""
 
 ---
 
-## Q-002 (2 extracted claim(s))
+## Q-002 (1 extracted claim(s))
 
 ### 1. Verified Gold Reference
 - **Question:** During measurement identity addition/modification in 3GPP TS 38.331 Release 17, for a measId included in the received measIdToAddModList, what timer value must a RedCap UE with 1 Rx branch set for T321 when the associated reportType is reportCGI, the measObject concerns NR FR2, and useAutonomousGaps is included in the associated reportConfig?
@@ -266,32 +266,14 @@ notes: ""
 
 ### 3. Extracted Claims & Blank Audit Templates
 #### `Q-002` — `C1`
-- **Claim Text:** According to 3GPP TS 38.331 (Release 17), during measurement identity addition/modification (clause 5.5.2.3), when a measId is included in the received measIdToAddModList, if the reportType is set to reportCGI, the associated measObject concerns NR FR2.
+- **Claim Text:** According to 3GPP TS 38.331 (Release 17), during measurement identity addition/modification (clause 5.5.2.3), when a measId is included in the received measIdToAddModList, if the reportType is set to reportCGI, the associated measObject concerns NR FR2, and useAutonomousGaps is included in the associated reportConfig, a RedCap UE with 1 Rx branch must set timer T321 to 6 seconds.
 - **Inline Citations:** `["2eab34ff-2383-5c22-81f3-b1eda350734a"]`
-- **Claim Hash:** `8697e08dc67988a4`
+- **Claim Hash:** `1243c22b4f571151`
 
 ```yaml
 question_id: Q-002
 claim_id: C1
-factually_correct: null  # true | false
-retrieved_evidence_supported: ""  # entailed | contradicted | not_stated | partially_supported | ambiguous
-citation_supported: null  # true | false
-completeness_tag: ""  # essential_gold_match | auxiliary | unexpected_extra
-matched_gold_claim_id: null  # e.g. Q-001_C1 or null
-annotation_status: "verified"
-annotated_by: "pragyan"
-notes: ""
-```
-
-#### `Q-002` — `C2`
-- **Claim Text:** According to 3GPP TS 38.331 (Release 17), useAutonomousGaps is included in the associated reportConfig, a RedCap UE with 1 Rx branch must set timer T321 to 6 seconds.
-- **Inline Citations:** `["2eab34ff-2383-5c22-81f3-b1eda350734a"]`
-- **Claim Hash:** `e14db01adad2beab`
-
-```yaml
-question_id: Q-002
-claim_id: C2
-factually_correct: null  # true | false
+factually_correct: ""  # true | false | unknown
 retrieved_evidence_supported: ""  # entailed | contradicted | not_stated | partially_supported | ambiguous
 citation_supported: null  # true | false
 completeness_tag: ""  # essential_gold_match | auxiliary | unexpected_extra
@@ -381,14 +363,14 @@ notes: ""
 
 ### 3. Extracted Claims & Blank Audit Templates
 #### `Q-003` — `C1`
-- **Claim Text:** 15 kHz for FR1.
+- **Claim Text:** According to 3GPP TS 38.211 Release 17 clause 6.3.3.2 ("Mapping to physical resources"), for the purpose of slot numbering in the PRACH tables, the following subcarrier spacings must be assumed: 15 kHz for FR1.
 - **Inline Citations:** `["9632785d-365f-5d5e-b1de-ecf2917c3dc9"]`
-- **Claim Hash:** `9eb440bb9e752bf8`
+- **Claim Hash:** `88cfc1ebe320fd26`
 
 ```yaml
 question_id: Q-003
 claim_id: C1
-factually_correct: null  # true | false
+factually_correct: ""  # true | false | unknown
 retrieved_evidence_supported: ""  # entailed | contradicted | not_stated | partially_supported | ambiguous
 citation_supported: null  # true | false
 completeness_tag: ""  # essential_gold_match | auxiliary | unexpected_extra
@@ -399,14 +381,14 @@ notes: ""
 ```
 
 #### `Q-003` — `C2`
-- **Claim Text:** 60 kHz for FR2.
+- **Claim Text:** According to 3GPP TS 38.211 Release 17 clause 6.3.3.2 ("Mapping to physical resources"), for the purpose of slot numbering in the PRACH tables, the following subcarrier spacings must be assumed: 60 kHz for FR2.
 - **Inline Citations:** `["9632785d-365f-5d5e-b1de-ecf2917c3dc9"]`
-- **Claim Hash:** `98a67988fa7db0ab`
+- **Claim Hash:** `43e5debe7ed2449a`
 
 ```yaml
 question_id: Q-003
 claim_id: C2
-factually_correct: null  # true | false
+factually_correct: ""  # true | false | unknown
 retrieved_evidence_supported: ""  # entailed | contradicted | not_stated | partially_supported | ambiguous
 citation_supported: null  # true | false
 completeness_tag: ""  # essential_gold_match | auxiliary | unexpected_extra
@@ -489,14 +471,14 @@ notes: ""
 
 ### 3. Extracted Claims & Blank Audit Templates
 #### `Q-004` — `C1`
-- **Claim Text:** AM data transfer with a 12-bit SN: All state variables related to AM data transfer can take values from 0 to 4095.
+- **Claim Text:** According to 3GPP TS 38.322 Release 17 (Clause 7.1), the value ranges for RLC state variables depend on the data transfer mode and the sequence number (SN) field length: AM data transfer with a 12-bit SN: All state variables related to AM data transfer can take values from 0 to 4095.
 - **Inline Citations:** `["525d545b-7599-5e4d-a2a6-945c6d9d48b8"]`
-- **Claim Hash:** `3b6751109f1e8b19`
+- **Claim Hash:** `7f1bb4ce5412a395`
 
 ```yaml
 question_id: Q-004
 claim_id: C1
-factually_correct: null  # true | false
+factually_correct: ""  # true | false | unknown
 retrieved_evidence_supported: ""  # entailed | contradicted | not_stated | partially_supported | ambiguous
 citation_supported: null  # true | false
 completeness_tag: ""  # essential_gold_match | auxiliary | unexpected_extra
@@ -514,7 +496,7 @@ notes: ""
 ```yaml
 question_id: Q-004
 claim_id: C2
-factually_correct: null  # true | false
+factually_correct: ""  # true | false | unknown
 retrieved_evidence_supported: ""  # entailed | contradicted | not_stated | partially_supported | ambiguous
 citation_supported: null  # true | false
 completeness_tag: ""  # essential_gold_match | auxiliary | unexpected_extra
@@ -525,14 +507,14 @@ notes: ""
 ```
 
 #### `Q-004` — `C3`
-- **Claim Text:** UM data transfer with a 6-bit SN: All state variables related to UM data transfer can take values from 0 to 63.
+- **Claim Text:** According to 3GPP TS 38.322 Release 17 (Clause 7.1), the value ranges for RLC state variables depend on the data transfer mode and the sequence number (SN) field length: UM data transfer with a 6-bit SN: All state variables related to UM data transfer can take values from 0 to 63.
 - **Inline Citations:** `["525d545b-7599-5e4d-a2a6-945c6d9d48b8"]`
-- **Claim Hash:** `7cdab2deb8ba76d9`
+- **Claim Hash:** `9446312024ee08ea`
 
 ```yaml
 question_id: Q-004
 claim_id: C3
-factually_correct: null  # true | false
+factually_correct: ""  # true | false | unknown
 retrieved_evidence_supported: ""  # entailed | contradicted | not_stated | partially_supported | ambiguous
 citation_supported: null  # true | false
 completeness_tag: ""  # essential_gold_match | auxiliary | unexpected_extra
@@ -550,7 +532,7 @@ notes: ""
 ```yaml
 question_id: Q-004
 claim_id: C4
-factually_correct: null  # true | false
+factually_correct: ""  # true | false | unknown
 retrieved_evidence_supported: ""  # entailed | contradicted | not_stated | partially_supported | ambiguous
 citation_supported: null  # true | false
 completeness_tag: ""  # essential_gold_match | auxiliary | unexpected_extra
@@ -639,7 +621,7 @@ notes: ""
 ```yaml
 question_id: Q-005
 claim_id: C1
-factually_correct: null  # true | false
+factually_correct: ""  # true | false | unknown
 retrieved_evidence_supported: ""  # entailed | contradicted | not_stated | partially_supported | ambiguous
 citation_supported: null  # true | false
 completeness_tag: ""  # essential_gold_match | auxiliary | unexpected_extra
@@ -657,7 +639,7 @@ notes: ""
 ```yaml
 question_id: Q-005
 claim_id: C2
-factually_correct: null  # true | false
+factually_correct: ""  # true | false | unknown
 retrieved_evidence_supported: ""  # entailed | contradicted | not_stated | partially_supported | ambiguous
 citation_supported: null  # true | false
 completeness_tag: ""  # essential_gold_match | auxiliary | unexpected_extra
@@ -669,7 +651,7 @@ notes: ""
 
 ---
 
-## Q-006 (4 extracted claim(s))
+## Q-006 (2 extracted claim(s))
 
 ### 1. Verified Gold Reference
 - **Question:** In 3GPP TS 38.212 Release 17 clause 6.3.1, under what uci-MuxWithDiffPrio conditions do clauses 6.3.1.1, 6.3.1.4, and 6.3.1.6 apply for PUCCH formats 2/3/4?
@@ -735,14 +717,14 @@ notes: ""
 
 ### 3. Extracted Claims & Blank Audit Templates
 #### `Q-006` — `C1`
-- **Claim Text:** According to 3GPP TS 38.212 Release 17 clause 6.3.1 for PUCCH formats 2/3/4, clauses 6.3.1.1, 6.3.1.4.
+- **Claim Text:** According to 3GPP TS 38.212 Release 17 clause 6.3.1 for PUCCH formats 2/3/4, clauses 6.3.1.1, 6.3.1.4, and 6.3.1.6 apply by assuming that the higher layer parameter uci-MuxWithDiffPrio is not configured, or uci-MuxWithDiffPrio is configured and the UCIs for transmission on a PUCCH are of the same priority index, unless stated otherwise.
 - **Inline Citations:** `["11b15eee-e5f2-5378-9c2e-bc84aca4693f"]`
-- **Claim Hash:** `3daba1785e803161`
+- **Claim Hash:** `0a0310614c891bfc`
 
 ```yaml
 question_id: Q-006
 claim_id: C1
-factually_correct: null  # true | false
+factually_correct: ""  # true | false | unknown
 retrieved_evidence_supported: ""  # entailed | contradicted | not_stated | partially_supported | ambiguous
 citation_supported: null  # true | false
 completeness_tag: ""  # essential_gold_match | auxiliary | unexpected_extra
@@ -753,50 +735,14 @@ notes: ""
 ```
 
 #### `Q-006` — `C2`
-- **Claim Text:** 6.3.1.6 apply by assuming that the higher layer parameter uci-MuxWithDiffPrio is not configured, or uci-MuxWithDiffPrio is configured.
-- **Inline Citations:** `["11b15eee-e5f2-5378-9c2e-bc84aca4693f"]`
-- **Claim Hash:** `c03284c18516f531`
-
-```yaml
-question_id: Q-006
-claim_id: C2
-factually_correct: null  # true | false
-retrieved_evidence_supported: ""  # entailed | contradicted | not_stated | partially_supported | ambiguous
-citation_supported: null  # true | false
-completeness_tag: ""  # essential_gold_match | auxiliary | unexpected_extra
-matched_gold_claim_id: null  # e.g. Q-001_C1 or null
-annotation_status: "verified"
-annotated_by: "pragyan"
-notes: ""
-```
-
-#### `Q-006` — `C3`
-- **Claim Text:** the UCIs for transmission on a PUCCH are of the same priority index, unless stated otherwise.
-- **Inline Citations:** `["11b15eee-e5f2-5378-9c2e-bc84aca4693f"]`
-- **Claim Hash:** `7ff825e196a3c28d`
-
-```yaml
-question_id: Q-006
-claim_id: C3
-factually_correct: null  # true | false
-retrieved_evidence_supported: ""  # entailed | contradicted | not_stated | partially_supported | ambiguous
-citation_supported: null  # true | false
-completeness_tag: ""  # essential_gold_match | auxiliary | unexpected_extra
-matched_gold_claim_id: null  # e.g. Q-001_C1 or null
-annotation_status: "verified"
-annotated_by: "pragyan"
-notes: ""
-```
-
-#### `Q-006` — `C4`
 - **Claim Text:** Furthermore, if the UE is configured with a PUCCH-SCell, the parameter uci-MuxWithDiffPrio is replaced by uci-MuxWithDiffPrioSecondaryPUCCHgroup for the secondary PUCCH group.
 - **Inline Citations:** `["11b15eee-e5f2-5378-9c2e-bc84aca4693f"]`
 - **Claim Hash:** `e94538176f1eb005`
 
 ```yaml
 question_id: Q-006
-claim_id: C4
-factually_correct: null  # true | false
+claim_id: C2
+factually_correct: ""  # true | false | unknown
 retrieved_evidence_supported: ""  # entailed | contradicted | not_stated | partially_supported | ambiguous
 citation_supported: null  # true | false
 completeness_tag: ""  # essential_gold_match | auxiliary | unexpected_extra
@@ -906,7 +852,7 @@ notes: ""
 ```yaml
 question_id: Q-007
 claim_id: C1
-factually_correct: null  # true | false
+factually_correct: ""  # true | false | unknown
 retrieved_evidence_supported: ""  # entailed | contradicted | not_stated | partially_supported | ambiguous
 citation_supported: null  # true | false
 completeness_tag: ""  # essential_gold_match | auxiliary | unexpected_extra
@@ -924,7 +870,7 @@ notes: ""
 ```yaml
 question_id: Q-007
 claim_id: C2
-factually_correct: null  # true | false
+factually_correct: ""  # true | false | unknown
 retrieved_evidence_supported: ""  # entailed | contradicted | not_stated | partially_supported | ambiguous
 citation_supported: null  # true | false
 completeness_tag: ""  # essential_gold_match | auxiliary | unexpected_extra
@@ -936,7 +882,7 @@ notes: ""
 
 ---
 
-## Q-008 (4 extracted claim(s))
+## Q-008 (3 extracted claim(s))
 
 ### 1. Verified Gold Reference
 - **Question:** In 3GPP Release 17, when does the network initiate the DL Dedicated Message Segment transfer procedure in terms of encoded RRC message PDU size (in bytes), which message is sent, and which RRC messages is this segmentation applicable to?
@@ -1018,7 +964,7 @@ notes: ""
 ```yaml
 question_id: Q-008
 claim_id: C1
-factually_correct: null  # true | false
+factually_correct: ""  # true | false | unknown
 retrieved_evidence_supported: ""  # entailed | contradicted | not_stated | partially_supported | ambiguous
 citation_supported: null  # true | false
 completeness_tag: ""  # essential_gold_match | auxiliary | unexpected_extra
@@ -1036,7 +982,7 @@ notes: ""
 ```yaml
 question_id: Q-008
 claim_id: C2
-factually_correct: null  # true | false
+factually_correct: ""  # true | false | unknown
 retrieved_evidence_supported: ""  # entailed | contradicted | not_stated | partially_supported | ambiguous
 citation_supported: null  # true | false
 completeness_tag: ""  # essential_gold_match | auxiliary | unexpected_extra
@@ -1047,32 +993,14 @@ notes: ""
 ```
 
 #### `Q-008` — `C3`
-- **Claim Text:** Furthermore, this RRC message segmentation is specifically applicable only to `RRCReconfiguration`.
+- **Claim Text:** Furthermore, this RRC message segmentation is specifically applicable only to `RRCReconfiguration` and `RRCResume` messages in this release.
 - **Inline Citations:** `["fa631721-e7f3-5536-9244-3e96dbef0bd0"]`
-- **Claim Hash:** `ea65187aae7b9284`
+- **Claim Hash:** `eafb9d59d7c3fdbb`
 
 ```yaml
 question_id: Q-008
 claim_id: C3
-factually_correct: null  # true | false
-retrieved_evidence_supported: ""  # entailed | contradicted | not_stated | partially_supported | ambiguous
-citation_supported: null  # true | false
-completeness_tag: ""  # essential_gold_match | auxiliary | unexpected_extra
-matched_gold_claim_id: null  # e.g. Q-001_C1 or null
-annotation_status: "verified"
-annotated_by: "pragyan"
-notes: ""
-```
-
-#### `Q-008` — `C4`
-- **Claim Text:** `RRCResume` messages in this release.
-- **Inline Citations:** `["fa631721-e7f3-5536-9244-3e96dbef0bd0"]`
-- **Claim Hash:** `139a9540ca220f33`
-
-```yaml
-question_id: Q-008
-claim_id: C4
-factually_correct: null  # true | false
+factually_correct: ""  # true | false | unknown
 retrieved_evidence_supported: ""  # entailed | contradicted | not_stated | partially_supported | ambiguous
 citation_supported: null  # true | false
 completeness_tag: ""  # essential_gold_match | auxiliary | unexpected_extra
@@ -1084,7 +1012,7 @@ notes: ""
 
 ---
 
-## Q-009 (4 extracted claim(s))
+## Q-009 (3 extracted claim(s))
 
 ### 1. Verified Gold Reference
 - **Question:** In 3GPP TS 38.213 Release 17 clause 4.2, what is the exact default numerical value of the timing advance offset determined by the UE when n-TimingAdvanceOffset is not provided?
@@ -1144,7 +1072,7 @@ notes: ""
 ```yaml
 question_id: Q-009
 claim_id: C1
-factually_correct: null  # true | false
+factually_correct: ""  # true | false | unknown
 retrieved_evidence_supported: ""  # entailed | contradicted | not_stated | partially_supported | ambiguous
 citation_supported: null  # true | false
 completeness_tag: ""  # essential_gold_match | auxiliary | unexpected_extra
@@ -1162,7 +1090,7 @@ notes: ""
 ```yaml
 question_id: Q-009
 claim_id: C2
-factually_correct: null  # true | false
+factually_correct: ""  # true | false | unknown
 retrieved_evidence_supported: ""  # entailed | contradicted | not_stated | partially_supported | ambiguous
 citation_supported: null  # true | false
 completeness_tag: ""  # essential_gold_match | auxiliary | unexpected_extra
@@ -1173,32 +1101,14 @@ notes: ""
 ```
 
 #### `Q-009` — `C3`
-- **Claim Text:** TS 38.133 specifies the default timing advance offset based on the frequency band.
+- **Claim Text:** TS 38.133 specifies the default timing advance offset based on the frequency band and duplex mode (such as 0 for most FR1/FR2 TDD/FDD cases unless specific default values are mandated for certain operation modes like NTN or specific frequency ranges).
 - **Inline Citations:** `[]`
-- **Claim Hash:** `4ab75f59fbb1318d`
+- **Claim Hash:** `e66e98e0c86cb045`
 
 ```yaml
 question_id: Q-009
 claim_id: C3
-factually_correct: null  # true | false
-retrieved_evidence_supported: ""  # entailed | contradicted | not_stated | partially_supported | ambiguous
-citation_supported: null  # true | false
-completeness_tag: ""  # essential_gold_match | auxiliary | unexpected_extra
-matched_gold_claim_id: null  # e.g. Q-001_C1 or null
-annotation_status: "verified"
-annotated_by: "pragyan"
-notes: ""
-```
-
-#### `Q-009` — `C4`
-- **Claim Text:** duplex mode (such as 0 for most FR1/FR2 TDD/FDD cases unless specific default values are mandated for certain operation modes like NTN or specific frequency ranges).
-- **Inline Citations:** `[]`
-- **Claim Hash:** `8b3e01c27f2d9f93`
-
-```yaml
-question_id: Q-009
-claim_id: C4
-factually_correct: null  # true | false
+factually_correct: ""  # true | false | unknown
 retrieved_evidence_supported: ""  # entailed | contradicted | not_stated | partially_supported | ambiguous
 citation_supported: null  # true | false
 completeness_tag: ""  # essential_gold_match | auxiliary | unexpected_extra
@@ -1210,7 +1120,7 @@ notes: ""
 
 ---
 
-## Q-010 (5 extracted claim(s))
+## Q-010 (6 extracted claim(s))
 
 ### 1. Verified Gold Reference
 - **Question:** In 3GPP TS 38.331 clause 5.4.3.3, upon reception of MobilityFromNRCommand while timer T316 is running, does the UE unconditionally clear the information included in VarRLF-Report?
@@ -1344,14 +1254,14 @@ notes: ""
 
 ### 3. Extracted Claims & Blank Audit Templates
 #### `Q-010` — `C1`
-- **Claim Text:** If the UE does not support the RLF-Report for fast MCG recovery procedure as specified in TS 38.306, the UE stops timer T316.
+- **Claim Text:** According to 3GPP TS 38.331 clause 5.4.3.3, upon reception of MobilityFromNRCommand while timer T316 is running, whether the UE unconditionally clears the information included in VarRLF-Report depends on the UE's capabilities.
 - **Inline Citations:** `["eb5484ea-3661-5642-b8c6-d1f0ef67c57c"]`
-- **Claim Hash:** `4d2d073929d64673`
+- **Claim Hash:** `83543f7c27c88c10`
 
 ```yaml
 question_id: Q-010
 claim_id: C1
-factually_correct: null  # true | false
+factually_correct: ""  # true | false | unknown
 retrieved_evidence_supported: ""  # entailed | contradicted | not_stated | partially_supported | ambiguous
 citation_supported: null  # true | false
 completeness_tag: ""  # essential_gold_match | auxiliary | unexpected_extra
@@ -1362,14 +1272,14 @@ notes: ""
 ```
 
 #### `Q-010` — `C2`
-- **Claim Text:** unconditionally clears the information included in VarRLF-Report.
+- **Claim Text:** If the UE does not support the RLF-Report for fast MCG recovery procedure as specified in TS 38.306, the UE stops timer T316.
 - **Inline Citations:** `["eb5484ea-3661-5642-b8c6-d1f0ef67c57c"]`
-- **Claim Hash:** `45a089a92bd86679`
+- **Claim Hash:** `4d2d073929d64673`
 
 ```yaml
 question_id: Q-010
 claim_id: C2
-factually_correct: null  # true | false
+factually_correct: ""  # true | false | unknown
 retrieved_evidence_supported: ""  # entailed | contradicted | not_stated | partially_supported | ambiguous
 citation_supported: null  # true | false
 completeness_tag: ""  # essential_gold_match | auxiliary | unexpected_extra
@@ -1380,14 +1290,14 @@ notes: ""
 ```
 
 #### `Q-010` — `C3`
-- **Claim Text:** If the UE does support RLF-Report for fast MCG recovery procedure, it stops timer T316, but instead of clearing the report, it sets `elapsedTimeT316` in `VarRLF-Report` to the elapsed time of timer T316.
+- **Claim Text:** If the UE does not support the RLF-Report for fast MCG recovery procedure as specified in TS 38.306, the UE unconditionally clears the information included in VarRLF-Report.
 - **Inline Citations:** `["eb5484ea-3661-5642-b8c6-d1f0ef67c57c"]`
-- **Claim Hash:** `c2d121808d0efe19`
+- **Claim Hash:** `c98a473072f91e65`
 
 ```yaml
 question_id: Q-010
 claim_id: C3
-factually_correct: null  # true | false
+factually_correct: ""  # true | false | unknown
 retrieved_evidence_supported: ""  # entailed | contradicted | not_stated | partially_supported | ambiguous
 citation_supported: null  # true | false
 completeness_tag: ""  # essential_gold_match | auxiliary | unexpected_extra
@@ -1398,14 +1308,14 @@ notes: ""
 ```
 
 #### `Q-010` — `C4`
-- **Claim Text:** If the UE does support RLF-Report for fast MCG recovery procedure, it sets `pSCellId` to the global cell identity (or physical cell identity and carrier frequency) of the PSCell.
+- **Claim Text:** According to 3GPP TS 38.331 clause 5.4.3.3, If the UE does support RLF-Report for fast MCG recovery procedure, it stops timer T316, but instead of clearing the report, it sets `elapsedTimeT316` in `VarRLF-Report` to the elapsed time of timer T316.
 - **Inline Citations:** `["eb5484ea-3661-5642-b8c6-d1f0ef67c57c"]`
-- **Claim Hash:** `66c273f0739e0db1`
+- **Claim Hash:** `c4bf0e6e597f8e9d`
 
 ```yaml
 question_id: Q-010
 claim_id: C4
-factually_correct: null  # true | false
+factually_correct: ""  # true | false | unknown
 retrieved_evidence_supported: ""  # entailed | contradicted | not_stated | partially_supported | ambiguous
 citation_supported: null  # true | false
 completeness_tag: ""  # essential_gold_match | auxiliary | unexpected_extra
@@ -1416,14 +1326,32 @@ notes: ""
 ```
 
 #### `Q-010` — `C5`
+- **Claim Text:** According to 3GPP TS 38.331 clause 5.4.3.3, If the UE does support RLF-Report for fast MCG recovery procedure, it sets `pSCellId` to the global cell identity (or physical cell identity and carrier frequency) of the PSCell.
+- **Inline Citations:** `["eb5484ea-3661-5642-b8c6-d1f0ef67c57c"]`
+- **Claim Hash:** `136d78a0cea3c5da`
+
+```yaml
+question_id: Q-010
+claim_id: C5
+factually_correct: ""  # true | false | unknown
+retrieved_evidence_supported: ""  # entailed | contradicted | not_stated | partially_supported | ambiguous
+citation_supported: null  # true | false
+completeness_tag: ""  # essential_gold_match | auxiliary | unexpected_extra
+matched_gold_claim_id: null  # e.g. Q-001_C1 or null
+annotation_status: "verified"
+annotated_by: "pragyan"
+notes: ""
+```
+
+#### `Q-010` — `C6`
 - **Claim Text:** Therefore, the clearance is conditional on UE capability rather than unconditional.
 - **Inline Citations:** `["eb5484ea-3661-5642-b8c6-d1f0ef67c57c"]`
 - **Claim Hash:** `cd00a3906ac83ccb`
 
 ```yaml
 question_id: Q-010
-claim_id: C5
-factually_correct: null  # true | false
+claim_id: C6
+factually_correct: ""  # true | false | unknown
 retrieved_evidence_supported: ""  # entailed | contradicted | not_stated | partially_supported | ambiguous
 citation_supported: null  # true | false
 completeness_tag: ""  # essential_gold_match | auxiliary | unexpected_extra

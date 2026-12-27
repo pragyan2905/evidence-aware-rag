@@ -9,6 +9,8 @@ and never accesses `calibration` or `test` splits.
 import json
 from pathlib import Path
 
+import pytest
+
 from research.verification.release_verification import verify_release_consistency
 from research.verification.schemas import BindingStatus, ReleaseRelationType
 from research.verification.version_check import check_version_consistency
@@ -52,6 +54,23 @@ def test_q010_correct_release_attribution_and_mixed_retrieval_not_conflict():
     assert res_c3_canonical.status == BindingStatus.MATCHED
     assert res_c3_canonical.relation_type == ReleaseRelationType.SUPPORTED_IN_REQUESTED_RELEASE
     assert "Rel-18" in res_c3_canonical.supporting_releases
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason="Known frozen-verifier polarity heuristic false SAME_RELEASE_CONFLICT on Q-010_C3 updated wording (research_log.md [LOG-24]); frozen verifier untouched.",
+)
+def test_q010_c3_verified_wording_known_false_conflict():
+    q10 = _load_q10()
+    evs = q10["evidence"]
+    c3 = q10["gold_claims"][2]
+    assert c3["claim_id"] == "Q-010_C3"
+    res = verify_release_consistency(
+        c3["claim_id"], c3["text"], evs, question_context=q10["question"]
+    )
+    assert res.status == BindingStatus.MATCHED
+    assert res.relation_type == ReleaseRelationType.SUPPORTED_IN_REQUESTED_RELEASE
+    assert "Rel-18" in res.supporting_releases
 
 
 def test_q010_incorrect_release_attribution_and_missing_qualifier():

@@ -162,8 +162,46 @@ def _strip_markdown_noise(line: str) -> str:
 
 
 def _has_finite_verb(text: str) -> bool:
-    words = re.findall(r"[A-Za-z][A-Za-z0-9_-]*", text)
+    # Mask noun uses of 'release' (e.g. 'Release 17', 'this release', 'the release')
+    # and strip parentheticals like '(such as ... unless ... are ...)' so NP modifiers
+    # do not masquerade as independent main-clause verbs.
+    cleaned = re.sub(r"\([^)]*\)", " ", text)
+    cleaned = re.sub(r"\b(?:this|that|the|a|same|previous|next|3GPP)\s+release\b", " ", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"\bRelease\s+\d+\b", " ", cleaned, flags=re.IGNORECASE)
+    words = re.findall(r"[A-Za-z][A-Za-z0-9_-]*", cleaned)
     return any(w.lower() in _CLAUSE_VERBS for w in words)
+
+
+def _strip_parentheticals(text: str) -> str:
+    return re.sub(r"\([^)]*\)", " ", text)
+
+
+_LEADING_ADVERBS = {
+    "unconditionally",
+    "also",
+    "instead",
+    "explicitly",
+    "automatically",
+    "then",
+    "subsequently",
+    "only",
+    "directly",
+    "separately",
+    "still",
+}
+
+
+def _starts_with_verb_or_adv_verb(text: str) -> bool:
+    tokens = text.split()
+    if not tokens:
+        return False
+    w0 = re.sub(r"^[^A-Za-z0-9]+|[^A-Za-z0-9_-]+$", "", tokens[0]).lower()
+    if w0 in _CLAUSE_VERBS:
+        return True
+    if w0 in _LEADING_ADVERBS and len(tokens) >= 2:
+        w1 = re.sub(r"^[^A-Za-z0-9]+|[^A-Za-z0-9_-]+$", "", tokens[1]).lower()
+        return w1 in _CLAUSE_VERBS
+    return False
 
 
 def _ensure_period(text: str) -> str:
@@ -180,16 +218,17 @@ _COND_SUBORD_RE = re.compile(
     re.IGNORECASE,
 )
 _LEADING_SCOPE_PREFIX_RE = re.compile(
-    r"^((?:In|Under|Per|According\s+to|For)\s+(?:3GPP\s+|Rel(?:ease)?[-\s]*\d+\s+|TS\s*\d+\.\d+[^,]*|[^,]{2,60}?),\s+)",
+    r"^((?:(?:In|Under|Per|According\s+to|For|During|Within)\s+(?:3GPP\s+|Rel(?:ease)?[-\s]*\d+\s+|TS\s*\d+\.\d+[^,]*|[^,]{2,90}?),\s+)+)",
     re.IGNORECASE,
 )
 _LEADING_COND_INTRO_RE = re.compile(
-    r"^((?:if|when|whenever|while|unless|except(?:\s+for|\s+when|\s+if)?|provided\s+that|only\s+if|in\s+case(?:\s+that)?|upon)\b[^,]{3,140},\s+)",
+    r"^((?:(?:if|when|whenever|while|unless|except(?:\s+for|\s+when|\s+if)?|provided\s+that|only\s+if|in\s+case(?:\s+that)?|upon)\b[^,]{3,160},\s+)+)",
     re.IGNORECASE,
 )
 _NORMATIVE_MODAL_RE = re.compile(r"\b(?:shall|must|may|should|can|cannot)\b", re.IGNORECASE)
 _CONTRAST_OR_EXCEPTION_JOIN_RE = re.compile(r"^\s*(?:rather\s+than|instead\s+of|unless|except|otherwise)\b", re.IGNORECASE)
 _REL_TAG_RE = re.compile(r"\b(?:Rel(?:ease)?[-\s]*\d{2}|TS\s*\d{2}\.\d{3})\b", re.IGNORECASE)
+_CLAUSE_LIST_PREFIX_RE = re.compile(r"\bclauses?\s+\d+(?:\.\d+)*(?:\s*,\s*\d+(?:\.\d+)*)*\s*$", re.IGNORECASE)
 
 
 def _extract_leading_subject(clause: str) -> str:
@@ -244,9 +283,13 @@ def _should_block_conditional_split(left: str, right: str, connector: str) -> bo
     body_left = _LEADING_SCOPE_PREFIX_RE.sub("", left.strip()).strip()
     conn_low = connector.lower().strip()
 
+    # 0. Never split inside a numbered/dotted clause list ("clauses 6.3.1.1, 6.3.1.4, and 6.3.1.6 apply...")
+    if _CLAUSE_LIST_PREFIX_RE.search(left.strip()) or re.match(r"^\d+(?:\.\d+)+\b", right.strip()):
+        return True
+
     # 1. Left starts with a conditional/exception marker: only split if left already
     #    contains a complete main action (comma + main clause subject/verb) AND isn't
-    #    just the first half of "when cond1 and cond2, main_action" (e.g. Q-010 C2/C3).
+    #    just part of a nested antecedent ("when X, if Y, and Z, main_action").
     if re.match(r"^(?:if|when|whenever|while|unless|except|provided\s+that|only\s+if|in\s+case|upon)\b", body_left, re.IGNORECASE):
         if "," not in body_left:
             # No comma yet separating antecedent from main action -> still inside antecedent!
@@ -254,14 +297,18 @@ def _should_block_conditional_split(left: str, right: str, connector: str) -> bo
         if not _NORMATIVE_MODAL_RE.search(body_left) and "," in right:
             return True
 
-    # 2. Trailing compound condition ("... shall start T321 ... when A, B, and C", e.g. Q-002 C1):
-    #    If left already contains a conditional/exception keyword AFTER a main verb, and right
+    # 2. Trailing compound condition ("... shall start T321 ... when A, B, and C", e.g. Q-002 C1)
+    #    or "by assuming that A is not configured, or B is configured and C are..., unless stated otherwise" (Q-006):
+    #    If left already contains a conditional/exception/assuming keyword AFTER a main verb, and right
     #    has no standalone normative modal/new top-level condition, right is part of the
     #    trailing condition list — do NOT tear it off as an independent assertion!
-    if conn_low in {"and", "while"} and _COND_SUBORD_RE.search(body_left):
-        # Check whether subordinator appears after at least one main verb in body_left
-        sub_m = _COND_SUBORD_RE.search(body_left)
-        if sub_m and _has_finite_verb(body_left[:sub_m.start()]):
+    cond_or_assume_m = re.search(
+        r"\b(?:if|when|whenever|while|unless|except|provided\s+that|only\s+if|in\s+case(?:\s+that)?|upon|(?:by\s+)?assuming(?:\s+that)?)\b",
+        body_left,
+        re.IGNORECASE,
+    )
+    if conn_low in {"and", "while"} and cond_or_assume_m:
+        if _has_finite_verb(body_left[:cond_or_assume_m.start()]):
             if not _NORMATIVE_MODAL_RE.search(right) and not re.match(
                 r"^(?:in|under|for|whereas)\b", right.strip(), re.IGNORECASE
             ):
@@ -315,8 +362,7 @@ def _split_compound_clause(sentence: str) -> List[str]:
             and _has_finite_verb(right)
             and not _should_block_conditional_split(left, right, conn)
         ):
-            first_word_right = re.sub(r"^[^A-Za-z0-9]+|[^A-Za-z0-9_-]+$", "", right.split()[0]).lower()
-            if first_word_right in _CLAUSE_VERBS:
+            if _starts_with_verb_or_adv_verb(right):
                 subj = _extract_leading_subject(left)
                 if subj:
                     right = f"{subj} {right}"
@@ -339,17 +385,16 @@ def _split_compound_clause(sentence: str) -> List[str]:
             and _has_finite_verb(right)
             and not _should_block_conditional_split(left, right, "and")
         ):
-            first_word_right = re.sub(r"^[^A-Za-z0-9]+|[^A-Za-z0-9_-]+$", "", right.split()[0]).lower()
-            # Only split when right begins directly with a verb (avoids splitting noun lists like "A and B are supported")
-            if first_word_right in _CLAUSE_VERBS:
+            # Only split when right begins directly with a verb (or adverb+verb)
+            if _starts_with_verb_or_adv_verb(right):
                 subj = _extract_leading_subject(left)
                 if subj:
                     rebuilt_right = f"{subj} {right}"
                     return [left, rebuilt_right]
             # Or when left has a full clause and right introduces a new subject+verb (e.g. "T300 is 100 ms and T319 is 200 ms")
-            elif _has_finite_verb(" ".join(right.split()[1:])):
+            elif _has_finite_verb(" ".join(_strip_parentheticals(right).split()[1:])):
                 # Avoid false splits when "and" only joins items inside a prepositional/object list
-                if len(left.split()) >= 4 and not left.lower().endswith(("between", "both", "including", "such as")):
+                if not re.search(r"\b(?:between|both|including|such\s+as|applicable(?:\s+only)?\s+to|based\s+on|to|for|of|with|on|in|from)\s*$", left, re.IGNORECASE):
                     sm = _LEADING_SCOPE_PREFIX_RE.match(left)
                     if sm and not _LEADING_SCOPE_PREFIX_RE.match(right) and not _REL_TAG_RE.search(right):
                         right = f"{sm.group(1).strip()} {right}"
@@ -358,16 +403,61 @@ def _split_compound_clause(sentence: str) -> List[str]:
     return [base]
 
 
+_GENERIC_TRANSITION_RE = re.compile(
+    r"^(?:specifically|in\s+detail|for\s+example|namely|in\s+summary|summary|note|overview|key\s+points?)\s*:\s*$",
+    re.IGNORECASE,
+)
+
+
 def _split_sentences(text: str) -> List[str]:
-    """Splits cleaned answer text into sentence/line units without breaking 3GPP notation."""
+    """
+    Splits cleaned answer text into sentence/line units without breaking 3GPP notation.
+    Preserves shared introductory context for bullet/numbered lists and carries
+    preceding document/conditional context across generic transitions like 'Specifically:'.
+    """
     sentences: List[str] = []
+    active_leadin: str = ""
+    active_doc_scope: str = ""
+
     for raw_line in text.splitlines():
+        is_list_item = bool(_LIST_PREFIX_RE.match(raw_line))
         line = _strip_markdown_noise(raw_line)
         if not line:
             continue
-        # Skip pure markdown headings (e.g. "## Overview") and lead-in lines ending with ':'
-        if line.startswith("#") or _is_heading_or_leadin(line):
+        # Skip pure markdown headings (e.g. "## Overview")
+        if line.startswith("#"):
+            active_leadin = ""
             continue
+        # Strip trailing generic transition ("...capabilities [uuid]. Specifically:")
+        trail_trans = re.search(
+            r"(?<=[.!?\]])\s+(?:specifically|in\s+detail|for\s+example|namely)\s*:\s*$",
+            line,
+            re.IGNORECASE,
+        )
+        if trail_trans:
+            line = line[:trail_trans.start()].strip()
+            active_leadin = ""
+        if _is_heading_or_leadin(line):
+            if _GENERIC_TRANSITION_RE.match(line):
+                active_leadin = ""
+            else:
+                active_leadin = line
+                sm = _LEADING_SCOPE_PREFIX_RE.match(line)
+                if sm:
+                    active_doc_scope = sm.group(1).strip()
+            continue
+
+        if is_list_item:
+            if active_leadin:
+                # Attach shared list stem without dropping citations/context
+                line = f"{active_leadin} {line}"
+            elif active_doc_scope and not _LEADING_SCOPE_PREFIX_RE.match(line) and not _REL_TAG_RE.search(line):
+                line = f"{active_doc_scope} {line}"
+        else:
+            active_leadin = ""
+            sm = _LEADING_SCOPE_PREFIX_RE.match(line)
+            if sm:
+                active_doc_scope = sm.group(1).strip()
 
         masked = _mask_non_boundary_dots(line)
         # Keep trailing citations with the sentence they follow:

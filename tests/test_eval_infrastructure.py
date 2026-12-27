@@ -272,3 +272,68 @@ def test_annotation_cli_progress_excludes_legacy_pilot():
     assert prog["draft_unverified"] + prog["verified"] == 60
     sample_text = format_item_for_review(_sample_benchmark(AnnotationStatus.DRAFT_UNVERIFIED))
     assert "QUESTION:" in sample_text and "ATOMIC GOLD CLAIMS" in sample_text
+
+
+def test_factual_correctness_unknown_is_supported_and_excluded_from_binary_denominator():
+    from research.evaluation.claim_audit import (
+        FactualCorrectness,
+        GeneratedClaimAnnotation,
+        factual_correctness_to_optional_bool,
+    )
+    from research.evaluation.metrics import (
+        EvaluatedClaimRecord,
+        EvaluatedQueryRecord,
+        compute_evaluation_metrics,
+    )
+
+    ann_unk = GeneratedClaimAnnotation(
+        question_id="Q-009",
+        claim_id="C3",
+        claim_text="TS 38.133 specifies the default timing advance offset.",
+        factually_correct="unknown",
+        retrieved_evidence_supported=GoldClaimSupport.NOT_STATED,
+        citation_supported=False,
+        completeness_tag="unexpected_extra",
+    )
+    assert ann_unk.factually_correct == FactualCorrectness.UNKNOWN
+    assert factual_correctness_to_optional_bool(ann_unk.factually_correct) is None
+
+    # Legacy bools still normalize cleanly
+    ann_true = GeneratedClaimAnnotation(
+        question_id="Q-001",
+        claim_id="C1",
+        claim_text="PDCP serves RRC or SDAP.",
+        factually_correct=True,
+        retrieved_evidence_supported=GoldClaimSupport.ENTAILED,
+        citation_supported=True,
+        completeness_tag="essential_gold_match",
+    )
+    assert ann_true.factually_correct == FactualCorrectness.TRUE
+    assert factual_correctness_to_optional_bool(ann_true.factually_correct) is True
+
+    # Metric excludes unknown (None) from claim_factual_agreement denominator & reports factual_unknown_count
+    qrec = EvaluatedQueryRecord(
+        query_id="Q-001",
+        config_name="E0",
+        category="direct_factual",
+        gold_answerable=True,
+        predicted_decision=DecisionType.ANSWER,
+        answer_is_correct=True,
+        claims=[
+            EvaluatedClaimRecord(
+                claim_id="C1",
+                gold_supported=True,
+                predicted_supported=True,
+                gold_factually_correct=True,
+            ),
+            EvaluatedClaimRecord(
+                claim_id="C2",
+                gold_supported=False,
+                predicted_supported=False,
+                gold_factually_correct=None,
+            ),
+        ],
+    )
+    m = compute_evaluation_metrics([qrec])
+    assert m["claim_factual_agreement"] == 1.0
+    assert m["factual_unknown_count"] == 1

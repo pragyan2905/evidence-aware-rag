@@ -45,6 +45,7 @@ from research.data.benchmark_schema import (
 )
 from research.evaluation.claim_audit import (
     GeneratedClaimAnnotation,
+    factual_correctness_to_optional_bool,
     index_claim_annotations,
     is_claim_supported_label,
     load_claim_annotations_jsonl,
@@ -139,7 +140,7 @@ def _resolve_claim_ground_truth(
         return (
             sup,
             ann.retrieved_evidence_supported.value,
-            ann.factually_correct,
+            factual_correctness_to_optional_bool(ann.factually_correct),
             ann.citation_supported,
             ann.completeness_tag == "essential_gold_match",
             ann.matched_gold_claim_id,

@@ -75,3 +75,10 @@ All configurations run on **identical cached RAG generations** (`e0_generations.
 ## 7. Annotation Provenance & Current Verification State (`[LOG-24]`)
 - **Annotation protocol clarification:** `Q-001`–`Q-010` (`dev` split) were verified by a single human reviewer (`pragyan`) using verbatim corpus evidence with ChatGPT-assisted auditing, not independent multi-annotator validation.
 - **Current verification counts:** `10 / 60` natural benchmark items `verified` (`dev`: `10/10`, `calibration`: `0/20`, `test`: `0/30`); `0 / 31` `dev` generated RAG claims verified in `research/data/gold_labels/dev_claim_audit_draft.jsonl` (updated from `30` to `31` after `Q-002` question-wording update and regeneration).
+
+---
+
+## 8. Claim Extraction Fixes & 3-Way Factual Correctness Protocol (`[LOG-25]`)
+- **Factual correctness 3-way annotation (`FactualCorrectness`):** `true` | `false` | `unknown`. Claims whose factual truth cannot be independently verified from the indexed 16-file corpus or authoritative 3GPP source (e.g., unindexed `TS 38.133` default values in `Q-009`) must be labeled `"unknown"` rather than forced to `"false"`.
+- **Metric handling:** `unknown` maps to `None` in `EvaluatedClaimRecord.gold_factually_correct`, so `claim_factual_agreement` is computed strictly over `{true, false}` claims while `factual_unknown_count` reports the number of excluded `unknown` claims.
+- **Test scope:** Research test suite (`pytest tests/ -q`) reports passed, failed, and strict `xfail` counts separately (`100 passed, 0 failed, 1 xfailed`); `existing_application/tests/run_pipeline_test.py` is tracked separately due to optional `ddgs` dependency.

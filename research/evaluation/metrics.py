@@ -143,6 +143,7 @@ def compute_evaluation_metrics(records: Sequence[EvaluatedQueryRecord]) -> Dict[
     mean_completeness = round(statistics.mean(comp_recalls), 4) if comp_recalls else None
 
     factual_claims = [c for c in all_claims if c.gold_factually_correct is not None]
+    factual_unknown_count = sum(1 for c in all_claims if c.gold_factually_correct is None)
     factual_acc = (
         _safe_div(sum(1 for c in factual_claims if c.predicted_supported == c.gold_factually_correct), len(factual_claims), default=None)
         if factual_claims
@@ -182,6 +183,7 @@ def compute_evaluation_metrics(records: Sequence[EvaluatedQueryRecord]) -> Dict[
         "unsupported_claim_rate": unsupported_claim_rate,
         "unsupported_claim_rate_defined": len(accepted_claims) > 0,
         "claim_factual_agreement": factual_acc,
+        "factual_unknown_count": factual_unknown_count,
         "citation_precision": citation_precision,
         "citation_precision_defined": total_cits > 0,
         "gold_citation_support_rate": cit_sup_rate,

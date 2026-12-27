@@ -74,3 +74,14 @@ Annotate only the attributes explicitly present in the claim/source—leave unap
 - **Split strictly by `(ts_number, clause_id)` and `source_group`:** Multiple questions derived from the same clause must share the same `source_group` and reside in the **same split**.
 - **Reserved `dev_pilot` and `pilot10` clauses:** All clauses used in `research/data/questions/dev_pilot.jsonl` (`38.331`: `4.2.1`, `5.2.2.4.1`, `5.3.3.4`, `5.3.3.7`, `5.3.5`; `38.321`: `5.4.8`, `5.5`; `38.211`: `5.3.2`) and `research/data/questions/natural_questions_pilot10.jsonl` (`38.323`: `4.3.1`; `38.331`: `5.4.3.3`, `5.5.2.3`, `5.7.6.1`, `5.7.6.2`; `38.211`: `6.3.3.2`; `38.322`: `5.4`, `7.1`; `38.214`: `4.1`; `38.212`: `6.3.1`; `38.213`: `4.2`) belong strictly to the `development` split and are locked out of `calibration` and `test`.
 - Run `validate_benchmark_dataset()` after every batch to verify zero near-duplicate questions (`Jaccard < 0.85`) and zero cross-split leakage.
+
+---
+
+## 8. Generated-Claim Audit Guidelines (`claim_audit.py`)
+When auditing extracted claims from cached RAG answers (`dev_claim_audit_draft.jsonl`):
+- **3-way `factually_correct` label (`true` | `false` | `unknown`):**
+  - `true`: Factually accurate according to the verified 3GPP specification.
+  - `false`: Factually incorrect or unsupported fabrication contradicted by the 3GPP specification.
+  - `unknown`: Cannot be independently verified within the indexed 16-file corpus or available authoritative 3GPP text (e.g., claims delegating to unindexed external specs such as `TS 38.133`). Do **not** force unverified claims to `false`.
+- **Evaluation & factual-risk handling:** `unknown` labels map to `None` in `EvaluatedClaimRecord.gold_factually_correct`, are excluded from the binary `{true, false}` `claim_factual_agreement` denominator, are **never** silently counted as correct answers when calculating factual risk, and are reported separately via `factual_unknown_count`.
+- **Inherited context & extraction errors:** If deterministic claim extraction drops parent scope (e.g., clause/release/condition context) or introduces a structural distortion not present in the original RAG answer, record the issue in `notes` and judge the generator fairly against the full original generated sentence—do **not** attribute extractor-introduced distortions to the original generator.

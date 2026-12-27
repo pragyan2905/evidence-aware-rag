@@ -149,3 +149,58 @@ def test_preserves_scope_modal_and_exceptions_across_conditional_statements():
     assert len(res_exc.claims) == 2
     assert "unless T311 is running" in res_exc.claims[0].text
     assert "while T300 is not running" in res_exc.claims[1].text
+
+
+def test_preserves_bullet_intro_numbered_clause_lists_and_conjoined_entities():
+    # Q-003 style bullet list inherits shared introductory context
+    q3_ans = (
+        'According to 3GPP TS 38.211 Release 17 clause 6.3.3.2 ("Mapping to physical resources"), '
+        "for the purpose of slot numbering in the PRACH tables, the following subcarrier spacings must be assumed:\n"
+        f"- 15 kHz for FR1 [{UUID_1}]\n"
+        f"- 60 kHz for FR2 [{UUID_1}]"
+    )
+    res_q3 = extract_claims(q3_ans)
+    assert len(res_q3.claims) == 2
+    assert all("3GPP TS 38.211 Release 17 clause 6.3.3.2" in c.text for c in res_q3.claims)
+    assert "15 kHz for FR1" in res_q3.claims[0].text
+    assert "60 kHz for FR2" in res_q3.claims[1].text
+
+    # Q-006 style numbered clause list + compound OR/AND condition + unless exception stays intact
+    q6_ans = (
+        "According to 3GPP TS 38.212 Release 17 clause 6.3.1 for PUCCH formats 2/3/4, "
+        "clauses 6.3.1.1, 6.3.1.4, and 6.3.1.6 apply by assuming that the higher layer parameter "
+        "uci-MuxWithDiffPrio is not configured, or uci-MuxWithDiffPrio is configured and the UCIs "
+        f"for transmission on a PUCCH are of the same priority index, unless stated otherwise [{UUID_1}]."
+    )
+    res_q6 = extract_claims(q6_ans)
+    assert len(res_q6.claims) == 1
+    assert "6.3.1.1, 6.3.1.4, and 6.3.1.6" in res_q6.claims[0].text
+    assert "unless stated otherwise" in res_q6.claims[0].text
+
+    # Q-008 & Q-009 style conjoined message types / NP modifiers are NOT fragmented
+    q8_ans = (
+        "Furthermore, this RRC message segmentation is specifically applicable only to "
+        f"RRCReconfiguration and RRCResume messages in this release [{UUID_1}]."
+    )
+    res_q8 = extract_claims(q8_ans)
+    assert len(res_q8.claims) == 1
+    assert "RRCReconfiguration and RRCResume messages" in res_q8.claims[0].text
+
+    q9_ans = (
+        "TS 38.133 specifies the default timing advance offset based on the frequency band "
+        "and duplex mode (such as 0 for most FR1/FR2 TDD/FDD cases unless specific default values "
+        "are mandated for certain operation modes)."
+    )
+    res_q9 = extract_claims(q9_ans)
+    assert len(res_q9.claims) == 1
+    assert "frequency band and duplex mode" in res_q9.claims[0].text
+
+    # Q-010 style adverb + verb preserves conditional antecedent & subject
+    q10_list = (
+        f"According to 3GPP TS 38.331 clause 5.4.3.3, capabilities matter [{UUID_1}]. Specifically:\n\n"
+        "1. If the UE does not support RLF-Report for fast MCG recovery, the UE stops timer T316 "
+        f"and unconditionally clears the information included in VarRLF-Report [{UUID_1}]."
+    )
+    res_q10 = extract_claims(q10_list)
+    assert len(res_q10.claims) == 3
+    assert "If the UE does not support RLF-Report for fast MCG recovery, the UE unconditionally clears the information included in VarRLF-Report" in res_q10.claims[2].text

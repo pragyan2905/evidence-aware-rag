@@ -12,8 +12,9 @@ labelled for:
 
 import hashlib
 import json
-from typing import Dict, List, Optional, Sequence
-from pydantic import BaseModel, Field, model_validator
+from enum import Enum
+from typing import Any, Dict, List, Optional, Sequence
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 from research.data.benchmark_schema import (
     _DISALLOWED_ANNOTATORS,
@@ -33,6 +34,21 @@ def claim_text_hash(text: str) -> str:
     return hashlib.sha256(text.strip().encode("utf-8")).hexdigest()[:16]
 
 
+class FactualCorrectness(str, Enum):
+    TRUE = "true"
+    FALSE = "false"
+    UNKNOWN = "unknown"
+
+
+def factual_correctness_to_optional_bool(value: Any) -> Optional[bool]:
+    """Maps 3-way FactualCorrectness (or legacy bool) to Optional[bool]; 'unknown' -> None."""
+    if value is True or value == FactualCorrectness.TRUE or value == "true":
+        return True
+    if value is False or value == FactualCorrectness.FALSE or value == "false":
+        return False
+    return None
+
+
 class GeneratedClaimAnnotation(BaseModel):
     """Human-verified evaluation record for one claim extracted from a cached RAG answer."""
 
@@ -41,7 +57,7 @@ class GeneratedClaimAnnotation(BaseModel):
     claim_text: str
     claim_hash: str = ""
     inline_citations: List[str] = Field(default_factory=list)
-    factually_correct: bool = False
+    factually_correct: FactualCorrectness = FactualCorrectness.UNKNOWN
     retrieved_evidence_supported: GoldClaimSupport = GoldClaimSupport.NOT_STATED
     citation_supported: bool = False
     completeness_tag: str = Field(
@@ -52,6 +68,19 @@ class GeneratedClaimAnnotation(BaseModel):
     annotated_by: str = "pending_human_verification"
     annotation_status: AnnotationStatus = AnnotationStatus.DRAFT_UNVERIFIED
     notes: str = ""
+
+    @field_validator("factually_correct", mode="before")
+    @classmethod
+    def _normalize_factually_correct(cls, v: Any) -> FactualCorrectness:
+        if v is True:
+            return FactualCorrectness.TRUE
+        if v is False:
+            return FactualCorrectness.FALSE
+        if v is None:
+            return FactualCorrectness.UNKNOWN
+        if isinstance(v, FactualCorrectness):
+            return v
+        return FactualCorrectness(str(v).strip().lower())
 
     @model_validator(mode="after")
     def validate_annotator(self) -> "GeneratedClaimAnnotation":
@@ -92,7 +121,7 @@ def export_generated_claims_for_audit(
                     claim_text=cl.text,
                     claim_hash=claim_text_hash(cl.text),
                     inline_citations=list(cl.inline_citations),
-                    factually_correct=False,
+                    factually_correct=FactualCorrectness.UNKNOWN,
                     retrieved_evidence_supported=GoldClaimSupport.NOT_STATED,
                     citation_supported=False,
                     completeness_tag="unexpected_extra",
@@ -159,7 +188,7 @@ def _main() -> None:
     p_ver.add_argument("question_id")
     p_ver.add_argument("claim_id")
     p_ver.add_argument("--reviewer", required=True)
-    p_ver.add_argument("--factually-correct", choices=["true", "false"], required=True)
+    p_ver.add_argument("--factually-correct", choices=[f.value for f in FactualCorrectness], required=True)
     p_ver.add_argument("--evidence-support", choices=[g.value for g in GoldClaimSupport], required=True)
     p_ver.add_argument("--citation-supported", choices=["true", "false"], required=True)
     p_ver.add_argument("--completeness", choices=["essential_gold_match", "auxiliary", "unexpected_extra"], default="essential_gold_match")
@@ -199,7 +228,7 @@ def _main() -> None:
                 hit = True
                 a = a.model_copy(
                     update={
-                        "factually_correct": args.factually_correct == "true",
+                        "factually_correct": FactualCorrectness(args.factually_correct),
                         "retrieved_evidence_supported": GoldClaimSupport(args.evidence_support),
                         "citation_supported": args.citation_supported == "true",
                         "completeness_tag": args.completeness,

@@ -456,3 +456,30 @@ Auditing `dev_dry_run_stress.json` revealed that `92.31%` accuracy with `0%` rec
 - Invalidated `Q-002`'s prior claim audit record and re-exported `2` claims for `Q-002` into `research/data/gold_labels/dev_claim_audit_draft.jsonl` (`31` total `dev` claims, `0` verified).
 - **Progress counts:** Natural benchmark: `10/60` verified (`dev`: `10/10`; `calibration`: `0/20` `draft_unverified`; `test`: `0/30` `draft_unverified`).
 - **Frozen-verifier observation on `Q-010_C3`:** Under the updated verified wording (`"...is not supported by the UE, the UE shall clear the information included in VarRLF-Report, if any"`), frozen `release_verification.py` (commit `b013551`) flags `SAME_RELEASE_CONFLICT` on `Rel-18` due to `"not supported"` + `"shall clear"` polarity matching against the `if` branch; retained transparently without modifying the frozen verifier.
+
+---
+
+## 19. Upstream Claim Extraction Fixes, 3-Way Factual Correctness & Test Honesty (`[LOG-25]`)
+
+### Archived Pre-Fix Extraction Artifact
+- Preserved the pre-fix `31`-claim extraction output (`dev_claim_audit_draft.jsonl`) at `research/results/raw/dev_claim_audit_pre_extraction_fix.jsonl`.
+
+### Audit Findings (`dev_e0_generations.jsonl` vs. Pre-Fix `31` Claims) & Targeted Fixes (`claim_extraction.py`)
+1. **Nested conditional antecedents (`Q-002`):** Multiple leading prepositional intros (`According to ..., during ...,`) prevented `_should_block_conditional_split` from recognizing an unclosed `when ..., if ..., and ...` antecedent, tearing the condition apart. Extended `_LEADING_SCOPE_PREFIX_RE` and `_LEADING_COND_INTRO_RE` to support stacked leading scopes.
+2. **Numbered clause lists & `"Release"` false-verb bug (`Q-006`, `Q-008`):** `"release"` in `_CLAUSE_VERBS` caused noun phrases like `"Release 17"` and `"this release"` to register as finite verbs, splitting `"clauses 6.3.1.1, 6.3.1.4, and 6.3.1.6"` and `"RRCReconfiguration and RRCResume messages in this release"`. Masked `Release <N>` and `<det> release` in `_has_finite_verb()`, blocked splits inside `_CLAUSE_LIST_PREFIX_RE` / dotted clause numbers, and blocked splits inside `"by assuming (that) ... unless stated otherwise"`.
+3. **Shared introductory context in bullet/numbered lists (`Q-003`, `Q-004`, `Q-010`):** `_split_sentences()` previously discarded lines ending with `:` completely, leaving bullets (`"15 kHz for FR1."`) contextless. Added `active_leadin` and `active_doc_scope` inheritance across list items and stripped trailing generic transitions (`"Specifically:"`).
+4. **Conjoined NP modifiers & parenthetical verbs (`Q-008`, `Q-009`):** Stripped parentheticals (`(such as ... unless ... are ...)`) before secondary subject-verb checks and blocked `and`-splits after prepositional/list heads (`applicable only to`, `based on`, `to`, `for`, `of`, etc.).
+5. **Adverb + verb shared-subject splits (`Q-010`):** Added `_starts_with_verb_or_adv_verb()` so `"stops timer T316 and unconditionally clears ..."` inherits both the full `If` conditional antecedent and `the UE` subject.
+
+### Remaining Extraction Limitations (Recorded Before Bulk Audit)
+- **External-spec tag suppression in list items:** When a list item references an external spec (e.g., `TS 38.306` in `Q-010` `C2`/`C3`), `_REL_TAG_RE` suppresses inheriting the parent clause's `TS 38.331 clause 5.4.3.3` + `upon reception of MobilityFromNRCommand while timer T316 is running` scope.
+- **Cross-sentence discourse anaphora:** Sentence-initial connectors (`"Additionally..."`, `"Therefore..."`, `"When this condition is met..."`) and pronouns (`"it sets..."`) rely on surrounding answer context rather than LLM coreference rewriting (intentional zero-LLM determinism).
+
+### Factual Correctness 3-Way Schema (`true | false | unknown`)
+- Upgraded `GeneratedClaimAnnotation.factually_correct` in `research/evaluation/claim_audit.py` from `bool` to `FactualCorrectness` (`"true" | "false" | "unknown"`), defaulting unreviewed exports to `"unknown"` and accepting legacy `bool` inputs.
+- In `research/evaluation/run_experiments.py` and `research/evaluation/metrics.py`, `"unknown"` maps to `None` (`Optional[bool]`), excluding unverified/`unknown` claims from the binary `claim_factual_agreement` denominator while explicitly reporting `factual_unknown_count`.
+
+### Test Suite Reporting & `Q-010_C3` Explicit Regression
+- Added `@pytest.mark.xfail(strict=True)` on the actual verified `Q-010_C3` wording in `tests/test_release_verification.py` alongside the retained `Q-010_C3_baseline_phrasing` test; frozen `release_verification.py` remains untouched.
+- **Research test suite (`pytest tests/ -q`):** `100 passed, 0 failed, 1 xfailed` (`8.26s`).
+- **Original application test suite (`existing_application/tests/run_pipeline_test.py`):** blocked at collection when running bare `pytest` due to missing optional `ddgs` package (`ModuleNotFoundError: No module named 'ddgs'`).
