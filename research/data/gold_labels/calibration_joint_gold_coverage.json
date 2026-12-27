@@ -1,0 +1,91 @@
+{
+  "split": "calibration",
+  "annotation_status": "verified",
+  "annotated_by": "pragyan",
+  "provenance_notes": "Human-reviewed (pragyan) with ChatGPT-assisted evidence auditing; evaluation-only mapping, never supplied to research/verification/*.",
+  "questions": {
+    "Q-011": [
+      {"gold_claim_id": "Q-011_C1", "sufficient_claim_sets": [["C1"]], "notes": "1-to-1 essential_gold_match."},
+      {"gold_claim_id": "Q-011_C2", "sufficient_claim_sets": [["C2"]], "notes": "1-to-1 essential_gold_match."}
+    ],
+    "Q-012": [
+      {"gold_claim_id": "Q-012_C1", "sufficient_claim_sets": [["C1"]], "notes": "1-to-1 essential_gold_match."},
+      {"gold_claim_id": "Q-012_C2", "sufficient_claim_sets": [["C2"]], "notes": "1-to-1 essential_gold_match."},
+      {"gold_claim_id": "Q-012_C3", "sufficient_claim_sets": [["C3"]], "notes": "1-to-1 essential_gold_match."},
+      {"gold_claim_id": "Q-012_C4", "sufficient_claim_sets": [["C4"]], "notes": "1-to-1 essential_gold_match."}
+    ],
+    "Q-013": [
+      {"gold_claim_id": "Q-013_C1", "sufficient_claim_sets": [["C1", "C2"]], "notes": "Jointly covers 60 ms delay (C1) and optional earlier lower-layer ack (C2)."}
+    ],
+    "Q-014": [
+      {"gold_claim_id": "Q-014_C1", "sufficient_claim_sets": [["C1"]], "notes": "1-to-1 essential_gold_match."},
+      {"gold_claim_id": "Q-014_C2", "sufficient_claim_sets": [["C2"]], "notes": "1-to-1 essential_gold_match."}
+    ],
+    "Q-015": [
+      {"gold_claim_id": "Q-015_C1", "sufficient_claim_sets": [["C2"]], "notes": "1-to-1 essential_gold_match."},
+      {"gold_claim_id": "Q-015_C2", "sufficient_claim_sets": [["C3", "C4", "C5"]], "notes": "All three extractor-split fragments of the t-StatusProhibit-running branch (wait + first tx opp after expiry + construct/submit single STATUS PDU even if triggered multiple times) must be retained together for joint credit."}
+    ],
+    "Q-016": [
+      {"gold_claim_id": "Q-016_C1", "sufficient_claim_sets": [["C1"]], "notes": "1-to-1 essential_gold_match."},
+      {"gold_claim_id": "Q-016_C2", "sufficient_claim_sets": [["C4", "C5"]], "notes": "Split uplink prohibition (PUSCH/PUCCH in C4 + SRS on active cell in C5); both entailed and factually complete. C4 citation loss tracked separately from factual completeness."}
+    ],
+    "Q-017": [
+      {"gold_claim_id": "Q-017_C1", "sufficient_claim_sets": [["C1"]], "notes": "1-to-1 essential_gold_match."},
+      {"gold_claim_id": "Q-017_C2", "sufficient_claim_sets": [["C2", "C3"]], "notes": "Jointly covers AM_Window_Size for 12-bit (2048) and 18-bit (131072) SN."},
+      {"gold_claim_id": "Q-017_C3", "sufficient_claim_sets": [["C4"]], "notes": "1-to-1 essential_gold_match."},
+      {"gold_claim_id": "Q-017_C4", "sufficient_claim_sets": [["C5", "C6"]], "notes": "Jointly covers UM_Window_Size for 6-bit (32) and 12-bit (2048) SN."}
+    ],
+    "Q-018": [
+      {"gold_claim_id": "Q-018_C1", "sufficient_claim_sets": [], "notes": "Uncovered: C2 strengthens normative wording and is partially_supported/unknown."}
+    ],
+    "Q-019": [
+      {"gold_claim_id": "Q-019_C1", "sufficient_claim_sets": [], "notes": "Uncovered: Rel-17 SRB0-SRB4 omitted."},
+      {"gold_claim_id": "Q-019_C2", "sufficient_claim_sets": [], "notes": "Uncovered: C1 is unqualified/ambiguous omitting Rel-17 vs Rel-18 context."},
+      {"gold_claim_id": "Q-019_C3", "sufficient_claim_sets": [["C3"]], "notes": "1-to-1 essential_gold_match."}
+    ],
+    "Q-020": [
+      {"gold_claim_id": "Q-020_C1", "sufficient_claim_sets": [["C1", "C2"]], "notes": "Jointly covers baseline 16 and capability-dependent 32 DL HARQ processes per cell."},
+      {"gold_claim_id": "Q-020_C2", "sufficient_claim_sets": [["C3"]], "notes": "1-to-1 essential_gold_match."}
+    ],
+    "Q-031": [
+      {"gold_claim_id": "Q-031_C1", "sufficient_claim_sets": [["C1"]], "notes": "1-to-1 essential_gold_match."}
+    ],
+    "Q-032": [
+      {"gold_claim_id": "Q-032_C1", "sufficient_claim_sets": [], "notes": "Uncovered: C2 contains incorrect NCR-RNTI acronym expansion (factually_correct=false)."},
+      {"gold_claim_id": "Q-032_C2", "sufficient_claim_sets": [["C3"]], "notes": "1-to-1 essential_gold_match."}
+    ],
+    "Q-033": [
+      {"gold_claim_id": "Q-033_C1", "sufficient_claim_sets": [["C1", "C2"]], "notes": "Jointly covers NCR entities (C1) and Clauses 4-13 applicability to NCR-MT (C2)."},
+      {"gold_claim_id": "Q-033_C2", "sufficient_claim_sets": [["C3"]], "notes": "1-to-1 essential_gold_match."}
+    ],
+    "Q-034": [
+      {"gold_claim_id": "Q-034_C1", "sufficient_claim_sets": [["C1"]], "notes": "1-to-1 essential_gold_match."},
+      {"gold_claim_id": "Q-034_C2", "sufficient_claim_sets": [], "notes": "Uncovered: C4 states incorrect NCR forwarding endpoints (contradicted/false)."}
+    ],
+    "Q-035": [
+      {"gold_claim_id": "Q-035_C1", "sufficient_claim_sets": [["C1"]], "notes": "1-to-1 essential_gold_match."},
+      {"gold_claim_id": "Q-035_C2", "sufficient_claim_sets": [["C2"]], "notes": "1-to-1 essential_gold_match."},
+      {"gold_claim_id": "Q-035_C3", "sufficient_claim_sets": [["C3"]], "notes": "1-to-1 essential_gold_match."}
+    ],
+    "Q-036": [
+      {"gold_claim_id": "Q-036_C1", "sufficient_claim_sets": [["C1"]], "notes": "1-to-1 essential_gold_match."},
+      {"gold_claim_id": "Q-036_C2", "sufficient_claim_sets": [["C2", "C3", "C4"]], "notes": "Jointly covers SIB24 select/reselect (C2), GroupPaging (C3), and RRCRelease missing PTM config for non-stopped G-RNTI session (C4)."}
+    ],
+    "Q-037": [
+      {"gold_claim_id": "Q-037_C1", "sufficient_claim_sets": [["C1"]], "notes": "1-to-1 essential_gold_match."}
+    ],
+    "Q-038": [
+      {"gold_claim_id": "Q-038_C1", "sufficient_claim_sets": [["C1", "C2"]], "notes": "Jointly covers RLC control PDUs > AMD PDUs (C1) and previously tx'd vs not previously tx'd AMD PDUs (C2)."},
+      {"gold_claim_id": "Q-038_C2", "sufficient_claim_sets": [["C4"]], "notes": "1-to-1 essential_gold_match."}
+    ],
+    "Q-039": [
+      {"gold_claim_id": "Q-039_C1", "sufficient_claim_sets": [], "notes": "Uncovered: C3 and C4 omit cellDTX-DRX-L1activation condition (partially_supported/unknown)."},
+      {"gold_claim_id": "Q-039_C2", "sufficient_claim_sets": [["C9", "C10"]], "notes": "Jointly covers '0'=deactivation (C9) and '1'=activation (C10)."},
+      {"gold_claim_id": "Q-039_C3", "sufficient_claim_sets": [["C13"]], "notes": "1-to-1 essential_gold_match."},
+      {"gold_claim_id": "Q-039_C4", "sufficient_claim_sets": [["C5", "C6", "C11", "C12"]], "notes": "Jointly covers 1-bit PCell/nesEvent (C5), 0-bit otherwise (C6), '0'=disabled (C11), and '1'=enabled (C12)."}
+    ],
+    "Q-040": [
+      {"gold_claim_id": "Q-040_C1", "sufficient_claim_sets": [["C1"]], "notes": "1-to-1 essential_gold_match."}
+    ]
+  }
+}

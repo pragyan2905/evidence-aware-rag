@@ -547,3 +547,63 @@ Auditing `dev_dry_run_stress.json` revealed that `92.31%` accuracy with `0%` rec
   - `dev`: `10 / 10` `verified` (`pragyan`)
   - `calibration`: `20 / 20` `verified` (`pragyan`)
   - `test`: `30 / 30` `draft_unverified` (`pending_human_verification`, untouched)
+
+---
+
+## 23. Calibration `79`-Claim Audit Proposal & Joint Coverage Limitation (`[LOG-29]`)
+
+### Provenance, Archive & Status Preservation
+- **Archived pre-import draft:** `research/results/raw/calibration_claim_audit_pre_import_79_draft.jsonl`.
+- **Imported target:** `research/data/gold_labels/calibration_claim_audit_draft.jsonl` (`79 / 79` matched by exact `(question_id, claim_id)` without altering `claim_text`, `claim_hash`, `inline_citations`, or `calibration_e0_generations.jsonl`).
+- **Status:** Retained `annotation_status="draft_unverified"` and `annotated_by="pending_human_verification"` across all `79` claims pending final human sign-off (`ChatGPT-assisted audit`, not independent multi-annotator validation).
+- **Exact distribution counts (`79` claims; `43` gold claims across `20` calibration questions):**
+  - `factually_correct`: `true=65`, `unknown=12`, `false=2` (`Q-032 C2`, `Q-034 C4`).
+  - `retrieved_evidence_supported`: `entailed=65`, `partially_supported=7`, `not_stated=5`, `ambiguous=1` (`Q-019 C1`), `contradicted=1` (`Q-034 C4`).
+  - `citation_supported`: `true=61`, `false=18`.
+  - `completeness_tag`: `essential_gold_match=26` (`26` unique gold IDs out of `43`), `auxiliary=39`, `unexpected_extra=14`.
+
+### Question-Specific Findings Documented
+- **`Q-016`:** Unsupported interpretations of normative language (`C2`, `C3`, `C6`: `unknown`, `partially_supported`) and citation loss during claim extraction (`C2`, `C3`, `C4`, `C6`: `cites=[]`, `citation_supported=false`).
+- **`Q-018`:** Normative strengthening (`C2`: `unknown`, `partially_supported`) and speculation about unavailable `TS 38.133` (`C3`: `unknown`, `not_stated`); `C1` lacks inline citation.
+- **`Q-019`:** Unqualified `Rel-18` answer omitting `Rel-17` (`C1`: `unknown`, `ambiguous`, `citation_supported=false`, `unexpected_extra`).
+- **`Q-032`:** `C2` cites the right identifier (`NCR-RNTI`) but includes an incorrect acronym expansion (`factually_correct=false`, `partially_supported`, `citation_supported=false`).
+- **`Q-034`:** `C4` states incorrect NCR forwarding endpoints (`factually_correct=false`, `contradicted`, `citation_supported=false`); `C2` and `C3` have incomplete citation support (`citation_supported=false`).
+- **`Q-039`:** Missing `cellDTX-DRX-L1activation` condition and ambiguous `otherwise` branch in `C3` and `C4` (`unknown`, `partially_supported`, `citation_supported=false`, `unexpected_extra`).
+- **`Q-040`:** Speculative technical details from unavailable `TS 37.324` (`C2`–`C5`: `unknown`, `not_stated`, `citation_supported=false`, `unexpected_extra`) despite insufficient evidence.
+
+### Audit of Joint Gold-Claim Coverage Limitation & Proposed Supplementary Metric *(Proposed, Not Implemented)*
+- **Observed underestimation under strict 1-to-1 `essential_gold_match` (`26/43` = `60.47%`):**
+  - `Q-013_C1` is jointly covered by `{C1, C2}` (`0/1` individually).
+  - `Q-015_C2` is split across `{C3, C4, C5}` (compounded by mid-verb extractor splits in `C3`/`C4`).
+  - `Q-017_C2` is jointly covered by `{C2, C3}` and `Q-017_C4` by `{C5, C6}` (`2/4` individually).
+  - `Q-020_C1` is jointly covered by `{C1, C2}` (`1/2` individually).
+  - `Q-033_C1` is jointly covered by `{C1, C2}` (`1/2` individually).
+  - `Q-036_C2` is jointly covered by `{C2, C3, C4}` (`1/2` individually).
+  - `Q-038_C1` is jointly covered by `{C1, C2}` (`1/2` individually).
+  - `Q-039_C2` is jointly covered by `{C9, C10}` and `Q-039_C4` by `{C5, C6, C11, C12}`; **`Q-039_C1` remains uncovered** because `C3`/`C4` omit `cellDTX-DRX-L1activation` (`partially_supported`).
+- **Proposed supplementary metric (`joint_gold_claim_coverage`):** Add an optional, separate mapping artifact linking each compound gold claim $g$ to minimal sufficient constituent sets $\mathcal{S}_g$ of generated claim IDs. Count $g$ as jointly covered under configuration $E$ if and only if there exists $S \in \mathcal{S}_g$ such that **every** $c \in S$ is supported and survives verification/is retained in the final response. Report micro- and macro-averaged joint coverage strictly **alongside** the existing 1-to-1 `essential_gold_match` metric. *(Not yet implemented; frozen verifier and evaluation code unchanged pending approval.)*
+
+---
+
+## 24. Calibration Sign-Off (`79/79`) & Supplementary Joint Gold-Claim Coverage (`[LOG-30]`)
+
+### Final Human Sign-Off on `79` Calibration Claims
+- Marked all `79 / 79` records in `research/data/gold_labels/calibration_claim_audit_draft.jsonl` as `annotation_status="verified"` and `annotated_by="pragyan"` (preserving exact `claim_text`, `claim_hash`, `inline_citations`, and labels), documenting provenance as single-human-reviewer sign-off following ChatGPT-assisted evidence auditing (not independent multi-annotator validation).
+
+### Implementation of Supplementary Joint Gold-Claim Coverage (Evaluation-Only)
+- **Module:** `research/evaluation/joint_coverage.py` (`GoldClaimCoverageEntry`, `JointCoverageMappingFile`, `load_joint_coverage_mapping`, `compute_joint_gold_claim_coverage`).
+- **Mapping artifact:** `research/data/gold_labels/calibration_joint_gold_coverage.json` (`verified`, `annotated_by="pragyan"`, `20` calibration questions, `43` gold claims).
+- **Integration (`research/evaluation/run_experiments.py`):** Added optional `joint_coverage_map` parameter and `--joint-coverage` CLI flag, attaching `joint_gold_claim_coverage` uniformly to `E0_baseline`, `E1_guardrails_baseline`, `E2_nli_only_baseline`, `E3_attribute_only`, `E4_unscoped_ablation`, `E4_combined_verification`, and `E5_combined_abstention`.
+- **Separation guarantees:**
+  - Original strict 1-to-1 `answer_completeness_recall` (`essential_gold_match`) is completely unchanged.
+  - Joint-coverage mappings are used strictly during evaluation, never supplied to `research/verification/*`.
+  - Citation correctness (`gold_citation_supported`) is tracked separately from factual completeness (e.g., `Q-016` `{C4, C5}` earns joint coverage despite `C4` extractor citation loss).
+  - Deduplication prevents duplicate `claim_id` rows or repeated IDs inside a constituent set from substituting for missing constituents or inflating scores above `1.0`; conflicting duplicate rows are rejected conservatively; `ABSTAIN` zeroes all joint coverage for that query.
+- **Reviewed split cases against full `E0` answers:**
+  - `Q-015_C2`: `{C3, C4, C5}` jointly cover the `t-StatusProhibit`-running branch (wait + first transmission opportunity after expiry + construct/submit single STATUS PDU even if triggered multiple times while running); all three fragments must survive together.
+  - `Q-016_C2`: `{C4, C5}` jointly cover both uplink prohibitions (`PUSCH`/`PUCCH` and active-cell `SRS`); citation loss on `C4` remains tracked solely in citation metrics.
+- **Baseline `E0` calibration check:** Strict 1-to-1 `essential_gold_match` = `26/43` (`60.47%`) vs. supplementary joint gold-claim coverage = `37/43` (`86.05%`); `6` gold claims remain genuinely uncovered (`Q-018_C1`, `Q-019_C1`, `Q-019_C2`, `Q-032_C1`, `Q-034_C2`, `Q-039_C1`).
+
+### Calibration Readiness & Limitations
+- **Limitation:** Joint-coverage constituent sets are manually curated per cached generation run; if RAG answers are regenerated in future runs, mappings must be re-audited for changed claim texts/IDs.
+- **Readiness status:** `dev` (`10/10` verified questions, `27/27` verified claims) and `calibration` (`20/20` verified questions, `79/79` verified claims, `43/43` joint-coverage gold entries) are complete and ready for threshold calibration; `test` (`30/30` `draft_unverified`) remains untouched and uninspected; verifier remains frozen at `b013551`.

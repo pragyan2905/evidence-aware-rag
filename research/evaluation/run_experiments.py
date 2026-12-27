@@ -50,6 +50,11 @@ from research.evaluation.claim_audit import (
     is_claim_supported_label,
     load_claim_annotations_jsonl,
 )
+from research.evaluation.joint_coverage import (
+    GoldClaimCoverageEntry,
+    compute_joint_gold_claim_coverage,
+    load_joint_coverage_mapping,
+)
 from research.evaluation.metrics import (
     EvaluatedClaimRecord,
     EvaluatedQueryRecord,
@@ -388,6 +393,7 @@ def run_e0_to_e5(
     cached_records: Sequence[CachedGenerationRecord],
     gold_items: Sequence[BenchmarkItem],
     claim_annotations: Optional[Sequence[GeneratedClaimAnnotation]] = None,
+    joint_coverage_map: Optional[Dict[str, List[GoldClaimCoverageEntry]]] = None,
     split_filter: Optional[str] = None,
     evidence_mode: str = "retrieved",
     require_verified: bool = True,
@@ -537,6 +543,17 @@ def run_e0_to_e5(
             "per_query": res["per_query"],
             "raw_traces": res["raw_traces"],
         }
+
+    # Supplementary joint gold-claim coverage (evaluation-only, separate from strict
+    # individual `answer_completeness_recall`, applied uniformly to E0..E5 & E4_unscoped)
+    if joint_coverage_map is not None:
+        configs_out["E0_baseline"]["joint_gold_claim_coverage"] = compute_joint_gold_claim_coverage(
+            e0_records, joint_coverage_map
+        )
+        for label, res in cfg_results.items():
+            configs_out[label]["joint_gold_claim_coverage"] = compute_joint_gold_claim_coverage(
+                res["records"], joint_coverage_map
+            )
 
     return {
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
@@ -895,6 +912,7 @@ def main() -> None:
     parser.add_argument("--cache", help="CachedGenerationRecord JSONL (required for natural mode).")
     parser.add_argument("--gold", help="BenchmarkItem JSONL (for natural mode).")
     parser.add_argument("--claim-annotations", help="Verified GeneratedClaimAnnotation JSONL.")
+    parser.add_argument("--joint-coverage", help="Optional verified evaluation-only joint gold-claim coverage JSON.")
     parser.add_argument("--stress", help="StressTestItem JSONL (required for stress_test mode).")
     parser.add_argument("--split", default=None, help="Split filter: dev, calibration, or test.")
     parser.add_argument("--allow-unverified", action="store_true", help="Dev dry-run override to allow draft_unverified items.")
@@ -911,10 +929,16 @@ def main() -> None:
         cached = load_cached_generations_jsonl(args.cache)
         gold = load_benchmark_jsonl(args.gold)
         claim_anns = load_claim_annotations_jsonl(args.claim_annotations) if args.claim_annotations else None
+        joint_cov = (
+            load_joint_coverage_mapping(args.joint_coverage, require_verified=not args.allow_unverified).questions
+            if args.joint_coverage
+            else None
+        )
         summary = run_e0_to_e5(
             cached_records=cached,
             gold_items=gold,
             claim_annotations=claim_anns,
+            joint_coverage_map=joint_cov,
             split_filter=args.split,
             evidence_mode=args.evidence_mode,
             require_verified=not args.allow_unverified,

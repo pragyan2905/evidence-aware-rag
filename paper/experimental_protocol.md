@@ -88,3 +88,11 @@ All configurations run on **identical cached RAG generations** (`e0_generations.
 ## 9. Verified `dev` Claim-Audit State & Completeness Schema Limitation (`[LOG-26]`)
 - **Verified `dev` claim audit (`27 / 27` in `research/data/gold_labels/dev_claim_audit_draft.jsonl`):** Completed by single reviewer (`pragyan`) with AI-assisted evidence auditing (not independent multi-annotator validation): `factually_correct` (`true=24`, `unknown=3`), `retrieved_evidence_supported` (`entailed=22`, `partially_supported=2`, `not_stated=1`, `ambiguous=2`), `citation_supported` (`true=20`, `false=7`), `completeness_tag` (`essential_gold_match=16`, `auxiliary=8`, `unexpected_extra=3`).
 - **Completeness schema limitation:** No `partial_gold_match` enum value exists yet in `GeneratedClaimAnnotation`; partially satisfied claims (omitting thresholds or fallback priorities in `Q-008`/`Q-010`) are conservatively assigned `auxiliary` without full `essential_gold_match` credit, and single-chunk citation gaps (`Q-002` `C1`, `Q-008` `C1`, `Q-009` `C1`, `Q-010` `C5`) are preserved via `citation_supported: false`.
+
+---
+
+## 10. Supplementary Joint Gold-Claim Coverage Metric (`[LOG-30]`)
+- **Role:** Reported strictly **alongside** (never replacing) strict 1-to-1 `answer_completeness_recall` across all configurations (`E0`–`E5`, `E4_unscoped`) via `--joint-coverage`.
+- **Rule:** Gold claim $g$ counts as covered iff `decision != abstain` and there exists a human-annotated sufficient constituent set $S \in \mathcal{S}_g$ where every unique $c \in S$ is present, survived verification (`predicted_supported=True`), and is evidentially/factually supported (`gold_supported=True` and `gold_factually_correct is not False`). Citation correctness (`gold_citation_supported`) is evaluated independently.
+- **Isolation:** Human-annotated mappings (`calibration_joint_gold_coverage.json`) are strictly evaluation-only and never enter `research/verification/*`.
+- **Current readiness:** `calibration` split fully verified (`20/20` questions, `79/79` claims, `43/43` joint-coverage mappings) and ready for threshold calibration; `test` split (`30/30`) remains `draft_unverified` and uninspected.
