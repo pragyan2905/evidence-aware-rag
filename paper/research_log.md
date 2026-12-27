@@ -607,3 +607,34 @@ Auditing `dev_dry_run_stress.json` revealed that `92.31%` accuracy with `0%` rec
 ### Calibration Readiness & Limitations
 - **Limitation:** Joint-coverage constituent sets are manually curated per cached generation run; if RAG answers are regenerated in future runs, mappings must be re-audited for changed claim texts/IDs.
 - **Readiness status:** `dev` (`10/10` verified questions, `27/27` verified claims) and `calibration` (`20/20` verified questions, `79/79` verified claims, `43/43` joint-coverage gold entries) are complete and ready for threshold calibration; `test` (`30/30` `draft_unverified`) remains untouched and uninspected; verifier remains frozen at `b013551`.
+
+---
+
+## 25. Calibration Split Results, Threshold Sweep & Failure Analysis (`[LOG-31]`)
+
+### Provenance & Frozen Configuration
+- **Data used (strictly `calibration`, `test` uninspected):** `20` verified calibration questions, `79` verified generated claims (`calibration_e0_generations.jsonl`), `43` verified joint gold-claim mappings (`calibration_joint_gold_coverage.json`).
+- **Environment & Overhead:** `MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli` (`local_files_only=True`), NLI load+warmup `2,467.13 ms`, total offline calibration runtime `241.33 s`, peak RSS `2,152.95 MB`.
+- **Saved artifacts:** `research/results/tables/calibration_e0_e5_results.json`, `research/results/tables/calibration_threshold_sweep.json`, `research/results/frozen_calibration_config.json`, `research/results/figures/calibration_{metric_comparison,risk_coverage,threshold_sweep}.png`.
+- **Pre-registered selection outcome:** Target empirical unsupported-claim risk $\le 0.10$ **met** (`target_met=True`). Pre-registered tie-breakers selected **`min_supported_ratio=1.0`, `abstain_on_critical_failure=True`** (all four points `{0.75, 1.0} × {True, False}` tied at `cov=0.20`, `risk=0.00`, `strict=0.15`, `joint_micro=0.1628 (7/43)`). *Experimental target only on `n=20`; NOT a statistically guaranteed finite-sample risk bound.*
+
+### Comparative Results (`n=20` Calibration Questions, `79` Claims, `43` Gold Claims)
+| Config | Full / Part / Abst | Cov | Sel Risk | Unans Rej | Claim P / R / F1 | BalAcc / MacroF1 | Factual Agree (`unk=12`) | Gold Cit Sup | Strict Comp | Joint Comp (Micro / Macro) | Mean Lat (ms) | AURC |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `E0_baseline` | `20 / 0 / 0` | `1.00` | `0.35` | `0.00` | `0.8228 / 1.0000 / 0.9028` | `0.5000 / None` | `0.9701` | `0.7722` | `0.6042` | `0.8605 (37/43) / 0.8542` | `0.03` | `None` |
+| `E1_guardrails` | `14 / 2 / 4` | `0.80` | `0.25` | `1.00` | `0.9077 / 0.9077 / 0.9077` | `0.7395 / 0.7395` | `0.8806` | `0.7722` | `0.5292` | `0.7442 (32/43) / 0.6917` | `1.51` | `0.0609` |
+| `E2_nli_only` | `8 / 1 / 11` | `0.45` | `0.00` | `1.00` | `0.9333 / 0.6462 / 0.7637` | `0.7159 / 0.6110` | `0.6269` | `0.7722` | `0.3000` | `0.3721 (16/43) / 0.4250` | `3,427.81` | `0.0045` |
+| `E3_attr_only` | `20 / 0 / 0` | `1.00` | `0.85` | `0.00` | `1.0000 / 0.1077 / 0.1945` | `0.5538 / 0.2600` | `0.1343` | `0.7722` | `0.0500` | `0.0698 (3/43) / 0.0625` | `58.21` | `0.0000` |
+| `E4_unscoped` | `20 / 0 / 0` | `1.00` | `0.35` | `0.00` | `0.9032 / 0.4308 / 0.5834` | `0.6082 / 0.4692` | `0.4328` | `0.7722` | `0.2667` | `0.3256 (14/43) / 0.3292` | `3,458.70` | `0.0183` |
+| `E4_combined` | `20 / 0 / 0` | `1.00` | `0.35` | `0.00` | `0.9062 / 0.4462 / 0.5980` | `0.6159 / 0.4793` | `0.4478` | `0.7722` | `0.2500` | `0.3023 (13/43) / 0.3125` | `2,532.34` | `0.0293` |
+| `E5_default (0.50)` | `4 / 1 / 15` | `0.25` | `0.20` | `1.00` | `0.9062 / 0.4462 / 0.5980` | `0.6159 / 0.4793` | `0.4478` | `0.7722` | `0.1500` | `0.1628 (7/43) / 0.2000` | `2,583.16` | `0.0293` |
+| **`E5_frozen (1.00, crit=True)`** | **`4 / 0 / 16`** | **`0.20`** | **`0.00`** | **`1.00`** | *(same claim verifier)* | *(same claim verifier)* | *(same)* | *(same)* | **`0.1500`** | **`0.1628 (7/43)`** | `~2,583` | `0.0293` |
+
+### Critical Findings, Failure Modes & Sample-Size Limitations
+- **Why `E4`/`E5` underperformed `E2_nli_only` on real calibration RAG answers (`E4` vs `E2` claim acc `-0.1646`, 95% CI `[-0.3204, -0.0366]`, McNemar `p=0.0072`):**
+  1. `release:same_release_conflict` fired **`17` times** (dominant false-rejection cause — the same polarity-heuristic bug previously observed on `Q-010_C3` triggers widely on real multi-clause RAG answers such as `Q-014`, `Q-017`, `Q-037`).
+  2. `citation_missing` fired **`11` times** (mostly extractor-dropped inline citations such as `Q-016`, `Q-018`, `Q-034`, `Q-040`).
+  3. `attr:entity_mismatch` (`8`), `nli:scoped_contradiction` (`7`), `condition:missing_evidence` (`6`), `modality:missing_evidence` (`4`), `numeric:missing_unit` (`3`), and `attr:value_or_unit_mismatch` (`3`) compounded over-rejection.
+- **Scoping ablation (`E4` vs `E4_unscoped`):** `+0.0127` claim accuracy (95% CI `[-0.0317, +0.0563]`, McNemar `p=1.0`, not significant on `n=79`), though scoping cut mean latency from `3,458.7 ms` to `2,532.3 ms` (`-26.8%`).
+- **Threshold sensitivity (`10`-point sweep):** Coverage drops sharply from `0.80` (`thr=0.0, crit=False, risk=0.1875`) → `0.45` (`thr=0.50, crit=False, risk=0.1111`) → `0.20` (`thr>=0.75, risk=0.00`). With `n=20`, a single answered error (`Q-019` at `0.50`) shifts empirical risk by `11–20` percentage points, so `0%` observed risk at `4/20` answered has a wide uncertainty interval and cannot be extrapolated as a finite-sample risk guarantee.
+- **Decision:** Keep the verifier frozen (`b013551`) and thresholds frozen (`min_supported_ratio=1.0, abstain_on_critical_failure=True`) before touching `test` unless a principled, pre-registered v2 fix (addressing `release:same_release_conflict` polarity false positives) is explicitly approved before held-out evaluation.

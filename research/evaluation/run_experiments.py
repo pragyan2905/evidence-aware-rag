@@ -305,7 +305,7 @@ def _eval_config_record(
             elif cv is not None and "numeric" in cv.verifier_outputs:
                 num_err = cv.verifier_outputs["numeric"].status == "mismatch"
 
-            if pred_sup and comp_rel and mg_id:
+            if dec.decision != DecisionType.ABSTAIN and pred_sup and comp_rel and mg_id:
                 matched_gold_ids.add(mg_id)
 
             eval_claims.append(

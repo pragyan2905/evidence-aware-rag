@@ -96,3 +96,19 @@ All configurations run on **identical cached RAG generations** (`e0_generations.
 - **Rule:** Gold claim $g$ counts as covered iff `decision != abstain` and there exists a human-annotated sufficient constituent set $S \in \mathcal{S}_g$ where every unique $c \in S$ is present, survived verification (`predicted_supported=True`), and is evidentially/factually supported (`gold_supported=True` and `gold_factually_correct is not False`). Citation correctness (`gold_citation_supported`) is evaluated independently.
 - **Isolation:** Human-annotated mappings (`calibration_joint_gold_coverage.json`) are strictly evaluation-only and never enter `research/verification/*`.
 - **Current readiness:** `calibration` split fully verified (`20/20` questions, `79/79` claims, `43/43` joint-coverage mappings) and ready for threshold calibration; `test` split (`30/30`) remains `draft_unverified` and uninspected.
+
+---
+
+## 11. Pre-Registered Calibration Threshold Grid & Selection Rules (`[LOG-31]`)
+*(Documented BEFORE executing the calibration sweep on `n=20` verified calibration questions / `79` verified claims.)*
+
+- **Predefined candidate operating points (`10` total, frozen verifier `b013551`):**
+  - `min_supported_ratio` $\in \{0.0, 0.25, 0.50, 0.75, 1.0\}$
+  - `abstain_on_critical_failure` $\in \{\text{True}, \text{False}\}$
+- **Empirical risk target:** Answer-level unsupported-claim selective risk $\le 0.10$ (`10%`) among answered calibration queries (`answered >= 1`). Explicitly an empirical experimental target on `n=20`, **not** a statistically guaranteed finite-sample risk bound.
+- **Selection objective & strict tie-breaking order:**
+  1. Filter to feasible points (`answered >= 1` and `selective_risk <= 0.10`).
+  2. Maximize `answer_coverage`.
+  3. Break ties by: (a) higher micro `joint_gold_claim_coverage`, (b) lower `selective_risk`, (c) higher strict `answer_completeness_recall`, (d) `abstain_on_critical_failure = True`, (e) higher `min_supported_ratio`.
+  4. **If infeasible (no point $\le 0.10$):** Report honestly; identify lowest-risk point with `answered >= 1` (ties: highest coverage → highest micro joint coverage → `abstain_on_critical_failure = True`).
+- **Retained-content completeness guarantee:** Both strict `answer_completeness_recall` and supplementary `joint_gold_claim_coverage` score `0.0` for any query where `decision == abstain` (`run_experiments.py` checks `dec.decision != DecisionType.ABSTAIN`). Claim-level verification classification metrics (`precision`, `recall`, `balanced_accuracy`, `macro_f1`) remain strictly separate from answer-quality metrics.
