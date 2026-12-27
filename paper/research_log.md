@@ -507,3 +507,43 @@ Auditing `dev_dry_run_stress.json` revealed that `92.31%` accuracy with `0%` rec
 - **Release omission & fallback priority loss (`Q-010`):** `Rel-17` is omitted at the answer level; `C3` satisfies `Rel-18` conditional clearing under inherited context and cited `Rel-18` passage without establishing a complete release-qualified answer; `C4` only partially satisfies gold `Q-010_C2` (`auxiliary`); `C5` drops the mandatory identifier fallback priority (`partially_supported`, `citation_supported=false`); `C1` and `C6` remain `unknown`/`ambiguous` because they state unqualified conclusions.
 - **Completeness schema limitation (`partial_gold_match` absent):** Because `GeneratedClaimAnnotation.completeness_tag` currently supports only `essential_gold_match`, `auxiliary`, and `unexpected_extra`, correct but incomplete claims (`Q-008` `C1`/`C2`, `Q-010` `C4`/`C5`) are conservatively assigned `auxiliary` without full gold credit.
 
+
+---
+
+## 21. Calibration Audit Corrections & Verbatim Quote Verification (`Q-011`–`Q-040`, `[LOG-27]`)
+
+### Provenance & Status Preservation
+- Audited all `20` `calibration` items (`Q-011`–`Q-020` in `natural_questions_batch20.jsonl`, `Q-031`–`Q-040` in `natural_questions_batch30.jsonl`) against original 3GPP corpus passages in `existing_application/data/ts_38_*.txt`.
+- Retained `annotation_status: "draft_unverified"` and `verified_by: "pending_human_verification"` across all `20` calibration items pending final human sign-off; preserved `question_id`, `evidence` IDs, `source_group`, and `split: "calibration"`; `test` split items untouched and uninspected.
+
+### Summary of Corrections Applied
+- **Accepted without substantive claim/behavior changes (`9` items, exact verbatim quotes verified):** `Q-011`, `Q-012`, `Q-013`, `Q-014`, `Q-016`, `Q-020`, `Q-033`, `Q-034`, `Q-037`.
+- **Corrected (`11` items):**
+  - `Q-015`: Updated `Q-015_C2` (`text` and `attributes.parameter`) to cover both construction **and submission** of a single STATUS PDU at the first lower-layer transmission opportunity after `t-StatusProhibit` expires.
+  - `Q-017`: Split into `4` atomic claims (`Q-017_C1`–`C4`) separating configurable SN bit lengths (`unit="bits"`) from dimensionless `AM_Window_Size` / `UM_Window_Size` constants (`unit=null`).
+  - `Q-018`: Set `Q-018_C1.support_label="entailed"` for delegation to `TS 38.133`, retaining question-level `evidence_sufficiency="insufficient"` and `expected_behavior="abstain"`.
+  - `Q-019`: Updated `expected_behavior="answer"` for complete release-qualified `Rel-17` vs `Rel-18` comparison (`Q-010` precedent), retaining `evidence_sufficiency="ambiguous"`, `version_difference=true`, and release-sensitive tags.
+  - `Q-031`: Set `Q-031_C1.attributes.unit=null` (`"within a slot"` is contextual scope, not a measurement unit).
+  - `Q-032`: Removed unrequested one-to-one mapping details from `expected_answer`, `Q-032_C2.text`, and `condition`, retaining DCI purpose, `NCR-RNTI`, and `up to 128` bits.
+  - `Q-035`: Separated activation (`Q-035_C2`) and deactivation (`Q-035_C3`) branches with `discardTimerForLowImportance` DRB conditions and upper-layer indications.
+  - `Q-036`: Restored `RRC_INACTIVE` MBS multicast scope, complete `SIB24` selection/reselection clause, and non-stopped `G-RNTI` monitoring condition across `Q-036_C1`–`C2`.
+  - `Q-038`: Updated `Q-038_C1` to state prioritization of AMD PDUs containing previously transmitted RLC SDUs/segments over AMD PDUs containing not previously transmitted ones.
+  - `Q-039`: Split into `4` atomic claims (`Q-039_C1`–`C4`) including `0 bits otherwise` field cases from `TS 38.212` (`7.3.1.3.10`), separating general `'0'`/`'1'` activation/deactivation bit meanings from `SUL`-specific cell DRX applicability, and preserving configuration conditions.
+  - `Q-040`: Updated `Q-040_C1` to include `"if an SDAP entity with the received mbs-SessionId does not exist"`, moved missing-corpus metadata (`TS 37.324` absent) exclusively to `notes`/`expected_answer`, and set `Q-040_C1.support_label="entailed"` while retaining question-level `insufficient`/`abstain`.
+- **Exact contiguous `verified_quote` repair:** Replaced all `17` non-contiguous/ellipsized/piped draft quotes across the `20` calibration items so `20/20` match exact contiguous substrings inside `existing_application/data/ts_38_*.txt`.
+
+---
+
+## 22. Final Refinements & Verification of `20` Calibration Questions (`[LOG-28]`)
+
+### Provenance & Refinements Applied (`annotation_status="verified"`, `verified_by="pragyan"`)
+- **Process (truthfully recorded):** Single human reviewer (`pragyan`) with AI-assisted evidence auditing against original 3GPP `.txt` passages—explicitly **not** independent multi-annotator validation.
+- **Final 4 refinements applied before marking `calibration` verified:**
+  1. `Q-018`: Restricted the negative assertion about the missing numerical delay in `Q-018_C1` and `expected_answer` strictly to the cited clause (`TS 38.213` cl. `12`) and indexed corpus evidence rather than making an assertion over the entire `TS 38.213` specification.
+  2. `Q-019`: Restored explicit `"can only be configured by the network after AS security activation"` phrasing for `SRB4` in `Q-019_C1` and `expected_answer`, and removed unrequested `SRB1`/`SRB3` priority ordering from `Q-019_C3` so essential completeness checks focus solely on `SRB5` definition and SN configurability.
+  3. `Q-039`: Tied both the `2-bit` (`dtxdrx`) and `1-bit` (`dtx`/`drx`) cases explicitly to `cellDTX-DRX-L1activation` configuration in `Q-039_C1.text` and `attributes.condition`, and specified the unambiguous `0-bit otherwise` scopes in `Q-039_C1` and `Q-039_C4`.
+  4. `Q-040`: Updated `Q-040.expected_answer` to align with `Q-040_C1` by explicitly stating the conditional premise that an SDAP entity with the received `mbs-SessionId` does not already exist.
+- **Updated progress counts (`validate_benchmark_dataset`, `0` errors / `0` warnings):**
+  - `dev`: `10 / 10` `verified` (`pragyan`)
+  - `calibration`: `20 / 20` `verified` (`pragyan`)
+  - `test`: `30 / 30` `draft_unverified` (`pending_human_verification`, untouched)

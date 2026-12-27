@@ -176,10 +176,11 @@ def test_batch20_validates_jointly_without_leakage():
     batch20_items = load_benchmark_jsonl(batch20_path)
 
     assert len(batch20_items) == 20
-    assert all(item.annotation_status == AnnotationStatus.DRAFT_UNVERIFIED for item in batch20_items)
-    assert all(item.verified_by == "pending_human_verification" for item in batch20_items)
-    assert sum(1 for item in batch20_items if item.split == DatasetSplit.CALIBRATION) == 10
-    assert sum(1 for item in batch20_items if item.split == DatasetSplit.TEST) == 10
+    cal20 = [it for it in batch20_items if it.split == DatasetSplit.CALIBRATION]
+    test20 = [it for it in batch20_items if it.split == DatasetSplit.TEST]
+    assert len(cal20) == 10 and len(test20) == 10
+    assert all(it.annotation_status == AnnotationStatus.VERIFIED and it.verified_by == "pragyan" for it in cal20)
+    assert all(it.annotation_status == AnnotationStatus.DRAFT_UNVERIFIED and it.verified_by == "pending_human_verification" for it in test20)
     assert all(len(item.evidence) >= 1 and all(e.chunk_id for e in item.evidence) for item in batch20_items)
 
     # All 8 specifications must be represented in batch20
@@ -223,10 +224,11 @@ def test_batch30_and_full_benchmark_60_isolated():
     batch30_items = load_benchmark_jsonl(batch30_path)
 
     assert len(batch30_items) == 30
-    assert all(item.annotation_status == AnnotationStatus.DRAFT_UNVERIFIED for item in batch30_items)
-    assert all(item.verified_by == "pending_human_verification" for item in batch30_items)
-    assert sum(1 for item in batch30_items if item.split == DatasetSplit.CALIBRATION) == 10
-    assert sum(1 for item in batch30_items if item.split == DatasetSplit.TEST) == 20
+    cal30 = [it for it in batch30_items if it.split == DatasetSplit.CALIBRATION]
+    test30 = [it for it in batch30_items if it.split == DatasetSplit.TEST]
+    assert len(cal30) == 10 and len(test30) == 20
+    assert all(it.annotation_status == AnnotationStatus.VERIFIED and it.verified_by == "pragyan" for it in cal30)
+    assert all(it.annotation_status == AnnotationStatus.DRAFT_UNVERIFIED and it.verified_by == "pending_human_verification" for it in test30)
     assert all(len(item.evidence) >= 1 and all(e.chunk_id for e in item.evidence) for item in batch30_items)
 
     # New structured benchmark = 60 items (10 dev, 20 calibration, 30 test)
