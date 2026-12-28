@@ -107,11 +107,21 @@ def _chunk_compatibility_score(claim_text: str, claim_rels: List[str], claim_spe
     return score
 
 
+def _release_compatible(chunk: Any, claim_rels: Sequence[str]) -> bool:
+    """Returns False strictly when a single- or multi-release claim explicitly excludes chunk's release."""
+    if not claim_rels:
+        return True
+    meta = getattr(chunk, "metadata", None)
+    c_rel = normalize_release_label(getattr(meta, "release_version", None)) if meta else None
+    return (c_rel is None) or (c_rel in claim_rels)
+
+
 def map_claim_evidence_v3(
     claims: Sequence[V3Claim],
     evidence_chunks: Sequence[Any],
     use_citation_recovery: bool = True,
     question_context: Optional[str] = None,
+    recovery_min_score: float = 1.8,
 ) -> List[V3EvidenceMapping]:
     """
     Maps each V3Claim to retrieved chunks in `selected_evidence`.
@@ -134,14 +144,18 @@ def map_claim_evidence_v3(
         valid_orig = [chunk_by_id[cid].metadata.chunk_id for cid in orig_ids if cid.lower() in chunk_by_id]
         orig_valid = bool(orig_ids) and len(valid_orig) == len(orig_ids)
 
-        # Effective citations include conservatively propagated quote-span citations
-        inh_valid = [chunk_by_id[cid].metadata.chunk_id for cid in cl.inherited_citations if cid.lower() in chunk_by_id]
-        mapped_ids = list(dict.fromkeys(valid_orig + inh_valid))
-        repaired_ids: List[str] = [x for x in inh_valid if x not in valid_orig]
-
         claim_rels = extract_releases_from_text(cl.raw_text) or ([cl.inherited_release] if cl.inherited_release else []) or q_rels
         claim_specs = extract_spec_numbers(cl.raw_text) or q_specs
         claim_clauses = extract_clause_ids(cl.raw_text) or q_clauses
+
+        # Inherited citations are accepted only if release-compatible (prevents cross-release bleed)
+        inh_valid = [
+            chunk_by_id[cid].metadata.chunk_id
+            for cid in cl.inherited_citations
+            if cid.lower() in chunk_by_id and _release_compatible(chunk_by_id[cid.lower()], claim_rels)
+        ]
+        mapped_ids = list(dict.fromkeys(valid_orig + inh_valid))
+        repaired_ids: List[str] = [x for x in inh_valid if x not in valid_orig]
 
         # Conservative recovery when citations are missing, invalid, or clearly insufficient
         cit_note = "valid_inline_citation" if orig_valid else ("missing_inline_citation" if not orig_ids else "invalid_citation_id")
@@ -153,31 +167,31 @@ def map_claim_evidence_v3(
                         ch.metadata.chunk_id,
                     )
                     for ch in evidence_chunks
-                    if getattr(ch, "metadata", None)
+                    if getattr(ch, "metadata", None) and _release_compatible(ch, claim_rels)
                 ],
                 key=lambda x: x[0],
                 reverse=True,
             )
             for sc, cid in ranked:
-                if sc >= 1.8 and cid not in mapped_ids:
+                if sc >= recovery_min_score and cid not in mapped_ids:
                     mapped_ids.append(cid)
                     repaired_ids.append(cid)
                     cit_note = f"{cit_note};recovered_from_selected_evidence"
                     if len(mapped_ids) >= 2:
                         break
         elif use_citation_recovery and mapped_ids:
-            # Check if a cited chunk lacks key technical identifiers that exist in another compatible chunk
+            # Check if a cited chunk lacks key technical identifiers that exist in another release-compatible chunk
             joined_low = " ".join((chunk_by_id[mid.lower()].text or "") for mid in mapped_ids if mid.lower() in chunk_by_id).lower()
             c_ids = [m.group(0).lower() for m in _TECH_ID_RE.finditer(cl.raw_text) if m.group(0).lower() not in {"rel-17", "rel-18"}]
             missing_ids = [tid for tid in c_ids if tid not in joined_low]
             if missing_ids:
                 for ch in evidence_chunks:
                     cid = ch.metadata.chunk_id
-                    if cid in mapped_ids:
+                    if cid in mapped_ids or not _release_compatible(ch, claim_rels):
                         continue
                     sc = _chunk_compatibility_score(cl.raw_text, claim_rels, claim_specs, claim_clauses, ch)
                     ch_low = (ch.text or "").lower()
-                    if sc >= 1.5 and any(tid in ch_low for tid in missing_ids):
+                    if sc >= max(1.5, recovery_min_score - 0.3) and any(tid in ch_low for tid in missing_ids):
                         mapped_ids.append(cid)
                         repaired_ids.append(cid)
                         cit_note = f"{cit_note};added_conjunctive_chunk_for_missing_ids"

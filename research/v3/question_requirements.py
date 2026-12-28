@@ -47,11 +47,12 @@ _HEADER_RE = re.compile(
     r"^(?:the\s+following\s+[^:]{3,60}:|summary:?|overview:?)\s*$",
     re.IGNORECASE,
 )
-# Split subquestions ONLY on genuine interrogative boundaries — NEVER blindly on every 'and'
+# Split subquestions ONLY on genuine interrogative or imperative clause boundaries —
+# NEVER blindly on every 'and' (preserves coordinated entities like "Serving Cell ID and BWP ID").
 _SUBQ_SPLIT_RE = re.compile(
-    r"(?:\?\s+|,\s*and\s+(?=(?:what|which|how|when|where|whether|is|are|does|do|under\s+what)\b)|"
-    r"\s+and\s+(?=(?:what|which|how|when|where|whether|is\s+delta|does\s+it|how\s+does|under\s+what)\b)|"
-    r";\s*(?=(?:what|which|how|when|where|whether)\b))",
+    r"(?:\?\s+|,\s*and\s+(?=(?:what|which|how|when|where|whether|is|are|does|do|under\s+what|list|state|explain|identify|specify|describe)\b)|"
+    r"\s+and\s+(?=(?:what|which|how|when|where|whether|is\s+delta|does\s+it|how\s+does|under\s+what|list\s+the|state\s+the|explain\s+how|identify\s+the|specify\s+the|describe\s+the)\b)|"
+    r";\s*(?=(?:what|which|how|when|where|whether|list|state|explain|identify|specify|describe)\b))",
     re.IGNORECASE,
 )
 _COMPARISON_RE = re.compile(r"\b(?:differ|difference|versus|vs\.?|compare|comparison|between\s+.+\s+and\s+)\b", re.IGNORECASE)
@@ -166,6 +167,8 @@ def parse_question_requirements(question: str) -> RequirementParseResult:
 def map_claims_to_requirements(
     claims: List[V3Claim],
     req_result: RequirementParseResult,
+    overlap_threshold: float = 0.25,
+    uncertain_overlap_threshold: float = 0.12,
 ) -> List[V3Claim]:
     """
     Maps each extracted V3Claim to requested QuestionRequirements and assigns
@@ -185,7 +188,6 @@ def map_claims_to_requirements(
     }
 
     # First pass: direct header detection + token/parameter overlap
-    claim_by_id = {c.claim_id: c for c in claims}
     out: List[V3Claim] = []
     for cl in claims:
         txt_s = cl.raw_text.strip()
@@ -205,7 +207,7 @@ def map_claims_to_requirements(
                 continue
             ov = len(c_toks & rtoks) / len(rtoks)
             p_hit = any(p in c_low for p in req_params[rid])
-            if ov >= 0.25 or (p_hit and len(c_toks & rtoks) >= 2):
+            if ov >= overlap_threshold or (p_hit and len(c_toks & rtoks) >= 2):
                 matched_rids.append(rid)
             best_score = max(best_score, ov)
 
@@ -214,7 +216,7 @@ def map_claims_to_requirements(
         elif cl.parent_context_claim_id or cl.depends_on_claim_ids:
             # Dependent bullet/branch may be essential if its parent is essential; mark supporting until closure
             role = ClaimRole.SUPPORTING
-        elif best_score >= 0.12:
+        elif best_score >= uncertain_overlap_threshold:
             # Borderline overlap: DO NOT silently mark auxiliary/removable!
             role = ClaimRole.ROLE_UNCERTAIN
         elif req_result.parser_uncertain:
@@ -224,12 +226,18 @@ def map_claims_to_requirements(
 
         out.append(cl.model_copy(update={"role": role, "mapped_requirement_ids": matched_rids}))
 
-    # Second pass: promote `supporting` / `role_uncertain` claims that serve as direct dependencies
+    # Second pass: promote `supporting` or `role_uncertain` claims that serve as direct dependencies
     # of an `essential` claim, or inherit their parent's requirement IDs.
     by_id = {c.claim_id: c for c in out}
+    ess_deps: Set[str] = set()
+    for c in out:
+        if c.role == ClaimRole.ESSENTIAL:
+            ess_deps.update(c.depends_on_claim_ids)
+            if c.parent_context_claim_id:
+                ess_deps.add(c.parent_context_claim_id)
     final: List[V3Claim] = []
     for cl in out:
-        if cl.role == ClaimRole.SUPPORTING and cl.parent_context_claim_id in by_id:
+        if cl.role in {ClaimRole.SUPPORTING, ClaimRole.ROLE_UNCERTAIN} and cl.parent_context_claim_id in by_id:
             parent = by_id[cl.parent_context_claim_id]
             if parent.role == ClaimRole.ESSENTIAL and not cl.mapped_requirement_ids:
                 final.append(
@@ -241,5 +249,8 @@ def map_claims_to_requirements(
                     )
                 )
                 continue
+        if cl.role == ClaimRole.ROLE_UNCERTAIN and cl.claim_id in ess_deps and not cl.is_header_like:
+            final.append(cl.model_copy(update={"role": ClaimRole.SUPPORTING}))
+            continue
         final.append(cl)
     return final

@@ -15,7 +15,7 @@ import re
 import time
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-from research.v3.evidence_mapper import _best_aligned_span, _chunk_compatibility_score
+from research.v3.evidence_mapper import _best_aligned_span, _chunk_compatibility_score, _release_compatible, _toks
 from research.v3.schemas import (
     V3Claim,
     V3ConfigPolicy,
@@ -28,12 +28,42 @@ from research.verification.release_verification import extract_clause_ids, extra
 from research.verification.schemas import NLILabel, NLIVerificationResult
 from research.verification.version_check import extract_releases_from_text
 
+_TECH_ANCHOR_RE = re.compile(
+    r"\b(?:[a-z]+[A-Z][A-Za-z0-9-]*|[A-Za-z]+-[A-Za-z0-9-]+|T\d{3,4}|SIB\d+|SRB\d+|FR[12](?:-\d+)?)\b"
+)
+
 # Shared in-memory NLI pair cache keyed by (model_revision, premise, hypothesis, max_length)
 _PAIR_CACHE: Dict[Tuple[str, str, str, int], Dict[str, float]] = {}
 
 
 def clear_recheck_cache() -> None:
     _PAIR_CACHE.clear()
+
+
+def _in_margin_band(score: float, threshold: float, band: Optional[float]) -> bool:
+    if band is None:
+        return True
+    return abs(score - threshold) <= band
+
+
+def _window_shares_claim_anchor(claim: V3Claim, window_text: str) -> bool:
+    """Prevents unrelated supporting windows from rescuing or diluting real contradictions."""
+    w_low = (window_text or "").lower()
+    if not w_low:
+        return False
+    c_ids = {
+        m.group(0).lower()
+        for m in _TECH_ANCHOR_RE.finditer(claim.raw_text)
+        if m.group(0).lower() not in {"rel-17", "rel-18"}
+    }
+    if c_ids and any(tid in w_low for tid in c_ids):
+        return True
+    c_toks = _toks(claim.raw_text)
+    if not c_toks:
+        return False
+    w_toks = _toks(window_text)
+    overlap_ratio = len(c_toks & w_toks) / len(c_toks)
+    return overlap_ratio >= 0.40
 
 
 def should_trigger_recheck(
@@ -51,6 +81,8 @@ def should_trigger_recheck(
     lbl = nli_result.label.value
     ent = float(nli_result.scores.get(NLILabel.ENTAILMENT.value, 0.0))
     con = float(nli_result.scores.get(NLILabel.CONTRADICTION.value, 0.0))
+    neu = float(nli_result.scores.get(NLILabel.NEUTRAL.value, 0.0))
+    band = policy.recheck_margin_band
 
     has_soft = any(s.status == "soft_warning" for s in safeguards.values())
     has_unc = any(s.status == "extraction_uncertain" for s in safeguards.values())
@@ -58,12 +90,15 @@ def should_trigger_recheck(
 
     if lbl == NLILabel.ENTAILMENT.value and ent >= policy.recheck_entailment_override_trigger and has_hard_contra:
         return True, "high_nli_entailment_vs_hard_veto"
-    if lbl == NLILabel.CONTRADICTION.value and con >= policy.nli_contradiction_threshold:
-        return True, "verify_nli_contradiction_scope"
-    if lbl == NLILabel.NEUTRAL.value and claim.role.value in {"essential", "supporting"}:
-        return True, "neutral_on_essential_claim"
-    if lbl == NLILabel.ENTAILMENT.value and (has_soft or has_unc):
-        return True, "entailment_with_soft_warning_or_uncertainty"
+    if policy.recheck_on_contradiction and lbl == NLILabel.CONTRADICTION.value and con >= policy.nli_contradiction_threshold:
+        if _in_margin_band(con, policy.nli_contradiction_threshold, band):
+            return True, "verify_nli_contradiction_scope"
+    if policy.recheck_on_neutral_essential and lbl == NLILabel.NEUTRAL.value and claim.role.value in {"essential", "supporting"}:
+        if band is None or ent >= max(0.10, policy.nli_entailment_threshold - band) or neu <= 0.85:
+            return True, "neutral_on_essential_claim"
+    if lbl == NLILabel.ENTAILMENT.value and ((policy.recheck_on_soft_warning and has_soft) or (policy.recheck_on_uncertainty and has_unc)):
+        if _in_margin_band(ent, policy.nli_entailment_threshold, band):
+            return True, "entailment_with_soft_warning_or_uncertainty"
     return False, ""
 
 
@@ -73,8 +108,9 @@ def _build_dedup_windows(
     all_chunks: Sequence[Any],
     question_context: Optional[str],
     max_windows: int,
+    compat_min_score: float = 1.5,
 ) -> List[Tuple[str, str]]:
-    """Builds up to `max_windows` deduplicated (source_tag, window_text) candidates."""
+    """Builds up to `max_windows` deduplicated, release-compatible (source_tag, window_text) candidates."""
     by_id = {ch.metadata.chunk_id: ch for ch in all_chunks if getattr(ch, "metadata", None)}
     candidates: List[Tuple[str, str]] = []
     seen_norm = set()
@@ -96,7 +132,7 @@ def _build_dedup_windows(
     for eid, span in mapping.aligned_spans.items():
         _add(f"aligned:{eid[:8]}", span)
 
-    # 3. Other compatible retrieved passages (excluding strictly incompatible releases)
+    # 3. Other release-compatible, anchor-matched retrieved passages
     if len(candidates) < max_windows:
         c_rels = extract_releases_from_text(claim.raw_text) or ([claim.inherited_release] if claim.inherited_release else []) or extract_releases_from_text(question_context or "")
         c_specs = extract_spec_numbers(claim.raw_text) or extract_spec_numbers(question_context or "")
@@ -105,15 +141,19 @@ def _build_dedup_windows(
             [
                 (_chunk_compatibility_score(claim.raw_text, c_rels, c_specs, c_clauses, ch), ch)
                 for ch in all_chunks
-                if getattr(ch, "metadata", None) and ch.metadata.chunk_id not in mapping.mapped_evidence_ids
+                if getattr(ch, "metadata", None)
+                and ch.metadata.chunk_id not in mapping.mapped_evidence_ids
+                and _release_compatible(ch, c_rels)
             ],
             key=lambda x: x[0],
             reverse=True,
         )
         for sc, ch in extras:
-            if sc < 1.5 or len(candidates) >= max_windows:
+            if sc < compat_min_score or len(candidates) >= max_windows:
                 break
-            _add(f"compat:{ch.metadata.chunk_id[:8]}", _best_aligned_span(claim.raw_text, ch.text, max_chars=900))
+            span = _best_aligned_span(claim.raw_text, ch.text, max_chars=900)
+            if _window_shares_claim_anchor(claim, span):
+                _add(f"compat:{ch.metadata.chunk_id[:8]}", span)
 
     return candidates[:max_windows]
 
@@ -134,7 +174,9 @@ def run_disagreement_recheck(
         return V3RecheckTrace(triggered=False)
 
     t0 = time.perf_counter()
-    windows = _build_dedup_windows(claim, mapping, all_chunks, question_context, policy.max_recheck_windows)
+    windows = _build_dedup_windows(
+        claim, mapping, all_chunks, question_context, policy.max_recheck_windows, policy.recheck_compat_min_score
+    )
     if not windows:
         return V3RecheckTrace(triggered=True, trigger_reason=reason, note="no_candidate_windows")
 
@@ -145,8 +187,7 @@ def run_disagreement_recheck(
         hyp = f"In {claim.inherited_release}, {hyp}"
 
     cache_hits = 0
-    window_labels: List[str] = []
-    window_scores: List[Dict[str, float]] = []
+    evaluated: List[Tuple[str, str, str, Dict[str, float], bool]] = []  # (src, prem, lbl, scores, anchored)
     sources: List[str] = []
 
     for src, prem in windows:
@@ -162,45 +203,61 @@ def run_disagreement_recheck(
             scores = dict(r.scores)
             _PAIR_CACHE[ck] = dict(scores)
         lbl = max(scores.items(), key=lambda kv: kv[1])[0]
-        window_labels.append(lbl)
-        window_scores.append(scores)
+        anchored = src.startswith(("cited:", "aligned:")) or _window_shares_claim_anchor(claim, prem)
+        evaluated.append((src, prem, lbl, scores, anchored))
 
     lat_ms = round((time.perf_counter() - t0) * 1000.0, 3)
-    if not window_labels:
+    if not evaluated:
         return V3RecheckTrace(triggered=True, trigger_reason=reason, windows_evaluated=len(windows), window_sources=sources, cache_hits=cache_hits, latency_ms=lat_ms, note="all_windows_failed")
 
-    has_con = any(lbl == NLILabel.CONTRADICTION.value and sc.get("contradiction", 0.0) >= policy.nli_contradiction_threshold for lbl, sc in zip(window_labels, window_scores))
-    has_ent = any(lbl == NLILabel.ENTAILMENT.value and sc.get("entailment", 0.0) >= policy.nli_entailment_threshold for lbl, sc in zip(window_labels, window_scores))
+    # Anti-cherry-picking provenance-aware aggregation:
+    # Only anchor-matched (or originally cited/aligned) windows can vote.
+    eligible = [e for e in evaluated if e[4]]
+    cited_cons = [e for e in eligible if e[0].startswith(("cited:", "aligned:")) and e[2] == NLILabel.CONTRADICTION.value and e[3].get("contradiction", 0.0) >= policy.nli_contradiction_threshold]
+    compat_cons = [e for e in eligible if e[0].startswith("compat:") and e[2] == NLILabel.CONTRADICTION.value and e[3].get("contradiction", 0.0) >= policy.nli_contradiction_threshold]
+    cited_ents = [e for e in eligible if e[0].startswith(("cited:", "aligned:")) and e[2] == NLILabel.ENTAILMENT.value and e[3].get("entailment", 0.0) >= policy.nli_entailment_threshold]
+    compat_ents = [e for e in eligible if e[0].startswith("compat:") and e[2] == NLILabel.ENTAILMENT.value and e[3].get("entailment", 0.0) >= policy.nli_entailment_threshold]
 
-    # Anti-cherry-picking aggregation:
-    # - Both compatible contradiction AND entailment -> flag contradictory_window_found (unresolved!)
-    # - Only contradiction -> contradiction
-    # - Majority/consistent entailment without contradiction -> entailment
-    # - Otherwise -> neutral
-    if has_con and has_ent:
-        final_lbl = NLILabel.ENTAILMENT.value  # paired with contradictory_window_found=True -> fusion emits unresolved_semantic_conflict
-        best_sc = max(window_scores, key=lambda s: s.get("contradiction", 0.0))
-        note = "conflicting_compatible_windows_preserved"
-    elif has_con:
+    all_cons = cited_cons + compat_cons
+    all_ents = cited_ents + compat_ents
+
+    if cited_cons and not cited_ents and not compat_ents:
+        # Cited contradiction with zero supporting windows -> preserve CONTRADICTION directly!
         final_lbl = NLILabel.CONTRADICTION.value
-        best_sc = max(window_scores, key=lambda s: s.get("contradiction", 0.0))
+        best_sc = max(cited_cons, key=lambda e: e[3].get("contradiction", 0.0))[3]
+        conflict_flag = False
+        note = "cited_contradiction_preserved"
+    elif all_cons and all_ents:
+        # Genuine conflict across anchor-matched, release-compatible windows:
+        # emit NEUTRAL (NEVER ENTAILMENT!) + contradictory_window_found=True.
+        final_lbl = NLILabel.NEUTRAL.value
+        best_sc = max(all_cons, key=lambda e: e[3].get("contradiction", 0.0))[3]
+        conflict_flag = True
+        note = "conflicting_anchor_matched_windows_preserved"
+    elif all_cons:
+        final_lbl = NLILabel.CONTRADICTION.value
+        best_sc = max(all_cons, key=lambda e: e[3].get("contradiction", 0.0))[3]
+        conflict_flag = False
         note = "contradiction_confirmed_across_windows"
-    elif has_ent:
+    elif all_ents:
         final_lbl = NLILabel.ENTAILMENT.value
-        best_sc = sorted(window_scores, key=lambda s: s.get("entailment", 0.0))[len(window_scores) // 2]  # median, NOT max!
+        ent_sorted = sorted(all_ents, key=lambda e: e[3].get("entailment", 0.0))
+        best_sc = ent_sorted[len(ent_sorted) // 2][3]  # median among ENTAILING windows, NOT max!
+        conflict_flag = False
         note = "median_entailment_without_contradiction"
     else:
         final_lbl = NLILabel.NEUTRAL.value
-        best_sc = window_scores[0]
+        best_sc = (eligible[0] if eligible else evaluated[0])[3]
+        conflict_flag = False
         note = "neutral_after_recheck"
 
     return V3RecheckTrace(
         triggered=True,
         trigger_reason=reason,
-        windows_evaluated=len(window_labels),
+        windows_evaluated=len(evaluated),
         window_sources=sources,
         cache_hits=cache_hits,
-        contradictory_window_found=(has_con and has_ent),
+        contradictory_window_found=conflict_flag,
         final_label=final_lbl,
         final_scores=dict(best_sc),
         latency_ms=lat_ms,

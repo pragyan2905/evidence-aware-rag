@@ -25,6 +25,9 @@ from research.v3.schemas import (
 )
 
 
+from research.verification.version_check import extract_releases_from_text
+
+
 def _dependency_closure(start_ids: Set[str], claim_by_id: Dict[str, V3Claim]) -> Set[str]:
     """Computes full transitive dependency closure so conditions/exceptions/headers never detach."""
     closure: Set[str] = set()
@@ -66,15 +69,11 @@ def decide_selective_answer_v3(
     accepted_ids = {v.claim_id for v in verifications if v.accepted_for_retention}
 
     # Partition essential & role-uncertain claims
-    essential_ids = {c.claim_id for c in claims if c.role == ClaimRole.ESSENTIAL}
     uncertain_role_ids = {c.claim_id for c in claims if c.role == ClaimRole.ROLE_UNCERTAIN}
-    if policy.require_all_roles_if_uncertain:
-        core_ids = essential_ids | uncertain_role_ids
-    else:
-        core_ids = essential_ids
 
-    # Check each requirement unit: covered iff >=1 mapped essential claim is accepted
-    # AND its entire dependency closure is accepted (no detached condition/exception/parent!).
+    # Check each requirement unit: covered iff >=1 mapped essential claim is accepted,
+    # its entire dependency closure is accepted (no detached condition/exception/parent!),
+    # AND for explicit multi-release comparisons every requested release is covered.
     covered_reqs: List[str] = []
     unresolved_reqs: List[str] = []
     retained_ids: Set[str] = set()
@@ -87,6 +86,16 @@ def decide_selective_answer_v3(
             if all(dc in accepted_ids or claim_by_id[dc].is_header_like for dc in cl_closure if dc in claim_by_id):
                 # Allow non-substantive headers through dependency closure without blocking
                 valid_for_req.update(cl_closure)
+        req_rels = req.releases if len(req.releases) >= 2 else (req_result.requested_releases if req.is_comparison and len(req_result.requested_releases) >= 2 else [])
+        if valid_for_req and req.is_comparison and len(req_rels) >= 2:
+            covered_rels: Set[str] = set()
+            for cid in valid_for_req:
+                cl = claim_by_id[cid]
+                covered_rels.update(extract_releases_from_text(cl.raw_text))
+                if cl.inherited_release:
+                    covered_rels.add(cl.inherited_release)
+            if not set(req_rels).issubset(covered_rels):
+                valid_for_req.clear()
         if valid_for_req:
             covered_reqs.append(req.requirement_id)
             retained_ids.update(valid_for_req)

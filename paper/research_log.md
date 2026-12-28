@@ -893,3 +893,35 @@ Auditing `dev_dry_run_stress.json` revealed that `92.31%` accuracy with `0%` rec
       2. `SYN_14_UNQUAL_REL`: Frozen-v2 `verify_release_consistency` verb-level evolution blind spot (`xfail(strict=True)`).
 - **`DEV` Generation Prompt Pilot (`orig_v1` vs `constrained_v3`):** `10` free-tier `gemini-3.5-flash-lite` calls completed cleanly (`0` errors, `answered_from_general_knowledge=0`, mean length `385.3` chars [range `218–599`] vs `549.1` chars baseline, mean citations `1.3` [range `1–2`] vs `1.1` baseline, mean latency `2,802.6 ms`). Exported blind randomized A/B comparison (`dev_prompt_blind_comparison.md` + `research/results/raw/dev_prompt_blind_key.json`) for human review; no prompt auto-selected.
 - **Fresh Independent Benchmark Isolation (`research/data/questions/fresh_benchmark_exclusion_manifest.json`):** Excludes all `72` prior question IDs, `60` source groups, and `84` `(ts_number, clause_id)` pairs; **`103` unused candidate clauses** remain across all `8` specs (`38.211:14, 38.212:13, 38.213:9, 38.214:14, 38.321:11, 38.322:11, 38.323:18, 38.331:13`). Actual curation of the fresh `20 cal + 40 test` questions is **deferred until after architecture, prompt, and protocol freeze** per the isolation requirement.
+
+---
+
+## 36. Final Time-Bounded v3 Correctness & Cached Empirical Optimization Pass (`[LOG-42]`)
+
+- **Integrity Verified:** Frozen v2 (`research/verification/*`) remains **completely untouched** (`verifier_code_sha256: 8ab8267d4ef6550eac6f6e70a595c51d6e733dff20eb5c6d856a6da9bd594b14`). Zero paid APIs, zero new heavyweight models, zero calibration or held-out test data used for optimization (strictly `dev_e0_generations.jsonl` + `SYN-16`). No push to GitHub.
+- **Targeted Correctness Fixes (`research/v3/`):**
+  1. **Requirement completeness & compound requirements (`question_requirements.py`, `selective_answering.py`):** Expanded `_SUBQ_SPLIT_RE` for compound imperatives (`list/state/explain/identify/specify/describe`) without splitting coordinated entities (`Serving Cell ID and BWP ID`); exposed `req_overlap_threshold` / `req_uncertain_overlap_threshold`; promoted `role_uncertain` claims that serve as direct dependencies of essential claims; added multi-release comparison completeness (a `Rel-17 vs Rel-18` comparison is unresolved unless accepted claims cover **every** requested release).
+  2. **Cross-release evidence filtering (`evidence_mapper.py`, `disagreement_recheck.py`):** Hard `_release_compatible()` filter prevents incompatible-release chunks from entering `inh_valid`, recovery, conjunctive missing-ID lookup, or B4 recheck windows (while `evaluate_safeguards(..., all_retrieved_chunks=...)` still sees all retrieved passages for `missing_release_qualifier` detection).
+  3. **Equivalent-unit normalized NLI (`nli_first_fusion.py`, `pipeline.py`):** Added `build_unit_normalized_hypothesis()` — ONLY when deterministic `numeric` returns `matched` AND raw NLI predicts `contradiction` AND claim/evidence use different surface units for the exact same canonical value/range/dim/inclusivity (`1 second` ↔ `1000 ms`), rewrites only that span to the evidence unit and re-scores with cached DeBERTa. Transparently emits `T9_nli_unit_normalized_support` while preserving raw NLI contradiction in traces. Wrong values/entities still reject!
+  4. **Verb-level cross-release evolution (`nli_first_fusion.py`):** Added `_detect_unqualified_verb_release_evolution()` (uses `(?<![A-Za-z0-9-])` boundaries so hyphenated IDs like `VarRLF-Report` never trigger false verb matches!). Resolves `SYN_14_UNQUAL_REL` inside v3 (`release:missing_release_qualifier_verb_evolution`) with zero edits to frozen v2; identical actions across releases stay `matched`.
+  5. **Recheck aggregation (`disagreement_recheck.py`):** Added `_window_shares_claim_anchor()` so unrelated supporting windows cannot rescue contradictions or manufacture conflicts; cited contradictions with zero anchor-matched supporting windows stay `CONTRADICTION`; genuine anchor-matched conflicts emit `final_label="neutral"` (never `"entailment"`) with `contradictory_window_found=True` (caught directly by updated `T6`).
+  6. **Honest citation-support evaluation & joint coverage (`evaluation.py`):** Replaced misleading non-empty repair check with separate `original_citation_support_rate`, `accepted_claim_original_citation_support_rate`, `repaired_evidence_gold_hit_rate` (overlap with gold evidence IDs), and `repaired_evidence_available_rate`. Integrated `compute_joint_gold_claim_coverage` from `research/evaluation/joint_coverage.py` (evaluation-only).
+  7. **True independent legacy baseline execution (`pipeline.py`):** `E0`, `E1`, `E2`, and `E5_v2` now dispatch directly to the actual frozen v2 modules (`extract_claims`, `map_claims_to_evidence`, `run_deterministic_checks`, `LocalNLIVerifier`, `decide_abstention`, `verify_claims_combined`, `decide_combined_abstention`).
+- **Regression Tests (`pytest tests/ -q`):** **`124 passed, 0 failed, 0 xfailed in 9.78s`** (6 new tests added; `SYN_14_UNQUAL_REL` promoted from `xfail` to passing!).
+- **Cached Empirical `dev` Threshold Sweep (`research/experiments/run_v3_dev_threshold_sweep.py` → `research/results/raw/v3_dev_threshold_sweep.json`):**
+  - `35` settings tested in **`66.86s`** using disk+memory pair cache (`v3_dev_nli_pair_cache.json`: `2,916` hits / `108` misses, peak RSS **`977.06 MB`**).
+  - **Key comparative results (`SYN-16` + `DEV-10` runtime):**
+    - `E0` (`legacy`): `P=0.438, R=1.000, F1=0.609, balAcc=0.500`
+    - `E1` (`legacy`): `P=0.500, R=0.857, F1=0.632, balAcc=0.595`
+    - `E2` (`legacy`, `min_ratio=0.50`): `P=0.625, R=0.714, F1=0.667, balAcc=0.691` (`DEV-10: 2/4/4`)
+    - `E5_v2` (`legacy`, `min_ratio=1.0`): `P=0.833, R=0.714, F1=0.769, balAcc=0.802` (`DEV-10: 3/0/7`)
+    - `NLI_policy`: `P=0.625, R=0.714, F1=0.667, balAcc=0.691` (`DEV-10: 2/1/7, covR=4/14`)
+    - `NLI_recheck`: `P=0.667, R=0.857, F1=0.750, balAcc=0.762` (`DEV-10: 4/1/5, covR=6/14, fb=0.76`)
+    - `V3_base`: `P=1.000, R=0.857, F1=0.923, balAcc=0.929` (`DEV-10: 4/0/6, covR=7/14`)
+    - **`V3_full` (with `recheck_margin_band=0.25`):** **`P=1.000, R=1.000, F1=1.000, balAcc=1.000`** (`DEV-10: 6/0/4, covR=9/14, fb=0.16`)
+    - `no_unit_norm` ablation: `R` drops `1.000 → 0.857` (`F1=0.923`, missing `SYN_02_UNIT_CONV`).
+    - `req_matching` (`ov=0.35_unc=0.15`): `DEV-10` drops `6/0/4 (9/14)` → `4/2/4 (8/14)`.
+  - **Real uncached M4 wall-clock latency (`DEV-10`):**
+    - `band=None` (`fb=20/25 = 0.80`): **`4,224.80 ms/q`**
+    - `band=0.25` (`fb=4/25 = 0.16`): **`1,649.51 ms/q`** (**`2.56×` faster verification**, **`5×` fewer fallbacks**, identical `SYN-16` & `DEV-10` decisions!).
+- **Honest Limitations:** `SYN-16` (`n=16`) saturated at `1.000` for `V3_full`, so `nli_thresholds`, `evidence_alignment`, and `max_recheck_windows` are flat on `dev` — **do NOT claim they are empirically optimal**. Final operating-point selection is deferred strictly to the **pre-registered `12`-point grid** in `paper/v3_calibration_grid.md` on the **fresh `20`-question calibration split** prior to unlocking the fresh `40`-question held-out test.

@@ -24,8 +24,11 @@ from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
 from pydantic import BaseModel, Field
 
 from research.data.benchmark_schema import AnnotationStatus, BenchmarkItem, GoldClaimSupport
+from research.evaluation.joint_coverage import GoldClaimCoverageEntry, compute_joint_gold_claim_coverage
+from research.evaluation.metrics import EvaluatedClaimRecord, EvaluatedQueryRecord
 from research.experiments.baseline_cache import CachedGenerationRecord
 from research.v3.schemas import EXTRACTION_VERSION, V3DecisionType, V3VerificationReport
+from research.verification.schemas import DecisionType
 
 
 class V3ClaimAnnotationRecord(BaseModel):
@@ -134,10 +137,13 @@ def evaluate_v3_reports(
     benchmark_items: Sequence[BenchmarkItem],
     reports: Dict[str, V3VerificationReport],
     ann_index: Dict[Tuple[str, str], V3ClaimAnnotationRecord],
+    joint_coverage_mapping: Optional[Dict[str, List[GoldClaimCoverageEntry]]] = None,
 ) -> Dict[str, Any]:
     """
-    Computes strictly separated claim-level and actual-emitted-answer metrics.
-    Uses human gold annotations ONLY for evaluation (never passed to verifier).
+    Computes strictly separated claim-level and actual-emitted-answer metrics,
+    including honest citation-support metrics and optional supplementary joint
+    gold-claim coverage. Uses human gold annotations ONLY for evaluation
+    (never passed to verifier).
     """
     full_correct = 0
     valid_partial = 0
@@ -152,12 +158,18 @@ def evaluate_v3_reports(
     unsupp_retained_claims = 0
 
     tp = fp = fn = tn = 0
-    orig_cit_ok = rep_cit_ok = total_claims = 0
+    orig_cit_ok = 0
+    acc_orig_cit_ok = 0
+    acc_claims_total = 0
+    rep_gold_hit = 0
+    rep_avail_ok = 0
+    total_claims = 0
     pq_matched: List[int] = []
     pq_total_gold: List[int] = []
     fallback_total = 0
     inf_err_total = 0
     latencies: List[float] = []
+    joint_eval_records: List[EvaluatedQueryRecord] = []
 
     for item in benchmark_items:
         qid = item.question_id
@@ -168,6 +180,9 @@ def evaluate_v3_reports(
             gc.claim_id for gc in item.gold_claims
             if gc.support_label in {GoldClaimSupport.ENTAILED, GoldClaimSupport.SUPPORTED}
         }
+        gold_ev_ids: Set[str] = {ev.evidence_id for ev in item.evidence}
+        for gc in item.gold_claims:
+            gold_ev_ids.update(gc.evidence_ids)
         fallback_total += rep.fallback_triggered_count
         inf_err_total += rep.inference_error_count
         latencies.append(rep.total_latency_ms)
@@ -175,6 +190,7 @@ def evaluate_v3_reports(
         retained_set = set(sel.retained_claim_ids)
         retained_anns: List[V3ClaimAnnotationRecord] = []
         matched_gold_ids: Set[str] = set()
+        jc_claims: List[ClaimEvalRecord] = []
 
         for cv in rep.claim_verifications:
             ann = ann_index[(qid, cv.claim_id)]
@@ -184,7 +200,24 @@ def evaluate_v3_reports(
             if ann.citation_supported:
                 orig_cit_ok += 1
             if cv.original_citation_valid or bool(cv.repaired_evidence_ids):
-                rep_cit_ok += 1
+                rep_avail_ok += 1
+            # Honest gold-overlap check: repaired/mapped evidence must overlap gold evidence IDs
+            # (never counting arbitrary non-empty repair IDs as "supported"!)
+            if gold_ev_ids and (set(cv.evidence_ids) & gold_ev_ids):
+                rep_gold_hit += 1
+            elif not gold_ev_ids and ann.citation_supported:
+                rep_gold_hit += 1
+
+            jc_fact = True if ann.factually_correct == "true" else (False if ann.factually_correct == "false" else None)
+            jc_claims.append(
+                EvaluatedClaimRecord(
+                    claim_id=cv.claim_id,
+                    predicted_supported=pred_sup,
+                    gold_supported=gold_sup,
+                    gold_factually_correct=jc_fact,
+                    gold_citation_supported=ann.citation_supported,
+                )
+            )
 
             if pred_sup and gold_sup:
                 tp += 1
@@ -197,10 +230,26 @@ def evaluate_v3_reports(
 
             if sel.decision != V3DecisionType.ABSTAIN and cv.claim_id in retained_set:
                 retained_anns.append(ann)
+                acc_claims_total += 1
+                if ann.citation_supported:
+                    acc_orig_cit_ok += 1
                 if not gold_sup:
                     unsupp_retained_claims += 1
                 if ann.completeness_tag == "essential_gold_match" and ann.matched_gold_claim_id:
                     matched_gold_ids.add(ann.matched_gold_claim_id)
+
+        joint_eval_records.append(
+            EvaluatedQueryRecord(
+                query_id=qid,
+                config_name=rep.config_id,
+                predicted_decision=DecisionType(sel.decision.value),
+                expected_decision=item.expected_behavior,
+                gold_answerable=gold_answerable,
+                answer_is_correct=False,
+                claims=jc_claims,
+                retained_claim_ids=list(sel.retained_claim_ids),
+            )
+        )
 
         pq_matched.append(len(matched_gold_ids))
         pq_total_gold.append(len(entailed_gold_ids))
@@ -257,6 +306,11 @@ def evaluate_v3_reports(
     bal_acc = (0.5 * (tpr + tnr)) if (tpr is not None and tnr is not None) else None
 
     comp = compute_micro_and_macro_strict_completeness(pq_matched, pq_total_gold)
+    joint_cov = (
+        compute_joint_gold_claim_coverage(joint_eval_records, joint_coverage_mapping)
+        if joint_coverage_mapping is not None
+        else None
+    )
     useful_cov = (full_correct + valid_partial) / n if n else 0.0
 
     return {
@@ -283,8 +337,11 @@ def evaluate_v3_reports(
         "claim_f1": round(f1, 4),
         "claim_balanced_accuracy": round(bal_acc, 4) if bal_acc is not None else None,
         "original_citation_support_rate": round(orig_cit_ok / total_claims, 4) if total_claims else None,
-        "repaired_citation_attribution_rate": round(rep_cit_ok / total_claims, 4) if total_claims else None,
+        "accepted_claim_original_citation_support_rate": round(acc_orig_cit_ok / acc_claims_total, 4) if acc_claims_total else None,
+        "repaired_evidence_gold_hit_rate": round(rep_gold_hit / total_claims, 4) if total_claims else None,
+        "repaired_evidence_available_rate": round(rep_avail_ok / total_claims, 4) if total_claims else None,
         "completeness": comp,
+        "joint_gold_claim_coverage": joint_cov,
         "fallback_triggered_total": fallback_total,
         "inference_error_total": inf_err_total,
         "mean_latency_ms": round(sum(latencies) / len(latencies), 2) if latencies else 0.0,

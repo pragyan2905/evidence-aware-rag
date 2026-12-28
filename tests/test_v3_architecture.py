@@ -334,17 +334,7 @@ def test_annotation_integrity_fails_closed_on_stale_hash_dup_and_missing():
     assert ev["completeness"]["micro_strict_completeness"] == 1.0
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason=(
-        "Known frozen-v2 release_verifier limitation (SYN_14_UNQUAL_REL): when Rel-17 and "
-        "Rel-18 chunks differ only in action verb ('clear VarRLF-Report' vs 'set elapsedTimeT316 "
-        "in VarRLF-Report') without a numeric difference, verify_release_consistency returns "
-        "consistent_across_releases even when all_retrieved_chunks forwards both releases. "
-        "Frozen v2 is intentionally untouched."
-    ),
-)
-def test_syn14_unqualified_release_verb_evolution_known_limitation():
+def test_syn14_unqualified_release_verb_evolution_fixed_in_v3():
     uid_e17 = "33333333-1717-4717-8717-171717171717"
     uid_e18 = "33333333-1818-4818-8818-181818181818"
     ch_ev17 = _chunk(uid_e17, "In Rel-17, when T316 is running, the UE shall stop timer T316 and clear VarRLF-Report.", rel="Rel-17", cl="5.4.3.3")
@@ -355,3 +345,161 @@ def test_syn14_unqualified_release_verb_evolution_known_limitation():
         [ch_ev17, ch_ev18], config_id="V3_base", nli_verifier=_mock_nli("entailment"),
     )
     assert rep_unqual.claim_verifications[0].safeguards["release"].status == "veto"
+    assert "missing_release_qualifier_verb_evolution" in rep_unqual.claim_verifications[0].safeguards["release"].reason
+    assert not rep_unqual.claim_verifications[0].accepted_for_retention
+
+    # Identical verb across both releases MUST stay matched (no false veto!)
+    ch_same18 = _chunk(uid_e18, "In Rel-18, when T316 is running, the UE shall clear VarRLF-Report.", rel="Rel-18", cl="5.4.3.3")
+    rep_same = run_v3_pipeline(
+        "What happens when T316 runs?",
+        f"When T316 is running, the UE shall clear VarRLF-Report [{uid_e17}].",
+        [ch_ev17, ch_same18], config_id="V3_base", nli_verifier=_mock_nli("entailment"),
+    )
+    assert rep_same.claim_verifications[0].safeguards["release"].status == "matched"
+    assert rep_same.claim_verifications[0].accepted_for_retention is True
+
+
+def test_compound_requirements_and_comparison_release_completeness():
+    q = "In 3GPP TS 38.331, what are the bit lengths of Serving Cell ID and BWP ID, and list the conditions for starting T316?"
+    req = parse_question_requirements(q)
+    assert len(req.requirements) == 2
+    assert "Serving Cell ID and BWP ID" in req.requirements[0].text
+
+    # Comparison between Rel-17 and Rel-18 MUST NOT be marked covered if only Rel-17 is verified
+    q_cmp = "How does timer T316 handling differ between Rel-17 and Rel-18?"
+    req_cmp = parse_question_requirements(q_cmp)
+    assert req_cmp.requirements[0].is_comparison is True
+    from research.v3.schemas import V3ClaimVerification
+    c17 = V3Claim(claim_id="C1", raw_text="In Rel-17, the UE shall clear VarRLF-Report for T316.", claim_hash="h1", source_sentence="x", role=ClaimRole.ESSENTIAL, mapped_requirement_ids=["R1"])
+    v17 = V3ClaimVerification(claim_id="C1", raw_text=c17.raw_text, role=ClaimRole.ESSENTIAL, mapped_requirement_ids=["R1"], verdict=V3VerdictType.VERIFIED_SUPPORT, accepted_for_retention=True, evidence_ids=["u1"])
+    sel_inc = decide_selective_answer_v3(req_cmp, [c17], [v17], V3_CONFIGS["V3_full"])
+    assert sel_inc.decision == V3DecisionType.ABSTAIN  # missing Rel-18!
+
+    c18 = V3Claim(claim_id="C2", raw_text="In Rel-18, the UE shall set elapsedTimeT316 for T316.", claim_hash="h2", source_sentence="y", role=ClaimRole.ESSENTIAL, mapped_requirement_ids=["R1"])
+    v18 = V3ClaimVerification(claim_id="C2", raw_text=c18.raw_text, role=ClaimRole.ESSENTIAL, mapped_requirement_ids=["R1"], verdict=V3VerdictType.VERIFIED_SUPPORT, accepted_for_retention=True, evidence_ids=["u2"])
+    sel_full = decide_selective_answer_v3(req_cmp, [c17, c18], [v17, v18], V3_CONFIGS["V3_full"])
+    assert sel_full.decision == V3DecisionType.ANSWER
+
+
+def test_cross_release_evidence_filtering_in_mapper():
+    u17 = "17171717-1717-4717-8717-171717171717"
+    u18 = "18181818-1818-4818-8818-181818181818"
+    ch17 = _chunk(u17, "In Rel-17, timer T300 is 100 ms.", rel="Rel-17")
+    ch18 = _chunk(u18, "In Rel-18, timer T300 is 200 ms.", rel="Rel-18")
+    cl = V3Claim(claim_id="C1", raw_text="In Rel-17, timer T300 is 100 ms.", claim_hash="h", source_sentence="x", inherited_citations=[u18])
+    mps = map_claim_evidence_v3([cl], [ch17, ch18], use_citation_recovery=True, question_context="What is T300 in Rel-17?")
+    assert u18 not in mps[0].mapped_evidence_ids
+    assert u17 in mps[0].mapped_evidence_ids
+
+
+def test_unit_normalized_nli_flips_only_true_unit_equivalence():
+    u1 = "aaaaaaaa-0000-4000-8000-000000000001"
+    ch = _chunk(u1, "The UE shall configure timer T300 to 1000 ms.", rel="Rel-17")
+    # Mock neural NLI that falsely predicts contradiction on '1 second' but entailment on '1000 ms'
+    unit_blind_nli = LocalNLIVerifier(
+        model_name="mock-unit-blind",
+        score_pairs_fn=lambda ps: [
+            {"entailment": 0.90, "neutral": 0.05, "contradiction": 0.05}
+            if "1000 ms" in h else {"entailment": 0.05, "neutral": 0.10, "contradiction": 0.85}
+            for _p, h in ps
+        ],
+    )
+    rep_ok = run_v3_pipeline(
+        "What is T300 in Rel-17?",
+        f"In Rel-17, the UE shall configure timer T300 to 1 second [{u1}].",
+        [ch], config_id="V3_base", nli_verifier=unit_blind_nli,
+    )
+    assert rep_ok.claim_verifications[0].accepted_for_retention is True
+    assert rep_ok.claim_verifications[0].fusion_rule == "T9_nli_unit_normalized_support"
+    assert rep_ok.claim_verifications[0].nli_label == "contradiction"  # raw NLI preserved!
+
+    # Wrong numeric value (500 ms) STILL rejected!
+    rep_bad = run_v3_pipeline(
+        "What is T300 in Rel-17?",
+        f"In Rel-17, the UE shall configure timer T300 to 500 ms [{u1}].",
+        [ch], config_id="V3_base", nli_verifier=unit_blind_nli,
+    )
+    assert not rep_bad.claim_verifications[0].accepted_for_retention
+
+
+def test_recheck_ignores_unrelated_supporting_window_and_neutralizes_true_conflict():
+    clear_recheck_cache()
+    u1 = "99999999-1111-4111-8111-111111111111"
+    u2 = "99999999-2222-4222-8222-222222222222"
+    c_cited = _chunk(u1, "The UE shall configure timer T300 to 200 ms.")
+    c_unrel = _chunk(u2, "Unrelated background clause about SIB1 scheduling periodicity.")
+    cl = V3Claim(claim_id="C1", raw_text="The UE shall configure timer T300 to 100 ms.", claim_hash="h", source_sentence="x", inline_citations=[u1], role=ClaimRole.ESSENTIAL, mapped_requirement_ids=["R1"])
+    mp = V3EvidenceMapping(claim_id="C1", original_citation_ids=[u1], original_citation_valid=True, mapped_evidence_ids=[u1], aligned_spans={u1: c_cited.text})
+    nli_res = NLIVerificationResult(claim_id="C1", evidence_chunk_ids=[u1], hypothesis=cl.raw_text, model_name="mock-u", label=NLILabel.CONTRADICTION, scores={"entailment": 0.05, "neutral": 0.10, "contradiction": 0.85})
+    mock_u = LocalNLIVerifier(
+        model_name="mock-u",
+        score_pairs_fn=lambda ps: [
+            {"entailment": 0.90, "neutral": 0.05, "contradiction": 0.05} if "SIB1" in p
+            else {"entailment": 0.05, "neutral": 0.10, "contradiction": 0.85}
+            for p, _h in ps
+        ],
+    )
+    tr = run_disagreement_recheck(cl, mp, nli_res, {}, [c_cited, c_unrel], mock_u, V3_CONFIGS["V3_full"])
+    assert tr.triggered is True
+    assert tr.contradictory_window_found is False
+    assert tr.final_label == "contradiction"
+
+    # True anchor-matched conflict -> final_label MUST be 'neutral', NOT 'entailment'!
+    clear_recheck_cache()
+    c_same_anchor = _chunk(u2, "The UE shall configure timer T300 to 100 ms.")
+    mock_c2 = LocalNLIVerifier(
+        model_name="mock-c2",
+        score_pairs_fn=lambda ps: [
+            {"entailment": 0.90, "neutral": 0.05, "contradiction": 0.05} if "100 ms" in p
+            else {"entailment": 0.05, "neutral": 0.10, "contradiction": 0.85}
+            for p, _h in ps
+        ],
+    )
+    tr2 = run_disagreement_recheck(cl, mp, nli_res, {}, [c_cited, c_same_anchor], mock_c2, V3_CONFIGS["V3_full"])
+    assert tr2.contradictory_window_found is True
+    assert tr2.final_label == "neutral"
+
+
+def test_honest_citation_eval_joint_coverage_and_real_legacy_baselines():
+    u_gold = "77777777-1111-4111-8111-111111111111"
+    u_wrong = "77777777-2222-4222-8222-222222222222"
+    ch_gold = _chunk(u_gold, "The UE shall configure timer T300 to 100 ms.")
+    ch_wrong = _chunk(u_wrong, "The UE shall configure timer T301 to 200 ms.")
+
+    # Legacy baselines MUST execute their real independent frozen v2 policies!
+    r_e0 = run_v3_pipeline("What is T300?", f"The UE shall configure timer T300 to 100 ms [{u_gold}].", [ch_gold], config_id="E0")
+    assert r_e0.claim_verifications[0].fusion_rule == "legacy_E0_passthrough"
+    r_e1 = run_v3_pipeline("What is T300?", f"The UE shall configure timer T300 to 100 ms [{u_gold}].", [ch_gold], config_id="E1")
+    assert r_e1.claim_verifications[0].fusion_rule == "legacy_E1_guardrails"
+    assert r_e1.selective_answer.decision == V3DecisionType.ANSWER
+    r_e2 = run_v3_pipeline("What is T300?", f"The UE shall configure timer T300 to 100 ms [{u_gold}].", [ch_gold], config_id="E2", nli_verifier=_mock_nli("entailment"))
+    assert r_e2.claim_verifications[0].fusion_rule == "legacy_E2_nli_only"
+    assert r_e2.selective_answer.decision == V3DecisionType.ANSWER
+    r_e5 = run_v3_pipeline("What is T300?", f"The UE shall configure timer T300 to 100 ms [{u_gold}].", [ch_gold], config_id="E5_v2", nli_verifier=_mock_nli("entailment"))
+    assert r_e5.claim_verifications[0].fusion_rule.startswith("legacy_E5_v2:")
+
+    # Honest citation evaluation: repaired chunk != gold chunk -> repaired_evidence_gold_hit_rate == 0.0!
+    bench = [BenchmarkItem(
+        question_id="Q1", question="What is T300?", expected_answer="100 ms",
+        source_specs=["38.331"], relevant_releases=["Rel-17"], gold_clause_ids=["5.3.3.7"],
+        evidence=[EvidencePassage(evidence_id=u_gold, text=ch_gold.text, ts_number="38.331", release_version="Rel-17", clause_id="5.3.3.7")],
+        gold_claims=[GoldClaim(claim_id="Q1_C1", text="T300 is 100 ms.", support_label=GoldClaimSupport.ENTAILED, evidence_ids=[u_gold])],
+        evidence_sufficiency=EvidenceSufficiency.SUFFICIENT, expected_behavior=DecisionType.ANSWER,
+        category=BenchmarkCategory.NUMERIC_PARAMETER, split=DatasetSplit.DEV,
+        annotation_status=AnnotationStatus.VERIFIED, verified_by="pragyan",
+    )]
+    rep = run_v3_pipeline("What is T300?", f"The UE shall configure timer T300 to 100 ms [{u_wrong}].", [ch_wrong], config_id="V3_base", nli_verifier=_mock_nli("entailment"))
+    cl = rep.extraction.claims[0]
+    ann = V3ClaimAnnotationRecord(
+        question_id="Q1", claim_id=cl.claim_id, claim_text=cl.raw_text, claim_hash=cl.claim_hash,
+        span_start=cl.span_start, span_end=cl.span_end, factually_correct="true",
+        retrieved_evidence_supported=GoldClaimSupport.ENTAILED, citation_supported=False,
+        completeness_tag="essential_gold_match", matched_gold_claim_id="Q1_C1",
+        annotation_status=AnnotationStatus.VERIFIED, annotated_by="pragyan",
+    )
+    from research.evaluation.joint_coverage import GoldClaimCoverageEntry
+    jc = {"Q1": [GoldClaimCoverageEntry(gold_claim_id="Q1_C1", sufficient_claim_sets=[[cl.claim_id]])]}
+    ev = evaluate_v3_reports(bench, {"Q1": rep}, {("Q1", cl.claim_id): ann}, joint_coverage_mapping=jc)
+    assert ev["original_citation_support_rate"] == 0.0
+    assert ev["repaired_evidence_gold_hit_rate"] == 0.0
+    assert ev["joint_gold_claim_coverage"]["micro_joint_coverage"] == 1.0

@@ -1,0 +1,542 @@
+{
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"CONTEXT PATH: 4 General > 4.3 Services > 4.3.1 Services provided to upper layers\\n---\\n[4.3 Services]\\n\\n\\nThe PDCP layer provides its services to the RRC or SDAP layers. The following services are provided by PDCP to upper layers:\\n-\\ttransfer of user plane data;\\n-\\ttransfer of control plane data;\\n-\\theader compression;\\n-\\tuplink data compression;\\n-\\tciphering;\\n-\\tintegrity protection.\\nThe maximum supported size of a PDCP SDU is 9000 bytes. The maximum supported size of a PDCP Control PDU is 9000 bytes.\", \"According to 3GPP TS 38.323 Release 17, the Packet Data Convergence Protocol (PDCP) layer provides its services to the RRC (Radio Resource Control) or SDAP (Service Data Adaptation Protocol) upper layers.\"]": {
+    "entailment": 0.352288,
+    "neutral": 0.600579,
+    "contradiction": 0.047133
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"CONTEXT PATH: 4 General > 4.3 Services > 4.3.1 Services provided to upper layers\\n---\\n[4.3 Services]\\n\\n\\nThe PDCP layer provides its services to the RRC or SDAP layers. The following services are provided by PDCP to upper layers:\\n-\\ttransfer of user plane data;\\n-\\ttransfer of control plane data;\\n-\\theader compression;\\n-\\tuplink data compression;\\n-\\tciphering;\\n-\\tintegrity protection.\\nThe maximum supported size of a PDCP SDU is 9000 bytes. The maximum supported size of a PDCP Control PDU is 9000 bytes.\", \"Additionally, the maximum supported size of a PDCP SDU is 9000 bytes.\"]": {
+    "entailment": 0.59606,
+    "neutral": 0.388812,
+    "contradiction": 0.015127
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"CONTEXT PATH: 5 Procedures > 5.5 Measurements > 5.5.2 Measurement configuration > 5.5.2.3 Measurement identity addition/modification\\n---\\n6>\\tif the UE is a RedCap UE with 1 Rx branch\\n7>\\tstart timer T321 with the timer value set to 3 seconds for this measId;\\n6>\\telse\\n7>\\tstart timer T321 with the timer value set to 2 seconds for this measId;\\n5>\\telse:\\n6>\\tstart timer T321 with the timer value set to 2 seconds for this measId;\\n4>\\tif the measObject associated with this measId concerns FR2:\\n5>\\tif the useAutonomousGaps is included in the reportConfig associated with this measId:\\n6>\\tif the UE is a RedCap UE with 1 Rx branch\\n7>\\tstart timer T321 with the timer value set to 6 seconds for this measId;\\n6>\\telse\\n7>\\tstart timer T321 with the timer value set to 5 seconds for this measId;\\n5>\\telse:\\n6>\\tstart timer T321 with the timer value set to 16 seconds for this measId.\\n2>\\tif the reportType is set to reportSFTD in the reportConfigNR associated with this measId and the drx-SFTD-NeighMeas is included:\\n3>\\tif the measObject associated with this measId concerns FR1:\\n4>\\tstart timer T322 with the timer value set to 3 seconds for this measId;\\n3>\\tif the measObject associated with this measId concerns FR2:\\n4>\\tstart timer T322 with the timer value set to 24 seconds for this measId.\", \"According to 3GPP TS 38.331 (Release 17), during measurement identity addition/modification (clause 5.5.2.3), when a measId is included in the received measIdToAddModList, if the reportType is set to reportCGI, the associated measObject concerns NR FR2, and useAutonomousGaps is included in the associated reportConfig, a RedCap UE with 1 Rx branch must set timer T321 to 6 seconds.\"]": {
+    "entailment": 0.006763,
+    "neutral": 0.009955,
+    "contradiction": 0.983282
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"CONTEXT PATH: 6 Uplink > 6.3 Physical channels > 6.3.3 Physical random-access channel > 6.3.3.2 Mapping to physical resources\\n---\\nFor operation with shared spectrum channel access, for  or  and Type-2 random access, a UE expects to be provided with higher-layer parameter msgA-RO-FDM equals to one.\\nFor the purpose of slot numbering in the tables, the following subcarrier spacing shall be assumed:\\n-\\t15 kHz for FR1\\n-\\t60 kHz for FR2.\\nFor handover purposes to a target cell in paired or unpaired spectrum where the target cell uses , the UE may assume the absolute value of the time difference between radio frame  in the current cell and radio frame  in the target cell is less than  if the association pattern period in clause 8.1 of [5, TS 38.213] is not equal to 10 ms.\\nFor inter frequency handover purposes where the source cell is either in paired or unpaired spectrum and the target cell is in unpaired spectrum and uses , the UE may assume the absolute value of the time difference between radio frame  in the current cell and radio frame  in the target cell is less than\\nTable 6.3.3.2-1: Supported combinations of  and , and the corresponding value of .\\nTable 6.3.3.2-2: Random access configurations for FR1 and paired spectrum/supplementary uplink.\\nTable 6.3.3.2-3: Random access configurations for FR1 and unpaired spectrum.\\nTable 6.3.3.2-4: Random access configurations for FR2 and unpaired spectrum.\", \"According to 3GPP TS 38.211 Release 17 clause 6.3.3.2 (\\\"Mapping to physical resources\\\"), for the purpose of slot numbering in the PRACH tables, the following subcarrier spacings must be assumed: 15 kHz for FR1.\"]": {
+    "entailment": 0.641402,
+    "neutral": 0.202715,
+    "contradiction": 0.155883
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"CONTEXT PATH: 6 Uplink > 6.3 Physical channels > 6.3.3 Physical random-access channel > 6.3.3.2 Mapping to physical resources\\n---\\nFor operation with shared spectrum channel access, for  or  and Type-2 random access, a UE expects to be provided with higher-layer parameter msgA-RO-FDM equals to one.\\nFor the purpose of slot numbering in the tables, the following subcarrier spacing shall be assumed:\\n-\\t15 kHz for FR1\\n-\\t60 kHz for FR2.\\nFor handover purposes to a target cell in paired or unpaired spectrum where the target cell uses , the UE may assume the absolute value of the time difference between radio frame  in the current cell and radio frame  in the target cell is less than  if the association pattern period in clause 8.1 of [5, TS 38.213] is not equal to 10 ms.\\nFor inter frequency handover purposes where the source cell is either in paired or unpaired spectrum and the target cell is in unpaired spectrum and uses , the UE may assume the absolute value of the time difference between radio frame  in the current cell and radio frame  in the target cell is less than\\nTable 6.3.3.2-1: Supported combinations of  and , and the corresponding value of .\\nTable 6.3.3.2-2: Random access configurations for FR1 and paired spectrum/supplementary uplink.\\nTable 6.3.3.2-3: Random access configurations for FR1 and unpaired spectrum.\\nTable 6.3.3.2-4: Random access configurations for FR2 and unpaired spectrum.\", \"According to 3GPP TS 38.211 Release 17 clause 6.3.3.2 (\\\"Mapping to physical resources\\\"), for the purpose of slot numbering in the PRACH tables, the following subcarrier spacings must be assumed: 60 kHz for FR2.\"]": {
+    "entailment": 0.526555,
+    "neutral": 0.222522,
+    "contradiction": 0.250923
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"CONTEXT PATH: 7 Variables, constants and timers > 7.1 State variables\\n---\\nThis clause describes the state variables used in AM and UM entities in order to specify the RLC protocol. The state variables defined in this clause are normative.\\nAll state variables and all counters are non-negative integers.\\nAll state variables related to AM data transfer can take values from 0 to 4095 for 12 bit SN or from 0 to 262143 for 18 bit SN. All arithmetic operations contained in the present document on state variables related to AM data transfer are affected by the AM modulus (i.e. final value = [value from arithmetic operation] modulo 4096 for 12 bit SN and 262144 for 18 bit SN).\\nAll state variables related to UM data transfer can take values from 0 to 63 for 6 bit SN or from 0 to 4095 for 12 bit SN. All arithmetic operations contained in the present document on state variables related to UM data transfer are affected by the UM modulus (i.e. final value = [value from arithmetic operation] modulo 64 for 6 bit SN and 4096 for 12 bit SN).\\nWhen performing arithmetic comparisons of state variables or SN values, a modulus base shall be used.\", \"According to 3GPP TS 38.322 Release 17 (Clause 7.1), the value ranges for RLC state variables depend on the data transfer mode and the sequence number (SN) field length: AM data transfer with a 12-bit SN: All state variables related to AM data transfer can take values from 0 to 4095.\"]": {
+    "entailment": 0.050966,
+    "neutral": 0.033197,
+    "contradiction": 0.915837
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"CONTEXT PATH: 7 Variables, constants and timers > 7.1 State variables\\n---\\nThis clause describes the state variables used in AM and UM entities in order to specify the RLC protocol. The state variables defined in this clause are normative.\\nAll state variables and all counters are non-negative integers.\\nAll state variables related to AM data transfer can take values from 0 to 4095 for 12 bit SN or from 0 to 262143 for 18 bit SN. All arithmetic operations contained in the present document on state variables related to AM data transfer are affected by the AM modulus (i.e. final value = [value from arithmetic operation] modulo 4096 for 12 bit SN and 262144 for 18 bit SN).\\nAll state variables related to UM data transfer can take values from 0 to 63 for 6 bit SN or from 0 to 4095 for 12 bit SN. All arithmetic operations contained in the present document on state variables related to UM data transfer are affected by the UM modulus (i.e. final value = [value from arithmetic operation] modulo 64 for 6 bit SN and 4096 for 12 bit SN).\\nWhen performing arithmetic comparisons of state variables or SN values, a modulus base shall be used.\", \"Arithmetic operations for these variables are affected by the AM modulus (modulo 4096).\"]": {
+    "entailment": 0.655971,
+    "neutral": 0.012085,
+    "contradiction": 0.331944
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"CONTEXT PATH: 7 Variables, constants and timers > 7.1 State variables\\n---\\nThis clause describes the state variables used in AM and UM entities in order to specify the RLC protocol. The state variables defined in this clause are normative.\\nAll state variables and all counters are non-negative integers.\\nAll state variables related to AM data transfer can take values from 0 to 4095 for 12 bit SN or from 0 to 262143 for 18 bit SN. All arithmetic operations contained in the present document on state variables related to AM data transfer are affected by the AM modulus (i.e. final value = [value from arithmetic operation] modulo 4096 for 12 bit SN and 262144 for 18 bit SN).\\nAll state variables related to UM data transfer can take values from 0 to 63 for 6 bit SN or from 0 to 4095 for 12 bit SN. All arithmetic operations contained in the present document on state variables related to UM data transfer are affected by the UM modulus (i.e. final value = [value from arithmetic operation] modulo 64 for 6 bit SN and 4096 for 12 bit SN).\\nWhen performing arithmetic comparisons of state variables or SN values, a modulus base shall be used.\", \"According to 3GPP TS 38.322 Release 17 (Clause 7.1), the value ranges for RLC state variables depend on the data transfer mode and the sequence number (SN) field length: UM data transfer with a 6-bit SN: All state variables related to UM data transfer can take values from 0 to 63.\"]": {
+    "entailment": 0.019843,
+    "neutral": 0.017495,
+    "contradiction": 0.962662
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"CONTEXT PATH: 7 Variables, constants and timers > 7.1 State variables\\n---\\nThis clause describes the state variables used in AM and UM entities in order to specify the RLC protocol. The state variables defined in this clause are normative.\\nAll state variables and all counters are non-negative integers.\\nAll state variables related to AM data transfer can take values from 0 to 4095 for 12 bit SN or from 0 to 262143 for 18 bit SN. All arithmetic operations contained in the present document on state variables related to AM data transfer are affected by the AM modulus (i.e. final value = [value from arithmetic operation] modulo 4096 for 12 bit SN and 262144 for 18 bit SN).\\nAll state variables related to UM data transfer can take values from 0 to 63 for 6 bit SN or from 0 to 4095 for 12 bit SN. All arithmetic operations contained in the present document on state variables related to UM data transfer are affected by the UM modulus (i.e. final value = [value from arithmetic operation] modulo 64 for 6 bit SN and 4096 for 12 bit SN).\\nWhen performing arithmetic comparisons of state variables or SN values, a modulus base shall be used.\", \"Arithmetic operations for these variables are affected by the UM modulus (modulo 64).\"]": {
+    "entailment": 0.462981,
+    "neutral": 0.012905,
+    "contradiction": 0.524114
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"CONTEXT PATH: 4 Power control > 4.1 Power allocation for downlink\\n---\\nThe gNB determines the downlink transmit EPRE.\\nFor the purpose of SS-RSRP, SS-RSRQ and SS-SINR measurements, the UE may assume downlink EPRE is constant across the bandwidth. For the purpose of SS-RSRP, SS-RSRQ and SS-SINR measurements, the UE may assume downlink EPRE is constant over SSS carried in different SS/PBCH blocks. For the purpose of SS-RSRP, SS-RSRQ and SS-SINR measurements, the UE may assume that the ratio of SSS EPRE to PBCH DM-RS EPRE is 0 dB.\\nFor the purpose of CSI-RSRP, CSI-RSRQ and CSI-SINR measurements, the UE may assume downlink EPRE of a port of CSI-RS resource configuration is constant across the configured downlink bandwidth and constant across all configured OFDM symbols.\\nThe downlink SS/PBCH SSS EPRE can be derived from the SS/PBCH downlink transmit power given by the parameter ss-PBCH-BlockPower provided by higher layers. The downlink SSS transmit power is defined as the linear average over the power contributions (in [W]) of all resource elements that carry the SSS within the operating system bandwidth.\", \"According to 3GPP TS 38.214 Release 17 clause 4.1, the network entity that determines the downlink transmit EPRE (Energy Per Resource Element) is the gNB.\"]": {
+    "entailment": 0.954444,
+    "neutral": 0.038052,
+    "contradiction": 0.007504
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"CONTEXT PATH: 4 Power control > 4.1 Power allocation for downlink\\n---\\nThe gNB determines the downlink transmit EPRE.\\nFor the purpose of SS-RSRP, SS-RSRQ and SS-SINR measurements, the UE may assume downlink EPRE is constant across the bandwidth. For the purpose of SS-RSRP, SS-RSRQ and SS-SINR measurements, the UE may assume downlink EPRE is constant over SSS carried in different SS/PBCH blocks. For the purpose of SS-RSRP, SS-RSRQ and SS-SINR measurements, the UE may assume that the ratio of SSS EPRE to PBCH DM-RS EPRE is 0 dB.\\nFor the purpose of CSI-RSRP, CSI-RSRQ and CSI-SINR measurements, the UE may assume downlink EPRE of a port of CSI-RS resource configuration is constant across the configured downlink bandwidth and constant across all configured OFDM symbols.\\nThe downlink SS/PBCH SSS EPRE can be derived from the SS/PBCH downlink transmit power given by the parameter ss-PBCH-BlockPower provided by higher layers. The downlink SSS transmit power is defined as the linear average over the power contributions (in [W]) of all resource elements that carry the SSS within the operating system bandwidth.\", \"Furthermore, for the purpose of SS-RSRP, SS-RSRQ, and SS-SINR measurements, the UE may assume that the ratio of SSS EPRE to PBCH DM-RS EPRE is 0 dB.\"]": {
+    "entailment": 0.055595,
+    "neutral": 0.939522,
+    "contradiction": 0.004882
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"CONTEXT PATH: 6 Uplink transport channels and control information > 6.3 Uplink control information > 6.3.1 Uplink control information on PUCCH\\n---\\n[6.3 Uplink control information]\\n\\n\\nThe procedure in this clause applies to PUCCH formats 2/3/4.\\nThe following clauses 6.3.1.2, 6.3.1.3 and 6.3.1.5 apply regardless of whether the higher layer parameter uci-MuxWithDiffPrio is configured or not. The following clauses 6.3.1.1, 6.3.1.4 and 6.3.1.6 apply by assuming uci-MuxWithDiffPrio is not configured, or uci-MuxWithDiffPrio is configured and the UCIs for transmission on a PUCCH are of the same priority index, unless stated otherwise.\\nIf the UE is configured with a PUCCH-SCell, uci-MuxWithDiffPrio is replaced by uci-MuxWithDiffPrioSecondaryPUCCHgroup for the secondary PUCCH group in this clause.\", \"According to 3GPP TS 38.212 Release 17 clause 6.3.1 for PUCCH formats 2/3/4, clauses 6.3.1.1, 6.3.1.4, and 6.3.1.6 apply by assuming that the higher layer parameter uci-MuxWithDiffPrio is not configured, or uci-MuxWithDiffPrio is configured and the UCIs for transmission on a PUCCH are of the same priority index, unless stated otherwise.\"]": {
+    "entailment": 0.94129,
+    "neutral": 0.044305,
+    "contradiction": 0.014405
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"CONTEXT PATH: 6 Uplink transport channels and control information > 6.3 Uplink control information > 6.3.1 Uplink control information on PUCCH\\n---\\n[6.3 Uplink control information]\\n\\n\\nThe procedure in this clause applies to PUCCH formats 2/3/4.\\nThe following clauses 6.3.1.2, 6.3.1.3 and 6.3.1.5 apply regardless of whether the higher layer parameter uci-MuxWithDiffPrio is configured or not. The following clauses 6.3.1.1, 6.3.1.4 and 6.3.1.6 apply by assuming uci-MuxWithDiffPrio is not configured, or uci-MuxWithDiffPrio is configured and the UCIs for transmission on a PUCCH are of the same priority index, unless stated otherwise.\\nIf the UE is configured with a PUCCH-SCell, uci-MuxWithDiffPrio is replaced by uci-MuxWithDiffPrioSecondaryPUCCHgroup for the secondary PUCCH group in this clause.\", \"Furthermore, if the UE is configured with a PUCCH-SCell, the parameter uci-MuxWithDiffPrio is replaced by uci-MuxWithDiffPrioSecondaryPUCCHgroup for the secondary PUCCH group.\"]": {
+    "entailment": 0.546975,
+    "neutral": 0.422257,
+    "contradiction": 0.030768
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"CONTEXT PATH: 5 Procedures > 5.4 SDU discard procedures\\n---\\nWhen indicated from upper layer (e.g. PDCP) to discard a particular RLC SDU, the transmitting side of an AM RLC entity or the transmitting UM RLC entity shall discard the indicated RLC SDU, if neither the RLC SDU nor a segment thereof has been submitted to the lower layers. The transmitting side of an AM RLC entity shall not introduce an RLC SN gap when discarding an RLC SDU.\", \"According to 3GPP TS 38.322 Release 17 clause 5.4 (SDU discard procedures), a transmitting AM or UM RLC entity must discard an RLC SDU indicated by upper layers under the condition that neither the RLC SDU nor a segment thereof has been submitted to lower layers.\"]": {
+    "entailment": 0.995763,
+    "neutral": 0.003361,
+    "contradiction": 0.000877
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"CONTEXT PATH: 5 Procedures > 5.4 SDU discard procedures\\n---\\nWhen indicated from upper layer (e.g. PDCP) to discard a particular RLC SDU, the transmitting side of an AM RLC entity or the transmitting UM RLC entity shall discard the indicated RLC SDU, if neither the RLC SDU nor a segment thereof has been submitted to the lower layers. The transmitting side of an AM RLC entity shall not introduce an RLC SN gap when discarding an RLC SDU.\", \"Furthermore, the transmitting side of an AM RLC entity is explicitly not permitted to introduce an RLC Sequence Number (SN) gap when discarding an RLC SDU.\"]": {
+    "entailment": 0.013846,
+    "neutral": 0.984528,
+    "contradiction": 0.001626
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"CONTEXT PATH: 5 Procedures > 5.7 Other > 5.7.6 DL message segment transfer > 5.7.6.2 Initiation\\n---\\nThe network initiates the DL Dedicated Message Segment transfer procedure whenever the encoded RRC message PDU exceeds the maximum PDCP SDU size. The network initiates the DL Dedicated Message Segment transfer procedure by sending the DLDedicatedMessageSegment message.\", \"In 3GPP Release 17 (as specified in TS 38.331), the network initiates the DL Dedicated Message Segment transfer procedure whenever the encoded RRC message PDU exceeds the maximum PDCP SDU size specified in TS 38.323.\"]": {
+    "entailment": 0.01486,
+    "neutral": 0.787909,
+    "contradiction": 0.197231
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"CONTEXT PATH: 5 Procedures > 5.7 Other > 5.7.6 DL message segment transfer > 5.7.6.2 Initiation\\n---\\nThe network initiates the DL Dedicated Message Segment transfer procedure whenever the encoded RRC message PDU exceeds the maximum PDCP SDU size. The network initiates the DL Dedicated Message Segment transfer procedure by sending the DLDedicatedMessageSegment message.\", \"When this condition is met, the network sends the `DLDedicatedMessageSegment` message.\"]": {
+    "entailment": 0.98721,
+    "neutral": 0.004114,
+    "contradiction": 0.008676
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"CONTEXT PATH: 5 Procedures > 5.7 Other > 5.7.6 DL message segment transfer > 5.7.6.1 General\\n---\\n[5.7.6 DL message segment transfer]\\n\\n\\nFigure 5.7.6.1-1: DL message segment transfer\\nThe purpose of this procedure is to transfer segments of DL DCCH messages from the network to the UE.\\nNOTE:\\tThe segmentation of DL DCCH message is only applicable to RRCReconfiguration and RRCResume messages in this release.\", \"Furthermore, this RRC message segmentation is specifically applicable only to `RRCReconfiguration` and `RRCResume` messages in this release.\"]": {
+    "entailment": 0.683078,
+    "neutral": 0.112,
+    "contradiction": 0.204922
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"CONTEXT PATH: 4 Synchronization procedures > 4.2 Transmission timing adjustments\\n---\\nA UE can be provided a value  of a timing advance offset for a serving cell by n-TimingAdvanceOffset for the serving cell. If the UE is not provided n-TimingAdvanceOffset for a serving cell, the UE determines a default value  of the timing advance offset for the serving cell as described in [10, TS 38.133].\\nIf a UE is configured with two UL carriers for a serving cell, a same timing advance offset value  applies to both carriers.\\nUpon reception of a timing advance command for a TAG, the UE adjusts uplink timing for PUSCH/SRS/PUCCH transmission on all the serving cells in the TAG based on a value  that the UE expects to be same for all the serving cells in the TAG and based on the received timing advance command where the uplink timing for PUSCH/SRS/PUCCH transmissions is the same for all the serving cells in the TAG.\", \"Instead, the UE determines a default value of the timing advance offset for the serving cell as described in TS 38.133 [10, TS 38.133].\"]": {
+    "entailment": 0.556668,
+    "neutral": 0.187785,
+    "contradiction": 0.255547
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"CONTEXT PATH: 5 Procedures > 5.4 Inter-RAT mobility > 5.4.3 Mobility from NR > 5.4.3.3 Reception of the MobilityFromNRCommand by the UE\\n---\\nThe UE shall:\\n1>\\tstop timer T310, if running;\\n1>\\tstop timer T312, if running;\\n1>\\tif T316 is running:\\n2>\\tstop timer T316;\\n2>\\tif the UE supports RLF-Report for fast MCG recovery procedure as specified in 38.306 [26]:\\n3>\\tset the elapsedTimeT316 in the VarRLF-Report to the value of the elapsed time of the timer T316;\\n3>\\tset the pSCellId in the VarRLF-Report to the global cell identity of the PSCell, if available, otherwise to the physical cell identity and carrier frequency of the PSCell;\\n2>\\telse:\\n3>\\tclear the information included in VarRLF-Report, if any;\\n1>\\tif T390 is running:\\n2>\\tstop timer T390 for all access categories;\\n2>\\tperform the actions as specified in 5.3.14.4;\\n1>\\tif the targetRAT-Type is set to eutra:\\n2>\\tconsider inter-RAT mobility as initiated towards E-UTRA;\\n2>\\tforward the nas-SecurityParamFromNR to the upper layers, if included;\\n1>\\telse if the targetRAT-Type is set to utra-fdd:\\n2>\\tconsider inter-RAT mobility as initiated towards UTRA-FDD;\\n2>\\tforward the nas-SecurityParamFromNR to the upper layers, if included;\\n1>\\taccess the target cell indicated in the inter-RAT message in accordance with the specifications of the target RAT.\", \"According to 3GPP TS 38.331 clause 5.4.3.3, upon reception of MobilityFromNRCommand while timer T316 is running, whether the UE unconditionally clears the information included in VarRLF-Report depends on the UE's capabilities.\"]": {
+    "entailment": 0.64076,
+    "neutral": 0.204649,
+    "contradiction": 0.154591
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"CONTEXT PATH: 5 Procedures > 5.4 Inter-RAT mobility > 5.4.3 Mobility from NR > 5.4.3.3 Reception of the MobilityFromNRCommand by the UE\\n---\\nThe UE shall:\\n1>\\tstop timer T310, if running;\\n1>\\tstop timer T312, if running;\\n1>\\tif T316 is running:\\n2>\\tstop timer T316;\\n2>\\tif the UE supports RLF-Report for fast MCG recovery procedure as specified in 38.306 [26]:\\n3>\\tset the elapsedTimeT316 in the VarRLF-Report to the value of the elapsed time of the timer T316;\\n3>\\tset the pSCellId in the VarRLF-Report to the global cell identity of the PSCell, if available, otherwise to the physical cell identity and carrier frequency of the PSCell;\\n2>\\telse:\\n3>\\tclear the information included in VarRLF-Report, if any;\\n1>\\tif T390 is running:\\n2>\\tstop timer T390 for all access categories;\\n2>\\tperform the actions as specified in 5.3.14.4;\\n1>\\tif the targetRAT-Type is set to eutra:\\n2>\\tconsider inter-RAT mobility as initiated towards E-UTRA;\\n2>\\tforward the nas-SecurityParamFromNR to the upper layers, if included;\\n1>\\telse if the targetRAT-Type is set to utra-fdd:\\n2>\\tconsider inter-RAT mobility as initiated towards UTRA-FDD;\\n2>\\tforward the nas-SecurityParamFromNR to the upper layers, if included;\\n1>\\taccess the target cell indicated in the inter-RAT message in accordance with the specifications of the target RAT.\", \"If the UE does not support the RLF-Report for fast MCG recovery procedure as specified in TS 38.306, the UE stops timer T316.\"]": {
+    "entailment": 0.382034,
+    "neutral": 0.099976,
+    "contradiction": 0.517989
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"CONTEXT PATH: 5 Procedures > 5.4 Inter-RAT mobility > 5.4.3 Mobility from NR > 5.4.3.3 Reception of the MobilityFromNRCommand by the UE\\n---\\nThe UE shall:\\n1>\\tstop timer T310, if running;\\n1>\\tstop timer T312, if running;\\n1>\\tif T316 is running:\\n2>\\tstop timer T316;\\n2>\\tif the UE supports RLF-Report for fast MCG recovery procedure as specified in 38.306 [26]:\\n3>\\tset the elapsedTimeT316 in the VarRLF-Report to the value of the elapsed time of the timer T316;\\n3>\\tset the pSCellId in the VarRLF-Report to the global cell identity of the PSCell, if available, otherwise to the physical cell identity and carrier frequency of the PSCell;\\n2>\\telse:\\n3>\\tclear the information included in VarRLF-Report, if any;\\n1>\\tif T390 is running:\\n2>\\tstop timer T390 for all access categories;\\n2>\\tperform the actions as specified in 5.3.14.4;\\n1>\\tif the targetRAT-Type is set to eutra:\\n2>\\tconsider inter-RAT mobility as initiated towards E-UTRA;\\n2>\\tforward the nas-SecurityParamFromNR to the upper layers, if included;\\n1>\\telse if the targetRAT-Type is set to utra-fdd:\\n2>\\tconsider inter-RAT mobility as initiated towards UTRA-FDD;\\n2>\\tforward the nas-SecurityParamFromNR to the upper layers, if included;\\n1>\\taccess the target cell indicated in the inter-RAT message in accordance with the specifications of the target RAT.\", \"If the UE does not support the RLF-Report for fast MCG recovery procedure as specified in TS 38.306, the UE unconditionally clears the information included in VarRLF-Report.\"]": {
+    "entailment": 0.115258,
+    "neutral": 0.61612,
+    "contradiction": 0.268622
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"CONTEXT PATH: 5 Procedures > 5.4 Inter-RAT mobility > 5.4.3 Mobility from NR > 5.4.3.3 Reception of the MobilityFromNRCommand by the UE\\n---\\nThe UE shall:\\n1>\\tstop timer T310, if running;\\n1>\\tstop timer T312, if running;\\n1>\\tif T316 is running:\\n2>\\tstop timer T316;\\n2>\\tif the UE supports RLF-Report for fast MCG recovery procedure as specified in 38.306 [26]:\\n3>\\tset the elapsedTimeT316 in the VarRLF-Report to the value of the elapsed time of the timer T316;\\n3>\\tset the pSCellId in the VarRLF-Report to the global cell identity of the PSCell, if available, otherwise to the physical cell identity and carrier frequency of the PSCell;\\n2>\\telse:\\n3>\\tclear the information included in VarRLF-Report, if any;\\n1>\\tif T390 is running:\\n2>\\tstop timer T390 for all access categories;\\n2>\\tperform the actions as specified in 5.3.14.4;\\n1>\\tif the targetRAT-Type is set to eutra:\\n2>\\tconsider inter-RAT mobility as initiated towards E-UTRA;\\n2>\\tforward the nas-SecurityParamFromNR to the upper layers, if included;\\n1>\\telse if the targetRAT-Type is set to utra-fdd:\\n2>\\tconsider inter-RAT mobility as initiated towards UTRA-FDD;\\n2>\\tforward the nas-SecurityParamFromNR to the upper layers, if included;\\n1>\\taccess the target cell indicated in the inter-RAT message in accordance with the specifications of the target RAT.\", \"According to 3GPP TS 38.331 clause 5.4.3.3, If the UE does support RLF-Report for fast MCG recovery procedure, it stops timer T316, but instead of clearing the report, it sets `elapsedTimeT316` in `VarRLF-Report` to the elapsed time of timer T316.\"]": {
+    "entailment": 0.685776,
+    "neutral": 0.10594,
+    "contradiction": 0.208284
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"CONTEXT PATH: 5 Procedures > 5.4 Inter-RAT mobility > 5.4.3 Mobility from NR > 5.4.3.3 Reception of the MobilityFromNRCommand by the UE\\n---\\nThe UE shall:\\n1>\\tstop timer T310, if running;\\n1>\\tstop timer T312, if running;\\n1>\\tif T316 is running:\\n2>\\tstop timer T316;\\n2>\\tif the UE supports RLF-Report for fast MCG recovery procedure as specified in 38.306 [26]:\\n3>\\tset the elapsedTimeT316 in the VarRLF-Report to the value of the elapsed time of the timer T316;\\n3>\\tset the pSCellId in the VarRLF-Report to the global cell identity of the PSCell, if available, otherwise to the physical cell identity and carrier frequency of the PSCell;\\n2>\\telse:\\n3>\\tclear the information included in VarRLF-Report, if any;\\n1>\\tif T390 is running:\\n2>\\tstop timer T390 for all access categories;\\n2>\\tperform the actions as specified in 5.3.14.4;\\n1>\\tif the targetRAT-Type is set to eutra:\\n2>\\tconsider inter-RAT mobility as initiated towards E-UTRA;\\n2>\\tforward the nas-SecurityParamFromNR to the upper layers, if included;\\n1>\\telse if the targetRAT-Type is set to utra-fdd:\\n2>\\tconsider inter-RAT mobility as initiated towards UTRA-FDD;\\n2>\\tforward the nas-SecurityParamFromNR to the upper layers, if included;\\n1>\\taccess the target cell indicated in the inter-RAT message in accordance with the specifications of the target RAT.\", \"According to 3GPP TS 38.331 clause 5.4.3.3, If the UE does support RLF-Report for fast MCG recovery procedure, it sets `pSCellId` to the global cell identity (or physical cell identity and carrier frequency) of the PSCell.\"]": {
+    "entailment": 0.706908,
+    "neutral": 0.106259,
+    "contradiction": 0.186832
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"CONTEXT PATH: 5 Procedures > 5.4 Inter-RAT mobility > 5.4.3 Mobility from NR > 5.4.3.3 Reception of the MobilityFromNRCommand by the UE\\n---\\nThe UE shall:\\n1>\\tstop timer T310, if running;\\n1>\\tstop timer T312, if running;\\n1>\\tif T316 is running:\\n2>\\tstop timer T316;\\n2>\\tif the UE supports RLF-Report for fast MCG recovery procedure as specified in 38.306 [26]:\\n3>\\tset the elapsedTimeT316 in the VarRLF-Report to the value of the elapsed time of the timer T316;\\n3>\\tset the pSCellId in the VarRLF-Report to the global cell identity of the PSCell, if available, otherwise to the physical cell identity and carrier frequency of the PSCell;\\n2>\\telse:\\n3>\\tclear the information included in VarRLF-Report, if any;\\n1>\\tif T390 is running:\\n2>\\tstop timer T390 for all access categories;\\n2>\\tperform the actions as specified in 5.3.14.4;\\n1>\\tif the targetRAT-Type is set to eutra:\\n2>\\tconsider inter-RAT mobility as initiated towards E-UTRA;\\n2>\\tforward the nas-SecurityParamFromNR to the upper layers, if included;\\n1>\\telse if the targetRAT-Type is set to utra-fdd:\\n2>\\tconsider inter-RAT mobility as initiated towards UTRA-FDD;\\n2>\\tforward the nas-SecurityParamFromNR to the upper layers, if included;\\n1>\\taccess the target cell indicated in the inter-RAT message in accordance with the specifications of the target RAT.\", \"Therefore, the clearance is conditional on UE capability rather than unconditional.\"]": {
+    "entailment": 0.970949,
+    "neutral": 0.013958,
+    "contradiction": 0.015093
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"The UE shall configure timer T300 to 1000 ms when initiating RRC setup.\", \"The UE shall configure timer T300 to 1000 ms when initiating RRC setup.\"]": {
+    "entailment": 0.994129,
+    "neutral": 0.00475,
+    "contradiction": 0.001122
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"The UE shall configure timer T300 to 1000 ms when initiating RRC setup.\", \"The UE shall configure timer T300 to 1 second when initiating RRC setup.\"]": {
+    "entailment": 0.156839,
+    "neutral": 0.031032,
+    "contradiction": 0.812129
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"The UE shall configure timer T300 to 1000 ms when initiating RRC setup.\", \"The UE must configure timer T300 to 1000 ms when initiating RRC setup.\"]": {
+    "entailment": 0.990448,
+    "neutral": 0.00849,
+    "contradiction": 0.001062
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"The UE may report CSI measurements on PUCCH.\", \"The UE may report CSI measurements on PUCCH.\"]": {
+    "entailment": 0.996653,
+    "neutral": 0.002846,
+    "contradiction": 0.000501
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"In Rel-17, when T316 is running, the UE shall stop timer T316 and clear VarRLF-Report.\", \"In Rel-17, when T316 is running, the UE shall stop timer T316 and clear VarRLF-Report.\"]": {
+    "entailment": 0.991277,
+    "neutral": 0.006634,
+    "contradiction": 0.002089
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"In Rel-18, when T316 is running and the UE supports fast MCG recovery, the UE shall set elapsedTimeT316 in VarRLF-Report.\", \"In Rel-18, when T316 is running and the UE supports fast MCG recovery, the UE shall set elapsedTimeT316 in VarRLF-Report.\"]": {
+    "entailment": 0.9822,
+    "neutral": 0.013161,
+    "contradiction": 0.004638
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"The UE shall configure timer T300 to 1000 ms when initiating RRC setup.\", \"The UE shall configure timer T300 to 500 ms when initiating RRC setup.\"]": {
+    "entailment": 0.001218,
+    "neutral": 0.002538,
+    "contradiction": 0.996244
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"The UE shall configure timer T300 to 1000 ms when initiating RRC setup.\", \"The UE shall configure timer T300 to 1000 seconds when initiating RRC setup.\"]": {
+    "entailment": 0.959154,
+    "neutral": 0.017044,
+    "contradiction": 0.023802
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"The UE shall configure timer T300 to 1000 ms when initiating RRC setup.\", \"The gNB shall configure timer T300 to 1000 ms when initiating RRC setup.\"]": {
+    "entailment": 0.00168,
+    "neutral": 0.002713,
+    "contradiction": 0.995607
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"The UE shall configure timer T300 to 1000 ms when initiating RRC setup.\", \"The UE shall not configure timer T300 to 1000 ms when initiating RRC setup.\"]": {
+    "entailment": 0.000602,
+    "neutral": 0.000606,
+    "contradiction": 0.998792
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"The UE shall configure timer T300 to 1000 ms when initiating RRC setup.\", \"The UE may configure timer T300 to 1000 ms when initiating RRC setup.\"]": {
+    "entailment": 0.765855,
+    "neutral": 0.182585,
+    "contradiction": 0.05156
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"The UE may report CSI measurements on PUCCH.\", \"The UE shall report CSI measurements on PUCCH.\"]": {
+    "entailment": 0.029979,
+    "neutral": 0.907477,
+    "contradiction": 0.062544
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"In Rel-18, when T316 is running and the UE supports fast MCG recovery, the UE shall set elapsedTimeT316 in VarRLF-Report.\", \"In Rel-17, when T316 is running and the UE supports fast MCG recovery, the UE shall set elapsedTimeT316 in VarRLF-Report.\"]": {
+    "entailment": 0.002883,
+    "neutral": 0.045966,
+    "contradiction": 0.951151
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"In Rel-17, when T316 is running, the UE shall stop timer T316 and clear VarRLF-Report.\", \"When T316 is running, the UE shall clear VarRLF-Report.\"]": {
+    "entailment": 0.990941,
+    "neutral": 0.006303,
+    "contradiction": 0.002756
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"In Rel-17, when T316 is running, the UE shall stop timer T316 and clear VarRLF-Report.\", \"In Rel-17, when T316 is running, the UE shall start timer T316.\"]": {
+    "entailment": 0.000413,
+    "neutral": 0.000785,
+    "contradiction": 0.998802
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"The maximum supported size of a PDCP SDU is 9000 bytes\", \"Additionally, the maximum supported size of a PDCP SDU is 9000 bytes.\"]": {
+    "entailment": 0.706975,
+    "neutral": 0.274567,
+    "contradiction": 0.018458
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"All arithmetic operations contained in the present document on state variables related to AM data transfer are affected by the AM modulus (i.e. final value = [value from arithmetic operation] modulo 4096 for 12 bit SN and 262144 for 18 bit SN)\", \"Arithmetic operations for these variables are affected by the AM modulus (modulo 4096).\"]": {
+    "entailment": 0.985779,
+    "neutral": 0.011852,
+    "contradiction": 0.002368
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"All arithmetic operations contained in the present document on state variables related to UM data transfer are affected by the UM modulus (i.e. final value = [value from arithmetic operation] modulo 64 for 6 bit SN and 4096 for 12 bit SN)\", \"Arithmetic operations for these variables are affected by the UM modulus (modulo 64).\"]": {
+    "entailment": 0.984591,
+    "neutral": 0.0129,
+    "contradiction": 0.002508
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"For the purpose of SS-RSRP, SS-RSRQ and SS-SINR measurements, the UE may assume that the ratio of SSS EPRE to PBCH DM-RS EPRE is 0 dB\", \"Furthermore, for the purpose of SS-RSRP, SS-RSRQ, and SS-SINR measurements, the UE may assume that the ratio of SSS EPRE to PBCH DM-RS EPRE is 0 dB.\"]": {
+    "entailment": 0.577027,
+    "neutral": 0.414806,
+    "contradiction": 0.008167
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"CONTEXT PATH: 5 Procedures > 5.4 SDU discard procedures\", \"According to 3GPP TS 38.322 Release 17 clause 5.4 (SDU discard procedures), a transmitting AM or UM RLC entity must discard an RLC SDU indicated by upper layers under the condition that neither the RLC SDU nor a segment thereof has been submitted to lower layers.\"]": {
+    "entailment": 0.048668,
+    "neutral": 0.946288,
+    "contradiction": 0.005044
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"The transmitting side of an AM RLC entity shall not introduce an RLC SN gap when discarding an RLC SDU\", \"Furthermore, the transmitting side of an AM RLC entity is explicitly not permitted to introduce an RLC Sequence Number (SN) gap when discarding an RLC SDU.\"]": {
+    "entailment": 0.008357,
+    "neutral": 0.990826,
+    "contradiction": 0.000816
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"The network initiates the DL Dedicated Message Segment transfer procedure whenever the encoded RRC message PDU exceeds the maximum PDCP SDU size\", \"In 3GPP Release 17 (as specified in TS 38.331), the network initiates the DL Dedicated Message Segment transfer procedure whenever the encoded RRC message PDU exceeds the maximum PDCP SDU size specified in TS 38.323.\"]": {
+    "entailment": 0.012808,
+    "neutral": 0.706163,
+    "contradiction": 0.281029
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"A UE can be provided a value of a timing advance offset for a serving cell by n-TimingAdvanceOffset for the serving cell\", \"Instead, the UE determines a default value of the timing advance offset for the serving cell as described in TS 38.133 [10, TS 38.133].\"]": {
+    "entailment": 0.000679,
+    "neutral": 0.022921,
+    "contradiction": 0.976401
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"clear the information included in VarRLF-Report, if any\", \"If the UE does not support the RLF-Report for fast MCG recovery procedure as specified in TS 38.306, the UE unconditionally clears the information included in VarRLF-Report.\"]": {
+    "entailment": 0.009613,
+    "neutral": 0.392723,
+    "contradiction": 0.597663
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"set the elapsedTimeT316 in the VarRLF-Report to the value of the elapsed time of the timer T316\", \"According to 3GPP TS 38.331 clause 5.4.3.3, If the UE does support RLF-Report for fast MCG recovery procedure, it stops timer T316, but instead of clearing the report, it sets `elapsedTimeT316` in `VarRLF-Report` to the elapsed time of timer T316.\"]": {
+    "entailment": 0.226226,
+    "neutral": 0.756028,
+    "contradiction": 0.017745
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"CONTEXT PATH: 4 General > 4.3 Services > 4.3.1 Services provided to upper layers\\n---\\n[4.3 Services]\\n\\n\\nThe PDCP layer provides its services to the RRC or SDAP layers. The following services are provided by PDCP to upper layers:\\n-\\ttransfer of user plane data;\\n-\\ttransfer of control plane data;\\n-\\theader compression;\\n-\\tuplink data compression;\\n-\\tciphering;\\n-\\tintegrity protection.\\nThe maximum supported size of a PDCP SDU is 9000 bytes. The maximum supported size of a PDCP Control PDU is 9000 bytes.\", \"In Rel-17, Additionally, the maximum supported size of a PDCP SDU is 9000 bytes.\"]": {
+    "entailment": 0.002026,
+    "neutral": 0.997404,
+    "contradiction": 0.00057
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"6>\\tstart timer T321 with the timer value set to 2 seconds for this measId;\\n4>\\tif the measObject associated with this measId concerns FR2:\\n5>\\tif the useAutonomousGaps is included in the reportConfig associated with this measId:\", \"According to 3GPP TS 38.331 (Release 17), during measurement identity addition/modification (clause 5.5.2.3), when a measId is included in the received measIdToAddModList, if the reportType is set to reportCGI, the associated measObject concerns NR FR2, and useAutonomousGaps is included in the associated reportConfig, a RedCap UE with 1 Rx branch must set timer T321 to 6 seconds.\"]": {
+    "entailment": 0.004788,
+    "neutral": 0.038943,
+    "contradiction": 0.956268
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"For the purpose of slot numbering in the tables, the following subcarrier spacing shall be assumed:\\n-\\t15 kHz for FR1\\n-\\t60 kHz for FR2.\", \"In Rel-17, 15 kHz for FR1\"]": {
+    "entailment": 0.004387,
+    "neutral": 0.994736,
+    "contradiction": 0.000877
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"-\\t15 kHz for FR1\\n-\\t60 kHz for FR2.\\nFor handover purposes to a target cell in paired or unpaired spectrum where the target cell uses , the UE may assume the absolute value of the time difference between radio frame  in the current cell and radio frame  in the target cell is less than  if the association pattern period in clause 8.1 of [5, TS 38.213] is not equal to 10 ms.\", \"In Rel-17, 60 kHz for FR2\"]": {
+    "entailment": 0.02908,
+    "neutral": 0.95504,
+    "contradiction": 0.01588
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"All state variables and all counters are non-negative integers.\\nAll state variables related to AM data transfer can take values from 0 to 4095 for 12 bit SN or from 0 to 262143 for 18 bit SN. All arithmetic operations contained in the present document on state variables related to AM data transfer are affected by the AM modulus (i.e. final value = [value from arithmetic operation] modulo 4096 for 12 bit SN and 262144 for 18 bit SN).\\nAll state variables related to UM data transfer can take values from 0 to 63 for 6 bit SN or from 0 to 4095 for 12 bit SN. All arithmetic operations contained in the present document on state variables related to UM data transfer are affected by the UM modulus (i.e. final value = [value from arithmetic operation] modulo 64 for 6 bit SN and 4096 for 12 bit SN).\", \"In Rel-17, **AM data transfer with a 12-bit SN:** All state variables related to AM data transfer can take values from **0 to 4095**. Arithmetic operations for these variables are affected by the AM modulus (modulo 4096).\"]": {
+    "entailment": 0.342348,
+    "neutral": 0.146292,
+    "contradiction": 0.51136
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"All state variables related to AM data transfer can take values from 0 to 4095 for 12 bit SN or from 0 to 262143 for 18 bit SN. All arithmetic operations contained in the present document on state variables related to AM data transfer are affected by the AM modulus (i.e. final value = [value from arithmetic operation] modulo 4096 for 12 bit SN and 262144 for 18 bit SN).\\nAll state variables related to UM data transfer can take values from 0 to 63 for 6 bit SN or from 0 to 4095 for 12 bit SN. All arithmetic operations contained in the present document on state variables related to UM data transfer are affected by the UM modulus (i.e. final value = [value from arithmetic operation] modulo 64 for 6 bit SN and 4096 for 12 bit SN).\\nWhen performing arithmetic comparisons of state variables or SN values, a modulus base shall be used.\", \"In Rel-17, **UM data transfer with a 6-bit SN:** All state variables related to UM data transfer can take values from **0 to 63**. Arithmetic operations for these variables are affected by the UM modulus (modulo 64).\"]": {
+    "entailment": 0.20379,
+    "neutral": 0.040975,
+    "contradiction": 0.755234
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"---\\nThe gNB determines the downlink transmit EPRE.\\nFor the purpose of SS-RSRP, SS-RSRQ and SS-SINR measurements, the UE may assume downlink EPRE is constant across the bandwidth. For the purpose of SS-RSRP, SS-RSRQ and SS-SINR measurements, the UE may assume downlink EPRE is constant over SSS carried in different SS/PBCH blocks. For the purpose of SS-RSRP, SS-RSRQ and SS-SINR measurements, the UE may assume that the ratio of SSS EPRE to PBCH DM-RS EPRE is 0 dB.\", \"According to 3GPP TS 38.214 Release 17 clause 4.1, the network entity that determines the downlink transmit EPRE (Energy Per Resource Element) is the gNB.\"]": {
+    "entailment": 0.950144,
+    "neutral": 0.046136,
+    "contradiction": 0.00372
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"The gNB determines the downlink transmit EPRE.\\nFor the purpose of SS-RSRP, SS-RSRQ and SS-SINR measurements, the UE may assume downlink EPRE is constant across the bandwidth. For the purpose of SS-RSRP, SS-RSRQ and SS-SINR measurements, the UE may assume downlink EPRE is constant over SSS carried in different SS/PBCH blocks. For the purpose of SS-RSRP, SS-RSRQ and SS-SINR measurements, the UE may assume that the ratio of SSS EPRE to PBCH DM-RS EPRE is 0 dB.\\nFor the purpose of CSI-RSRP, CSI-RSRQ and CSI-SINR measurements, the UE may assume downlink EPRE of a port of CSI-RS resource configuration is constant across the configured downlink bandwidth and constant across all configured OFDM symbols.\", \"In Rel-17, Furthermore, for the purpose of SS-RSRP, SS-RSRQ, and SS-SINR measurements, the UE may assume that the ratio of SSS EPRE to PBCH DM-RS EPRE is 0 dB.\"]": {
+    "entailment": 0.003306,
+    "neutral": 0.995937,
+    "contradiction": 0.000757
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"CONTEXT PATH: 6 Uplink transport channels and control information > 6.3 Uplink control information > 6.3.1 Uplink control information on PUCCH\\n---\\n[6.3 Uplink control information]\\n\\n\\nThe procedure in this clause applies to PUCCH formats 2/3/4.\\nThe following clauses 6.3.1.2, 6.3.1.3 and 6.3.1.5 apply regardless of whether the higher layer parameter uci-MuxWithDiffPrio is configured or not. The following clauses 6.3.1.1, 6.3.1.4 and 6.3.1.6 apply by assuming uci-MuxWithDiffPrio is not configured, or uci-MuxWithDiffPrio is configured and the UCIs for transmission on a PUCCH are of the same priority index, unless stated otherwise.\\nIf the UE is configured with a PUCCH-SCell, uci-MuxWithDiffPrio is replaced by uci-MuxWithDiffPrioSecondaryPUCCHgroup for the secondary PUCCH group in this clause.\", \"In Rel-17, Furthermore, if the UE is configured with a PUCCH-SCell, the parameter uci-MuxWithDiffPrio is replaced by uci-MuxWithDiffPrioSecondaryPUCCHgroup for the secondary PUCCH group.\"]": {
+    "entailment": 0.002852,
+    "neutral": 0.995847,
+    "contradiction": 0.001301
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"CONTEXT PATH: 5 Procedures > 5.4 SDU discard procedures\\n---\\nWhen indicated from upper layer (e.g. PDCP) to discard a particular RLC SDU, the transmitting side of an AM RLC entity or the transmitting UM RLC entity shall discard the indicated RLC SDU, if neither the RLC SDU nor a segment thereof has been submitted to the lower layers. The transmitting side of an AM RLC entity shall not introduce an RLC SN gap when discarding an RLC SDU.\", \"In Rel-17, Furthermore, the transmitting side of an AM RLC entity is explicitly not permitted to introduce an RLC Sequence Number (SN) gap when discarding an RLC SDU.\"]": {
+    "entailment": 0.001227,
+    "neutral": 0.998039,
+    "contradiction": 0.000734
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"CONTEXT PATH: 5 Procedures > 5.7 Other > 5.7.6 DL message segment transfer > 5.7.6.2 Initiation\\n---\\nThe network initiates the DL Dedicated Message Segment transfer procedure whenever the encoded RRC message PDU exceeds the maximum PDCP SDU size. The network initiates the DL Dedicated Message Segment transfer procedure by sending the DLDedicatedMessageSegment message.\", \"In Rel-17, When this condition is met, the network sends the `DLDedicatedMessageSegment` message.\"]": {
+    "entailment": 0.04259,
+    "neutral": 0.946891,
+    "contradiction": 0.010519
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"CONTEXT PATH: 5 Procedures > 5.7 Other > 5.7.6 DL message segment transfer > 5.7.6.1 General\\n---\\n[5.7.6 DL message segment transfer]\\n\\n\\nFigure 5.7.6.1-1: DL message segment transfer\\nThe purpose of this procedure is to transfer segments of DL DCCH messages from the network to the UE.\\nNOTE:\\tThe segmentation of DL DCCH message is only applicable to RRCReconfiguration and RRCResume messages in this release.\", \"In Rel-17, Furthermore, this RRC message segmentation is specifically applicable only to `RRCReconfiguration` and `RRCResume` messages in this release.\"]": {
+    "entailment": 0.004803,
+    "neutral": 0.989759,
+    "contradiction": 0.005438
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"---\\nA UE can be provided a value  of a timing advance offset for a serving cell by n-TimingAdvanceOffset for the serving cell. If the UE is not provided n-TimingAdvanceOffset for a serving cell, the UE determines a default value  of the timing advance offset for the serving cell as described in [10, TS 38.133].\\nIf a UE is configured with two UL carriers for a serving cell, a same timing advance offset value  applies to both carriers.\", \"In Rel-17, Instead, the UE determines a default value of the timing advance offset for the serving cell as described in TS 38.133 [10, TS 38.133].\"]": {
+    "entailment": 0.044868,
+    "neutral": 0.93207,
+    "contradiction": 0.023062
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"2>\\tif the UE supports RLF-Report for fast MCG recovery procedure as specified in 38.306 [26]:\\n3>\\tset the elapsedTimeT316 in the VarRLF-Report to the value of the elapsed time of the timer T316;\\n3>\\tset the pSCellId in the VarRLF-Report to the global cell identity of the PSCell, if available, otherwise to the physical cell identity and carrier frequency of the PSCell;\", \"According to 3GPP TS 38.331 clause 5.4.3.3, upon reception of MobilityFromNRCommand while timer T316 is running, whether the UE unconditionally clears the information included in VarRLF-Report depends on the UE's capabilities. Specifically:\"]": {
+    "entailment": 0.119806,
+    "neutral": 0.86723,
+    "contradiction": 0.012964
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"2>\\tif the UE supports RLF-Report for fast MCG recovery procedure as specified in 38.306 [26]:\\n3>\\tset the elapsedTimeT316 in the VarRLF-Report to the value of the elapsed time of the timer T316;\\n3>\\tset the pSCellId in the VarRLF-Report to the global cell identity of the PSCell, if available, otherwise to the physical cell identity and carrier frequency of the PSCell;\", \"If the UE does **not** support the RLF-Report for fast MCG recovery procedure as specified in TS 38.306, the UE stops timer T316 and unconditionally clears the information included in VarRLF-Report.\"]": {
+    "entailment": 0.006436,
+    "neutral": 0.974028,
+    "contradiction": 0.019536
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"2>\\tif the UE supports RLF-Report for fast MCG recovery procedure as specified in 38.306 [26]:\\n3>\\tset the elapsedTimeT316 in the VarRLF-Report to the value of the elapsed time of the timer T316;\\n3>\\tset the pSCellId in the VarRLF-Report to the global cell identity of the PSCell, if available, otherwise to the physical cell identity and carrier frequency of the PSCell;\", \"If the UE **does** support RLF-Report for fast MCG recovery procedure, it stops timer T316, but instead of clearing the report, it sets `elapsedTimeT316` in `VarRLF-Report` to the elapsed time of timer T316 and sets `pSCellId` to the global cell identity (or physical cell identity and carrier frequency) of the PSCell.\"]": {
+    "entailment": 0.266894,
+    "neutral": 0.506291,
+    "contradiction": 0.226815
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"CONTEXT PATH: 5 Procedures > 5.4 Inter-RAT mobility > 5.4.3 Mobility from NR > 5.4.3.3 Reception of the MobilityFromNRCommand by the UE\\n---\", \"Therefore, the clearance is conditional on UE capability rather than unconditional.\"]": {
+    "entailment": 0.050249,
+    "neutral": 0.944657,
+    "contradiction": 0.005095
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"NOTE 1:\\tIf the measId associated with reportConfig for conditional reconfiguration is modified, the conditions are considered to be not fulfilled as specified in 5.3.5.13.4.\\n2>\\tif the reportType is set to reportCGI in the reportConfig associated with this measId:\\n3>\\tif the measObject associated with this measId concerns E-UTRA:\", \"According to 3GPP TS 38.331 (Release 17), during measurement identity addition/modification (clause 5.5.2.3), when a measId is included in the received measIdToAddModList, if the reportType is set to reportCGI, the associated measObject concerns NR FR2, and useAutonomousGaps is included in the associated reportConfig, a RedCap UE with 1 Rx branch must set timer T321 to 6 seconds.\"]": {
+    "entailment": 0.094416,
+    "neutral": 0.690529,
+    "contradiction": 0.215055
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"CONTEXT PATH: 5 Procedures > 5.5 Measurements > 5.5.2 Measurement configuration > 5.5.2.3 Measurement identity addition/modification\\n---\\nThe network applies the procedure as follows:\\n-\\tconfigure a measId only if the corresponding measurement object, the corresponding reporting configuration and the corresponding quantity configuration, are configured.\\nThe UE shall:\\n1>\\tfor each measId included in the received measIdToAddModList:\\n2>\\tif an entry with the matching measId exists in the measIdList within the VarMeasConfig:\\n3>\\treplace the entry with the value received for this measId;\\n2>\\telse:\\n3>\\tadd a new entry for this measId to the measIdList within the VarMeasConfig;\\n2>\\tremove the measurement reporting entry for this measId from the VarMeasReportList, if included;\\n2>\\tstop the periodical reporting timer or timer T321 or timer T322, whichever one is running, and reset the associated information (e.g. timeToTrigger) for this measId;\\nNOTE 1:\\tIf the measId associated with reportConfig for conditional reconfiguration is modified, the conditions are considered to be not fulfilled as specified in 5.3.5.13.4.\\n2>\\tif the reportType is set to reportCGI in the reportConfig associated with this measId:\\n3>\\tif the measObject associated with this measId concerns E-UTRA:\\n4>\\tif the useAutonomousGaps is included in the reportConfig associated with this measId:\\n5>\\tstart timer T321 with the timer value set to 200 ms for this measId;\\n4>\\telse:\\n5>\\tstart timer T321 with the timer value set to 1 second for this measId;\\n3>\\tif the measObject associated with this measId concerns NR:\\n4>\\tif the measObject as\", \"According to 3GPP TS 38.331 (Release 17), during measurement identity addition/modification (clause 5.5.2.3), when a measId is included in the received measIdToAddModList, if the reportType is set to reportCGI, the associated measObject concerns NR FR2, and useAutonomousGaps is included in the associated reportConfig, a RedCap UE with 1 Rx branch must set timer T321 to 6 seconds.\"]": {
+    "entailment": 0.128382,
+    "neutral": 0.325006,
+    "contradiction": 0.546612
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"For operation with shared spectrum channel access, for  or  and Type-2 random access, a UE expects to be provided with higher-layer parameter msgA-RO-FDM equals to one.\\nFor the purpose of slot numbering in the tables, the following subcarrier spacing shall be assumed:\\n-\\t15 kHz for FR1\", \"According to 3GPP TS 38.211 Release 17 clause 6.3.3.2 (\\\"Mapping to physical resources\\\"), for the purpose of slot numbering in the PRACH tables, the following subcarrier spacings must be assumed:\"]": {
+    "entailment": 0.059308,
+    "neutral": 0.912457,
+    "contradiction": 0.028235
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"CONTEXT PATH: 6 Uplink > 6.3 Physical channels > 6.3.3 Physical random-access channel > 6.3.3.2 Mapping to physical resources\\n---\", \"According to 3GPP TS 38.211 Release 17 clause 6.3.3.2 (\\\"Mapping to physical resources\\\"), for the purpose of slot numbering in the PRACH tables, the following subcarrier spacings must be assumed:\"]": {
+    "entailment": 0.027719,
+    "neutral": 0.96857,
+    "contradiction": 0.003711
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"CONTEXT PATH: 6 Uplink > 6.3 Physical channels > 6.3.3 Physical random-access channel > 6.3.3.2 Mapping to physical resources\\n---\\nFor operation with shared spectrum channel access, for  or  and Type-2 random access, a UE expects to be provided with higher-layer parameter msgA-RO-FDM equals to one.\\nFor the purpose of slot numbering in the tables, the following subcarrier spacing shall be assumed:\\n-\\t15 kHz for FR1\\n-\\t60 kHz for FR2.\\nFor handover purposes to a target cell in paired or unpaired spectrum where the target cell uses , the UE may assume the absolute value of the time difference between radio frame  in the current cell and radio frame  in the target cell is less than  if the association pattern period in clause 8.1 of [5, TS 38.213] is not equal to 10 ms.\\nFor inter frequency handover purposes where the source cell is either in paired or unpaired spectrum and the target cell is in unpaired spectrum and uses , the UE may assume the absolute value of the time difference between radio frame  in the current cell and radio frame  in the target cell is less than\\nTable 6.3.3.2-1: Supported combinations of  and , and the corresponding value of .\\nTable 6.3.3.2-2: Random access configurations for FR1 and paired spectrum/supplementary uplink.\\nTable 6.3.3.2-3: Random access configurations for FR1 and unpaired spectrum.\\nTable 6.3.3.2-4: Random access configurations for FR2 and unpaired spectrum.\", \"According to 3GPP TS 38.211 Release 17 clause 6.3.3.2 (\\\"Mapping to physical resources\\\"), for the purpose of slot numbering in the PRACH tables, the following subcarrier spacings must be assumed:\"]": {
+    "entailment": 0.55162,
+    "neutral": 0.290338,
+    "contradiction": 0.158042
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"CONTEXT PATH: 6 Uplink > 6.3 Physical channels > 6.3.3 Physical random-access channel > 6.3.3.2 Mapping to physical resources\\n---\\n-\\tif the higher-layer parameter prach-ConfigurationSOffset-IAB is configured, the subframe number  from Tables 6.3.3.2-2 to 6.3.3.2-3 and the slot number  from Table 6.3.3.2-4 shall be replaced by  where  is given by the higher-layer parameter prach-ConfigurationSOffset-IAB, and  is the number of subframes in a frame when using Tables 6.3.3.2-2 to 6.3.3.2-3 and the number of slots in a frame for 60 kHz subcarrier spacing when using in Table 6.3.3.2-4.\\nRandom access preambles can only be transmitted in the frequency resources given by either the higher-layer parameter msg1-FrequencyStart or msgA-RO-FrequencyStart if configured as described in clause 8.1 of [5 TS 38.213]. The PRACH frequency resources , where  equals the higher-layer parameter msg1-FDM or msgA-RO-FDM if configured, are numbered in increasing order within the initial uplink bandwidth part during initial access, starting from the lowest frequency. Otherwise,  are numbered in increasing order within the active uplink bandwidth part, starting from the lowest frequency.\\nFor operation with shared spectrum channel access, for , a UE expects to be provided with higher-layer parameter msg1-FrequencyStart or msgA-RO-FrequencyStart if configured, and higher-layer parameter msg1-FDM or msgA-RO-FDM if configured, such that a random-access preamble is confined within a single RB set. The UE assumes that the RB set is defined as when the UE is not provided intraCellGuardBandsPerSCS for an UL carr\", \"According to 3GPP TS 38.211 Release 17 clause 6.3.3.2 (\\\"Mapping to physical resources\\\"), for the purpose of slot numbering in the PRACH tables, the following subcarrier spacings must be assumed:\"]": {
+    "entailment": 0.402881,
+    "neutral": 0.428969,
+    "contradiction": 0.168151
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"CONTEXT PATH: 6 Uplink > 6.3 Physical channels > 6.3.3 Physical random-access channel > 6.3.3.2 Mapping to physical resources\\n---\\nFor operation with shared spectrum channel access, for  or  and Type-2 random access, a UE expects to be provided with higher-layer parameter msgA-RO-FDM equals to one.\\nFor the purpose of slot numbering in the tables, the following subcarrier spacing shall be assumed:\\n-\\t15 kHz for FR1\\n-\\t60 kHz for FR2.\\nFor handover purposes to a target cell in paired or unpaired spectrum where the target cell uses , the UE may assume the absolute value of the time difference between radio frame  in the current cell and radio frame  in the target cell is less than  if the association pattern period in clause 8.1 of [5, TS 38.213] is not equal to 10 ms.\\nFor inter frequency handover purposes where the source cell is either in paired or unpaired spectrum and the target cell is in unpaired spectrum and uses , the UE may assume the absolute value of the time difference between radio frame  in the current cell and radio frame  in the target cell is less than\\nTable 6.3.3.2-1: Supported combinations of  and , and the corresponding value of .\\nTable 6.3.3.2-2: Random access configurations for FR1 and paired spectrum/supplementary uplink.\\nTable 6.3.3.2-3: Random access configurations for FR1 and unpaired spectrum.\\nTable 6.3.3.2-4: Random access configurations for FR2 and unpaired spectrum.\", \"In Rel-17, 15 kHz for FR1\"]": {
+    "entailment": 0.181935,
+    "neutral": 0.753731,
+    "contradiction": 0.064335
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"---\\n-\\tif the higher-layer parameter prach-ConfigurationSOffset-IAB is configured, the subframe number  from Tables 6.3.3.2-2 to 6.3.3.2-3 and the slot number  from Table 6.3.3.2-4 shall be replaced by  where  is given by the higher-layer parameter prach-ConfigurationSOffset-IAB, and  is the number of subframes in a frame when using Tables 6.3.3.2-2 to 6.3.3.2-3 and the number of slots in a frame for 60 kHz subcarrier spacing when using in Table 6.3.3.2-4.\\nRandom access preambles can only be transmitted in the frequency resources given by either the higher-layer parameter msg1-FrequencyStart or msgA-RO-FrequencyStart if configured as described in clause 8.1 of [5 TS 38.213].\", \"In Rel-17, 15 kHz for FR1\"]": {
+    "entailment": 0.012549,
+    "neutral": 0.921971,
+    "contradiction": 0.06548
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"CONTEXT PATH: 6 Uplink > 6.3 Physical channels > 6.3.3 Physical random-access channel > 6.3.3.2 Mapping to physical resources\\n---\\nFor operation with shared spectrum channel access, for  or  and Type-2 random access, a UE expects to be provided with higher-layer parameter msgA-RO-FDM equals to one.\\nFor the purpose of slot numbering in the tables, the following subcarrier spacing shall be assumed:\\n-\\t15 kHz for FR1\\n-\\t60 kHz for FR2.\\nFor handover purposes to a target cell in paired or unpaired spectrum where the target cell uses , the UE may assume the absolute value of the time difference between radio frame  in the current cell and radio frame  in the target cell is less than  if the association pattern period in clause 8.1 of [5, TS 38.213] is not equal to 10 ms.\\nFor inter frequency handover purposes where the source cell is either in paired or unpaired spectrum and the target cell is in unpaired spectrum and uses , the UE may assume the absolute value of the time difference between radio frame  in the current cell and radio frame  in the target cell is less than\\nTable 6.3.3.2-1: Supported combinations of  and , and the corresponding value of .\\nTable 6.3.3.2-2: Random access configurations for FR1 and paired spectrum/supplementary uplink.\\nTable 6.3.3.2-3: Random access configurations for FR1 and unpaired spectrum.\\nTable 6.3.3.2-4: Random access configurations for FR2 and unpaired spectrum.\", \"In Rel-17, 60 kHz for FR2\"]": {
+    "entailment": 0.123306,
+    "neutral": 0.812144,
+    "contradiction": 0.064551
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"---\\n-\\tif the higher-layer parameter prach-ConfigurationSOffset-IAB is configured, the subframe number  from Tables 6.3.3.2-2 to 6.3.3.2-3 and the slot number  from Table 6.3.3.2-4 shall be replaced by  where  is given by the higher-layer parameter prach-ConfigurationSOffset-IAB, and  is the number of subframes in a frame when using Tables 6.3.3.2-2 to 6.3.3.2-3 and the number of slots in a frame for 60 kHz subcarrier spacing when using in Table 6.3.3.2-4.\\nRandom access preambles can only be transmitted in the frequency resources given by either the higher-layer parameter msg1-FrequencyStart or msgA-RO-FrequencyStart if configured as described in clause 8.1 of [5 TS 38.213].\", \"In Rel-17, 60 kHz for FR2\"]": {
+    "entailment": 0.023843,
+    "neutral": 0.958001,
+    "contradiction": 0.018156
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"All state variables and all counters are non-negative integers.\\nAll state variables related to AM data transfer can take values from 0 to 4095 for 12 bit SN or from 0 to 262143 for 18 bit SN. All arithmetic operations contained in the present document on state variables related to AM data transfer are affected by the AM modulus (i.e. final value = [value from arithmetic operation] modulo 4096 for 12 bit SN and 262144 for 18 bit SN).\\nAll state variables related to UM data transfer can take values from 0 to 63 for 6 bit SN or from 0 to 4095 for 12 bit SN. All arithmetic operations contained in the present document on state variables related to UM data transfer are affected by the UM modulus (i.e. final value = [value from arithmetic operation] modulo 64 for 6 bit SN and 4096 for 12 bit SN).\", \"According to 3GPP TS 38.322 Release 17 (Clause 7.1), the value ranges for RLC state variables depend on the data transfer mode and the sequence number (SN) field length:\"]": {
+    "entailment": 0.004753,
+    "neutral": 0.034854,
+    "contradiction": 0.960393
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"(RX_Next_Highest\\u2013 UM_Window_Size) <= SN < RX_Next_Highest is evaluated as [(RX_Next_Highest\\u2013 UM_Window_Size) \\u2013 (RX_Next_Highest\\u2013 UM_Window_Size)] modulo 2[sn-FieldLength] <= [SN \\u2013 (RX_Next_Highest\\u2013 UM_Window_Size)] modulo 2[sn-FieldLength] < [RX_Next_Highest\\u2013 (RX_Next_Highest\\u2013 UM_Window_Size)] modulo 2[sn-FieldLength]), where sn-FieldLength is 6 or 12 for 6 bit SN and 12 bit SN, respectively.\\nThe transmitting side of each AM RLC entity shall maintain the following state variables:\\na) TX_Next_Ack \\u2013 Acknowledgement state variable\", \"According to 3GPP TS 38.322 Release 17 (Clause 7.1), the value ranges for RLC state variables depend on the data transfer mode and the sequence number (SN) field length:\"]": {
+    "entailment": 0.195856,
+    "neutral": 0.760641,
+    "contradiction": 0.043503
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"CONTEXT PATH: 7 Variables, constants and timers > 7.1 State variables\\n---\\nThis clause describes the state variables used in AM and UM entities in order to specify the RLC protocol. The state variables defined in this clause are normative.\\nAll state variables and all counters are non-negative integers.\\nAll state variables related to AM data transfer can take values from 0 to 4095 for 12 bit SN or from 0 to 262143 for 18 bit SN. All arithmetic operations contained in the present document on state variables related to AM data transfer are affected by the AM modulus (i.e. final value = [value from arithmetic operation] modulo 4096 for 12 bit SN and 262144 for 18 bit SN).\\nAll state variables related to UM data transfer can take values from 0 to 63 for 6 bit SN or from 0 to 4095 for 12 bit SN. All arithmetic operations contained in the present document on state variables related to UM data transfer are affected by the UM modulus (i.e. final value = [value from arithmetic operation] modulo 64 for 6 bit SN and 4096 for 12 bit SN).\\nWhen performing arithmetic comparisons of state variables or SN values, a modulus base shall be used.\", \"According to 3GPP TS 38.322 Release 17 (Clause 7.1), the value ranges for RLC state variables depend on the data transfer mode and the sequence number (SN) field length:\"]": {
+    "entailment": 0.011509,
+    "neutral": 0.038708,
+    "contradiction": 0.949783
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"CONTEXT PATH: 7 Variables, constants and timers > 7.1 State variables\\n---\\nTX_Next_Ack and RX_Next shall be assumed as the modulus base at the transmitting side and receiving side of an AM RLC entity, respectively. This modulus base is subtracted from all the values involved, and then an absolute comparison is performed (e.g. RX_Next <= SN < RX_Next + AM_Window_Size is evaluated as [RX_Next \\u2013 RX_Next] modulo 2[sn-FieldLength] <= [SN \\u2013 RX_Next] modulo 2[sn-FieldLength] < [RX_Next + AM_Window_Size \\u2013 RX_Next] modulo 2[sn-FieldLength]), where sn-FieldLength is 12 or 18 for 12 bit SN and 18 bit SN, respectively.\\nRX_Next_Highest\\u2013 UM_Window_Size shall be assumed as the modulus base at the receiving UM RLC entity. This modulus base is subtracted from all the values involved, and then an absolute comparison is performed (e.g. (RX_Next_Highest\\u2013 UM_Window_Size) <= SN < RX_Next_Highest is evaluated as [(RX_Next_Highest\\u2013 UM_Window_Size) \\u2013 (RX_Next_Highest\\u2013 UM_Window_Size)] modulo 2[sn-FieldLength] <= [SN \\u2013 (RX_Next_Highest\\u2013 UM_Window_Size)] modulo 2[sn-FieldLength] < [RX_Next_Highest\\u2013 (RX_Next_Highest\\u2013 UM_Window_Size)] modulo 2[sn-FieldLength]), where sn-FieldLength is 6 or 12 for 6 bit SN and 12 bit SN, respectively.\\nThe transmitting side of each AM RLC entity shall maintain the following state variables:\\na) TX_Next_Ack \\u2013 Acknowledgement state variable\", \"According to 3GPP TS 38.322 Release 17 (Clause 7.1), the value ranges for RLC state variables depend on the data transfer mode and the sequence number (SN) field length:\"]": {
+    "entailment": 0.018054,
+    "neutral": 0.015322,
+    "contradiction": 0.966625
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"CONTEXT PATH: 7 Variables, constants and timers > 7.1 State variables\\n---\\nThis clause describes the state variables used in AM and UM entities in order to specify the RLC protocol. The state variables defined in this clause are normative.\\nAll state variables and all counters are non-negative integers.\\nAll state variables related to AM data transfer can take values from 0 to 4095 for 12 bit SN or from 0 to 262143 for 18 bit SN. All arithmetic operations contained in the present document on state variables related to AM data transfer are affected by the AM modulus (i.e. final value = [value from arithmetic operation] modulo 4096 for 12 bit SN and 262144 for 18 bit SN).\\nAll state variables related to UM data transfer can take values from 0 to 63 for 6 bit SN or from 0 to 4095 for 12 bit SN. All arithmetic operations contained in the present document on state variables related to UM data transfer are affected by the UM modulus (i.e. final value = [value from arithmetic operation] modulo 64 for 6 bit SN and 4096 for 12 bit SN).\\nWhen performing arithmetic comparisons of state variables or SN values, a modulus base shall be used.\", \"In Rel-17, **UM data transfer with a 6-bit SN:** All state variables related to UM data transfer can take values from **0 to 63**. Arithmetic operations for these variables are affected by the UM modulus (modulo 64).\"]": {
+    "entailment": 0.112891,
+    "neutral": 0.03192,
+    "contradiction": 0.855189
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"CONTEXT PATH: 4 Power control > 4.1 Power allocation for downlink\\n---\\nThe gNB determines the downlink transmit EPRE.\\nFor the purpose of SS-RSRP, SS-RSRQ and SS-SINR measurements, the UE may assume downlink EPRE is constant across the bandwidth. For the purpose of SS-RSRP, SS-RSRQ and SS-SINR measurements, the UE may assume downlink EPRE is constant over SSS carried in different SS/PBCH blocks. For the purpose of SS-RSRP, SS-RSRQ and SS-SINR measurements, the UE may assume that the ratio of SSS EPRE to PBCH DM-RS EPRE is 0 dB.\\nFor the purpose of CSI-RSRP, CSI-RSRQ and CSI-SINR measurements, the UE may assume downlink EPRE of a port of CSI-RS resource configuration is constant across the configured downlink bandwidth and constant across all configured OFDM symbols.\\nThe downlink SS/PBCH SSS EPRE can be derived from the SS/PBCH downlink transmit power given by the parameter ss-PBCH-BlockPower provided by higher layers. The downlink SSS transmit power is defined as the linear average over the power contributions (in [W]) of all resource elements that carry the SSS within the operating system bandwidth.\", \"In Rel-17, Furthermore, for the purpose of SS-RSRP, SS-RSRQ, and SS-SINR measurements, the UE may assume that the ratio of SSS EPRE to PBCH DM-RS EPRE is 0 dB.\"]": {
+    "entailment": 0.00452,
+    "neutral": 0.994279,
+    "contradiction": 0.001201
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"The downlink reference-signal transmit power is defined as the linear average over the power contributions (in [W]) of the resource elements that carry the configured CSI-RS within the operating system bandwidth.\\nFor downlink DM-RS associated with PDSCH, the UE may assume the ratio of PDSCH EPRE to DM-RS EPRE ( [dB]) is given by Table 4.1-1 according to the number of DM-RS CDM groups without data as described in Clause 5.1.6.2. The DM-RS scaling factor  specified in Clause 7.4.1.1.2 of [4, TS 38.211] is given by .\\nTable 4.1-1: The ratio of PDSCH EPRE to DM-RS EPRE\", \"In Rel-17, Furthermore, for the purpose of SS-RSRP, SS-RSRQ, and SS-SINR measurements, the UE may assume that the ratio of SSS EPRE to PBCH DM-RS EPRE is 0 dB.\"]": {
+    "entailment": 0.019306,
+    "neutral": 0.939323,
+    "contradiction": 0.041372
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"-\\tpowerControlOffset:\\nwhich is the assumed ratio of PDSCH EPRE to NZP CSI-RS EPRE when UE derives CSI feedback and takes values in the range of [-8, 15] dB with 1 dB step size.\\nFor CQI calculation based on a pair of NZP CSI-RS resources, powerControlOffset of each NZP CSI-RS resource in the pair of NZP CSI-RS resources for channel measurement is the assumed ratio of EPRE when UE derives CSI feedback and takes values in the range of [-8, 15] dB with 1 dB step size.\", \"In Rel-17, Furthermore, for the purpose of SS-RSRP, SS-RSRQ, and SS-SINR measurements, the UE may assume that the ratio of SSS EPRE to PBCH DM-RS EPRE is 0 dB.\"]": {
+    "entailment": 0.004227,
+    "neutral": 0.98692,
+    "contradiction": 0.008853
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"CONTEXT PATH: 6 Uplink transport channels and control information > 6.3 Uplink control information > 6.3.2 Uplink control information on PUSCH\\n---\\nThe following clauses 6.3.2.2, 6.3.2.3, and 6.3.2.5 apply regardless of whether the higher layer parameter uci-MuxWithDiffPrio is configured or not. The following clauses 6.3.2.1, 6.3.2.4, and 6.3.2.6 apply by assuming uci-MuxWithDiffPrio is not configured, or uci-MuxWithDiffPrio is configured and the UCIs for transmission on a PUSCH are of the same priority index, unless stated otherwise. \\nIf the UE is configured with a PUCCH-SCell, uci-MuxWithDiffPrio is replaced by uci-MuxWithDiffPrioSecondaryPUCCHgroup for the secondary PUCCH group in this clause.\", \"In Rel-17, Furthermore, if the UE is configured with a PUCCH-SCell, the parameter uci-MuxWithDiffPrio is replaced by uci-MuxWithDiffPrioSecondaryPUCCHgroup for the secondary PUCCH group.\"]": {
+    "entailment": 0.003751,
+    "neutral": 0.99437,
+    "contradiction": 0.001879
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"-\\tSTATUS PDU from its peer AM RLC entity.\\nWhen receiving a positive acknowledgement for an RLC SDU with SN = x, the transmitting side of an AM RLC entity shall:\", \"In Rel-17, Furthermore, the transmitting side of an AM RLC entity is explicitly not permitted to introduce an RLC Sequence Number (SN) gap when discarding an RLC SDU.\"]": {
+    "entailment": 0.004342,
+    "neutral": 0.986439,
+    "contradiction": 0.009219
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"---\\nThe transmitting side of an AM RLC entity can receive a negative acknowledgement (notification of reception failure by its peer AM RLC entity) for an RLC SDU or an RLC SDU segment by the following:\\n-\\tSTATUS PDU from its peer AM RLC entity.\", \"In Rel-17, Furthermore, the transmitting side of an AM RLC entity is explicitly not permitted to introduce an RLC Sequence Number (SN) gap when discarding an RLC SDU.\"]": {
+    "entailment": 0.00043,
+    "neutral": 0.99777,
+    "contradiction": 0.001801
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"---\\nA UE can be provided a value  of a timing advance offset for a serving cell by n-TimingAdvanceOffset for the serving cell. If the UE is not provided n-TimingAdvanceOffset for a serving cell, the UE determines a default value  of the timing advance offset for the serving cell as described in [10, TS 38.133].\\nIf a UE is configured with two UL carriers for a serving cell, a same timing advance offset value  applies to both carriers.\", \"According to 3GPP TS 38.213 Release 17 clause 4.2, if the UE is not provided `n-TimingAdvanceOffset` for a serving cell, the UE does not determine a fixed numerical value directly within TS 38.213.\"]": {
+    "entailment": 0.965543,
+    "neutral": 0.015186,
+    "contradiction": 0.019272
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"---\\nFor a timing advance command received on uplink slot  and for a transmission other than a PUSCH scheduled by a RAR UL grant or a fallbackRAR UL grant as described in clause 8.2A or 8.3, or a PUCCH with HARQ-ACK information in response to a successRAR as described in clause 8.2A, the corresponding adjustment of the uplink transmission timing applies from the beginning of uplink slot  where ,  is a time duration in msec of  symbols corresponding to a PDSCH processing time for UE processing capability 1 when additional PDSCH DM-RS is configured,  is a time duration in msec of  symbols corresponding to a PUSCH preparation time for UE processing capability 1 [6, TS 38.214],  is the maximum timing advance value in msec that can be provided by a TA command field of 12 bits,  is the number of slots per subframe,  is the subframe duration of 1 msec, and , where  is provided by cellSpecificKof\", \"According to 3GPP TS 38.213 Release 17 clause 4.2, if the UE is not provided `n-TimingAdvanceOffset` for a serving cell, the UE does not determine a fixed numerical value directly within TS 38.213.\"]": {
+    "entailment": 0.36215,
+    "neutral": 0.455126,
+    "contradiction": 0.182724
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"CONTEXT PATH: 4 Synchronization procedures > 4.2 Transmission timing adjustments\\n---\\nA UE can be provided a value  of a timing advance offset for a serving cell by n-TimingAdvanceOffset for the serving cell. If the UE is not provided n-TimingAdvanceOffset for a serving cell, the UE determines a default value  of the timing advance offset for the serving cell as described in [10, TS 38.133].\\nIf a UE is configured with two UL carriers for a serving cell, a same timing advance offset value  applies to both carriers.\\nUpon reception of a timing advance command for a TAG, the UE adjusts uplink timing for PUSCH/SRS/PUCCH transmission on all the serving cells in the TAG based on a value  that the UE expects to be same for all the serving cells in the TAG and based on the received timing advance command where the uplink timing for PUSCH/SRS/PUCCH transmissions is the same for all the serving cells in the TAG.\", \"In Rel-17, Instead, the UE determines a default value of the timing advance offset for the serving cell as described in TS 38.133 [10, TS 38.133].\"]": {
+    "entailment": 0.038039,
+    "neutral": 0.92974,
+    "contradiction": 0.03222
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"---\\nFor a timing advance command received on uplink slot  and for a transmission other than a PUSCH scheduled by a RAR UL grant or a fallbackRAR UL grant as described in clause 8.2A or 8.3, or a PUCCH with HARQ-ACK information in response to a successRAR as described in clause 8.2A, the corresponding adjustment of the uplink transmission timing applies from the beginning of uplink slot  where ,  is a time duration in msec of  symbols corresponding to a PDSCH processing time for UE processing capability 1 when additional PDSCH DM-RS is configured,  is a time duration in msec of  symbols corresponding to a PUSCH preparation time for UE processing capability 1 [6, TS 38.214],  is the maximum timing advance value in msec that can be provided by a TA command field of 12 bits,  is the number of slots per subframe,  is the subframe duration of 1 msec, and , where  is provided by cellSpecificKof\", \"In Rel-17, Instead, the UE determines a default value of the timing advance offset for the serving cell as described in TS 38.133 [10, TS 38.133].\"]": {
+    "entailment": 0.017176,
+    "neutral": 0.295378,
+    "contradiction": 0.687446
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"---\\nA UE can be provided a value  of a timing advance offset for a serving cell by n-TimingAdvanceOffset for the serving cell. If the UE is not provided n-TimingAdvanceOffset for a serving cell, the UE determines a default value  of the timing advance offset for the serving cell as described in [10, TS 38.133].\\nIf a UE is configured with two UL carriers for a serving cell, a same timing advance offset value  applies to both carriers.\", \"In Rel-17, TS 38.133 specifies the default timing advance offset based on the frequency band and duplex mode (such as 0 for most FR1/FR2 TDD/FDD cases unless specific default values are mandated for certain operation modes like NTN or specific frequency ranges).\"]": {
+    "entailment": 0.0022,
+    "neutral": 0.994072,
+    "contradiction": 0.003728
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"---\\nFor a timing advance command received on uplink slot  and for a transmission other than a PUSCH scheduled by a RAR UL grant or a fallbackRAR UL grant as described in clause 8.2A or 8.3, or a PUCCH with HARQ-ACK information in response to a successRAR as described in clause 8.2A, the corresponding adjustment of the uplink transmission timing applies from the beginning of uplink slot  where ,  is a time duration in msec of  symbols corresponding to a PDSCH processing time for UE processing capability 1 when additional PDSCH DM-RS is configured,  is a time duration in msec of  symbols corresponding to a PUSCH preparation time for UE processing capability 1 [6, TS 38.214],  is the maximum timing advance value in msec that can be provided by a TA command field of 12 bits,  is the number of slots per subframe,  is the subframe duration of 1 msec, and , where  is provided by cellSpecificKof\", \"In Rel-17, TS 38.133 specifies the default timing advance offset based on the frequency band and duplex mode (such as 0 for most FR1/FR2 TDD/FDD cases unless specific default values are mandated for certain operation modes like NTN or specific frequency ranges).\"]": {
+    "entailment": 0.041601,
+    "neutral": 0.769011,
+    "contradiction": 0.189388
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"CONTEXT PATH: 4 Synchronization procedures > 4.2 Transmission timing adjustments\\n---\\nA UE can be provided a value  of a timing advance offset for a serving cell by n-TimingAdvanceOffset for the serving cell. If the UE is not provided n-TimingAdvanceOffset for a serving cell, the UE determines a default value  of the timing advance offset for the serving cell as described in [10, TS 38.133].\\nIf a UE is configured with two UL carriers for a serving cell, a same timing advance offset value  applies to both carriers.\\nUpon reception of a timing advance command for a TAG, the UE adjusts uplink timing for PUSCH/SRS/PUCCH transmission on all the serving cells in the TAG based on a value  that the UE expects to be same for all the serving cells in the TAG and based on the received timing advance command where the uplink timing for PUSCH/SRS/PUCCH transmissions is the same for all the serving cells in the TAG.\", \"In Rel-17, TS 38.133 specifies the default timing advance offset based on the frequency band and duplex mode (such as 0 for most FR1/FR2 TDD/FDD cases unless specific default values are mandated for certain operation modes like NTN or specific frequency ranges).\"]": {
+    "entailment": 0.004296,
+    "neutral": 0.985646,
+    "contradiction": 0.010058
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"CONTEXT PATH: 4 Synchronization procedures > 4.2 Transmission timing adjustments\\n---\\nFor a timing advance command received on uplink slot  and for a transmission other than a PUSCH scheduled by a RAR UL grant or a fallbackRAR UL grant as described in clause 8.2A or 8.3, or a PUCCH with HARQ-ACK information in response to a successRAR as described in clause 8.2A, the corresponding adjustment of the uplink transmission timing applies from the beginning of uplink slot  where ,  is a time duration in msec of  symbols corresponding to a PDSCH processing time for UE processing capability 1 when additional PDSCH DM-RS is configured,  is a time duration in msec of  symbols corresponding to a PUSCH preparation time for UE processing capability 1 [6, TS 38.214],  is the maximum timing advance value in msec that can be provided by a TA command field of 12 bits,  is the number of slots per subframe,  is the subframe duration of 1 msec, and , where  is provided by cellSpecificKoffset and  is provided by a Differential Koffset MAC CE command [11, TS 38.321]; otherwise, if not respectively provided,  or . and  are determined with respect to the minimum SCS among the SCSs of all configured UL BWPs for all uplink carriers in the TAG and of all configured DL BWPs for the corresponding downlink carriers. For , the UE assumes  [6, TS 38.214]. Slot  and  are determined with respect to the minimum SCS among the SCSs of all configured UL BWPs for all uplink carriers in the TAG. is determined with respect to the minimum SCS among the SCSs of all configured UL BWPs for all uplink carriers in the TA\", \"In Rel-17, TS 38.133 specifies the default timing advance offset based on the frequency band and duplex mode (such as 0 for most FR1/FR2 TDD/FDD cases unless specific default values are mandated for certain operation modes like NTN or specific frequency ranges).\"]": {
+    "entailment": 0.075598,
+    "neutral": 0.566288,
+    "contradiction": 0.358114
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"CONTEXT PATH: 5 Procedures > 5.4 Inter-RAT mobility > 5.4.3 Mobility from NR > 5.4.3.3 Reception of the MobilityFromNRCommand by the UE\\n---\\nThe UE shall:\\n1>\\tstop timer T310, if running;\\n1>\\tstop timer T312, if running;\\n1>\\tif T316 is running:\\n2>\\tstop timer T316;\\n2>\\tif the UE supports RLF-Report for fast MCG recovery procedure as specified in 38.306 [26]:\\n3>\\tset the elapsedTimeT316 in the VarRLF-Report to the value of the elapsed time of the timer T316;\\n3>\\tset the pSCellId in the VarRLF-Report to the global cell identity of the PSCell, if available, otherwise to the physical cell identity and carrier frequency of the PSCell;\\n2>\\telse:\\n3>\\tclear the information included in VarRLF-Report, if any;\\n1>\\tif T390 is running:\\n2>\\tstop timer T390 for all access categories;\\n2>\\tperform the actions as specified in 5.3.14.4;\\n1>\\tif the targetRAT-Type is set to eutra:\\n2>\\tconsider inter-RAT mobility as initiated towards E-UTRA;\\n2>\\tforward the nas-SecurityParamFromNR to the upper layers, if included;\\n1>\\telse if the targetRAT-Type is set to utra-fdd:\\n2>\\tconsider inter-RAT mobility as initiated towards UTRA-FDD;\\n2>\\tforward the nas-SecurityParamFromNR to the upper layers, if included;\\n1>\\taccess the target cell indicated in the inter-RAT message in accordance with the specifications of the target RAT.\", \"According to 3GPP TS 38.331 clause 5.4.3.3, upon reception of MobilityFromNRCommand while timer T316 is running, whether the UE unconditionally clears the information included in VarRLF-Report depends on the UE's capabilities. Specifically:\"]": {
+    "entailment": 0.510616,
+    "neutral": 0.381408,
+    "contradiction": 0.107976
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"2>\\tstop timer T316;\\n2>\\tclear the information included in VarRLF-Report, if any;\\n1>\\tif T390 is running:\", \"According to 3GPP TS 38.331 clause 5.4.3.3, upon reception of MobilityFromNRCommand while timer T316 is running, whether the UE unconditionally clears the information included in VarRLF-Report depends on the UE's capabilities. Specifically:\"]": {
+    "entailment": 0.098837,
+    "neutral": 0.873857,
+    "contradiction": 0.027306
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"---\\n3>\\tif the UE has radio link failure or handover failure information available in VarRLF-Report of TS 36.331 [10] and if the UE is capable of cross-RAT RLF reporting and if the RPLMN is included in plmn-IdentityList stored in VarRLF-Report of TS 36.331 [10]; or\\n3>\\tif the UE has radio link failure or handover failure information available in VarRLF-Report and if the current registered SNPN identity is included in snpn-IdentityList stored in VarRLF-Report:\", \"According to 3GPP TS 38.331 clause 5.4.3.3, upon reception of MobilityFromNRCommand while timer T316 is running, whether the UE unconditionally clears the information included in VarRLF-Report depends on the UE's capabilities. Specifically:\"]": {
+    "entailment": 0.069067,
+    "neutral": 0.917586,
+    "contradiction": 0.013347
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"CONTEXT PATH: 5 Procedures > 5.4 Inter-RAT mobility > 5.4.3 Mobility from NR > 5.4.3.3 Reception of the MobilityFromNRCommand by the UE\\n---\\nThe UE shall:\\n1>\\tstop timer T310, if running;\\n1>\\tstop timer T312, if running;\\n1>\\tif T316 is running:\\n2>\\tstop timer T316;\\n2>\\tif the UE supports RLF-Report for fast MCG recovery procedure as specified in 38.306 [26]:\\n3>\\tset the elapsedTimeT316 in the VarRLF-Report to the value of the elapsed time of the timer T316;\\n3>\\tset the pSCellId in the VarRLF-Report to the global cell identity of the PSCell, if available, otherwise to the physical cell identity and carrier frequency of the PSCell;\\n2>\\telse:\\n3>\\tclear the information included in VarRLF-Report, if any;\\n1>\\tif T390 is running:\\n2>\\tstop timer T390 for all access categories;\\n2>\\tperform the actions as specified in 5.3.14.4;\\n1>\\tif the targetRAT-Type is set to eutra:\\n2>\\tconsider inter-RAT mobility as initiated towards E-UTRA;\\n2>\\tforward the nas-SecurityParamFromNR to the upper layers, if included;\\n1>\\telse if the targetRAT-Type is set to utra-fdd:\\n2>\\tconsider inter-RAT mobility as initiated towards UTRA-FDD;\\n2>\\tforward the nas-SecurityParamFromNR to the upper layers, if included;\\n1>\\taccess the target cell indicated in the inter-RAT message in accordance with the specifications of the target RAT.\", \"If the UE does **not** support the RLF-Report for fast MCG recovery procedure as specified in TS 38.306, the UE stops timer T316 and unconditionally clears the information included in VarRLF-Report.\"]": {
+    "entailment": 0.07689,
+    "neutral": 0.205611,
+    "contradiction": 0.717499
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"2>\\tstop timer T316;\\n2>\\tclear the information included in VarRLF-Report, if any;\\n1>\\tif T390 is running:\", \"If the UE does **not** support the RLF-Report for fast MCG recovery procedure as specified in TS 38.306, the UE stops timer T316 and unconditionally clears the information included in VarRLF-Report.\"]": {
+    "entailment": 0.00704,
+    "neutral": 0.128492,
+    "contradiction": 0.864469
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"2>\\tstop timer T316;\\n2>\\tclear the information included in VarRLF-Report, if any;\\n1>\\tstop timer T350, if running;\", \"If the UE does **not** support the RLF-Report for fast MCG recovery procedure as specified in TS 38.306, the UE stops timer T316 and unconditionally clears the information included in VarRLF-Report.\"]": {
+    "entailment": 0.010069,
+    "neutral": 0.151689,
+    "contradiction": 0.838242
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"CONTEXT PATH: 5 Procedures > 5.4 Inter-RAT mobility > 5.4.3 Mobility from NR > 5.4.3.3 Reception of the MobilityFromNRCommand by the UE\\n---\\nThe UE shall:\\n1>\\tstop timer T310, if running;\\n1>\\tstop timer T312, if running;\\n1>\\tif T316 is running:\\n2>\\tstop timer T316;\\n2>\\tif the UE supports RLF-Report for fast MCG recovery procedure as specified in 38.306 [26]:\\n3>\\tset the elapsedTimeT316 in the VarRLF-Report to the value of the elapsed time of the timer T316;\\n3>\\tset the pSCellId in the VarRLF-Report to the global cell identity of the PSCell, if available, otherwise to the physical cell identity and carrier frequency of the PSCell;\\n2>\\telse:\\n3>\\tclear the information included in VarRLF-Report, if any;\\n1>\\tif T390 is running:\\n2>\\tstop timer T390 for all access categories;\\n2>\\tperform the actions as specified in 5.3.14.4;\\n1>\\tif the targetRAT-Type is set to eutra:\\n2>\\tconsider inter-RAT mobility as initiated towards E-UTRA;\\n2>\\tforward the nas-SecurityParamFromNR to the upper layers, if included;\\n1>\\telse if the targetRAT-Type is set to utra-fdd:\\n2>\\tconsider inter-RAT mobility as initiated towards UTRA-FDD;\\n2>\\tforward the nas-SecurityParamFromNR to the upper layers, if included;\\n1>\\taccess the target cell indicated in the inter-RAT message in accordance with the specifications of the target RAT.\", \"If the UE **does** support RLF-Report for fast MCG recovery procedure, it stops timer T316, but instead of clearing the report, it sets `elapsedTimeT316` in `VarRLF-Report` to the elapsed time of timer T316 and sets `pSCellId` to the global cell identity (or physical cell identity and carrier frequency) of the PSCell.\"]": {
+    "entailment": 0.963433,
+    "neutral": 0.023286,
+    "contradiction": 0.013281
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"2>\\tstop timer T316;\\n2>\\tclear the information included in VarRLF-Report, if any;\\n1>\\tif T390 is running:\", \"If the UE **does** support RLF-Report for fast MCG recovery procedure, it stops timer T316, but instead of clearing the report, it sets `elapsedTimeT316` in `VarRLF-Report` to the elapsed time of timer T316 and sets `pSCellId` to the global cell identity (or physical cell identity and carrier frequency) of the PSCell.\"]": {
+    "entailment": 0.071168,
+    "neutral": 0.861943,
+    "contradiction": 0.066889
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"3>\\tif the UE has radio link failure or handover failure information available in VarRLF-Report of TS 36.331 [10] and if the UE is capable of cross-RAT RLF reporting and if the RPLMN is included in plmn-IdentityList stored in VarRLF-Report of TS 36.331 [10]; or\\n3>\\tif the UE has radio link failure or handover failure information available in VarRLF-Report and if the current registered SNPN identity is included in snpn-IdentityList stored in VarRLF-Report:\\n4>\\tinclude rlf-InfoAvailable in the RRCReconfigurationComplete message;\", \"If the UE **does** support RLF-Report for fast MCG recovery procedure, it stops timer T316, but instead of clearing the report, it sets `elapsedTimeT316` in `VarRLF-Report` to the elapsed time of timer T316 and sets `pSCellId` to the global cell identity (or physical cell identity and carrier frequency) of the PSCell.\"]": {
+    "entailment": 0.055168,
+    "neutral": 0.931735,
+    "contradiction": 0.013097
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"In Rel-17, when T316 is running, the UE shall stop timer T316 and clear VarRLF-Report.\", \"In Rel-17, when T316 is running and the UE supports fast MCG recovery, the UE shall set elapsedTimeT316 in VarRLF-Report.\"]": {
+    "entailment": 0.00382,
+    "neutral": 0.985382,
+    "contradiction": 0.010798
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"CONTEXT PATH: 6 Uplink transport channels and control information > 6.3 Uplink control information > 6.3.2 Uplink control information on PUSCH\\n---\\nThe following clauses 6.3.2.2, 6.3.2.3, and 6.3.2.5 apply regardless of whether the higher layer parameter uci-MuxWithDiffPrio is configured or not. The following clauses 6.3.2.1, 6.3.2.4, and 6.3.2.6 apply by assuming uci-MuxWithDiffPrio is not configured, or uci-MuxWithDiffPrio is configured and the UCIs for transmission on a PUSCH are of the same priority index, unless stated otherwise. \\nIf the UE is configured with a PUCCH-SCell, uci-MuxWithDiffPrio is replaced by uci-MuxWithDiffPrioSecondaryPUCCHgroup for the secondary PUCCH group in this clause.\", \"According to 3GPP TS 38.212 Release 17 clause 6.3.1 for PUCCH formats 2/3/4, clauses 6.3.1.1, 6.3.1.4, and 6.3.1.6 apply by assuming that the higher layer parameter uci-MuxWithDiffPrio is not configured, or uci-MuxWithDiffPrio is configured and the UCIs for transmission on a PUCCH are of the same priority index, unless stated otherwise.\"]": {
+    "entailment": 0.539984,
+    "neutral": 0.396026,
+    "contradiction": 0.06399
+  },
+  "[\"6f5cf0a2b59cabb106aca4c287eed12e357e90eb\", 768, \"CONTEXT PATH: 7 Variables, constants and timers > 7.1 State variables\\n---\\nThis clause describes the state variables used in AM and UM entities in order to specify the RLC protocol. The state variables defined in this clause are normative.\\nAll state variables and all counters are non-negative integers.\\nAll state variables related to AM data transfer can take values from 0 to 4095 for 12 bit SN or from 0 to 262143 for 18 bit SN. All arithmetic operations contained in the present document on state variables related to AM data transfer are affected by the AM modulus (i.e. final value = [value from arithmetic operation] modulo 4096 for 12 bit SN and 262144 for 18 bit SN).\\nAll state variables related to UM data transfer can take values from 0 to 63 for 6 bit SN or from 0 to 4095 for 12 bit SN. All arithmetic operations contained in the present document on state variables related to UM data transfer are affected by the UM modulus (i.e. final value = [value from arithmetic operation] modulo 64 for 6 bit SN and 4096 for 12 bit SN).\\nWhen performing arithmetic comparisons of state variables or SN values, a modulus base shall be used.\", \"In Rel-17, **AM data transfer with a 12-bit SN:** All state variables related to AM data transfer can take values from **0 to 4095**. Arithmetic operations for these variables are affected by the AM modulus (modulo 4096).\"]": {
+    "entailment": 0.194136,
+    "neutral": 0.099118,
+    "contradiction": 0.706746
+  }
+}

@@ -53,6 +53,134 @@ from research.verification.schemas import (
 from research.verification.version_check import extract_releases_from_text
 
 _TECH_ID_RE = re.compile(r"\b(?:[a-z]+[A-Z][A-Za-z0-9-]*|[A-Za-z]+-[A-Za-z0-9-]+|T\d{3,4}|SIB\d+|SRB\d+)\b")
+_PROC_ACTION_VERBS = {
+    "clear", "set", "start", "stop", "restart", "reset", "suspend", "resume",
+    "release", "establish", "add", "modify", "remove", "discard", "transmit",
+    "receive", "drop", "ignore", "store", "initialize", "initialise", "report",
+    "indicate", "configure", "enable", "disable", "activate", "deactivate",
+}
+_PROC_VERB_RE = re.compile(
+    r"(?<![A-Za-z0-9-])(" + "|".join(sorted(_PROC_ACTION_VERBS)) + r")s?(?![A-Za-z0-9-])",
+    re.IGNORECASE,
+)
+
+
+def _detect_unqualified_verb_release_evolution(
+    claim_text: str,
+    question_context: Optional[str],
+    all_retrieved_chunks: Sequence[Any],
+) -> bool:
+    """
+    Generalizable v3 verb-level cross-release evolution detector (frozen v2 untouched).
+
+    Fires ONLY when:
+      1. Both claim and question omit an explicit release qualifier.
+      2. `all_retrieved_chunks` contains >=2 distinct releases of the SAME `(ts_number, clause_id)`.
+      3. Both releases mention at least one shared technical identifier present in the claim.
+      4. At least one release shares the claim's action verb(s) while another release
+         expresses a DIFFERENT action verb on that same identifier without sharing the claim's verb(s).
+    """
+    if extract_releases_from_text(claim_text) or extract_releases_from_text(question_context or ""):
+        return False
+
+    c_ids = {
+        m.group(0).lower()
+        for m in _TECH_ID_RE.finditer(claim_text)
+        if m.group(0).lower() not in {"rel-17", "rel-18", "ue", "gnb"}
+    }
+    c_verbs = {m.group(1).lower() for m in _PROC_VERB_RE.finditer(claim_text)}
+    if not c_ids or not c_verbs:
+        return False
+
+    # Group passages by (ts_number, clause_id) -> {release: [texts]}
+    by_clause_rel: Dict[Tuple[str, str], Dict[str, List[str]]] = {}
+    for ch in all_retrieved_chunks:
+        meta = getattr(ch, "metadata", None)
+        if meta is None:
+            continue
+        rel = normalize_release_label(getattr(meta, "release_version", None))
+        ts = (getattr(meta, "ts_number", None) or "").strip()
+        cl = (getattr(meta, "clause_id", None) or "").strip()
+        if not rel or not ts or not cl:
+            continue
+        by_clause_rel.setdefault((ts, cl), {}).setdefault(rel, []).append(ch.text or "")
+
+    for (_ts, _cl), rel_map in by_clause_rel.items():
+        if len(rel_map) < 2:
+            continue
+        supporting_rels: List[str] = []
+        divergent_rels: List[str] = []
+        for rel, texts in rel_map.items():
+            matched_id = False
+            matched_claim_verb = False
+            has_other_verb = False
+            for txt in texts:
+                for sent in re.split(r"[\n.;]+", txt):
+                    s_low = sent.lower()
+                    if not (c_ids & {m.group(0).lower() for m in _TECH_ID_RE.finditer(sent)}):
+                        continue
+                    matched_id = True
+                    s_verbs = {m.group(1).lower() for m in _PROC_VERB_RE.finditer(sent)}
+                    if s_verbs & c_verbs:
+                        matched_claim_verb = True
+                    elif s_verbs - c_verbs:
+                        has_other_verb = True
+            if matched_id:
+                if matched_claim_verb:
+                    supporting_rels.append(rel)
+                elif has_other_verb:
+                    divergent_rels.append(rel)
+        if supporting_rels and divergent_rels:
+            return True
+    return False
+
+
+def build_unit_normalized_hypothesis(
+    claim_text: str,
+    evidence_texts: Sequence[str],
+) -> Optional[str]:
+    """
+    When claim and evidence express the exact same canonical numeric constraint
+    (same dimension, lower, upper, inclusivity) using DIFFERENT surface units
+    (e.g. '1 second' vs '1000 ms', '9000 bytes' vs '72000 bits'), returns a
+    hypothesis rewriting only that equivalent numeric span to the evidence's
+    surface unit so neural NLI is not misled by tokenizer unit-arithmetic blind spots.
+    """
+    c_nums = [
+        nc for nc in extract_numeric_constraints(claim_text)
+        if nc.raw_expression and (nc.lower is not None or nc.upper is not None)
+    ]
+    if not c_nums:
+        return None
+    ev_nums = [
+        nc for txt in evidence_texts
+        for nc in extract_numeric_constraints(txt)
+        if nc.raw_expression and (nc.lower is not None or nc.upper is not None)
+    ]
+    if not ev_nums:
+        return None
+
+    rewritten = claim_text
+    changed = False
+    for cn in c_nums:
+        if not cn.unit:
+            continue
+        for en in ev_nums:
+            if not en.unit or cn.canonical_dim != en.canonical_dim:
+                continue
+            if cn.unit.lower() == en.unit.lower():
+                continue
+            if (
+                cn.lower == en.lower
+                and cn.upper == en.upper
+                and cn.lower_inclusive == en.lower_inclusive
+                and cn.upper_inclusive == en.upper_inclusive
+            ):
+                if cn.raw_expression in rewritten:
+                    rewritten = rewritten.replace(cn.raw_expression, en.raw_expression, 1)
+                    changed = True
+                    break
+    return rewritten if changed and rewritten != claim_text else None
 
 
 def _effective_claim_text(claim: V3Claim) -> str:
@@ -157,9 +285,23 @@ def evaluate_safeguards(
     # 1. Release safeguard (strictly release-attribution errors — ignores subverifier_mismatch_echo!)
     rel_res = verify_release_consistency(claim.claim_id, eff_text, rel_passages, question_context=question_context)
     if rel_res.status == BindingStatus.MATCHED:
-        outcomes["release"] = V3SafeguardOutcome(
-            safeguard="release", status="matched", aligned=True, reason=rel_res.relation_type.value, evidence_ids=eids
-        )
+        if (
+            rel_res.relation_type == ReleaseRelationType.CONSISTENT_ACROSS_RELEASES
+            and all_retrieved_chunks
+            and _detect_unqualified_verb_release_evolution(eff_text, question_context, all_retrieved_chunks)
+        ):
+            outcomes["release"] = V3SafeguardOutcome(
+                safeguard="release",
+                status="veto",
+                aligned=True,
+                severity="information_loss",
+                reason="release:missing_release_qualifier_verb_evolution",
+                evidence_ids=eids,
+            )
+        else:
+            outcomes["release"] = V3SafeguardOutcome(
+                safeguard="release", status="matched", aligned=True, reason=rel_res.relation_type.value, evidence_ids=eids
+            )
     elif rel_res.status == BindingStatus.MISMATCH:
         rt = rel_res.relation_type
         if rt in {ReleaseRelationType.SUPPORTED_IN_OTHER_RELEASE_ONLY, ReleaseRelationType.UNSUPPORTED_ABSENCE_CLAIM}:
@@ -310,6 +452,7 @@ def fuse_v3_claim(
     policy: V3ConfigPolicy,
     recheck: Optional[V3RecheckTrace] = None,
     is_procedural_evidence: bool = False,
+    unit_norm_nli_result: Optional[NLIVerificationResult] = None,
 ) -> V3ClaimVerification:
     """
     Exhaustive, non-overlapping NLI-first decision table (11 ordered rules):
@@ -388,16 +531,34 @@ def fuse_v3_claim(
         return _build(V3VerdictType.MODEL_INFERENCE_FAILURE, False, None, "T2_nli_inference_error", [nli_result.error_message or "nli_error"])
 
     # T6: Unresolved semantic conflict surfaced by bounded B4 recheck
-    if recheck and recheck.triggered and recheck.contradictory_window_found and recheck.final_label == "entailment":
-        return _build(V3VerdictType.UNRESOLVED_SEMANTIC_CONFLICT, False, None, "T6_unresolved_semantic_conflict", ["conflicting_compatible_windows_after_recheck"])
+    if recheck and recheck.triggered and recheck.contradictory_window_found:
+        return _build(V3VerdictType.UNRESOLVED_SEMANTIC_CONFLICT, False, None, "T6_unresolved_semantic_conflict", ["conflicting_anchor_matched_windows_after_recheck"])
 
     nli_lbl = (recheck.final_label if (recheck and recheck.triggered and recheck.final_label) else (nli_result.label.value if nli_result and nli_result.inference_status == "ok" else None))
     nli_scores = (recheck.final_scores if (recheck and recheck.triggered and recheck.final_scores) else (nli_result.scores if nli_result else {}))
     nli_ent = float(nli_scores.get(NLILabel.ENTAILMENT.value, 0.0))
     nli_con = float(nli_scores.get(NLILabel.CONTRADICTION.value, 0.0))
 
-    # T7: NLI contradiction (>= τ_con)
+    # T7: NLI contradiction (>= τ_con) — with principled equivalent-unit normalization check
     if policy.use_nli and nli_lbl == NLILabel.CONTRADICTION.value and nli_con >= policy.nli_contradiction_threshold:
+        if (
+            policy.use_unit_normalized_nli
+            and policy.use_safeguards
+            and active_sg.get("numeric")
+            and active_sg["numeric"].status == "matched"
+            and unit_norm_nli_result is not None
+            and unit_norm_nli_result.inference_status == "ok"
+            and unit_norm_nli_result.label == NLILabel.ENTAILMENT
+            and float(unit_norm_nli_result.scores.get(NLILabel.ENTAILMENT.value, 0.0)) >= policy.nli_entailment_threshold
+        ):
+            soft_reasons = [s.reason for s in active_sg.values() if s.status == "soft_warning" and s.reason]
+            return _build(
+                V3VerdictType.VERIFIED_SUPPORT,
+                True,
+                True,
+                "T9_nli_unit_normalized_support",
+                ["equivalent_unit_normalized_nli_entailment", *soft_reasons],
+            )
         return _build(V3VerdictType.NLI_PREDICTED_CONTRADICTION, False, False, "T7_nli_contradiction", [f"nli_contradiction:{nli_con:.3f}"])
 
     # T8: NLI entailment blocked from silent override on unconfirmed procedural condition/modality

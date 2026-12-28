@@ -184,10 +184,20 @@ class V3ConfigPolicy(BaseModel):
     use_recheck: bool = False
     use_citation_recovery: bool = False
     use_requirement_policy: bool = True
+    use_unit_normalized_nli: bool = True
     nli_entailment_threshold: float = 0.50
     nli_contradiction_threshold: float = 0.60
     recheck_entailment_override_trigger: float = 0.85
     max_recheck_windows: int = 4
+    recheck_compat_min_score: float = 1.5
+    recheck_on_contradiction: bool = True
+    recheck_on_neutral_essential: bool = True
+    recheck_on_soft_warning: bool = True
+    recheck_on_uncertainty: bool = True
+    recheck_margin_band: Optional[float] = None  # e.g. 0.25 => only recheck borderline scores near thresholds
+    req_overlap_threshold: float = 0.25
+    req_uncertain_overlap_threshold: float = 0.12
+    evidence_recovery_min_score: float = 1.8
     allow_partial_answer: bool = True
     block_on_citation_failure: bool = False  # attribution orthogonal to support by default
     require_all_roles_if_uncertain: bool = True
