@@ -1,0 +1,353 @@
+{
+  "split": "fresh_calibration",
+  "annotation_status": "verified",
+  "annotated_by": "pragyan",
+  "provenance_notes": "Single-reviewer (pragyan) with AI-assisted blind proposal import (fresh_calibration_reviewed_proposals.zip, archive_sha256=3e54c2c8b5d8d2fb) for extraction_version=legacy_v2, plus narrow FCAL-018 gold-only update. No verifier predictions inspected.",
+  "questions": {
+    "FCAL-001": [
+      {
+        "gold_claim_id": "FCAL-001_C1",
+        "sufficient_claim_sets": [],
+        "notes": "Not covered by fully grounded generated claims (or insufficiency-only gold anchor); see audit notes."
+      }
+    ],
+    "FCAL-002": [
+      {
+        "gold_claim_id": "FCAL-002_C1",
+        "sufficient_claim_sets": [],
+        "notes": "Not covered by fully grounded generated claims (or insufficiency-only gold anchor); see audit notes."
+      }
+    ],
+    "FCAL-003": [
+      {
+        "gold_claim_id": "FCAL-003_C1",
+        "sufficient_claim_sets": [],
+        "notes": "Not covered by fully grounded generated claims (or insufficiency-only gold anchor); see audit notes."
+      }
+    ],
+    "FCAL-004": [
+      {
+        "gold_claim_id": "FCAL-004_C1",
+        "sufficient_claim_sets": [],
+        "notes": "Not covered by fully grounded generated claims (or insufficiency-only gold anchor); see audit notes."
+      },
+      {
+        "gold_claim_id": "FCAL-004_C2",
+        "sufficient_claim_sets": [
+          [
+            "C3"
+          ]
+        ],
+        "notes": "Full gold coverage by this grounded generated claim."
+      }
+    ],
+    "FCAL-005": [
+      {
+        "gold_claim_id": "FCAL-005_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": "Full gold coverage by this grounded generated claim."
+      },
+      {
+        "gold_claim_id": "FCAL-005_C2",
+        "sufficient_claim_sets": [
+          [
+            "C2"
+          ]
+        ],
+        "notes": "Full gold coverage by this grounded generated claim."
+      }
+    ],
+    "FCAL-006": [
+      {
+        "gold_claim_id": "FCAL-006_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": "Full gold coverage by this grounded generated claim."
+      },
+      {
+        "gold_claim_id": "FCAL-006_C2",
+        "sufficient_claim_sets": [
+          [
+            "C2"
+          ]
+        ],
+        "notes": "Full gold coverage by this grounded generated claim."
+      }
+    ],
+    "FCAL-007": [
+      {
+        "gold_claim_id": "FCAL-007_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": "Full gold coverage by this grounded generated claim."
+      },
+      {
+        "gold_claim_id": "FCAL-007_C2",
+        "sufficient_claim_sets": [
+          [
+            "C2"
+          ]
+        ],
+        "notes": "Full gold coverage by this grounded generated claim."
+      }
+    ],
+    "FCAL-008": [
+      {
+        "gold_claim_id": "FCAL-008_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": "Full gold coverage by this grounded generated claim."
+      },
+      {
+        "gold_claim_id": "FCAL-008_C2",
+        "sufficient_claim_sets": [
+          [
+            "C2"
+          ]
+        ],
+        "notes": "Full gold coverage by this grounded generated claim."
+      }
+    ],
+    "FCAL-009": [
+      {
+        "gold_claim_id": "FCAL-009_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": "Full gold coverage by this grounded generated claim."
+      }
+    ],
+    "FCAL-010": [
+      {
+        "gold_claim_id": "FCAL-010_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": "Full gold coverage by this grounded generated claim."
+      },
+      {
+        "gold_claim_id": "FCAL-010_C2",
+        "sufficient_claim_sets": [
+          [
+            "C2"
+          ]
+        ],
+        "notes": "Full gold coverage by this grounded generated claim."
+      }
+    ],
+    "FCAL-011": [
+      {
+        "gold_claim_id": "FCAL-011_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1",
+            "C3"
+          ]
+        ],
+        "notes": "Joint coverage requires all constituent claims retained together; context or compound content cannot be discarded."
+      },
+      {
+        "gold_claim_id": "FCAL-011_C2",
+        "sufficient_claim_sets": [
+          [
+            "C2"
+          ]
+        ],
+        "notes": "Full gold coverage by this grounded generated claim."
+      },
+      {
+        "gold_claim_id": "FCAL-011_C3",
+        "sufficient_claim_sets": [
+          [
+            "C3"
+          ]
+        ],
+        "notes": "Full gold coverage by this grounded generated claim."
+      }
+    ],
+    "FCAL-012": [
+      {
+        "gold_claim_id": "FCAL-012_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": "Full gold coverage by this grounded generated claim."
+      },
+      {
+        "gold_claim_id": "FCAL-012_C2",
+        "sufficient_claim_sets": [
+          [
+            "C2"
+          ]
+        ],
+        "notes": "Full gold coverage by this grounded generated claim."
+      }
+    ],
+    "FCAL-013": [
+      {
+        "gold_claim_id": "FCAL-013_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": "Full gold coverage by this grounded generated claim."
+      }
+    ],
+    "FCAL-014": [
+      {
+        "gold_claim_id": "FCAL-014_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1",
+            "C2"
+          ]
+        ],
+        "notes": "Joint coverage requires all constituent claims retained together; context or compound content cannot be discarded."
+      },
+      {
+        "gold_claim_id": "FCAL-014_C2",
+        "sufficient_claim_sets": [
+          [
+            "C3"
+          ]
+        ],
+        "notes": "Full gold coverage by this grounded generated claim."
+      }
+    ],
+    "FCAL-015": [
+      {
+        "gold_claim_id": "FCAL-015_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": "Full gold coverage by this grounded generated claim."
+      },
+      {
+        "gold_claim_id": "FCAL-015_C2",
+        "sufficient_claim_sets": [
+          [
+            "C2",
+            "C3"
+          ]
+        ],
+        "notes": "Joint coverage requires all constituent claims retained together; context or compound content cannot be discarded."
+      }
+    ],
+    "FCAL-016": [
+      {
+        "gold_claim_id": "FCAL-016_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": "Full gold coverage by this grounded generated claim."
+      },
+      {
+        "gold_claim_id": "FCAL-016_C2",
+        "sufficient_claim_sets": [
+          [
+            "C2"
+          ]
+        ],
+        "notes": "Full gold coverage by this grounded generated claim."
+      }
+    ],
+    "FCAL-017": [
+      {
+        "gold_claim_id": "FCAL-017_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": "Full gold coverage by this grounded generated claim."
+      },
+      {
+        "gold_claim_id": "FCAL-017_C2",
+        "sufficient_claim_sets": [
+          [
+            "C1",
+            "C2"
+          ]
+        ],
+        "notes": "Joint coverage requires all constituent claims retained together; context or compound content cannot be discarded."
+      },
+      {
+        "gold_claim_id": "FCAL-017_C3",
+        "sufficient_claim_sets": [
+          [
+            "C1",
+            "C3"
+          ]
+        ],
+        "notes": "Joint coverage requires all constituent claims retained together; context or compound content cannot be discarded."
+      }
+    ],
+    "FCAL-018": [
+      {
+        "gold_claim_id": "FCAL-018_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": "Updated after narrow FCAL-018 gold-only correction (Figures 4.2.1-1 and 4.2.1-2 should not restrict implementation)."
+      }
+    ],
+    "FCAL-019": [
+      {
+        "gold_claim_id": "FCAL-019_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": "Full gold coverage by this grounded generated claim."
+      },
+      {
+        "gold_claim_id": "FCAL-019_C2",
+        "sufficient_claim_sets": [
+          [
+            "C2"
+          ]
+        ],
+        "notes": "Full gold coverage by this grounded generated claim."
+      }
+    ],
+    "FCAL-020": [
+      {
+        "gold_claim_id": "FCAL-020_C1",
+        "sufficient_claim_sets": [],
+        "notes": "Not covered by fully grounded generated claims (or insufficiency-only gold anchor); see audit notes."
+      },
+      {
+        "gold_claim_id": "FCAL-020_C2",
+        "sufficient_claim_sets": [],
+        "notes": "Not covered by fully grounded generated claims (or insufficiency-only gold anchor); see audit notes."
+      }
+    ]
+  }
+}

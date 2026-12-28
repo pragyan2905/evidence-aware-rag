@@ -41,6 +41,84 @@ from research.v3.evaluation import (
 from research.v3.pipeline import run_v3_pipeline
 from research.v3.schemas import EXTRACTION_VERSION, V3ConfigPolicy, V3VerificationReport
 from research.verification.nli_verifier import LocalNLIVerifier
+from research.verification.schemas import NLILabel, NLIVerificationResult
+
+
+class DeterministicPairCacheVerifier:
+    """In-memory deterministic NLI cache across repeated threshold-grid sweeps."""
+
+    def __init__(self, inner: LocalNLIVerifier):
+        self._inner = inner
+        self.model_name = inner.model_name
+        self.model_revision = getattr(inner, "model_revision", None)
+        self.max_length = int(getattr(inner, "max_length", 512))
+        self.hits = 0
+        self.misses = 0
+        self._store: Dict[Tuple[str, int, str, str], Dict[str, float]] = {}
+
+    def verify_pair(
+        self,
+        claim_id: str,
+        premise: str,
+        hypothesis: str,
+        chunk_id: Optional[str] = None,
+        source_specs: Optional[Sequence[str]] = None,
+        releases: Optional[Sequence[str]] = None,
+        evidence_chunk_id: Optional[str] = None,
+        **kwargs: Any,
+    ) -> NLIVerificationResult:
+        eff_cid = evidence_chunk_id or chunk_id or ""
+        key = (str(self.model_revision or self.model_name), self.max_length, premise, hypothesis)
+        if key in self._store:
+            self.hits += 1
+            scores = self._store[key]
+            lbl = NLILabel(max(scores.items(), key=lambda kv: kv[1])[0])
+            return NLIVerificationResult(
+                claim_id=claim_id,
+                evidence_chunk_ids=[eff_cid] if eff_cid else [],
+                hypothesis=hypothesis,
+                model_name=self.model_name,
+                model_revision=self.model_revision,
+                label=lbl,
+                scores=dict(scores),
+                source_specs=list(source_specs or []),
+                releases=list(releases or []),
+                inference_status="ok",
+            )
+        self.misses += 1
+        r = self._inner.verify_pair(
+            claim_id, premise, hypothesis, eff_cid,
+            source_specs=source_specs, releases=releases,
+        )
+        if r.inference_status == "ok":
+            self._store[key] = dict(r.scores)
+        return r
+
+    def verify_claim_mappings(self, mappings: Sequence[Any], evidence_chunks: Sequence[Any]) -> Tuple[List[NLIVerificationResult], List[NLIVerificationResult]]:
+        from research.verification.nli_verifier import aggregate_claim_nli
+        ev_by_id = {c.metadata.chunk_id: c for c in evidence_chunks}
+        all_pairs: List[NLIVerificationResult] = []
+        aggs: List[NLIVerificationResult] = []
+        for m in mappings:
+            ps: List[NLIVerificationResult] = []
+            for eid in m.evidence_chunk_ids:
+                ch = ev_by_id.get(eid)
+                if ch is not None:
+                    r = self.verify_pair(
+                        m.claim_id, ch.text, m.claim_text, eid,
+                        source_specs=list(m.source_specs), releases=list(m.releases),
+                    )
+                    ps.append(r)
+                    all_pairs.append(r)
+            if not ps:
+                aggs.append(NLIVerificationResult(
+                    claim_id=m.claim_id, evidence_chunk_ids=[], hypothesis=m.claim_text,
+                    model_name=self.model_name, model_revision=self.model_revision,
+                    label=NLILabel.NEUTRAL, scores={}, inference_status="skipped_no_mapped_evidence",
+                ))
+            else:
+                aggs.append(aggregate_claim_nli(ps))
+        return all_pairs, aggs
 
 LEGACY_CONFIG_IDS = ("E0", "E1", "E2", "E5_v2")
 V3_ABLATION_CONFIG_IDS = ("NLI_policy", "NLI_recheck", "V3_base", "V3_full")
@@ -179,10 +257,12 @@ def run_calibration_sweep(
     joint_coverage_mapping: Optional[Dict[str, List[GoldClaimCoverageEntry]]] = None,
     require_verified: bool = True,
     risk_target: float = 0.10,
+    use_pair_cache: bool = True,
 ) -> Dict[str, Any]:
     """Executes the exact pre-registered C01-C12 sweep on a verified calibration split."""
     grid = build_preregistered_calibration_grid()
     candidates: List[Dict[str, Any]] = []
+    cached_nli = DeterministicPairCacheVerifier(nli_verifier) if use_pair_cache else nli_verifier
 
     for gid, pol in grid:
         clear_recheck_cache()
@@ -190,7 +270,7 @@ def run_calibration_sweep(
         for rec in cached_records:
             reports[rec.question_id] = run_v3_pipeline(
                 rec.question, rec.generated_answer, rec.selected_evidence,
-                policy=pol, nli_verifier=nli_verifier,
+                policy=pol, nli_verifier=cached_nli,
             )
         ann_idx = validate_v3_annotation_integrity(
             benchmark_items, cached_records, reports, v3_annotations,
@@ -199,6 +279,12 @@ def run_calibration_sweep(
         metrics = evaluate_v3_reports(
             benchmark_items, reports, ann_idx,
             joint_coverage_mapping=joint_coverage_mapping, cached_records=cached_records,
+        )
+        print(
+            f"[{gid}] risk={metrics['risk_numerator']}/{metrics['risk_denominator']} ({metrics['empirical_selective_risk']}) "
+            f"useful_cov={metrics['overall_useful_answer_coverage']} balAcc={metrics['claim_balanced_accuracy']} "
+            f"fb={metrics['fallback_triggered_total']} cached_lat={metrics['mean_latency_ms']}ms",
+            flush=True,
         )
         candidates.append({
             "grid_id": gid,
@@ -211,6 +297,10 @@ def run_calibration_sweep(
     return {
         "n_calibration_questions": len(benchmark_items),
         "risk_target": risk_target,
+        "pair_cache_stats": (
+            {"hits": cached_nli.hits, "misses": cached_nli.misses, "entries": len(cached_nli._store)}
+            if use_pair_cache else None
+        ),
         "frozen_v2_verifier_code_sha256": _dir_py_sha256(REPO_ROOT / "research" / "verification"),
         "v3_code_sha256": _dir_py_sha256(REPO_ROOT / "research" / "v3"),
         "candidates": candidates,

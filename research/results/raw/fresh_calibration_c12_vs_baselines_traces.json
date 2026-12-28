@@ -1,0 +1,6079 @@
+{
+  "E0": [
+    {
+      "question_id": "FCAL-001",
+      "expected_behavior": "abstain",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "According to the provided evidence for Rel-18, if higher layers do not provide the sidelink PRS sequence ID, it is obtained from the decimal representation of the CRC for the sidelink control informat",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E0_passthrough",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E0_passthrough",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-002",
+      "expected_behavior": "abstain",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "The retrieved evidence for Rel-17 does not contain information about UTO-UCI bitmap values 0 and 1 indicating anything for a corresponding CG-PUSCH transmission occasion (this information is only pres",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E0_passthrough",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-003",
+      "expected_behavior": "abstain",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "Based on the provided evidence, the retrieved text for Rel-17 (3GPP TS 38.214 clause 5.1.6.5) does not mention the higher layer parameter providing linkage information between DL PRS resource sets for",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E0_passthrough",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E0_passthrough",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-004",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "In 3GPP TS 38.211 Release-17, for the downlink, the value 3300 of txDirectCurrentLocation indicates that the DC subcarrier is located outside the resource grid [ce729654-6992-5f5b-9976-f6353b3169b4, 8",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E0_passthrough",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E0_passthrough",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C3",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E0_passthrough",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-005",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "In 3GPP TS 38.212 Release 17, for transmission on a PUCCH when none of the CSI reports has two parts, a single UCI bit sequence is generated [7311228d-af0c-5c09-853c-8141117160cb, 910ed9bc-4506-5b9d-a",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E0_passthrough",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E0_passthrough",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-006",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "In 3GPP TS 38.213 Release 17, the length of the random access response window in number of slots is provided by the higher-layer parameter ra-ResponseWindow [1973b229-cea4-5317-9d9b-a71d66605f2a]. The",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E0_passthrough",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E0_passthrough",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-007",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "According to 3GPP TS 38.214 Release 17, two downlink resource allocation schemes, type 0 and type 1, are supported [b73f0b68-2ad4-5002-b7b4-4bcd10e52961]. The UE shall assume that when the scheduling ",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E0_passthrough",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E0_passthrough",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-008",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "According to 3GPP TS 38.321 Release 17 (clause 4.2.2), when the UE is configured with SCG, two MAC entities are configured to the UE: one for the MCG and one for the SCG [2828e65a-49ac-5069-a3e4-88a86",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E0_passthrough",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E0_passthrough",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-009",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "In 3GPP TS 38.322 Release 17, when notified of a transmission opportunity by the lower layer, the transmitting UM RLC entity shall segment the RLC SDUs, if needed, so that the corresponding UMD PDUs, ",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E0_passthrough",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-010",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "In 3GPP TS 38.323 Release 17, the UDC header size is 1 byte [e6040a1e-2a19-5893-a9d1-ec6233d69e95]. If both SDAP and UDC are configured for a DRB, the UDC header shall be located after the SDAP header",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E0_passthrough",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E0_passthrough",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-011",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "According to 3GPP TS 38.331 Release 17, the MIB is always transmitted on the BCH with a periodicity of 80 ms and repetitions made within 80 ms [4f00a2a8-5c41-5f48-9f1c-3519c7315b00]. SIB1 is transmitt",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E0_passthrough",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E0_passthrough",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C3",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E0_passthrough",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-012",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "According to 3GPP TS 38.211 Release 17, each frame consists of ten subframes [c84a667d-561d-52e2-81af-a729196cb076]. Each frame is divided into two equally-sized half-frames of five subframes each, wi",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E0_passthrough",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E0_passthrough",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-013",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "According to 3GPP TS 38.212 Release 17, if the number of information bits in a DCI format is less than 12 bits, zeros shall be appended to the DCI format until the payload size equals 12 [99f25db6-189",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E0_passthrough",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-014",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "According to 3GPP TS 38.213 Release 17 (clause 11.2), if a UE detects a DCI format 2_1 for a serving cell from the configured set of serving cells, the UE may assume that no transmission to the UE is ",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E0_passthrough",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E0_passthrough",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C3",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E0_passthrough",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-015",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "In 3GPP TS 38.214 Release 17, in downlink resource allocation type 0, the RBGs shall be indexed in the order of increasing frequency and starting at the lowest frequency of the bandwidth part [6dcf14e",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E0_passthrough",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E0_passthrough",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C3",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E0_passthrough",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C4",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E0_passthrough",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-016",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "In 3GPP TS 38.321 Release 17, the Random Access procedure on an SCell shall only be initiated by a PDCCH order with ra-PreambleIndex different from 0b000000 [e296b1be-acba-598e-8854-9dc2d4a08fcf]. Fur",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E0_passthrough",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E0_passthrough",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-017",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "According to 3GPP TS 38.322 Release 17, when a receiving UM RLC entity receives UMD PDUs, it shall: detect the loss of RLC SDU segments at lower layers; reassemble RLC SDUs from the received UMD PDUs ",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E0_passthrough",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E0_passthrough",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C3",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E0_passthrough",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C4",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E0_passthrough",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C5",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E0_passthrough",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C6",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E0_passthrough",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C7",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E0_passthrough",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-018",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "In 3GPP TS 38.323 Release 17, the PDCP structures illustrated in Figures 4.2.1-1 and 4.2.1-2 should not restrict implementation [fdfd51ea-8e2c-5279-ac6b-73e56e1a5f98].",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E0_passthrough",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-019",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "In 3GPP TS 38.331 Release 17, the UE shall consider a received value as not comprehended when it is set: \n- to an extended value that is not defined in the version of the transfer syntax supported by ",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E0_passthrough",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E0_passthrough",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-020",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "According to 3GPP TS 38.211 Release 17, each element in the resource grid for antenna port \u03c0 and subcarrier spacing configuration \u03bc is called a resource element [634b3814-d26c-56c2-9fe7-f9074456b4ac, ",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E0_passthrough",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E0_passthrough",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    }
+  ],
+  "E1": [
+    {
+      "question_id": "FCAL-001",
+      "expected_behavior": "abstain",
+      "decision": "abstain",
+      "retained_claim_ids": [
+        "C1"
+      ],
+      "dropped_claim_ids": [
+        "C2"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E1_guardrails",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "evidence_confirmed_contradiction",
+          "accepted": false,
+          "nli": null,
+          "rule": "legacy_E1_guardrails",
+          "reasons": [
+            "version_claim_mismatch"
+          ],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-002",
+      "expected_behavior": "abstain",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "The retrieved evidence for Rel-17 does not contain information about UTO-UCI bitmap values 0 and 1 indicating anything for a corresponding CG-PUSCH transmission occasion (this information is only pres",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E1_guardrails",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-003",
+      "expected_behavior": "abstain",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "Based on the provided evidence, the retrieved text for Rel-17 (3GPP TS 38.214 clause 5.1.6.5) does not mention the higher layer parameter providing linkage information between DL PRS resource sets for",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E1_guardrails",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E1_guardrails",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-004",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "In 3GPP TS 38.211 Release-17, for the downlink, the value 3300 of txDirectCurrentLocation indicates that the DC subcarrier is located outside the resource grid [ce729654-6992-5f5b-9976-f6353b3169b4, 8",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E1_guardrails",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E1_guardrails",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C3",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E1_guardrails",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-005",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "In 3GPP TS 38.212 Release 17, for transmission on a PUCCH when none of the CSI reports has two parts, a single UCI bit sequence is generated [7311228d-af0c-5c09-853c-8141117160cb, 910ed9bc-4506-5b9d-a",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E1_guardrails",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E1_guardrails",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-006",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "In 3GPP TS 38.213 Release 17, the length of the random access response window in number of slots is provided by the higher-layer parameter ra-ResponseWindow [1973b229-cea4-5317-9d9b-a71d66605f2a]. The",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E1_guardrails",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E1_guardrails",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-007",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "According to 3GPP TS 38.214 Release 17, two downlink resource allocation schemes, type 0 and type 1, are supported [b73f0b68-2ad4-5002-b7b4-4bcd10e52961]. The UE shall assume that when the scheduling ",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E1_guardrails",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E1_guardrails",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-008",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "According to 3GPP TS 38.321 Release 17 (clause 4.2.2), when the UE is configured with SCG, two MAC entities are configured to the UE: one for the MCG and one for the SCG [2828e65a-49ac-5069-a3e4-88a86",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E1_guardrails",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E1_guardrails",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-009",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "In 3GPP TS 38.322 Release 17, when notified of a transmission opportunity by the lower layer, the transmitting UM RLC entity shall segment the RLC SDUs, if needed, so that the corresponding UMD PDUs, ",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E1_guardrails",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-010",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "In 3GPP TS 38.323 Release 17, the UDC header size is 1 byte [e6040a1e-2a19-5893-a9d1-ec6233d69e95]. If both SDAP and UDC are configured for a DRB, the UDC header shall be located after the SDAP header",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E1_guardrails",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E1_guardrails",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-011",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "According to 3GPP TS 38.331 Release 17, the MIB is always transmitted on the BCH with a periodicity of 80 ms and repetitions made within 80 ms [4f00a2a8-5c41-5f48-9f1c-3519c7315b00]. SIB1 is transmitt",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E1_guardrails",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E1_guardrails",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C3",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E1_guardrails",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-012",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "According to 3GPP TS 38.211 Release 17, each frame consists of ten subframes [c84a667d-561d-52e2-81af-a729196cb076]. Each frame is divided into two equally-sized half-frames of five subframes each, wi",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E1_guardrails",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E1_guardrails",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-013",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "According to 3GPP TS 38.212 Release 17, if the number of information bits in a DCI format is less than 12 bits, zeros shall be appended to the DCI format until the payload size equals 12 [99f25db6-189",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E1_guardrails",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-014",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "According to 3GPP TS 38.213 Release 17 (clause 11.2), if a UE detects a DCI format 2_1 for a serving cell from the configured set of serving cells, the UE may assume that no transmission to the UE is ",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E1_guardrails",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E1_guardrails",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C3",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E1_guardrails",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-015",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "In 3GPP TS 38.214 Release 17, in downlink resource allocation type 0, the RBGs shall be indexed in the order of increasing frequency and starting at the lowest frequency of the bandwidth part [6dcf14e",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E1_guardrails",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E1_guardrails",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C3",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E1_guardrails",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C4",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E1_guardrails",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-016",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "In 3GPP TS 38.321 Release 17, the Random Access procedure on an SCell shall only be initiated by a PDCCH order with ra-PreambleIndex different from 0b000000 [e296b1be-acba-598e-8854-9dc2d4a08fcf]. Fur",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E1_guardrails",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E1_guardrails",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-017",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "According to 3GPP TS 38.322 Release 17, when a receiving UM RLC entity receives UMD PDUs, it shall: detect the loss of RLC SDU segments at lower layers; reassemble RLC SDUs from the received UMD PDUs ",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E1_guardrails",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E1_guardrails",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C3",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E1_guardrails",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C4",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E1_guardrails",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C5",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E1_guardrails",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C6",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E1_guardrails",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C7",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E1_guardrails",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-018",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "In 3GPP TS 38.323 Release 17, the PDCP structures illustrated in Figures 4.2.1-1 and 4.2.1-2 should not restrict implementation [fdfd51ea-8e2c-5279-ac6b-73e56e1a5f98].",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E1_guardrails",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-019",
+      "expected_behavior": "answer",
+      "decision": "partial_answer",
+      "retained_claim_ids": [
+        "C2"
+      ],
+      "dropped_claim_ids": [
+        "C1"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "In 3GPP TS 38.331 Release 17, the UE shall consider a received value as not comprehended when it is set: to a spare or reserved value unless the specification defines specific behaviour that the UE sh",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "evidence_confirmed_contradiction",
+          "accepted": false,
+          "nli": null,
+          "rule": "legacy_E1_guardrails",
+          "reasons": [
+            "citation_missing"
+          ],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E1_guardrails",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-020",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "According to 3GPP TS 38.211 Release 17, each element in the resource grid for antenna port \u03c0 and subcarrier spacing configuration \u03bc is called a resource element [634b3814-d26c-56c2-9fe7-f9074456b4ac, ",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E1_guardrails",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": null,
+          "rule": "legacy_E1_guardrails",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    }
+  ],
+  "E2": [
+    {
+      "question_id": "FCAL-001",
+      "expected_behavior": "abstain",
+      "decision": "abstain",
+      "retained_claim_ids": [],
+      "dropped_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "legacy_E2_nli_only",
+          "reasons": [
+            "nli_neutral_insufficient"
+          ],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "legacy_E2_nli_only",
+          "reasons": [
+            "nli_neutral_insufficient"
+          ],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-002",
+      "expected_behavior": "abstain",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "The retrieved evidence for Rel-17 does not contain information about UTO-UCI bitmap values 0 and 1 indicating anything for a corresponding CG-PUSCH transmission occasion (this information is only pres",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "entailment",
+          "rule": "legacy_E2_nli_only",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-003",
+      "expected_behavior": "abstain",
+      "decision": "partial_answer",
+      "retained_claim_ids": [
+        "C2"
+      ],
+      "dropped_claim_ids": [
+        "C1"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "specific Rel-17 information for this parameter is unresolved/not in the provided evidence).",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "legacy_E2_nli_only",
+          "reasons": [
+            "nli_neutral_insufficient"
+          ],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "entailment",
+          "rule": "legacy_E2_nli_only",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-004",
+      "expected_behavior": "answer",
+      "decision": "abstain",
+      "retained_claim_ids": [],
+      "dropped_claim_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "nli_predicted_contradiction",
+          "accepted": false,
+          "nli": "contradiction",
+          "rule": "legacy_E2_nli_only",
+          "reasons": [
+            "nli_contradiction"
+          ],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "legacy_E2_nli_only",
+          "reasons": [
+            "nli_neutral_insufficient"
+          ],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C3",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "legacy_E2_nli_only",
+          "reasons": [
+            "nli_neutral_insufficient"
+          ],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-005",
+      "expected_behavior": "answer",
+      "decision": "abstain",
+      "retained_claim_ids": [
+        "C2"
+      ],
+      "dropped_claim_ids": [
+        "C1"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "nli_predicted_contradiction",
+          "accepted": false,
+          "nli": "contradiction",
+          "rule": "legacy_E2_nli_only",
+          "reasons": [
+            "nli_contradiction"
+          ],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "entailment",
+          "rule": "legacy_E2_nli_only",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-006",
+      "expected_behavior": "answer",
+      "decision": "partial_answer",
+      "retained_claim_ids": [
+        "C2"
+      ],
+      "dropped_claim_ids": [
+        "C1"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "The slot duration used for the window length is based on the subcarrier spacing (SCS) for the Type1-PDCCH common search space (CSS) set.",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "legacy_E2_nli_only",
+          "reasons": [
+            "nli_neutral_insufficient"
+          ],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "entailment",
+          "rule": "legacy_E2_nli_only",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-007",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "According to 3GPP TS 38.214 Release 17, two downlink resource allocation schemes, type 0 and type 1, are supported [b73f0b68-2ad4-5002-b7b4-4bcd10e52961]. The UE shall assume that when the scheduling ",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "entailment",
+          "rule": "legacy_E2_nli_only",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "entailment",
+          "rule": "legacy_E2_nli_only",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-008",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "According to 3GPP TS 38.321 Release 17 (clause 4.2.2), when the UE is configured with SCG, two MAC entities are configured to the UE: one for the MCG and one for the SCG [2828e65a-49ac-5069-a3e4-88a86",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "entailment",
+          "rule": "legacy_E2_nli_only",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "entailment",
+          "rule": "legacy_E2_nli_only",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-009",
+      "expected_behavior": "answer",
+      "decision": "abstain",
+      "retained_claim_ids": [],
+      "dropped_claim_ids": [
+        "C1"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "legacy_E2_nli_only",
+          "reasons": [
+            "nli_neutral_insufficient"
+          ],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-010",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "In 3GPP TS 38.323 Release 17, the UDC header size is 1 byte [e6040a1e-2a19-5893-a9d1-ec6233d69e95]. If both SDAP and UDC are configured for a DRB, the UDC header shall be located after the SDAP header",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "entailment",
+          "rule": "legacy_E2_nli_only",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "entailment",
+          "rule": "legacy_E2_nli_only",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-011",
+      "expected_behavior": "answer",
+      "decision": "abstain",
+      "retained_claim_ids": [
+        "C2"
+      ],
+      "dropped_claim_ids": [
+        "C1",
+        "C3"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "nli_predicted_contradiction",
+          "accepted": false,
+          "nli": "contradiction",
+          "rule": "legacy_E2_nli_only",
+          "reasons": [
+            "nli_contradiction"
+          ],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "entailment",
+          "rule": "legacy_E2_nli_only",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C3",
+          "role": "essential",
+          "verdict": "nli_predicted_contradiction",
+          "accepted": false,
+          "nli": "contradiction",
+          "rule": "legacy_E2_nli_only",
+          "reasons": [
+            "nli_contradiction"
+          ],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-012",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "According to 3GPP TS 38.211 Release 17, each frame consists of ten subframes [c84a667d-561d-52e2-81af-a729196cb076]. Each frame is divided into two equally-sized half-frames of five subframes each, wi",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "entailment",
+          "rule": "legacy_E2_nli_only",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "entailment",
+          "rule": "legacy_E2_nli_only",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-013",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "According to 3GPP TS 38.212 Release 17, if the number of information bits in a DCI format is less than 12 bits, zeros shall be appended to the DCI format until the payload size equals 12 [99f25db6-189",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "entailment",
+          "rule": "legacy_E2_nli_only",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-014",
+      "expected_behavior": "answer",
+      "decision": "partial_answer",
+      "retained_claim_ids": [
+        "C2",
+        "C3"
+      ],
+      "dropped_claim_ids": [
+        "C1"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "in symbols that are indicated by the DCI format 2_1, from a set of PRBs and a set of symbols of the last monitoring period. Furthermore, the indication by the DCI format 2_1 is not applicable to recep",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "legacy_E2_nli_only",
+          "reasons": [
+            "nli_neutral_insufficient"
+          ],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "entailment",
+          "rule": "legacy_E2_nli_only",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C3",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "entailment",
+          "rule": "legacy_E2_nli_only",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-015",
+      "expected_behavior": "answer",
+      "decision": "partial_answer",
+      "retained_claim_ids": [
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "dropped_claim_ids": [
+        "C1"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "The order of the RBG bitmap is such that RBG 0 to RBG are mapped from MSB to LSB. A corresponding bit value of 1 in the bitmap means the RBG is allocated to the UE. the RBG is not allocated to the UE ",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "legacy_E2_nli_only",
+          "reasons": [
+            "nli_neutral_insufficient"
+          ],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "entailment",
+          "rule": "legacy_E2_nli_only",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C3",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "entailment",
+          "rule": "legacy_E2_nli_only",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C4",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "entailment",
+          "rule": "legacy_E2_nli_only",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-016",
+      "expected_behavior": "answer",
+      "decision": "partial_answer",
+      "retained_claim_ids": [
+        "C2"
+      ],
+      "dropped_claim_ids": [
+        "C1"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "Furthermore, there is only one Random Access procedure ongoing at any point in time in a MAC entity.",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "legacy_E2_nli_only",
+          "reasons": [
+            "nli_neutral_insufficient"
+          ],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "entailment",
+          "rule": "legacy_E2_nli_only",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-017",
+      "expected_behavior": "answer",
+      "decision": "abstain",
+      "retained_claim_ids": [
+        "C2",
+        "C5",
+        "C6"
+      ],
+      "dropped_claim_ids": [
+        "C1",
+        "C3",
+        "C4",
+        "C7"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "legacy_E2_nli_only",
+          "reasons": [
+            "nli_neutral_insufficient"
+          ],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "entailment",
+          "rule": "legacy_E2_nli_only",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C3",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "legacy_E2_nli_only",
+          "reasons": [
+            "nli_neutral_insufficient"
+          ],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C4",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "legacy_E2_nli_only",
+          "reasons": [
+            "nli_neutral_insufficient"
+          ],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C5",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "entailment",
+          "rule": "legacy_E2_nli_only",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C6",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "entailment",
+          "rule": "legacy_E2_nli_only",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C7",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "legacy_E2_nli_only",
+          "reasons": [
+            "nli_neutral_insufficient"
+          ],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-018",
+      "expected_behavior": "answer",
+      "decision": "abstain",
+      "retained_claim_ids": [],
+      "dropped_claim_ids": [
+        "C1"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "legacy_E2_nli_only",
+          "reasons": [
+            "nli_neutral_insufficient"
+          ],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-019",
+      "expected_behavior": "answer",
+      "decision": "abstain",
+      "retained_claim_ids": [],
+      "dropped_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "legacy_E2_nli_only",
+          "reasons": [
+            "mapping_unassigned",
+            "nli_neutral_insufficient"
+          ],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "legacy_E2_nli_only",
+          "reasons": [
+            "nli_neutral_insufficient"
+          ],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-020",
+      "expected_behavior": "answer",
+      "decision": "abstain",
+      "retained_claim_ids": [],
+      "dropped_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "nli_predicted_contradiction",
+          "accepted": false,
+          "nli": "contradiction",
+          "rule": "legacy_E2_nli_only",
+          "reasons": [
+            "nli_contradiction"
+          ],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "legacy_E2_nli_only",
+          "reasons": [
+            "nli_neutral_insufficient"
+          ],
+          "safeguards": {}
+        }
+      ]
+    }
+  ],
+  "E5_v2": [
+    {
+      "question_id": "FCAL-001",
+      "expected_behavior": "abstain",
+      "decision": "abstain",
+      "retained_claim_ids": [],
+      "dropped_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "evidence_confirmed_contradiction",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "legacy_E5_v2:R12_insufficient_evidence",
+          "reasons": [
+            "condition:missing_evidence"
+          ],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "evidence_confirmed_contradiction",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "legacy_E5_v2:R11_extraction_uncertainty",
+          "reasons": [
+            "extraction_uncertainty_with_nli_neutral"
+          ],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-002",
+      "expected_behavior": "abstain",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "The retrieved evidence for Rel-17 does not contain information about UTO-UCI bitmap values 0 and 1 indicating anything for a corresponding CG-PUSCH transmission occasion (this information is only pres",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "entailment",
+          "rule": "legacy_E5_v2:R9_nli_compensated_uncertainty",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-003",
+      "expected_behavior": "abstain",
+      "decision": "abstain",
+      "retained_claim_ids": [],
+      "dropped_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "evidence_confirmed_contradiction",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "legacy_E5_v2:R11_extraction_uncertainty",
+          "reasons": [
+            "extraction_uncertainty_with_nli_neutral"
+          ],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "evidence_confirmed_contradiction",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "legacy_E5_v2:R12_insufficient_evidence",
+          "reasons": [
+            "modality:missing_evidence"
+          ],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-004",
+      "expected_behavior": "answer",
+      "decision": "abstain",
+      "retained_claim_ids": [],
+      "dropped_claim_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "evidence_confirmed_contradiction",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "legacy_E5_v2:R12_insufficient_evidence",
+          "reasons": [
+            "entity_attribute:missing_evidence",
+            "release:missing_evidence"
+          ],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "evidence_confirmed_contradiction",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "legacy_E5_v2:R12_insufficient_evidence",
+          "reasons": [
+            "entity_attribute:missing_evidence",
+            "release:missing_evidence"
+          ],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C3",
+          "role": "essential",
+          "verdict": "evidence_confirmed_contradiction",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "legacy_E5_v2:R4_deterministic_unsupported_strengthening",
+          "reasons": [
+            "numeric:unsupported_strengthening"
+          ],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-005",
+      "expected_behavior": "answer",
+      "decision": "abstain",
+      "retained_claim_ids": [
+        "C2"
+      ],
+      "dropped_claim_ids": [
+        "C1"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "evidence_confirmed_contradiction",
+          "accepted": false,
+          "nli": "contradiction",
+          "rule": "legacy_E5_v2:R7_nli_semantic_contradiction",
+          "reasons": [
+            "nli:scoped_contradiction"
+          ],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "entailment",
+          "rule": "legacy_E5_v2:R9_combined_support",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-006",
+      "expected_behavior": "answer",
+      "decision": "abstain",
+      "retained_claim_ids": [
+        "C2"
+      ],
+      "dropped_claim_ids": [
+        "C1"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "evidence_confirmed_contradiction",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "legacy_E5_v2:R12_insufficient_evidence",
+          "reasons": [
+            "release:missing_evidence"
+          ],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "entailment",
+          "rule": "legacy_E5_v2:R9_nli_compensated_uncertainty",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-007",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "According to 3GPP TS 38.214 Release 17, two downlink resource allocation schemes, type 0 and type 1, are supported [b73f0b68-2ad4-5002-b7b4-4bcd10e52961]. The UE shall assume that when the scheduling ",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "neutral",
+          "rule": "legacy_E5_v2:R10_structured_match_over_nli_neutral",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "entailment",
+          "rule": "legacy_E5_v2:R9_combined_support",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-008",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "According to 3GPP TS 38.321 Release 17 (clause 4.2.2), when the UE is configured with SCG, two MAC entities are configured to the UE: one for the MCG and one for the SCG [2828e65a-49ac-5069-a3e4-88a86",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "entailment",
+          "rule": "legacy_E5_v2:R9_nli_compensated_uncertainty",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "entailment",
+          "rule": "legacy_E5_v2:R9_nli_compensated_uncertainty",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-009",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "In 3GPP TS 38.322 Release 17, when notified of a transmission opportunity by the lower layer, the transmitting UM RLC entity shall segment the RLC SDUs, if needed, so that the corresponding UMD PDUs, ",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "neutral",
+          "rule": "legacy_E5_v2:R10_structured_match_over_nli_neutral",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-010",
+      "expected_behavior": "answer",
+      "decision": "abstain",
+      "retained_claim_ids": [
+        "C2"
+      ],
+      "dropped_claim_ids": [
+        "C1"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "evidence_confirmed_contradiction",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "legacy_E5_v2:R12_insufficient_evidence",
+          "reasons": [
+            "entity_attribute:missing_evidence"
+          ],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "entailment",
+          "rule": "legacy_E5_v2:R9_combined_support",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-011",
+      "expected_behavior": "answer",
+      "decision": "abstain",
+      "retained_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "dropped_claim_ids": [
+        "C3"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "neutral",
+          "rule": "legacy_E5_v2:R10_structured_match_over_nli_neutral",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "neutral",
+          "rule": "legacy_E5_v2:R10_structured_match_over_nli_neutral",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C3",
+          "role": "essential",
+          "verdict": "evidence_confirmed_contradiction",
+          "accepted": false,
+          "nli": "contradiction",
+          "rule": "legacy_E5_v2:R7_nli_semantic_contradiction",
+          "reasons": [
+            "nli:scoped_contradiction"
+          ],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-012",
+      "expected_behavior": "answer",
+      "decision": "abstain",
+      "retained_claim_ids": [
+        "C1"
+      ],
+      "dropped_claim_ids": [
+        "C2"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "neutral",
+          "rule": "legacy_E5_v2:R10_structured_match_over_nli_neutral",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "evidence_confirmed_contradiction",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "legacy_E5_v2:R3_deterministic_attribute_mismatch",
+          "reasons": [
+            "attr:entity_mismatch"
+          ],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-013",
+      "expected_behavior": "answer",
+      "decision": "abstain",
+      "retained_claim_ids": [],
+      "dropped_claim_ids": [
+        "C1"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "evidence_confirmed_contradiction",
+          "accepted": false,
+          "nli": "entailment",
+          "rule": "legacy_E5_v2:R3_deterministic_attribute_mismatch",
+          "reasons": [
+            "attr:entity_mismatch"
+          ],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-014",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "According to 3GPP TS 38.213 Release 17 (clause 11.2), if a UE detects a DCI format 2_1 for a serving cell from the configured set of serving cells, the UE may assume that no transmission to the UE is ",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "entailment",
+          "rule": "legacy_E5_v2:R9_combined_support",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "entailment",
+          "rule": "legacy_E5_v2:R9_nli_compensated_uncertainty",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C3",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "entailment",
+          "rule": "legacy_E5_v2:R9_combined_support",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-015",
+      "expected_behavior": "answer",
+      "decision": "abstain",
+      "retained_claim_ids": [
+        "C1",
+        "C3"
+      ],
+      "dropped_claim_ids": [
+        "C2",
+        "C4"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "neutral",
+          "rule": "legacy_E5_v2:R10_structured_match_over_nli_neutral",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "evidence_confirmed_contradiction",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "legacy_E5_v2:R3_deterministic_attribute_mismatch",
+          "reasons": [
+            "attr:entity_mismatch"
+          ],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C3",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "neutral",
+          "rule": "legacy_E5_v2:R10_structured_match_over_nli_neutral",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C4",
+          "role": "essential",
+          "verdict": "evidence_confirmed_contradiction",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "legacy_E5_v2:R12_insufficient_evidence",
+          "reasons": [
+            "entity_attribute:missing_evidence"
+          ],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-016",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "In 3GPP TS 38.321 Release 17, the Random Access procedure on an SCell shall only be initiated by a PDCCH order with ra-PreambleIndex different from 0b000000 [e296b1be-acba-598e-8854-9dc2d4a08fcf]. Fur",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "neutral",
+          "rule": "legacy_E5_v2:R10_structured_match_over_nli_neutral",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "entailment",
+          "rule": "legacy_E5_v2:R9_nli_compensated_uncertainty",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-017",
+      "expected_behavior": "answer",
+      "decision": "abstain",
+      "retained_claim_ids": [
+        "C1",
+        "C3",
+        "C5",
+        "C6"
+      ],
+      "dropped_claim_ids": [
+        "C2",
+        "C4",
+        "C7"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "entailment",
+          "rule": "legacy_E5_v2:R9_nli_compensated_uncertainty",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "evidence_confirmed_contradiction",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "legacy_E5_v2:R12_insufficient_evidence",
+          "reasons": [
+            "modality:missing_evidence"
+          ],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C3",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "neutral",
+          "rule": "legacy_E5_v2:R10_structured_match_over_nli_neutral",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C4",
+          "role": "essential",
+          "verdict": "evidence_confirmed_contradiction",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "legacy_E5_v2:R2_deterministic_direct_contradiction",
+          "reasons": [
+            "release:unsupported_absence_claim"
+          ],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C5",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "entailment",
+          "rule": "legacy_E5_v2:R9_nli_compensated_uncertainty",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C6",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "entailment",
+          "rule": "legacy_E5_v2:R9_nli_compensated_uncertainty",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C7",
+          "role": "essential",
+          "verdict": "evidence_confirmed_contradiction",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "legacy_E5_v2:R2_deterministic_direct_contradiction",
+          "reasons": [
+            "condition:branch_misattribution"
+          ],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-018",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "In 3GPP TS 38.323 Release 17, the PDCP structures illustrated in Figures 4.2.1-1 and 4.2.1-2 should not restrict implementation [fdfd51ea-8e2c-5279-ac6b-73e56e1a5f98].",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "entailment",
+          "rule": "legacy_E5_v2:R9_nli_compensated_uncertainty",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-019",
+      "expected_behavior": "answer",
+      "decision": "abstain",
+      "retained_claim_ids": [],
+      "dropped_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "evidence_confirmed_contradiction",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "legacy_E5_v2:R1_invalid_or_missing_citation",
+          "reasons": [
+            "citation_missing"
+          ],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "evidence_confirmed_contradiction",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "legacy_E5_v2:R12_insufficient_evidence",
+          "reasons": [
+            "modality:missing_evidence",
+            "condition:missing_evidence"
+          ],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-020",
+      "expected_behavior": "answer",
+      "decision": "abstain",
+      "retained_claim_ids": [],
+      "dropped_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "evidence_confirmed_contradiction",
+          "accepted": false,
+          "nli": "contradiction",
+          "rule": "legacy_E5_v2:R7_nli_semantic_contradiction",
+          "reasons": [
+            "nli:scoped_contradiction"
+          ],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "evidence_confirmed_contradiction",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "legacy_E5_v2:R12_insufficient_evidence",
+          "reasons": [
+            "release:missing_evidence"
+          ],
+          "safeguards": {}
+        }
+      ]
+    }
+  ],
+  "NLI_policy": [
+    {
+      "question_id": "FCAL-001",
+      "expected_behavior": "abstain",
+      "decision": "abstain",
+      "retained_claim_ids": [],
+      "dropped_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [
+        "R1"
+      ],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "role_uncertain",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-002",
+      "expected_behavior": "abstain",
+      "decision": "abstain",
+      "retained_claim_ids": [],
+      "dropped_claim_ids": [
+        "C1"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [
+        "R1"
+      ],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-003",
+      "expected_behavior": "abstain",
+      "decision": "abstain",
+      "retained_claim_ids": [],
+      "dropped_claim_ids": [
+        "C1"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [
+        "R1"
+      ],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-004",
+      "expected_behavior": "answer",
+      "decision": "abstain",
+      "retained_claim_ids": [],
+      "dropped_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [
+        "R1",
+        "R2"
+      ],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-005",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [
+        "R1"
+      ],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "In 3GPP TS 38.212 Release 17, for transmission on a PUCCH when none of the CSI reports has two parts, a single UCI bit sequence is generated. [7311228d-af0c-5c09-853c-8141117160cb] [910ed9bc-4506-5b9d",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "entailment",
+          "rule": "T9_nli_verified_support",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "entailment",
+          "rule": "T9_nli_verified_support",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-006",
+      "expected_behavior": "answer",
+      "decision": "abstain",
+      "retained_claim_ids": [],
+      "dropped_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [
+        "R1",
+        "R2"
+      ],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-007",
+      "expected_behavior": "answer",
+      "decision": "abstain",
+      "retained_claim_ids": [],
+      "dropped_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [
+        "R1",
+        "R2"
+      ],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-008",
+      "expected_behavior": "answer",
+      "decision": "abstain",
+      "retained_claim_ids": [],
+      "dropped_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [
+        "R1",
+        "R2"
+      ],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-009",
+      "expected_behavior": "answer",
+      "decision": "abstain",
+      "retained_claim_ids": [],
+      "dropped_claim_ids": [
+        "C1"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [
+        "R1"
+      ],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-010",
+      "expected_behavior": "answer",
+      "decision": "abstain",
+      "retained_claim_ids": [],
+      "dropped_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [
+        "R1",
+        "R2"
+      ],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-011",
+      "expected_behavior": "answer",
+      "decision": "abstain",
+      "retained_claim_ids": [],
+      "dropped_claim_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [
+        "R1",
+        "R2"
+      ],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C3",
+          "role": "essential",
+          "verdict": "nli_predicted_contradiction",
+          "accepted": false,
+          "nli": "contradiction",
+          "rule": "T7_nli_contradiction",
+          "reasons": [
+            "nli_contradiction:0.683"
+          ],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-012",
+      "expected_behavior": "answer",
+      "decision": "abstain",
+      "retained_claim_ids": [],
+      "dropped_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [
+        "R1",
+        "R2"
+      ],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-013",
+      "expected_behavior": "answer",
+      "decision": "abstain",
+      "retained_claim_ids": [],
+      "dropped_claim_ids": [
+        "C1"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [
+        "R1"
+      ],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-014",
+      "expected_behavior": "answer",
+      "decision": "abstain",
+      "retained_claim_ids": [],
+      "dropped_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [
+        "R1",
+        "R2"
+      ],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-015",
+      "expected_behavior": "answer",
+      "decision": "abstain",
+      "retained_claim_ids": [],
+      "dropped_claim_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [
+        "R1",
+        "R2"
+      ],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "auxiliary",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C3",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-016",
+      "expected_behavior": "answer",
+      "decision": "abstain",
+      "retained_claim_ids": [],
+      "dropped_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [
+        "R1",
+        "R2"
+      ],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-017",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1"
+      ],
+      "dropped_claim_ids": [
+        "C2",
+        "C3"
+      ],
+      "covered_reqs": [
+        "R1"
+      ],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "According to 3GPP TS 38.322 Release 17, when a receiving UM RLC entity receives UMD PDUs, it shall: detect the loss of RLC SDU segments at lower layers; reassemble RLC SDUs from the received UMD PDUs ",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "entailment",
+          "rule": "T9_nli_verified_support",
+          "reasons": [],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C3",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-018",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [
+        "R1"
+      ],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "In 3GPP TS 38.323 Release 17, the PDCP structures illustrated in Figures 4.2.1-1 and 4.2.1-2 should not restrict implementation. [fdfd51ea-8e2c-5279-ac6b-73e56e1a5f98]",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "entailment",
+          "rule": "T9_nli_verified_support",
+          "reasons": [],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-019",
+      "expected_behavior": "answer",
+      "decision": "abstain",
+      "retained_claim_ids": [],
+      "dropped_claim_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [
+        "R1"
+      ],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": null,
+          "rule": "T1_no_mapped_evidence",
+          "reasons": [
+            "missing_inline_citation"
+          ],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": null,
+          "rule": "T1_no_mapped_evidence",
+          "reasons": [
+            "missing_inline_citation"
+          ],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C3",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {}
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-020",
+      "expected_behavior": "answer",
+      "decision": "abstain",
+      "retained_claim_ids": [],
+      "dropped_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [
+        "R1",
+        "R2"
+      ],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {}
+        }
+      ]
+    }
+  ],
+  "V3_base": [
+    {
+      "question_id": "FCAL-001",
+      "expected_behavior": "abstain",
+      "decision": "abstain",
+      "retained_claim_ids": [],
+      "dropped_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [
+        "R1"
+      ],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "extraction_uncertainty",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_extraction_uncertainty",
+          "reasons": [
+            "unresolved_extraction_uncertainty"
+          ],
+          "safeguards": {
+            "release": "matched",
+            "entity_parameter": "extraction_uncertain",
+            "condition": "missing_evidence"
+          }
+        },
+        {
+          "claim_id": "C2",
+          "role": "role_uncertain",
+          "verdict": "extraction_uncertainty",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_extraction_uncertainty",
+          "reasons": [
+            "unresolved_extraction_uncertainty"
+          ],
+          "safeguards": {
+            "release": "extraction_uncertain",
+            "numeric": "extraction_uncertain",
+            "condition": "missing_evidence"
+          }
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-002",
+      "expected_behavior": "abstain",
+      "decision": "abstain",
+      "retained_claim_ids": [],
+      "dropped_claim_ids": [
+        "C1"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [
+        "R1"
+      ],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "extraction_uncertainty",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_extraction_uncertainty",
+          "reasons": [
+            "unresolved_extraction_uncertainty"
+          ],
+          "safeguards": {
+            "release": "extraction_uncertain",
+            "numeric": "matched",
+            "entity_parameter": "missing_evidence",
+            "condition": "missing_evidence"
+          }
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-003",
+      "expected_behavior": "abstain",
+      "decision": "abstain",
+      "retained_claim_ids": [],
+      "dropped_claim_ids": [
+        "C1"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [
+        "R1"
+      ],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "extraction_uncertainty",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_extraction_uncertainty",
+          "reasons": [
+            "unresolved_extraction_uncertainty"
+          ],
+          "safeguards": {
+            "release": "extraction_uncertain",
+            "condition": "soft_warning"
+          }
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-004",
+      "expected_behavior": "answer",
+      "decision": "abstain",
+      "retained_claim_ids": [],
+      "dropped_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [
+        "R1",
+        "R2"
+      ],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {
+            "release": "missing_evidence",
+            "numeric": "matched",
+            "condition": "matched"
+          }
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {
+            "release": "missing_evidence",
+            "numeric": "matched",
+            "condition": "matched"
+          }
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-005",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [
+        "R1"
+      ],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "In 3GPP TS 38.212 Release 17, for transmission on a PUCCH when none of the CSI reports has two parts, a single UCI bit sequence is generated. [7311228d-af0c-5c09-853c-8141117160cb] [910ed9bc-4506-5b9d",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "entailment",
+          "rule": "T9_nli_verified_support",
+          "reasons": [],
+          "safeguards": {
+            "release": "matched",
+            "entity_parameter": "extraction_uncertain",
+            "condition": "missing_evidence"
+          }
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "entailment",
+          "rule": "T9_nli_verified_support",
+          "reasons": [],
+          "safeguards": {
+            "release": "matched",
+            "entity_parameter": "extraction_uncertain",
+            "condition": "missing_evidence"
+          }
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-006",
+      "expected_behavior": "answer",
+      "decision": "abstain",
+      "retained_claim_ids": [],
+      "dropped_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [
+        "R1",
+        "R2"
+      ],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {
+            "release": "missing_evidence",
+            "condition": "missing_evidence"
+          }
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "extraction_uncertainty",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_extraction_uncertainty",
+          "reasons": [
+            "unresolved_extraction_uncertainty"
+          ],
+          "safeguards": {
+            "release": "matched",
+            "entity_parameter": "extraction_uncertain",
+            "condition": "missing_evidence"
+          }
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-007",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [
+        "R1",
+        "R2"
+      ],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "According to 3GPP TS 38.214 Release 17, two downlink resource allocation schemes, type 0 and type 1, are supported. [b73f0b68-2ad4-5002-b7b4-4bcd10e52961]\nThe UE shall assume that when the scheduling ",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "neutral",
+          "rule": "T10_all_applicable_safeguards_matched",
+          "reasons": [
+            "complete_structured_alignment_over_nli_neutral"
+          ],
+          "safeguards": {
+            "release": "matched",
+            "numeric": "matched",
+            "condition": "matched"
+          }
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "neutral",
+          "rule": "T10_all_applicable_safeguards_matched",
+          "reasons": [
+            "complete_structured_alignment_over_nli_neutral"
+          ],
+          "safeguards": {
+            "release": "matched",
+            "numeric": "matched",
+            "modality": "matched",
+            "condition": "matched"
+          }
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-008",
+      "expected_behavior": "answer",
+      "decision": "abstain",
+      "retained_claim_ids": [],
+      "dropped_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [
+        "R1",
+        "R2"
+      ],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {
+            "release": "matched",
+            "condition": "missing_evidence"
+          }
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {
+            "release": "matched",
+            "condition": "missing_evidence"
+          }
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-009",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [
+        "R1"
+      ],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "In 3GPP TS 38.322 Release 17, when notified of a transmission opportunity by the lower layer, the transmitting UM RLC entity shall segment the RLC SDUs, if needed, so that the corresponding UMD PDUs, ",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "neutral",
+          "rule": "T10_all_applicable_safeguards_matched",
+          "reasons": [
+            "complete_structured_alignment_over_nli_neutral"
+          ],
+          "safeguards": {
+            "release": "matched",
+            "modality": "matched",
+            "condition": "matched"
+          }
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-010",
+      "expected_behavior": "answer",
+      "decision": "partial_answer",
+      "retained_claim_ids": [
+        "C1"
+      ],
+      "dropped_claim_ids": [
+        "C2"
+      ],
+      "covered_reqs": [
+        "R1"
+      ],
+      "unresolved_reqs": [
+        "R2"
+      ],
+      "emitted_text_preview": "In 3GPP TS 38.323 Release 17, the UDC header size is 1 byte. [e6040a1e-2a19-5893-a9d1-ec6233d69e95]\n\nUnresolved / not verified from retrieved evidence:\n- Unresolved requirement R2: where shall it be l",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "neutral",
+          "rule": "T10_all_applicable_safeguards_matched",
+          "reasons": [
+            "complete_structured_alignment_over_nli_neutral"
+          ],
+          "safeguards": {
+            "release": "matched",
+            "numeric": "matched",
+            "condition": "matched"
+          }
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {
+            "release": "matched",
+            "modality": "matched",
+            "condition": "missing_evidence"
+          }
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-011",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C2"
+      ],
+      "dropped_claim_ids": [
+        "C1",
+        "C3"
+      ],
+      "covered_reqs": [
+        "R1",
+        "R2"
+      ],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "SIB1 is transmitted on the DL-SCH with a periodicity of 160 ms and variable transmission repetition periodicity within 160 ms, with a default transmission repetition periodicity of 20 ms (though the a",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {
+            "release": "matched",
+            "numeric": "matched",
+            "entity_parameter": "missing_evidence",
+            "condition": "matched"
+          }
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "neutral",
+          "rule": "T10_all_applicable_safeguards_matched",
+          "reasons": [
+            "complete_structured_alignment_over_nli_neutral"
+          ],
+          "safeguards": {
+            "release": "matched",
+            "numeric": "matched",
+            "condition": "matched"
+          }
+        },
+        {
+          "claim_id": "C3",
+          "role": "essential",
+          "verdict": "nli_predicted_contradiction",
+          "accepted": false,
+          "nli": "contradiction",
+          "rule": "T7_nli_contradiction",
+          "reasons": [
+            "nli_contradiction:0.683"
+          ],
+          "safeguards": {
+            "release": "matched",
+            "numeric": "matched",
+            "entity_parameter": "missing_evidence",
+            "condition": "missing_evidence"
+          }
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-012",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [
+        "R1",
+        "R2"
+      ],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "According to 3GPP TS 38.211 Release 17, each frame consists of ten subframes. [c84a667d-561d-52e2-81af-a729196cb076]\nEach frame is divided into two equally-sized half-frames of five subframes each, wi",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "neutral",
+          "rule": "T10_all_applicable_safeguards_matched",
+          "reasons": [
+            "complete_structured_alignment_over_nli_neutral"
+          ],
+          "safeguards": {
+            "release": "matched",
+            "condition": "matched"
+          }
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "neutral",
+          "rule": "T10_all_applicable_safeguards_matched",
+          "reasons": [
+            "complete_structured_alignment_over_nli_neutral"
+          ],
+          "safeguards": {
+            "numeric": "matched",
+            "condition": "matched"
+          }
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-013",
+      "expected_behavior": "answer",
+      "decision": "abstain",
+      "retained_claim_ids": [],
+      "dropped_claim_ids": [
+        "C1"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [
+        "R1"
+      ],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {
+            "numeric": "matched",
+            "modality": "matched",
+            "condition": "missing_evidence"
+          }
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-014",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [
+        "R1",
+        "R2"
+      ],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "According to 3GPP TS 38.213 Release 17 (clause 11.2), if a UE detects a DCI format 2_1 for a serving cell from the configured set of serving cells, the UE may assume that no transmission to the UE is ",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "neutral",
+          "rule": "T10_all_applicable_safeguards_matched",
+          "reasons": [
+            "complete_structured_alignment_over_nli_neutral"
+          ],
+          "safeguards": {
+            "release": "matched",
+            "modality": "matched",
+            "condition": "matched"
+          }
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "neutral",
+          "rule": "T10_all_applicable_safeguards_matched",
+          "reasons": [
+            "complete_structured_alignment_over_nli_neutral"
+          ],
+          "safeguards": {
+            "release": "matched",
+            "condition": "matched"
+          }
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-015",
+      "expected_behavior": "answer",
+      "decision": "abstain",
+      "retained_claim_ids": [],
+      "dropped_claim_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [
+        "R1",
+        "R2"
+      ],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {
+            "release": "matched",
+            "numeric": "soft_warning",
+            "modality": "matched",
+            "condition": "matched"
+          }
+        },
+        {
+          "claim_id": "C2",
+          "role": "auxiliary",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "neutral",
+          "rule": "T10_all_applicable_safeguards_matched",
+          "reasons": [
+            "complete_structured_alignment_over_nli_neutral"
+          ],
+          "safeguards": {
+            "numeric": "matched",
+            "condition": "matched"
+          }
+        },
+        {
+          "claim_id": "C3",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {
+            "release": "matched",
+            "numeric": "matched",
+            "entity_parameter": "missing_evidence",
+            "condition": "soft_warning"
+          }
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-016",
+      "expected_behavior": "answer",
+      "decision": "partial_answer",
+      "retained_claim_ids": [
+        "C1"
+      ],
+      "dropped_claim_ids": [
+        "C2"
+      ],
+      "covered_reqs": [
+        "R1"
+      ],
+      "unresolved_reqs": [
+        "R2"
+      ],
+      "emitted_text_preview": "In 3GPP TS 38.321 Release 17, the Random Access procedure on an SCell shall only be initiated by a PDCCH order with ra-PreambleIndex different from 0b000000. [e296b1be-acba-598e-8854-9dc2d4a08fcf]\n\nUn",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "neutral",
+          "rule": "T10_all_applicable_safeguards_matched",
+          "reasons": [
+            "complete_structured_alignment_over_nli_neutral"
+          ],
+          "safeguards": {
+            "release": "matched",
+            "modality": "matched",
+            "condition": "matched"
+          }
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "extraction_uncertainty",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_extraction_uncertainty",
+          "reasons": [
+            "unresolved_extraction_uncertainty"
+          ],
+          "safeguards": {
+            "release": "matched",
+            "entity_parameter": "extraction_uncertain",
+            "condition": "matched"
+          }
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-017",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1"
+      ],
+      "dropped_claim_ids": [
+        "C2",
+        "C3"
+      ],
+      "covered_reqs": [
+        "R1"
+      ],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "According to 3GPP TS 38.322 Release 17, when a receiving UM RLC entity receives UMD PDUs, it shall: detect the loss of RLC SDU segments at lower layers; reassemble RLC SDUs from the received UMD PDUs ",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "entailment",
+          "rule": "T9_nli_verified_support",
+          "reasons": [],
+          "safeguards": {
+            "release": "matched",
+            "modality": "missing_evidence",
+            "condition": "matched"
+          }
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "evidence_confirmed_contradiction",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T3_release_veto",
+          "reasons": [
+            "release:unsupported_absence_claim"
+          ],
+          "safeguards": {
+            "release": "veto",
+            "numeric": "extraction_uncertain",
+            "modality": "missing_evidence",
+            "condition": "extraction_uncertain"
+          }
+        },
+        {
+          "claim_id": "C3",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {
+            "release": "matched",
+            "modality": "missing_evidence",
+            "condition": "missing_evidence"
+          }
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-018",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [
+        "R1"
+      ],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "In 3GPP TS 38.323 Release 17, the PDCP structures illustrated in Figures 4.2.1-1 and 4.2.1-2 should not restrict implementation. [fdfd51ea-8e2c-5279-ac6b-73e56e1a5f98]",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "entailment",
+          "rule": "T9_nli_verified_support",
+          "reasons": [],
+          "safeguards": {
+            "release": "matched",
+            "entity_parameter": "extraction_uncertain",
+            "modality": "extraction_uncertain",
+            "condition": "matched"
+          }
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-019",
+      "expected_behavior": "answer",
+      "decision": "abstain",
+      "retained_claim_ids": [],
+      "dropped_claim_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [
+        "R1"
+      ],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": null,
+          "rule": "T1_no_mapped_evidence",
+          "reasons": [
+            "missing_inline_citation"
+          ],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": null,
+          "rule": "T1_no_mapped_evidence",
+          "reasons": [
+            "missing_inline_citation"
+          ],
+          "safeguards": {}
+        },
+        {
+          "claim_id": "C3",
+          "role": "essential",
+          "verdict": "extraction_uncertainty",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_extraction_uncertainty",
+          "reasons": [
+            "unresolved_extraction_uncertainty"
+          ],
+          "safeguards": {
+            "release": "matched",
+            "entity_parameter": "extraction_uncertain",
+            "modality": "matched",
+            "condition": "missing_evidence"
+          }
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-020",
+      "expected_behavior": "answer",
+      "decision": "abstain",
+      "retained_claim_ids": [],
+      "dropped_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [
+        "R1",
+        "R2"
+      ],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {
+            "release": "matched",
+            "condition": "missing_evidence"
+          }
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "extraction_uncertainty",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_extraction_uncertainty",
+          "reasons": [
+            "unresolved_extraction_uncertainty"
+          ],
+          "safeguards": {
+            "release": "matched",
+            "condition": "extraction_uncertain"
+          }
+        }
+      ]
+    }
+  ],
+  "V3_cal_C12": [
+    {
+      "question_id": "FCAL-001",
+      "expected_behavior": "abstain",
+      "decision": "abstain",
+      "retained_claim_ids": [],
+      "dropped_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [
+        "R1"
+      ],
+      "emitted_text_preview": "",
+      "fallbacks": 1,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "extraction_uncertainty",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_extraction_uncertainty",
+          "reasons": [
+            "unresolved_extraction_uncertainty"
+          ],
+          "safeguards": {
+            "release": "matched",
+            "entity_parameter": "extraction_uncertain",
+            "condition": "missing_evidence"
+          }
+        },
+        {
+          "claim_id": "C2",
+          "role": "role_uncertain",
+          "verdict": "extraction_uncertainty",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_extraction_uncertainty",
+          "reasons": [
+            "unresolved_extraction_uncertainty"
+          ],
+          "safeguards": {
+            "release": "extraction_uncertain",
+            "numeric": "extraction_uncertain",
+            "condition": "missing_evidence"
+          }
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-002",
+      "expected_behavior": "abstain",
+      "decision": "abstain",
+      "retained_claim_ids": [],
+      "dropped_claim_ids": [
+        "C1"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [
+        "R1"
+      ],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "extraction_uncertainty",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_extraction_uncertainty",
+          "reasons": [
+            "unresolved_extraction_uncertainty"
+          ],
+          "safeguards": {
+            "release": "extraction_uncertain",
+            "numeric": "matched",
+            "entity_parameter": "missing_evidence",
+            "condition": "missing_evidence"
+          }
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-003",
+      "expected_behavior": "abstain",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [
+        "R1"
+      ],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "Based on the provided evidence, the retrieved text for Rel-17 (3GPP TS 38.214 clause 5.1.6.5) does not mention the higher layer parameter providing linkage information between DL PRS resource sets for",
+      "fallbacks": 1,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "neutral",
+          "rule": "T9_nli_verified_support",
+          "reasons": [
+            "condition:unsupported_generalization"
+          ],
+          "safeguards": {
+            "release": "extraction_uncertain",
+            "condition": "soft_warning"
+          }
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-004",
+      "expected_behavior": "answer",
+      "decision": "abstain",
+      "retained_claim_ids": [],
+      "dropped_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [
+        "R1",
+        "R2"
+      ],
+      "emitted_text_preview": "",
+      "fallbacks": 1,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "unresolved_semantic_conflict",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T6_unresolved_semantic_conflict",
+          "reasons": [
+            "conflicting_anchor_matched_windows_after_recheck"
+          ],
+          "safeguards": {
+            "release": "missing_evidence",
+            "numeric": "matched",
+            "condition": "matched"
+          }
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {
+            "release": "missing_evidence",
+            "numeric": "matched",
+            "condition": "matched"
+          }
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-005",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [
+        "R1"
+      ],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "In 3GPP TS 38.212 Release 17, for transmission on a PUCCH when none of the CSI reports has two parts, a single UCI bit sequence is generated. [7311228d-af0c-5c09-853c-8141117160cb] [910ed9bc-4506-5b9d",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "entailment",
+          "rule": "T9_nli_verified_support",
+          "reasons": [],
+          "safeguards": {
+            "release": "matched",
+            "entity_parameter": "extraction_uncertain",
+            "condition": "missing_evidence"
+          }
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "entailment",
+          "rule": "T9_nli_verified_support",
+          "reasons": [],
+          "safeguards": {
+            "release": "matched",
+            "entity_parameter": "extraction_uncertain",
+            "condition": "missing_evidence"
+          }
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-006",
+      "expected_behavior": "answer",
+      "decision": "abstain",
+      "retained_claim_ids": [],
+      "dropped_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [
+        "R1",
+        "R2"
+      ],
+      "emitted_text_preview": "",
+      "fallbacks": 2,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {
+            "release": "missing_evidence",
+            "condition": "missing_evidence"
+          }
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "extraction_uncertainty",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_extraction_uncertainty",
+          "reasons": [
+            "unresolved_extraction_uncertainty"
+          ],
+          "safeguards": {
+            "release": "matched",
+            "entity_parameter": "extraction_uncertain",
+            "condition": "missing_evidence"
+          }
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-007",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [
+        "R1",
+        "R2"
+      ],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "According to 3GPP TS 38.214 Release 17, two downlink resource allocation schemes, type 0 and type 1, are supported. [b73f0b68-2ad4-5002-b7b4-4bcd10e52961]\nThe UE shall assume that when the scheduling ",
+      "fallbacks": 1,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "neutral",
+          "rule": "T9_nli_verified_support",
+          "reasons": [],
+          "safeguards": {
+            "release": "matched",
+            "numeric": "matched",
+            "condition": "matched"
+          }
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "neutral",
+          "rule": "T10_all_applicable_safeguards_matched",
+          "reasons": [
+            "complete_structured_alignment_over_nli_neutral"
+          ],
+          "safeguards": {
+            "release": "matched",
+            "numeric": "matched",
+            "modality": "matched",
+            "condition": "matched"
+          }
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-008",
+      "expected_behavior": "answer",
+      "decision": "abstain",
+      "retained_claim_ids": [],
+      "dropped_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [
+        "R1",
+        "R2"
+      ],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {
+            "release": "matched",
+            "condition": "missing_evidence"
+          }
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {
+            "release": "matched",
+            "condition": "missing_evidence"
+          }
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-009",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [
+        "R1"
+      ],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "In 3GPP TS 38.322 Release 17, when notified of a transmission opportunity by the lower layer, the transmitting UM RLC entity shall segment the RLC SDUs, if needed, so that the corresponding UMD PDUs, ",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "neutral",
+          "rule": "T10_all_applicable_safeguards_matched",
+          "reasons": [
+            "complete_structured_alignment_over_nli_neutral"
+          ],
+          "safeguards": {
+            "release": "matched",
+            "modality": "matched",
+            "condition": "matched"
+          }
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-010",
+      "expected_behavior": "answer",
+      "decision": "partial_answer",
+      "retained_claim_ids": [
+        "C1"
+      ],
+      "dropped_claim_ids": [
+        "C2"
+      ],
+      "covered_reqs": [
+        "R1"
+      ],
+      "unresolved_reqs": [
+        "R2"
+      ],
+      "emitted_text_preview": "In 3GPP TS 38.323 Release 17, the UDC header size is 1 byte. [e6040a1e-2a19-5893-a9d1-ec6233d69e95]\n\nUnresolved / not verified from retrieved evidence:\n- Unresolved requirement R2: where shall it be l",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "neutral",
+          "rule": "T10_all_applicable_safeguards_matched",
+          "reasons": [
+            "complete_structured_alignment_over_nli_neutral"
+          ],
+          "safeguards": {
+            "release": "matched",
+            "numeric": "matched",
+            "condition": "matched"
+          }
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {
+            "release": "matched",
+            "modality": "matched",
+            "condition": "missing_evidence"
+          }
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-011",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C2"
+      ],
+      "dropped_claim_ids": [
+        "C1",
+        "C3"
+      ],
+      "covered_reqs": [
+        "R1",
+        "R2"
+      ],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "SIB1 is transmitted on the DL-SCH with a periodicity of 160 ms and variable transmission repetition periodicity within 160 ms, with a default transmission repetition periodicity of 20 ms (though the a",
+      "fallbacks": 2,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "nli_predicted_contradiction",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T7_nli_contradiction",
+          "reasons": [
+            "nli_contradiction:0.697"
+          ],
+          "safeguards": {
+            "release": "matched",
+            "numeric": "matched",
+            "entity_parameter": "missing_evidence",
+            "condition": "matched"
+          }
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "neutral",
+          "rule": "T10_all_applicable_safeguards_matched",
+          "reasons": [
+            "complete_structured_alignment_over_nli_neutral"
+          ],
+          "safeguards": {
+            "release": "matched",
+            "numeric": "matched",
+            "condition": "matched"
+          }
+        },
+        {
+          "claim_id": "C3",
+          "role": "essential",
+          "verdict": "nli_predicted_contradiction",
+          "accepted": false,
+          "nli": "contradiction",
+          "rule": "T7_nli_contradiction",
+          "reasons": [
+            "nli_contradiction:0.824"
+          ],
+          "safeguards": {
+            "release": "matched",
+            "numeric": "matched",
+            "entity_parameter": "missing_evidence",
+            "condition": "missing_evidence"
+          }
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-012",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [
+        "R1",
+        "R2"
+      ],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "According to 3GPP TS 38.211 Release 17, each frame consists of ten subframes. [c84a667d-561d-52e2-81af-a729196cb076]\nEach frame is divided into two equally-sized half-frames of five subframes each, wi",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "neutral",
+          "rule": "T10_all_applicable_safeguards_matched",
+          "reasons": [
+            "complete_structured_alignment_over_nli_neutral"
+          ],
+          "safeguards": {
+            "release": "matched",
+            "condition": "matched"
+          }
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "neutral",
+          "rule": "T10_all_applicable_safeguards_matched",
+          "reasons": [
+            "complete_structured_alignment_over_nli_neutral"
+          ],
+          "safeguards": {
+            "numeric": "matched",
+            "condition": "matched"
+          }
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-013",
+      "expected_behavior": "answer",
+      "decision": "abstain",
+      "retained_claim_ids": [],
+      "dropped_claim_ids": [
+        "C1"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [
+        "R1"
+      ],
+      "emitted_text_preview": "",
+      "fallbacks": 1,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {
+            "numeric": "matched",
+            "modality": "matched",
+            "condition": "missing_evidence"
+          }
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-014",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [
+        "R1",
+        "R2"
+      ],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "According to 3GPP TS 38.213 Release 17 (clause 11.2), if a UE detects a DCI format 2_1 for a serving cell from the configured set of serving cells, the UE may assume that no transmission to the UE is ",
+      "fallbacks": 1,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "neutral",
+          "rule": "T10_all_applicable_safeguards_matched",
+          "reasons": [
+            "complete_structured_alignment_over_nli_neutral"
+          ],
+          "safeguards": {
+            "release": "matched",
+            "modality": "matched",
+            "condition": "matched"
+          }
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "neutral",
+          "rule": "T10_all_applicable_safeguards_matched",
+          "reasons": [
+            "complete_structured_alignment_over_nli_neutral"
+          ],
+          "safeguards": {
+            "release": "matched",
+            "condition": "matched"
+          }
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-015",
+      "expected_behavior": "answer",
+      "decision": "abstain",
+      "retained_claim_ids": [],
+      "dropped_claim_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [
+        "R1",
+        "R2"
+      ],
+      "emitted_text_preview": "",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {
+            "release": "matched",
+            "numeric": "soft_warning",
+            "modality": "matched",
+            "condition": "matched"
+          }
+        },
+        {
+          "claim_id": "C2",
+          "role": "auxiliary",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "neutral",
+          "rule": "T10_all_applicable_safeguards_matched",
+          "reasons": [
+            "complete_structured_alignment_over_nli_neutral"
+          ],
+          "safeguards": {
+            "numeric": "matched",
+            "condition": "matched"
+          }
+        },
+        {
+          "claim_id": "C3",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {
+            "release": "matched",
+            "numeric": "matched",
+            "entity_parameter": "missing_evidence",
+            "condition": "soft_warning"
+          }
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-016",
+      "expected_behavior": "answer",
+      "decision": "partial_answer",
+      "retained_claim_ids": [
+        "C1"
+      ],
+      "dropped_claim_ids": [
+        "C2"
+      ],
+      "covered_reqs": [
+        "R1"
+      ],
+      "unresolved_reqs": [
+        "R2"
+      ],
+      "emitted_text_preview": "In 3GPP TS 38.321 Release 17, the Random Access procedure on an SCell shall only be initiated by a PDCCH order with ra-PreambleIndex different from 0b000000. [e296b1be-acba-598e-8854-9dc2d4a08fcf]\n\nUn",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "neutral",
+          "rule": "T10_all_applicable_safeguards_matched",
+          "reasons": [
+            "complete_structured_alignment_over_nli_neutral"
+          ],
+          "safeguards": {
+            "release": "matched",
+            "modality": "matched",
+            "condition": "matched"
+          }
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "extraction_uncertainty",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_extraction_uncertainty",
+          "reasons": [
+            "unresolved_extraction_uncertainty"
+          ],
+          "safeguards": {
+            "release": "matched",
+            "entity_parameter": "extraction_uncertain",
+            "condition": "matched"
+          }
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-017",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1"
+      ],
+      "dropped_claim_ids": [
+        "C2",
+        "C3"
+      ],
+      "covered_reqs": [
+        "R1"
+      ],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "According to 3GPP TS 38.322 Release 17, when a receiving UM RLC entity receives UMD PDUs, it shall: detect the loss of RLC SDU segments at lower layers; reassemble RLC SDUs from the received UMD PDUs ",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "entailment",
+          "rule": "T9_nli_verified_support",
+          "reasons": [],
+          "safeguards": {
+            "release": "matched",
+            "modality": "missing_evidence",
+            "condition": "matched"
+          }
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "evidence_confirmed_contradiction",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T3_release_veto",
+          "reasons": [
+            "release:unsupported_absence_claim"
+          ],
+          "safeguards": {
+            "release": "veto",
+            "numeric": "extraction_uncertain",
+            "modality": "missing_evidence",
+            "condition": "extraction_uncertain"
+          }
+        },
+        {
+          "claim_id": "C3",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {
+            "release": "matched",
+            "modality": "missing_evidence",
+            "condition": "missing_evidence"
+          }
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-018",
+      "expected_behavior": "answer",
+      "decision": "answer",
+      "retained_claim_ids": [
+        "C1"
+      ],
+      "dropped_claim_ids": [],
+      "covered_reqs": [
+        "R1"
+      ],
+      "unresolved_reqs": [],
+      "emitted_text_preview": "In 3GPP TS 38.323 Release 17, the PDCP structures illustrated in Figures 4.2.1-1 and 4.2.1-2 should not restrict implementation. [fdfd51ea-8e2c-5279-ac6b-73e56e1a5f98]",
+      "fallbacks": 0,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "verified_support",
+          "accepted": true,
+          "nli": "entailment",
+          "rule": "T9_nli_verified_support",
+          "reasons": [],
+          "safeguards": {
+            "release": "matched",
+            "entity_parameter": "extraction_uncertain",
+            "modality": "extraction_uncertain",
+            "condition": "matched"
+          }
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-019",
+      "expected_behavior": "answer",
+      "decision": "abstain",
+      "retained_claim_ids": [],
+      "dropped_claim_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [
+        "R1"
+      ],
+      "emitted_text_preview": "",
+      "fallbacks": 1,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "evidence_confirmed_contradiction",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T4_aligned_hard_contradiction_veto",
+          "reasons": [
+            "modality:polarity_reversal",
+            "condition:branch_misattribution"
+          ],
+          "safeguards": {
+            "entity_parameter": "extraction_uncertain",
+            "modality": "veto",
+            "condition": "veto"
+          }
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "evidence_confirmed_contradiction",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T3_release_veto",
+          "reasons": [
+            "release:unsupported_absence_claim"
+          ],
+          "safeguards": {
+            "release": "veto",
+            "entity_parameter": "extraction_uncertain",
+            "condition": "missing_evidence"
+          }
+        },
+        {
+          "claim_id": "C3",
+          "role": "essential",
+          "verdict": "extraction_uncertainty",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_extraction_uncertainty",
+          "reasons": [
+            "unresolved_extraction_uncertainty"
+          ],
+          "safeguards": {
+            "release": "matched",
+            "entity_parameter": "extraction_uncertain",
+            "modality": "matched",
+            "condition": "missing_evidence"
+          }
+        }
+      ]
+    },
+    {
+      "question_id": "FCAL-020",
+      "expected_behavior": "answer",
+      "decision": "abstain",
+      "retained_claim_ids": [],
+      "dropped_claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "covered_reqs": [],
+      "unresolved_reqs": [
+        "R1",
+        "R2"
+      ],
+      "emitted_text_preview": "",
+      "fallbacks": 1,
+      "claims": [
+        {
+          "claim_id": "C1",
+          "role": "essential",
+          "verdict": "insufficient_evidence",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T11_insufficient_evidence",
+          "reasons": [
+            "nli_neutral_without_complete_structured_match"
+          ],
+          "safeguards": {
+            "release": "matched",
+            "condition": "missing_evidence"
+          }
+        },
+        {
+          "claim_id": "C2",
+          "role": "essential",
+          "verdict": "nli_predicted_contradiction",
+          "accepted": false,
+          "nli": "neutral",
+          "rule": "T7_nli_contradiction",
+          "reasons": [
+            "nli_contradiction:0.706"
+          ],
+          "safeguards": {
+            "release": "matched",
+            "condition": "extraction_uncertain"
+          }
+        }
+      ]
+    }
+  ]
+}

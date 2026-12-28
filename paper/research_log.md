@@ -980,3 +980,20 @@ Auditing `dev_dry_run_stress.json` revealed that `92.31%` accuracy with `0%` rec
   - **`legacy_v2` (`46` claims):** `research/data/gold_labels/fresh_calibration_legacy_claim_audit_draft.jsonl` (`e67889584525307c...`), `fresh_calibration_legacy_claim_audit_package.md`, and `research/data/gold_labels/fresh_calibration_legacy_joint_coverage_template.json` (`4221a189a514ae7a...`).
   - **`v3.0` (`39` claims):** `research/data/gold_labels/fresh_calibration_v3_claim_audit_draft.jsonl` (`0a2088e7049347f9...`), `fresh_calibration_v3_claim_audit_package.md`, and `research/data/gold_labels/fresh_calibration_v3_joint_coverage_template.json` (`d209f639fdfefd24...`).
   - **Calibration (`C01`–`C12`) NOT executed:** Awaits human review of the `legacy_v2` and `v3.0` claim audits and joint-coverage templates.
+
+---
+
+## 40. Reviewed Calibration Import, Narrow `FCAL-018` Fix & Pre-Registered `C01`–`C12` Execution (`[LOG-46]`)
+
+- **Strict Freeze & Isolation Maintained:** Frozen v2 (`8ab8267d4ef6550eac6f6e70a595c51d6e733dff20eb5c6d856a6da9bd594b14`), frozen v3 architecture (`ab8a18e`), and all `40` held-out test questions (`fresh_test_40_draft.jsonl`) remain **untouched**. Zero post-calibration tuning performed.
+- **Proposal Validation & Archive:** Validated all `85` claim annotations (`46` `legacy_v2`, `39` `v3.0`) and `72` joint-coverage entries (`0` hash/span/version mismatches) from `fresh_calibration_reviewed_proposals.zip` (`sha256: 3e54c2c8b5d8d2fb...`). Archived pre-`FCAL-018` benchmark (`843f6ab8bae9b15f...`) to `research/results/raw/fresh_calibration_20_verified_pre_fcal018_archive.jsonl` and applied the narrow `FCAL-018` gold-only fix (`expected_answer` & `FCAL-018_C1` omit unrequested normal/relay details, keeping cached generations `a04df34d...` unchanged; new dataset `sha256: 29383900d3cd463185f7d898086e4a698375ea5de83b77177fcf24c71404bc1e`).
+- **Verified Calibration Annotations (`annotated_by="pragyan"`, single-reviewer AI-assisted provenance):**
+  - `fresh_calibration_legacy_claim_audit_verified.jsonl` (`b8f432c55a68b015...`) + `fresh_calibration_legacy_joint_coverage_verified.json` (`1daa36635b52be1c...`).
+  - `fresh_calibration_v3_claim_audit_verified.jsonl` (`5bcd45d30df97158...`) + `fresh_calibration_v3_joint_coverage_verified.json` (`bbf02eca2db928aa...`).
+- **Pre-Registered `C01`–`C12` Sweep & Frozen Winner (`research/results/tables/fresh_calibration_c01_c12_results.json`):**
+  - Runner optimization: added `DeterministicPairCacheVerifier` in `run_v3_calibration_and_eval.py` (no frozen verifier edits) completing `C01`–`C12` in `1m17s` (`1,117` cache hits / `101` misses).
+  - **`C12` won** via pre-registered objective & tie-breakers (`risk=1/11 = 0.0909 ≤ 0.10`, `CP95_ub=0.3644`, `useful_cov=0.45` [joint] / `0.40` [strict], `P=1.000, R=0.444, F1=0.615, balAcc=0.7222, microJC=0.4444, fb=12`, conservative `band=0.25, fb_soft=False, fb_unc=False`). Frozen at `research/results/tables/fresh_calibration_frozen_v3_policy.json` (`policy_sha256: c2ec2ca745ae4efb5e7b2ff6ce8ec92ddcbad3a1c3296460df0cd7a4bed1244b`).
+- **Uncached M4 Baseline Comparison (`fresh_calibration_baseline_comparison.json` + traces `fresh_calibration_c12_vs_baselines_traces.json`):**
+  - `E0`: `risk=5/20 (0.25)`, `useful_cov=0.75`, `0.29 ms` | `E1`: `4/19 (0.2105)`, `0.70`, `1.02 ms` | `E2`: `2/11 (0.1818)`, `0.25`, `2,479.06 ms` | `E5_v2`: `1/7 (0.1429)`, `0.30`, `1,449.65 ms` | `NLI_policy`: `0/3 (0.0)`, `0.15`, `960.06 ms` | `NLI_recheck`: `2/9 (0.2222)`, `0.25`, `3,764.61 ms` | `V3_base`: `0/10 (0.0)`, `0.45`, `1,103.48 ms` | `V3_full`: `1/11 (0.0909)`, `0.40`, `2,525.14 ms` | **`V3_cal_C12`: `1/11 (0.0909)`, `0.45`, `2,271.77 ms`**.
+- **Documented Evaluator Findings (No Silent Methodology Edits):**
+  - `V3_cal_C12`'s single risk query (`1/11`) is `FCAL-003` — an accurate textual insufficiency disclosure accepted via `T9_nli_verified_support` when `evaluate_v3_reports()` requires structural `ABSTAIN`. `FCAL-011` retained only `C2` (`SIB1`) under `answer` (`incorrect_full_answer`) because `C1` missed `R1` overlap. Only `3` non-entailed claims exist per extraction (`CP95_ub=0.3644`).

@@ -1,0 +1,5066 @@
+{
+  "n_questions": 20,
+  "frozen_v2_verifier_code_sha256": "8ab8267d4ef6550eac6f6e70a595c51d6e733dff20eb5c6d856a6da9bd594b14",
+  "v3_code_sha256": "b6a7beeefc871e87bd7f747f14deb61af2ed552132ed7d1d6a35a78a58945d14",
+  "configurations": {
+    "E0": {
+      "extraction_version": "legacy_v2",
+      "policy_sha256": "ccda325fe4be670c7c83088ab4a4516c466b383dd11e2569fa7c2766c0e9258e",
+      "metrics": {
+        "n_questions": 20,
+        "answerable": 17,
+        "unanswerable": 3,
+        "total_answered": 20,
+        "zero_coverage": false,
+        "risk_numerator": 5,
+        "risk_denominator": 20,
+        "empirical_selective_risk": 0.25,
+        "clopper_pearson_95_upper": 0.4556,
+        "full_answer_correct": 15,
+        "incorrect_full_answer": 5,
+        "valid_partial_answer": 0,
+        "incorrect_partial_answer": 0,
+        "overall_useful_answer_coverage": 0.75,
+        "strict_full_answer_correct": 11,
+        "strict_incorrect_full_answer": 9,
+        "strict_valid_partial_answer": 0,
+        "strict_incorrect_partial_answer": 0,
+        "strict_overall_useful_answer_coverage": 0.55,
+        "correct_abstention": 0,
+        "false_abstention": 0,
+        "false_abstention_rate": 0.0,
+        "unanswerable_rejection_rate": 0.0,
+        "retained_answer_faithfulness": 0.75,
+        "unsupported_retained_claims": 3,
+        "claim_tp": 43,
+        "claim_fp": 3,
+        "claim_fn": 0,
+        "claim_tn": 0,
+        "claim_precision": 0.9348,
+        "claim_recall": 1.0,
+        "claim_f1": 0.9663,
+        "claim_balanced_accuracy": 0.5,
+        "original_citation_support_rate": 0.8913,
+        "accepted_claim_original_citation_support_rate": 0.8913,
+        "repaired_evidence_gold_chunk_uuid_match_rate": 0.8913,
+        "repaired_evidence_available_rate": 0.9783,
+        "gold_chunk_uuid_resolution_rate": 1.0,
+        "semantic_citation_support_note": "repaired_evidence_gold_chunk_uuid_match_rate checks structural UUID overlap with resolved retrieved gold chunk UUIDs ONLY and is NOT semantic citation support.",
+        "completeness": {
+          "micro_strict_completeness": 0.757576,
+          "micro_numerator": 25,
+          "micro_denominator": 33,
+          "macro_strict_completeness": 0.7941,
+          "macro_queries_with_gold": 17
+        },
+        "joint_gold_claim_coverage": {
+          "queries_evaluated": 20,
+          "total_gold_claims": 36,
+          "covered_gold_claims": 30,
+          "micro_joint_coverage": 0.8333,
+          "macro_joint_coverage": 0.775,
+          "per_question": {
+            "FCAL-001": {
+              "decision": "answer",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-001_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                }
+              }
+            },
+            "FCAL-002": {
+              "decision": "answer",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-002_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                }
+              }
+            },
+            "FCAL-003": {
+              "decision": "answer",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-003_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                }
+              }
+            },
+            "FCAL-004": {
+              "decision": "answer",
+              "covered_gold_claims": 1,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.5,
+              "gold_claims": {
+                "FCAL-004_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                },
+                "FCAL-004_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C3"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C3"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-005": {
+              "decision": "answer",
+              "covered_gold_claims": 2,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-005_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-005_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C2"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-006": {
+              "decision": "answer",
+              "covered_gold_claims": 2,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-006_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-006_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C2"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-007": {
+              "decision": "answer",
+              "covered_gold_claims": 2,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-007_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-007_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C2"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-008": {
+              "decision": "answer",
+              "covered_gold_claims": 2,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-008_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-008_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C2"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-009": {
+              "decision": "answer",
+              "covered_gold_claims": 1,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-009_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-010": {
+              "decision": "answer",
+              "covered_gold_claims": 2,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-010_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-010_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C2"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-011": {
+              "decision": "answer",
+              "covered_gold_claims": 3,
+              "total_gold_claims": 3,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-011_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1",
+                    "C3"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1",
+                      "C3"
+                    ]
+                  ]
+                },
+                "FCAL-011_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C2"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                },
+                "FCAL-011_C3": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C3"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C3"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-012": {
+              "decision": "answer",
+              "covered_gold_claims": 2,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-012_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-012_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C2"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-013": {
+              "decision": "answer",
+              "covered_gold_claims": 1,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-013_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-014": {
+              "decision": "answer",
+              "covered_gold_claims": 2,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-014_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1",
+                    "C2"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1",
+                      "C2"
+                    ]
+                  ]
+                },
+                "FCAL-014_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C3"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C3"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-015": {
+              "decision": "answer",
+              "covered_gold_claims": 2,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-015_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-015_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C2",
+                    "C3"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C2",
+                      "C3"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-016": {
+              "decision": "answer",
+              "covered_gold_claims": 2,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-016_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-016_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C2"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-017": {
+              "decision": "answer",
+              "covered_gold_claims": 3,
+              "total_gold_claims": 3,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-017_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-017_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1",
+                    "C2"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1",
+                      "C2"
+                    ]
+                  ]
+                },
+                "FCAL-017_C3": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1",
+                    "C3"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1",
+                      "C3"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-018": {
+              "decision": "answer",
+              "covered_gold_claims": 1,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-018_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-019": {
+              "decision": "answer",
+              "covered_gold_claims": 2,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-019_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-019_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C2"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-020": {
+              "decision": "answer",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-020_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                },
+                "FCAL-020_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                }
+              }
+            }
+          }
+        },
+        "fallback_triggered_total": 0,
+        "inference_error_total": 0,
+        "mean_latency_ms": 0.29
+      }
+    },
+    "E1": {
+      "extraction_version": "legacy_v2",
+      "policy_sha256": "0dfd3b2dc5f894cf33865c4cc79c7527d5a5ec4e959331aaecd647a02e129954",
+      "metrics": {
+        "n_questions": 20,
+        "answerable": 17,
+        "unanswerable": 3,
+        "total_answered": 19,
+        "zero_coverage": false,
+        "risk_numerator": 4,
+        "risk_denominator": 19,
+        "empirical_selective_risk": 0.2105,
+        "clopper_pearson_95_upper": 0.4191,
+        "full_answer_correct": 14,
+        "incorrect_full_answer": 4,
+        "valid_partial_answer": 0,
+        "incorrect_partial_answer": 1,
+        "overall_useful_answer_coverage": 0.7,
+        "strict_full_answer_correct": 10,
+        "strict_incorrect_full_answer": 8,
+        "strict_valid_partial_answer": 0,
+        "strict_incorrect_partial_answer": 1,
+        "strict_overall_useful_answer_coverage": 0.5,
+        "correct_abstention": 1,
+        "false_abstention": 0,
+        "false_abstention_rate": 0.0,
+        "unanswerable_rejection_rate": 0.3333,
+        "retained_answer_faithfulness": 0.7895,
+        "unsupported_retained_claims": 3,
+        "claim_tp": 41,
+        "claim_fp": 3,
+        "claim_fn": 2,
+        "claim_tn": 0,
+        "claim_precision": 0.9318,
+        "claim_recall": 0.9535,
+        "claim_f1": 0.9425,
+        "claim_balanced_accuracy": 0.4767,
+        "original_citation_support_rate": 0.8913,
+        "accepted_claim_original_citation_support_rate": 0.9302,
+        "repaired_evidence_gold_chunk_uuid_match_rate": 0.8913,
+        "repaired_evidence_available_rate": 0.9783,
+        "gold_chunk_uuid_resolution_rate": 1.0,
+        "semantic_citation_support_note": "repaired_evidence_gold_chunk_uuid_match_rate checks structural UUID overlap with resolved retrieved gold chunk UUIDs ONLY and is NOT semantic citation support.",
+        "completeness": {
+          "micro_strict_completeness": 0.727273,
+          "micro_numerator": 24,
+          "micro_denominator": 33,
+          "macro_strict_completeness": 0.7647,
+          "macro_queries_with_gold": 17
+        },
+        "joint_gold_claim_coverage": {
+          "queries_evaluated": 20,
+          "total_gold_claims": 36,
+          "covered_gold_claims": 29,
+          "micro_joint_coverage": 0.8056,
+          "macro_joint_coverage": 0.75,
+          "per_question": {
+            "FCAL-001": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-001_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                }
+              }
+            },
+            "FCAL-002": {
+              "decision": "answer",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-002_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                }
+              }
+            },
+            "FCAL-003": {
+              "decision": "answer",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-003_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                }
+              }
+            },
+            "FCAL-004": {
+              "decision": "answer",
+              "covered_gold_claims": 1,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.5,
+              "gold_claims": {
+                "FCAL-004_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                },
+                "FCAL-004_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C3"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C3"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-005": {
+              "decision": "answer",
+              "covered_gold_claims": 2,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-005_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-005_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C2"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-006": {
+              "decision": "answer",
+              "covered_gold_claims": 2,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-006_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-006_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C2"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-007": {
+              "decision": "answer",
+              "covered_gold_claims": 2,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-007_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-007_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C2"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-008": {
+              "decision": "answer",
+              "covered_gold_claims": 2,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-008_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-008_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C2"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-009": {
+              "decision": "answer",
+              "covered_gold_claims": 1,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-009_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-010": {
+              "decision": "answer",
+              "covered_gold_claims": 2,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-010_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-010_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C2"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-011": {
+              "decision": "answer",
+              "covered_gold_claims": 3,
+              "total_gold_claims": 3,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-011_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1",
+                    "C3"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1",
+                      "C3"
+                    ]
+                  ]
+                },
+                "FCAL-011_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C2"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                },
+                "FCAL-011_C3": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C3"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C3"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-012": {
+              "decision": "answer",
+              "covered_gold_claims": 2,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-012_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-012_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C2"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-013": {
+              "decision": "answer",
+              "covered_gold_claims": 1,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-013_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-014": {
+              "decision": "answer",
+              "covered_gold_claims": 2,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-014_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1",
+                    "C2"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1",
+                      "C2"
+                    ]
+                  ]
+                },
+                "FCAL-014_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C3"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C3"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-015": {
+              "decision": "answer",
+              "covered_gold_claims": 2,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-015_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-015_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C2",
+                    "C3"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C2",
+                      "C3"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-016": {
+              "decision": "answer",
+              "covered_gold_claims": 2,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-016_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-016_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C2"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-017": {
+              "decision": "answer",
+              "covered_gold_claims": 3,
+              "total_gold_claims": 3,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-017_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-017_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1",
+                    "C2"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1",
+                      "C2"
+                    ]
+                  ]
+                },
+                "FCAL-017_C3": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1",
+                    "C3"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1",
+                      "C3"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-018": {
+              "decision": "answer",
+              "covered_gold_claims": 1,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-018_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-019": {
+              "decision": "partial_answer",
+              "covered_gold_claims": 1,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.5,
+              "gold_claims": {
+                "FCAL-019_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-019_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C2"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-020": {
+              "decision": "answer",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-020_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                },
+                "FCAL-020_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                }
+              }
+            }
+          }
+        },
+        "fallback_triggered_total": 0,
+        "inference_error_total": 0,
+        "mean_latency_ms": 1.02
+      }
+    },
+    "E2": {
+      "extraction_version": "legacy_v2",
+      "policy_sha256": "530417a6abebde7cdacaec6f6036461633c5dca65dfe984116bedf17f90f1a03",
+      "metrics": {
+        "n_questions": 20,
+        "answerable": 17,
+        "unanswerable": 3,
+        "total_answered": 11,
+        "zero_coverage": false,
+        "risk_numerator": 2,
+        "risk_denominator": 11,
+        "empirical_selective_risk": 0.1818,
+        "clopper_pearson_95_upper": 0.4701,
+        "full_answer_correct": 5,
+        "incorrect_full_answer": 1,
+        "valid_partial_answer": 0,
+        "incorrect_partial_answer": 5,
+        "overall_useful_answer_coverage": 0.25,
+        "strict_full_answer_correct": 5,
+        "strict_incorrect_full_answer": 1,
+        "strict_valid_partial_answer": 0,
+        "strict_incorrect_partial_answer": 5,
+        "strict_overall_useful_answer_coverage": 0.25,
+        "correct_abstention": 1,
+        "false_abstention": 8,
+        "false_abstention_rate": 0.4706,
+        "unanswerable_rejection_rate": 0.3333,
+        "retained_answer_faithfulness": 0.8182,
+        "unsupported_retained_claims": 0,
+        "claim_tp": 23,
+        "claim_fp": 0,
+        "claim_fn": 20,
+        "claim_tn": 3,
+        "claim_precision": 1.0,
+        "claim_recall": 0.5349,
+        "claim_f1": 0.697,
+        "claim_balanced_accuracy": 0.7674,
+        "original_citation_support_rate": 0.8913,
+        "accepted_claim_original_citation_support_rate": 1.0,
+        "repaired_evidence_gold_chunk_uuid_match_rate": 0.8913,
+        "repaired_evidence_available_rate": 0.9783,
+        "gold_chunk_uuid_resolution_rate": 1.0,
+        "semantic_citation_support_note": "repaired_evidence_gold_chunk_uuid_match_rate checks structural UUID overlap with resolved retrieved gold chunk UUIDs ONLY and is NOT semantic citation support.",
+        "completeness": {
+          "micro_strict_completeness": 0.363636,
+          "micro_numerator": 12,
+          "micro_denominator": 33,
+          "macro_strict_completeness": 0.3824,
+          "macro_queries_with_gold": 17
+        },
+        "joint_gold_claim_coverage": {
+          "queries_evaluated": 20,
+          "total_gold_claims": 36,
+          "covered_gold_claims": 13,
+          "micro_joint_coverage": 0.3611,
+          "macro_joint_coverage": 0.35,
+          "per_question": {
+            "FCAL-001": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-001_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                }
+              }
+            },
+            "FCAL-002": {
+              "decision": "answer",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-002_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                }
+              }
+            },
+            "FCAL-003": {
+              "decision": "partial_answer",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-003_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                }
+              }
+            },
+            "FCAL-004": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-004_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                },
+                "FCAL-004_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C3"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-005": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-005_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-005_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-006": {
+              "decision": "partial_answer",
+              "covered_gold_claims": 1,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.5,
+              "gold_claims": {
+                "FCAL-006_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-006_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C2"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-007": {
+              "decision": "answer",
+              "covered_gold_claims": 2,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-007_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-007_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C2"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-008": {
+              "decision": "answer",
+              "covered_gold_claims": 2,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-008_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-008_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C2"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-009": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-009_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-010": {
+              "decision": "answer",
+              "covered_gold_claims": 2,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-010_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-010_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C2"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-011": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 3,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-011_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1",
+                      "C3"
+                    ]
+                  ]
+                },
+                "FCAL-011_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                },
+                "FCAL-011_C3": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C3"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-012": {
+              "decision": "answer",
+              "covered_gold_claims": 2,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-012_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-012_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C2"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-013": {
+              "decision": "answer",
+              "covered_gold_claims": 1,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-013_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-014": {
+              "decision": "partial_answer",
+              "covered_gold_claims": 1,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.5,
+              "gold_claims": {
+                "FCAL-014_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1",
+                      "C2"
+                    ]
+                  ]
+                },
+                "FCAL-014_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C3"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C3"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-015": {
+              "decision": "partial_answer",
+              "covered_gold_claims": 1,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.5,
+              "gold_claims": {
+                "FCAL-015_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-015_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C2",
+                    "C3"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C2",
+                      "C3"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-016": {
+              "decision": "partial_answer",
+              "covered_gold_claims": 1,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.5,
+              "gold_claims": {
+                "FCAL-016_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-016_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C2"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-017": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 3,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-017_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-017_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1",
+                      "C2"
+                    ]
+                  ]
+                },
+                "FCAL-017_C3": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1",
+                      "C3"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-018": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-018_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-019": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-019_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-019_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-020": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-020_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                },
+                "FCAL-020_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                }
+              }
+            }
+          }
+        },
+        "fallback_triggered_total": 0,
+        "inference_error_total": 0,
+        "mean_latency_ms": 2479.06
+      }
+    },
+    "E5_v2": {
+      "extraction_version": "legacy_v2",
+      "policy_sha256": "903c4ae6a9fbd4e8bc7b68955ede069528e17cd1e5a213fd16bbf1c8e3928161",
+      "metrics": {
+        "n_questions": 20,
+        "answerable": 17,
+        "unanswerable": 3,
+        "total_answered": 7,
+        "zero_coverage": false,
+        "risk_numerator": 1,
+        "risk_denominator": 7,
+        "empirical_selective_risk": 0.1429,
+        "clopper_pearson_95_upper": 0.5207,
+        "full_answer_correct": 6,
+        "incorrect_full_answer": 1,
+        "valid_partial_answer": 0,
+        "incorrect_partial_answer": 0,
+        "overall_useful_answer_coverage": 0.3,
+        "strict_full_answer_correct": 5,
+        "strict_incorrect_full_answer": 2,
+        "strict_valid_partial_answer": 0,
+        "strict_incorrect_partial_answer": 0,
+        "strict_overall_useful_answer_coverage": 0.25,
+        "correct_abstention": 2,
+        "false_abstention": 11,
+        "false_abstention_rate": 0.6471,
+        "unanswerable_rejection_rate": 0.6667,
+        "retained_answer_faithfulness": 0.8571,
+        "unsupported_retained_claims": 0,
+        "claim_tp": 24,
+        "claim_fp": 0,
+        "claim_fn": 19,
+        "claim_tn": 3,
+        "claim_precision": 1.0,
+        "claim_recall": 0.5581,
+        "claim_f1": 0.7164,
+        "claim_balanced_accuracy": 0.7791,
+        "original_citation_support_rate": 0.8913,
+        "accepted_claim_original_citation_support_rate": 1.0,
+        "repaired_evidence_gold_chunk_uuid_match_rate": 0.8913,
+        "repaired_evidence_available_rate": 0.9783,
+        "gold_chunk_uuid_resolution_rate": 1.0,
+        "semantic_citation_support_note": "repaired_evidence_gold_chunk_uuid_match_rate checks structural UUID overlap with resolved retrieved gold chunk UUIDs ONLY and is NOT semantic citation support.",
+        "completeness": {
+          "micro_strict_completeness": 0.272727,
+          "micro_numerator": 9,
+          "micro_denominator": 33,
+          "macro_strict_completeness": 0.3235,
+          "macro_queries_with_gold": 17
+        },
+        "joint_gold_claim_coverage": {
+          "queries_evaluated": 20,
+          "total_gold_claims": 36,
+          "covered_gold_claims": 10,
+          "micro_joint_coverage": 0.2778,
+          "macro_joint_coverage": 0.3,
+          "per_question": {
+            "FCAL-001": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-001_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                }
+              }
+            },
+            "FCAL-002": {
+              "decision": "answer",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-002_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                }
+              }
+            },
+            "FCAL-003": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-003_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                }
+              }
+            },
+            "FCAL-004": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-004_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                },
+                "FCAL-004_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C3"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-005": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-005_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-005_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-006": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-006_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-006_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-007": {
+              "decision": "answer",
+              "covered_gold_claims": 2,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-007_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-007_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C2"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-008": {
+              "decision": "answer",
+              "covered_gold_claims": 2,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-008_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-008_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C2"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-009": {
+              "decision": "answer",
+              "covered_gold_claims": 1,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-009_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-010": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-010_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-010_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-011": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 3,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-011_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1",
+                      "C3"
+                    ]
+                  ]
+                },
+                "FCAL-011_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                },
+                "FCAL-011_C3": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C3"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-012": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-012_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-012_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-013": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-013_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-014": {
+              "decision": "answer",
+              "covered_gold_claims": 2,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-014_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1",
+                    "C2"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1",
+                      "C2"
+                    ]
+                  ]
+                },
+                "FCAL-014_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C3"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C3"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-015": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-015_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-015_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C2",
+                      "C3"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-016": {
+              "decision": "answer",
+              "covered_gold_claims": 2,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-016_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-016_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C2"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-017": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 3,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-017_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-017_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1",
+                      "C2"
+                    ]
+                  ]
+                },
+                "FCAL-017_C3": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1",
+                      "C3"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-018": {
+              "decision": "answer",
+              "covered_gold_claims": 1,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-018_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-019": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-019_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-019_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-020": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-020_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                },
+                "FCAL-020_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                }
+              }
+            }
+          }
+        },
+        "fallback_triggered_total": 0,
+        "inference_error_total": 0,
+        "mean_latency_ms": 1449.65
+      }
+    },
+    "NLI_policy": {
+      "extraction_version": "v3.0",
+      "policy_sha256": "25df80cdfd1e3b4f0d5b3c520aac3289a6462478d27c594f0c03e6041a8b252f",
+      "metrics": {
+        "n_questions": 20,
+        "answerable": 17,
+        "unanswerable": 3,
+        "total_answered": 3,
+        "zero_coverage": false,
+        "risk_numerator": 0,
+        "risk_denominator": 3,
+        "empirical_selective_risk": 0.0,
+        "clopper_pearson_95_upper": 0.6316,
+        "full_answer_correct": 3,
+        "incorrect_full_answer": 0,
+        "valid_partial_answer": 0,
+        "incorrect_partial_answer": 0,
+        "overall_useful_answer_coverage": 0.15,
+        "strict_full_answer_correct": 2,
+        "strict_incorrect_full_answer": 1,
+        "strict_valid_partial_answer": 0,
+        "strict_incorrect_partial_answer": 0,
+        "strict_overall_useful_answer_coverage": 0.1,
+        "correct_abstention": 3,
+        "false_abstention": 14,
+        "false_abstention_rate": 0.8235,
+        "unanswerable_rejection_rate": 1.0,
+        "retained_answer_faithfulness": 1.0,
+        "unsupported_retained_claims": 0,
+        "claim_tp": 4,
+        "claim_fp": 0,
+        "claim_fn": 32,
+        "claim_tn": 3,
+        "claim_precision": 1.0,
+        "claim_recall": 0.1111,
+        "claim_f1": 0.2,
+        "claim_balanced_accuracy": 0.5556,
+        "original_citation_support_rate": 0.8462,
+        "accepted_claim_original_citation_support_rate": 1.0,
+        "repaired_evidence_gold_chunk_uuid_match_rate": 0.8974,
+        "repaired_evidence_available_rate": 0.9487,
+        "gold_chunk_uuid_resolution_rate": 1.0,
+        "semantic_citation_support_note": "repaired_evidence_gold_chunk_uuid_match_rate checks structural UUID overlap with resolved retrieved gold chunk UUIDs ONLY and is NOT semantic citation support.",
+        "completeness": {
+          "micro_strict_completeness": 0.121212,
+          "micro_numerator": 4,
+          "micro_denominator": 33,
+          "macro_strict_completeness": 0.1373,
+          "macro_queries_with_gold": 17
+        },
+        "joint_gold_claim_coverage": {
+          "queries_evaluated": 20,
+          "total_gold_claims": 36,
+          "covered_gold_claims": 6,
+          "micro_joint_coverage": 0.1667,
+          "macro_joint_coverage": 0.15,
+          "per_question": {
+            "FCAL-001": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-001_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                }
+              }
+            },
+            "FCAL-002": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-002_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                }
+              }
+            },
+            "FCAL-003": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-003_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                }
+              }
+            },
+            "FCAL-004": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-004_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                },
+                "FCAL-004_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-005": {
+              "decision": "answer",
+              "covered_gold_claims": 2,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-005_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-005_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C2"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-006": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-006_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-006_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-007": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-007_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-007_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-008": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-008_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-008_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-009": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-009_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-010": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-010_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-010_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-011": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 3,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-011_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1",
+                      "C3"
+                    ]
+                  ]
+                },
+                "FCAL-011_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                },
+                "FCAL-011_C3": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C3"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-012": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-012_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-012_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-013": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-013_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-014": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-014_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-014_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-015": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-015_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-015_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C2",
+                      "C3"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-016": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-016_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-016_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-017": {
+              "decision": "answer",
+              "covered_gold_claims": 3,
+              "total_gold_claims": 3,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-017_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-017_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-017_C3": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-018": {
+              "decision": "answer",
+              "covered_gold_claims": 1,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-018_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-019": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-019_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1",
+                      "C2"
+                    ]
+                  ]
+                },
+                "FCAL-019_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1",
+                      "C3"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-020": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-020_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                },
+                "FCAL-020_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                }
+              }
+            }
+          }
+        },
+        "fallback_triggered_total": 0,
+        "inference_error_total": 0,
+        "mean_latency_ms": 960.06
+      }
+    },
+    "NLI_recheck": {
+      "extraction_version": "v3.0",
+      "policy_sha256": "4d20755562c7053c98bf5dda832b698f2daf95c2d8b3c081f32f6d1c2fc22a8e",
+      "metrics": {
+        "n_questions": 20,
+        "answerable": 17,
+        "unanswerable": 3,
+        "total_answered": 9,
+        "zero_coverage": false,
+        "risk_numerator": 2,
+        "risk_denominator": 9,
+        "empirical_selective_risk": 0.2222,
+        "clopper_pearson_95_upper": 0.5496,
+        "full_answer_correct": 3,
+        "incorrect_full_answer": 4,
+        "valid_partial_answer": 2,
+        "incorrect_partial_answer": 0,
+        "overall_useful_answer_coverage": 0.25,
+        "strict_full_answer_correct": 2,
+        "strict_incorrect_full_answer": 5,
+        "strict_valid_partial_answer": 2,
+        "strict_incorrect_partial_answer": 0,
+        "strict_overall_useful_answer_coverage": 0.2,
+        "correct_abstention": 1,
+        "false_abstention": 10,
+        "false_abstention_rate": 0.5882,
+        "unanswerable_rejection_rate": 0.3333,
+        "retained_answer_faithfulness": 0.7778,
+        "unsupported_retained_claims": 0,
+        "claim_tp": 11,
+        "claim_fp": 0,
+        "claim_fn": 25,
+        "claim_tn": 3,
+        "claim_precision": 1.0,
+        "claim_recall": 0.3056,
+        "claim_f1": 0.4681,
+        "claim_balanced_accuracy": 0.6528,
+        "original_citation_support_rate": 0.8462,
+        "accepted_claim_original_citation_support_rate": 1.0,
+        "repaired_evidence_gold_chunk_uuid_match_rate": 0.9487,
+        "repaired_evidence_available_rate": 1.0,
+        "gold_chunk_uuid_resolution_rate": 1.0,
+        "semantic_citation_support_note": "repaired_evidence_gold_chunk_uuid_match_rate checks structural UUID overlap with resolved retrieved gold chunk UUIDs ONLY and is NOT semantic citation support.",
+        "completeness": {
+          "micro_strict_completeness": 0.242424,
+          "micro_numerator": 8,
+          "micro_denominator": 33,
+          "macro_strict_completeness": 0.2549,
+          "macro_queries_with_gold": 17
+        },
+        "joint_gold_claim_coverage": {
+          "queries_evaluated": 20,
+          "total_gold_claims": 36,
+          "covered_gold_claims": 10,
+          "micro_joint_coverage": 0.2778,
+          "macro_joint_coverage": 0.25,
+          "per_question": {
+            "FCAL-001": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-001_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                }
+              }
+            },
+            "FCAL-002": {
+              "decision": "answer",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-002_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                }
+              }
+            },
+            "FCAL-003": {
+              "decision": "answer",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-003_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                }
+              }
+            },
+            "FCAL-004": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-004_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                },
+                "FCAL-004_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-005": {
+              "decision": "answer",
+              "covered_gold_claims": 2,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-005_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-005_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C2"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-006": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-006_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-006_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-007": {
+              "decision": "partial_answer",
+              "covered_gold_claims": 1,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.5,
+              "gold_claims": {
+                "FCAL-007_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-007_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-008": {
+              "decision": "answer",
+              "covered_gold_claims": 1,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.5,
+              "gold_claims": {
+                "FCAL-008_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-008_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-009": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-009_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-010": {
+              "decision": "partial_answer",
+              "covered_gold_claims": 1,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.5,
+              "gold_claims": {
+                "FCAL-010_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-010_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-011": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 3,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-011_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1",
+                      "C3"
+                    ]
+                  ]
+                },
+                "FCAL-011_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                },
+                "FCAL-011_C3": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C3"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-012": {
+              "decision": "answer",
+              "covered_gold_claims": 1,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.5,
+              "gold_claims": {
+                "FCAL-012_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-012_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-013": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-013_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-014": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-014_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-014_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-015": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-015_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-015_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C2",
+                      "C3"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-016": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-016_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-016_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-017": {
+              "decision": "answer",
+              "covered_gold_claims": 3,
+              "total_gold_claims": 3,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-017_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-017_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-017_C3": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-018": {
+              "decision": "answer",
+              "covered_gold_claims": 1,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-018_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-019": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-019_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1",
+                      "C2"
+                    ]
+                  ]
+                },
+                "FCAL-019_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1",
+                      "C3"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-020": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-020_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                },
+                "FCAL-020_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                }
+              }
+            }
+          }
+        },
+        "fallback_triggered_total": 33,
+        "inference_error_total": 0,
+        "mean_latency_ms": 3764.61
+      }
+    },
+    "V3_base": {
+      "extraction_version": "v3.0",
+      "policy_sha256": "872e1cc767855ae442a94ab61a46f48979b78a7a6eb7f6be0a37614db09ee790",
+      "metrics": {
+        "n_questions": 20,
+        "answerable": 17,
+        "unanswerable": 3,
+        "total_answered": 10,
+        "zero_coverage": false,
+        "risk_numerator": 0,
+        "risk_denominator": 10,
+        "empirical_selective_risk": 0.0,
+        "clopper_pearson_95_upper": 0.2589,
+        "full_answer_correct": 7,
+        "incorrect_full_answer": 1,
+        "valid_partial_answer": 2,
+        "incorrect_partial_answer": 0,
+        "overall_useful_answer_coverage": 0.45,
+        "strict_full_answer_correct": 6,
+        "strict_incorrect_full_answer": 2,
+        "strict_valid_partial_answer": 2,
+        "strict_incorrect_partial_answer": 0,
+        "strict_overall_useful_answer_coverage": 0.4,
+        "correct_abstention": 3,
+        "false_abstention": 7,
+        "false_abstention_rate": 0.4118,
+        "unanswerable_rejection_rate": 1.0,
+        "retained_answer_faithfulness": 1.0,
+        "unsupported_retained_claims": 0,
+        "claim_tp": 15,
+        "claim_fp": 0,
+        "claim_fn": 21,
+        "claim_tn": 3,
+        "claim_precision": 1.0,
+        "claim_recall": 0.4167,
+        "claim_f1": 0.5882,
+        "claim_balanced_accuracy": 0.7083,
+        "original_citation_support_rate": 0.8462,
+        "accepted_claim_original_citation_support_rate": 1.0,
+        "repaired_evidence_gold_chunk_uuid_match_rate": 0.8974,
+        "repaired_evidence_available_rate": 0.9487,
+        "gold_chunk_uuid_resolution_rate": 1.0,
+        "semantic_citation_support_note": "repaired_evidence_gold_chunk_uuid_match_rate checks structural UUID overlap with resolved retrieved gold chunk UUIDs ONLY and is NOT semantic citation support.",
+        "completeness": {
+          "micro_strict_completeness": 0.424242,
+          "micro_numerator": 14,
+          "micro_denominator": 33,
+          "macro_strict_completeness": 0.451,
+          "macro_queries_with_gold": 17
+        },
+        "joint_gold_claim_coverage": {
+          "queries_evaluated": 20,
+          "total_gold_claims": 36,
+          "covered_gold_claims": 16,
+          "micro_joint_coverage": 0.4444,
+          "macro_joint_coverage": 0.4167,
+          "per_question": {
+            "FCAL-001": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-001_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                }
+              }
+            },
+            "FCAL-002": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-002_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                }
+              }
+            },
+            "FCAL-003": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-003_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                }
+              }
+            },
+            "FCAL-004": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-004_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                },
+                "FCAL-004_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-005": {
+              "decision": "answer",
+              "covered_gold_claims": 2,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-005_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-005_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C2"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-006": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-006_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-006_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-007": {
+              "decision": "answer",
+              "covered_gold_claims": 2,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-007_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-007_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C2"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-008": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-008_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-008_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-009": {
+              "decision": "answer",
+              "covered_gold_claims": 1,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-009_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-010": {
+              "decision": "partial_answer",
+              "covered_gold_claims": 1,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.5,
+              "gold_claims": {
+                "FCAL-010_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-010_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-011": {
+              "decision": "answer",
+              "covered_gold_claims": 1,
+              "total_gold_claims": 3,
+              "joint_coverage_rate": 0.3333,
+              "gold_claims": {
+                "FCAL-011_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1",
+                      "C3"
+                    ]
+                  ]
+                },
+                "FCAL-011_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C2"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                },
+                "FCAL-011_C3": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C3"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-012": {
+              "decision": "answer",
+              "covered_gold_claims": 2,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-012_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-012_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C2"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-013": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-013_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-014": {
+              "decision": "answer",
+              "covered_gold_claims": 2,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-014_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-014_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C2"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-015": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-015_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-015_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C2",
+                      "C3"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-016": {
+              "decision": "partial_answer",
+              "covered_gold_claims": 1,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.5,
+              "gold_claims": {
+                "FCAL-016_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-016_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-017": {
+              "decision": "answer",
+              "covered_gold_claims": 3,
+              "total_gold_claims": 3,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-017_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-017_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-017_C3": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-018": {
+              "decision": "answer",
+              "covered_gold_claims": 1,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-018_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-019": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-019_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1",
+                      "C2"
+                    ]
+                  ]
+                },
+                "FCAL-019_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1",
+                      "C3"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-020": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-020_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                },
+                "FCAL-020_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                }
+              }
+            }
+          }
+        },
+        "fallback_triggered_total": 0,
+        "inference_error_total": 0,
+        "mean_latency_ms": 1103.48
+      }
+    },
+    "V3_full": {
+      "extraction_version": "v3.0",
+      "policy_sha256": "485d65934f940515f411c9594d42753817448cbfb40e8a3ce1b31e0cf5bf7600",
+      "metrics": {
+        "n_questions": 20,
+        "answerable": 17,
+        "unanswerable": 3,
+        "total_answered": 11,
+        "zero_coverage": false,
+        "risk_numerator": 1,
+        "risk_denominator": 11,
+        "empirical_selective_risk": 0.0909,
+        "clopper_pearson_95_upper": 0.3644,
+        "full_answer_correct": 6,
+        "incorrect_full_answer": 3,
+        "valid_partial_answer": 2,
+        "incorrect_partial_answer": 0,
+        "overall_useful_answer_coverage": 0.4,
+        "strict_full_answer_correct": 5,
+        "strict_incorrect_full_answer": 4,
+        "strict_valid_partial_answer": 2,
+        "strict_incorrect_partial_answer": 0,
+        "strict_overall_useful_answer_coverage": 0.35,
+        "correct_abstention": 2,
+        "false_abstention": 7,
+        "false_abstention_rate": 0.4118,
+        "unanswerable_rejection_rate": 0.6667,
+        "retained_answer_faithfulness": 0.9091,
+        "unsupported_retained_claims": 0,
+        "claim_tp": 15,
+        "claim_fp": 0,
+        "claim_fn": 21,
+        "claim_tn": 3,
+        "claim_precision": 1.0,
+        "claim_recall": 0.4167,
+        "claim_f1": 0.5882,
+        "claim_balanced_accuracy": 0.7083,
+        "original_citation_support_rate": 0.8462,
+        "accepted_claim_original_citation_support_rate": 1.0,
+        "repaired_evidence_gold_chunk_uuid_match_rate": 0.9487,
+        "repaired_evidence_available_rate": 1.0,
+        "gold_chunk_uuid_resolution_rate": 1.0,
+        "semantic_citation_support_note": "repaired_evidence_gold_chunk_uuid_match_rate checks structural UUID overlap with resolved retrieved gold chunk UUIDs ONLY and is NOT semantic citation support.",
+        "completeness": {
+          "micro_strict_completeness": 0.393939,
+          "micro_numerator": 13,
+          "micro_denominator": 33,
+          "macro_strict_completeness": 0.4216,
+          "macro_queries_with_gold": 17
+        },
+        "joint_gold_claim_coverage": {
+          "queries_evaluated": 20,
+          "total_gold_claims": 36,
+          "covered_gold_claims": 15,
+          "micro_joint_coverage": 0.4167,
+          "macro_joint_coverage": 0.3917,
+          "per_question": {
+            "FCAL-001": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-001_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                }
+              }
+            },
+            "FCAL-002": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-002_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                }
+              }
+            },
+            "FCAL-003": {
+              "decision": "answer",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-003_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                }
+              }
+            },
+            "FCAL-004": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-004_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                },
+                "FCAL-004_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-005": {
+              "decision": "answer",
+              "covered_gold_claims": 1,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.5,
+              "gold_claims": {
+                "FCAL-005_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-005_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C2"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-006": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-006_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-006_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-007": {
+              "decision": "answer",
+              "covered_gold_claims": 2,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-007_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-007_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C2"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-008": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-008_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-008_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-009": {
+              "decision": "answer",
+              "covered_gold_claims": 1,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-009_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-010": {
+              "decision": "partial_answer",
+              "covered_gold_claims": 1,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.5,
+              "gold_claims": {
+                "FCAL-010_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-010_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-011": {
+              "decision": "answer",
+              "covered_gold_claims": 1,
+              "total_gold_claims": 3,
+              "joint_coverage_rate": 0.3333,
+              "gold_claims": {
+                "FCAL-011_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1",
+                      "C3"
+                    ]
+                  ]
+                },
+                "FCAL-011_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C2"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                },
+                "FCAL-011_C3": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C3"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-012": {
+              "decision": "answer",
+              "covered_gold_claims": 2,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-012_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-012_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C2"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-013": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-013_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-014": {
+              "decision": "answer",
+              "covered_gold_claims": 2,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-014_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-014_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C2"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-015": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-015_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-015_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C2",
+                      "C3"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-016": {
+              "decision": "partial_answer",
+              "covered_gold_claims": 1,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.5,
+              "gold_claims": {
+                "FCAL-016_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-016_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-017": {
+              "decision": "answer",
+              "covered_gold_claims": 3,
+              "total_gold_claims": 3,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-017_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-017_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-017_C3": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-018": {
+              "decision": "answer",
+              "covered_gold_claims": 1,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-018_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-019": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-019_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1",
+                      "C2"
+                    ]
+                  ]
+                },
+                "FCAL-019_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1",
+                      "C3"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-020": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-020_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                },
+                "FCAL-020_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                }
+              }
+            }
+          }
+        },
+        "fallback_triggered_total": 14,
+        "inference_error_total": 0,
+        "mean_latency_ms": 2525.14
+      }
+    },
+    "V3_cal_C12": {
+      "extraction_version": "v3.0",
+      "policy_sha256": "c2ec2ca745ae4efb5e7b2ff6ce8ec92ddcbad3a1c3296460df0cd7a4bed1244b",
+      "metrics": {
+        "n_questions": 20,
+        "answerable": 17,
+        "unanswerable": 3,
+        "total_answered": 11,
+        "zero_coverage": false,
+        "risk_numerator": 1,
+        "risk_denominator": 11,
+        "empirical_selective_risk": 0.0909,
+        "clopper_pearson_95_upper": 0.3644,
+        "full_answer_correct": 7,
+        "incorrect_full_answer": 2,
+        "valid_partial_answer": 2,
+        "incorrect_partial_answer": 0,
+        "overall_useful_answer_coverage": 0.45,
+        "strict_full_answer_correct": 6,
+        "strict_incorrect_full_answer": 3,
+        "strict_valid_partial_answer": 2,
+        "strict_incorrect_partial_answer": 0,
+        "strict_overall_useful_answer_coverage": 0.4,
+        "correct_abstention": 2,
+        "false_abstention": 7,
+        "false_abstention_rate": 0.4118,
+        "unanswerable_rejection_rate": 0.6667,
+        "retained_answer_faithfulness": 0.9091,
+        "unsupported_retained_claims": 0,
+        "claim_tp": 16,
+        "claim_fp": 0,
+        "claim_fn": 20,
+        "claim_tn": 3,
+        "claim_precision": 1.0,
+        "claim_recall": 0.4444,
+        "claim_f1": 0.6154,
+        "claim_balanced_accuracy": 0.7222,
+        "original_citation_support_rate": 0.8462,
+        "accepted_claim_original_citation_support_rate": 1.0,
+        "repaired_evidence_gold_chunk_uuid_match_rate": 0.9487,
+        "repaired_evidence_available_rate": 1.0,
+        "gold_chunk_uuid_resolution_rate": 1.0,
+        "semantic_citation_support_note": "repaired_evidence_gold_chunk_uuid_match_rate checks structural UUID overlap with resolved retrieved gold chunk UUIDs ONLY and is NOT semantic citation support.",
+        "completeness": {
+          "micro_strict_completeness": 0.424242,
+          "micro_numerator": 14,
+          "micro_denominator": 33,
+          "macro_strict_completeness": 0.451,
+          "macro_queries_with_gold": 17
+        },
+        "joint_gold_claim_coverage": {
+          "queries_evaluated": 20,
+          "total_gold_claims": 36,
+          "covered_gold_claims": 16,
+          "micro_joint_coverage": 0.4444,
+          "macro_joint_coverage": 0.4167,
+          "per_question": {
+            "FCAL-001": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-001_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                }
+              }
+            },
+            "FCAL-002": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-002_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                }
+              }
+            },
+            "FCAL-003": {
+              "decision": "answer",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-003_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                }
+              }
+            },
+            "FCAL-004": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-004_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                },
+                "FCAL-004_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-005": {
+              "decision": "answer",
+              "covered_gold_claims": 2,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-005_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-005_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C2"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-006": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-006_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-006_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-007": {
+              "decision": "answer",
+              "covered_gold_claims": 2,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-007_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-007_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C2"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-008": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-008_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-008_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-009": {
+              "decision": "answer",
+              "covered_gold_claims": 1,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-009_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-010": {
+              "decision": "partial_answer",
+              "covered_gold_claims": 1,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.5,
+              "gold_claims": {
+                "FCAL-010_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-010_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-011": {
+              "decision": "answer",
+              "covered_gold_claims": 1,
+              "total_gold_claims": 3,
+              "joint_coverage_rate": 0.3333,
+              "gold_claims": {
+                "FCAL-011_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1",
+                      "C3"
+                    ]
+                  ]
+                },
+                "FCAL-011_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C2"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                },
+                "FCAL-011_C3": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C3"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-012": {
+              "decision": "answer",
+              "covered_gold_claims": 2,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-012_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-012_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C2"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-013": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-013_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-014": {
+              "decision": "answer",
+              "covered_gold_claims": 2,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-014_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-014_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C2"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-015": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-015_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-015_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C2",
+                      "C3"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-016": {
+              "decision": "partial_answer",
+              "covered_gold_claims": 1,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.5,
+              "gold_claims": {
+                "FCAL-016_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-016_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C2"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-017": {
+              "decision": "answer",
+              "covered_gold_claims": 3,
+              "total_gold_claims": 3,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-017_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-017_C2": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                },
+                "FCAL-017_C3": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-018": {
+              "decision": "answer",
+              "covered_gold_claims": 1,
+              "total_gold_claims": 1,
+              "joint_coverage_rate": 1.0,
+              "gold_claims": {
+                "FCAL-018_C1": {
+                  "covered": true,
+                  "matched_constituent_set": [
+                    "C1"
+                  ],
+                  "sufficient_claim_sets": [
+                    [
+                      "C1"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-019": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-019_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1",
+                      "C2"
+                    ]
+                  ]
+                },
+                "FCAL-019_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": [
+                    [
+                      "C1",
+                      "C3"
+                    ]
+                  ]
+                }
+              }
+            },
+            "FCAL-020": {
+              "decision": "abstain",
+              "covered_gold_claims": 0,
+              "total_gold_claims": 2,
+              "joint_coverage_rate": 0.0,
+              "gold_claims": {
+                "FCAL-020_C1": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                },
+                "FCAL-020_C2": {
+                  "covered": false,
+                  "matched_constituent_set": null,
+                  "sufficient_claim_sets": []
+                }
+              }
+            }
+          }
+        },
+        "fallback_triggered_total": 12,
+        "inference_error_total": 0,
+        "mean_latency_ms": 2271.77
+      }
+    }
+  },
+  "dataset_sha256": "29383900d3cd463185f7d898086e4a698375ea5de83b77177fcf24c71404bc1e"
+}
