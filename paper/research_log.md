@@ -1008,3 +1008,16 @@ Auditing `dev_dry_run_stress.json` revealed that `92.31%` accuracy with `0%` rec
   - Verifies exact SHA-256 hashes of frozen v2 (`8ab8267d4ef6550eac6f6e70a595c51d6e733dff20eb5c6d856a6da9bd594b14`), frozen v3 core 10 modules (`7798c279b1d40efbe3ee806d379d6f0f74bf7217649eb29ad1fdbf18c27b9208`), `evaluation.py` (`7f4799911976bacf5ef859fc89e390764ac5629bbd4daf3155809bb7ad1b82ad`), and frozen `C12` policy (`c2ec2ca7...`); split purity (`test`), verified status, and cross-split clause/group isolation; question/cache ID & text alignment; independent `legacy_v2` vs `v3.0` annotation hashes/spans; and verified joint-coverage question/gold-ID alignment.
   - Zero verifier behavior or scoring methodology modifications.
 - **40-Question Blind Held-Out Review ZIP Exported (`/Users/pragyan2905/Downloads/fresh_test_40_blind_review.zip`):** Contains `fresh_test_40_draft.jsonl` (`40` items, unchanged, all `draft_unverified`), regenerated `fresh_test_40_annotation_package.md` (displaying draft questions, expected answers, verbatim corpus evidence, gold claims, structured `ClaimAttributes`, and `verified_quote`), and `annotation_guidelines.md`. Zero held-out answers generated and zero held-out evaluations executed.
+
+---
+
+## 42. Held-Out 40-Question Reviewed Proposals Import & Independent Corpus Audit (`[LOG-48]`)
+
+- **Strict Freeze & Status Maintained:** Frozen v2 (`8ab8267d...`), frozen v3 core (`7798c279...`), `evaluation.py` (`7f479991...`), frozen `C12` (`c2ec2ca7...`), `V3_base`, and all calibration results remain **untouched**. Zero held-out generations or evaluations executed; all `40` test items remain **`draft_unverified`** (`verified_by="pending_human_verification"`).
+- **Archive & Validation:** Archived pre-review draft (`sha256: 10a1b492c354f316...`) to `research/results/raw/fresh_test_40_draft_pre_review_archive.jsonl`; verified proposal archive SHA-256 (`cf037307f3bdaede...`). Saved `research/data/questions/fresh_test_40_reviewed_draft.jsonl` (`sha256: ea3d5e276fa5b2756e426a5b1b3450a272aa185afd3870a5fd25e7d854b93118`, `67` draft gold claims). `validate_benchmark_dataset` on fresh `20 cal + 40 test`: `valid=True, errors=[], warnings=[]`.
+- **Independent Rel-17 Audit & `FTST-001` Replacement:**
+  - `FTST-001` (`38.321 cl.5.22.1.11`) failed Rel-17 absence check (`sl-defaultTxConfigIndex` found 5× in `ts_38_321_rel17.txt cl.5.22.1.1` + 1× ASN.1 in `38.331`). Replaced with verified unused Rel-18 clause **`TS 38.321 cl.5.33`** (`RACH-less handover`, `0` Rel-17 hits across all 8 files, `0` exclusion collisions).
+  - `FTST-002`–`FTST-006` independently confirmed absent from indexed Rel-17 across all 8 specs (`TS 38.211 V17.10.0` .. `TS 38.331 V17.17.0`).
+- **Overlaps & Child Headings Audited (`fresh_test_40_independent_audit_report.md`):**
+  - `FTST-011 ↔ FCAL-009` (`11` RLC segmentation preamble shingles), `FTST-032 ↔ Q-048` (`4` QCL wording shingles), and `FTST-040 ↔ FCAL-002` (`16` MCG/SCG preamble shingles) confirmed as permitted standard 3GPP boilerplate across disjoint clauses querying disjoint technical rules; documented without relaxing the registered `(spec, clause_id)` & `source_group` protocol.
+  - Verified `FTST-007` (`7.3.1.2.1\tFormat 1_0`) and `FTST-039` (`6.3.2.4.1.1\tHARQ-ACK`) directly in `TS 38.212 V17.13.0`.
