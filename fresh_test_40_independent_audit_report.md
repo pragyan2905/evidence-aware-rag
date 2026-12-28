@@ -1,6 +1,6 @@
-# Fresh Held-Out Test (`FTST-001`–`FTST-040`) Independent Corpus Audit & Import Report
+# Fresh Held-Out Test (`FTST-001`–`FTST-040`) Independent Corpus Audit & Lock Report
 
-> **Status:** All `40` test items (`67` draft gold claims) in `research/data/questions/fresh_test_40_reviewed_draft.jsonl` (`sha256: ea3d5e276fa5b2756e426a5b1b3450a272aa185afd3870a5fd25e7d854b93118`) remain **`draft_unverified`** (`verified_by="pending_human_verification"`). **Zero held-out answers generated; zero held-out evaluations executed.**
+> **Status:** Locked & human-verified (`annotation_status="verified"`, `verified_by="pragyan"`) in `research/data/questions/fresh_test_40_verified.jsonl` (`sha256: 47c4854edaa01f3d1c1ac4311e8bc5ef50eabcc06de2f343ebe5caec4b0bdf72`, `n=40`, `67` gold claims). Supersedes reviewed draft `fresh_test_40_reviewed_draft.jsonl` (`sha256: ea3d5e276fa5b2756e426a5b1b3450a272aa185afd3870a5fd25e7d854b93118`) after aligning `FTST-001_C1` (`release_version="Rel-17"`, `value=null`, `modality=null`) with the calibration convention. **Zero held-out evaluations executed.**
 
 ---
 
@@ -55,8 +55,18 @@
 ## 3. Source Isolation & Normalized Overlap Audit
 
 - **Exact `(ts_number, clause_id)` & `source_group` overlap:** **`0`** against `fresh_benchmark_exclusion_manifest.json` (`72` prior Qs, `187` stress-test parents, `84` excluded clauses, `60` excluded groups) and **`0`** against `fresh_calibration_20_verified.jsonl` (`38.321:5.33` verified unused in both).
-- **Structural parent-child clause relationships (`4` links, zero shared passage text):**
-  - `FTST-009` (`38.214:5.1.2.2.2`) & `FTST-018` (`38.214:5.1.2.2.3`) sit under `FCAL-007` (`38.214:5.1.2.2`) / prior `38.214:5.1`; `FTST-007`/`039` sit under prior `38.212:7.3.1` / `6.3.1`.
+- **Structural parent-child clause relationships (`9` cross-split ancestor links across `6` test items, `0` child-in-prior links, `2` within-item links; zero shared passage text):**
+  - **Test clause whose ancestor clause appears in prior/cal/exclusion manifest (`9` links):**
+    - `FTST-007` (`38.212:7.3.1.2`, `38.212:7.3.1.2.1`) ← parent `38.212:7.3.1` (`FCAL-013`) [`2` links]
+    - `FTST-009` (`38.214:5.1.2.2.2`) ← parents `38.214:5.1` (`Q-020`, `exclusion_manifest`) and `38.214:5.1.2.2` (`FCAL-007`) [`2` links]
+    - `FTST-017` (`38.214:5.1.2.2.3`) ← parents `38.214:5.1` (`Q-020`, `exclusion_manifest`) and `38.214:5.1.2.2` (`FCAL-007`) [`2` links; corrected from previous `FTST-018` mislabel]
+    - `FTST-023` (`38.212:6.3.1.2.1`) ← parent `38.212:6.3.1` (`Q-006`, `exclusion_manifest`) [`1` link]
+    - `FTST-025` (`38.214:5.1.2.3`) ← parent `38.214:5.1` (`Q-020`, `exclusion_manifest`) [`1` link]
+    - `FTST-033` (`38.214:5.1.3.1`) ← parent `38.214:5.1` (`Q-020`, `exclusion_manifest`) [`1` link]
+  - **Test clause whose descendant clause appears in prior/cal/manifest:** `0` links.
+  - **Internal `FTST` ↔ `FTST` parent-child links (`2` within-item links, `0` cross-item links):**
+    - `FTST-007` (`38.212:7.3.1.2.1`) ← `FTST-007` (`38.212:7.3.1.2`)
+    - `FTST-039` (`38.212:6.3.2.4.1.1`) ← `FTST-039` (`38.212:6.3.2.4.1`) *(clarification: sits under `38.212:6.3.2.4.1`, not `6.3.1`)*
 - **Three normalized 100-char boilerplate overlaps audited (`0` overlap in queried gold facts):**
   1. `FTST-011` (`38.322 cl.4.2.1.3.2`) ↔ `FCAL-009` (`38.322 cl.4.2.1.2.2`): `11` shingles on the shared standard RLC initial segmentation clause preamble (`"...fit within the total size of RLC PDU(s) indicated by lower layer"`). Queries **AM retransmission re-segmentation capability & unlimited count** (distinct from `FCAL-009` UM initial segmentation). **Preserved** under the registered `(spec, clause_id)` & `source_group` protocol as permitted standard boilerplate.
   2. `FTST-032` (`38.213 cl.19.2`) ↔ `Q-048`: `4` shingles on standard QCL wording (`"...quasi co-located with respect to average gain and quasi co-location 'typeA' or 'typeD' properties"`). Queries **`sdt-SearchSpace` common search space fallback** (distinct clause & distinct fact). **Preserved** and disclosed.
@@ -67,6 +77,6 @@
 
 ## 4. Per-Item Summary (`FTST-001`–`FTST-040`, `67` Draft Gold Claims)
 
-- **`FTST-001`:** Replaced (`38.321 cl.5.22.1.11` → `38.321 cl.5.33` RACH-less handover) — **sole disagreement** after Rel-17 corpus verification (`sl-defaultTxConfigIndex` found in Rel-17 `cl.5.22.1.1`).
-- **`FTST-002`–`FTST-040` (`39/40`):** Accepted all `39` reviewed draft revisions as proposed (`0` quote mismatches, `0` missing attribute values, `0` invented equations, all remain **`draft_unverified`** awaiting pragyan's explicit human sign-off).
+- **`FTST-001`:** Replaced (`38.321 cl.5.22.1.11` → `38.321 cl.5.33` RACH-less handover) — **sole disagreement** after Rel-17 corpus verification (`sl-defaultTxConfigIndex` found in Rel-17 `cl.5.22.1.1`); gold claim aligned with calibration convention (`release_version="Rel-17"`, `value=null`, `modality=null`) while preserving Rel-18 `cl.5.33` evidence.
+- **`FTST-002`–`FTST-040` (`39/40`):** Accepted all `39` reviewed revisions (`0` quote mismatches, `0` missing attribute values, `0` invented equations); all `40` items locked & verified (`annotation_status="verified"`, `verified_by="pragyan"`).
 - **Distribution (`test=40`, `67` gold claims):** `conditional_requirement=19`, `numeric_parameter=7`, `insufficient_evidence=6`, `direct_factual=4`, `normative_modality=3`, `entity_relationship=1`.
