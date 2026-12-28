@@ -783,3 +783,25 @@ Auditing `dev_dry_run_stress.json` revealed that `92.31%` accuracy with `0%` rec
   - `research/data/gold_labels/test_claim_audit_draft.jsonl`: `39c0f5d44f3bda41f0580ad2a2e4c923fa48f14e68499f387840f7dbdc5a360b`
   - `research/data/gold_labels/test_joint_gold_coverage.json`: `c967fcd1488856834160a04df8b98407293d192bc61552ae4146fd8eb00b100c` (`64/64` gold claims: `38` covered via `25` singleton + `13` joint, `26` explicitly uncovered).
 - **Tests:** Updated only the two stale pre-lock status assertions in `tests/test_benchmark_schema.py` (`test20`, `test30`) from `DRAFT_UNVERIFIED`/`pending_human_verification` to `VERIFIED`/`pragyan`; all substantive schema, uniqueness, and cross-split isolation checks preserved.
+
+---
+
+## 32. Final Frozen Held-Out Test Evaluation (`[LOG-38]`)
+
+- **Strict single-shot execution:** Run at commit `474302e` with exact frozen v2 verifier (`verifier_code_sha256: 8ab8267d4ef6550eac6f6e70a595c51d6e733dff20eb5c6d856a6da9bd594b14`), frozen operating point (`min_supported_ratio=1.0`, `abstain_on_critical_failure=True`), offline `MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli`, runtime `324.93 s`, NLI load+warmup `1,770.27 ms`, peak RSS `1,816.95 MB`. Zero post-hoc edits or tuning. Controlled stress-test evaluation kept strictly separate.
+- **Core held-out results (`n=30`, `126` claims, `64` gold claims, `21` `unknown` factual labels excluded from binary denominator):**
+  - `E0_baseline`: `30/0/0`, `cov=1.00`, `risk=0.4333`, `unans_rej=0.00 (0/4)`, `P/R/F1=0.7381/1.0000/0.8493`, `strict=0.3937`, `joint=0.5938 (38/64)`, `lat=0.0 ms`.
+  - `E1_guardrails`: `19/0/11`, `cov=0.6333`, `risk=0.4211`, `unans_rej=0.25 (1/4)`, `P/R/F1=0.7600/0.8172/0.7876`, `balAcc=0.5450`, `accCit=0.7400`, `strict=0.2816`, `joint=0.3750 (24/64)`, `lat=1.9 ms`, `AURC=0.0973 [0.633, 0.867]`.
+  - `E2_nli_only`: `9/0/21`, `cov=0.3000`, `risk=0.3333`, `unans_rej=0.75 (3/4)`, `P/R/F1=0.7838/0.6237/0.6946`, `balAcc=0.5695`, `accCit=0.7838`, `strict=0.1839`, `joint=0.2188 (14/64)`, `lat=3,275.2 ms`, `AURC=0.1199 [0.300, 0.600]`.
+  - `E3_attr_only`: `30/0/0`, `cov=1.00`, `risk=0.4333` (returned full answer), `P/R/F1=1.0000/0.1183/0.2116`, `balAcc=0.5592`, `accCit=1.0000`, `strict=0.3937`, `joint=0.5938`, `lat=57.0 ms`, `AURC=0.0000 [0.067, 0.100]`.
+  - `E4_unscoped`: `30/0/0`, `P/R/F1=0.7826/0.3871/0.5180`, `balAcc=0.5420`, `accCit=0.7826`, `lat=3,171.7 ms`, `AURC=0.0238 [0.100, 0.233]`.
+  - `E4_combined`: `30/0/0`, `P/R/F1=0.7609/0.3763/0.5036`, `balAcc=0.5215`, `accCit=0.7609`, `lat=2,144.6 ms` (`-32.4%` vs unscoped), `AURC=0.0473 [0.100, 0.233]`.
+  - `E5_combined` (frozen `1.0`): `3/0/27`, `cov=0.1000`, `risk=0.3333`, **`unans_rej=1.00 (4/4)`**, `strict=0.0690`, `joint=0.0781 (5/64)`, `lat=2,176.1 ms`, `AURC=0.0473 [0.100, 0.233]`.
+- **Key positive validation (`Q-028`):** Every other check — `citation`, `entity_attribute`, `numeric`, `modality`, `condition`, and DeBERTa NLI (`entailment`) — accepted `Q-028 C1`; only Step 5 release verification caught `supported_in_other_release_only` (`Rel-17` vs `Rel-18`). **`release:same_release_conflict` fired `0` times on `test`**, confirming v2's echo fix generalized out-of-sample.
+- **Key unfavorable findings:**
+  1. `E5` severely over-abstained (`10%` coverage vs `E2` `30%`, `E1` `63.3%`). `E4` significantly trailed `E2` on claim accuracy (`-0.1429`, 95% grouped CI `[-0.2672, -0.0250]`, unadjusted McNemar `p=0.0051`). `E5` significantly trailed `E0` on answer accuracy (`-0.3667`, CI `[-0.6000, -0.1333]`, `p=0.0192`).
+  2. `Q-030 C4` (`1/3` error inside `E5` → `33.3%` selective risk): `entity_attribute` and `condition` returned `extraction_uncertain`, and DeBERTa NLI returned `entailment` on flattened `.txt` evidence, letting `R9_nli_compensated_uncertainty` pass an unconditioned delivery bullet.
+  3. Dominant `E4` rejection reasons (`80/126`): `citation_missing` (`16`), `nli:scoped_contradiction` (`12`), `attr:entity_mismatch` (`9`), `numeric:value_mismatch` (`8`), `modality:polarity_reversal` (`8`), `attr:value_or_unit_mismatch` (`7`), `condition:unsupported_generalization` (`5`), `condition:overspecification` (`5`).
+  4. `E4 vs E3` highlights why cluster-aware CIs matter: diff `+0.1032`, 95% grouped bootstrap CI `[-0.0147, +0.2222]` (crosses `0`), vs exploratory unadjusted McNemar `p=0.0410`.
+  5. `E4 vs E4_unscoped`: `-0.0159` (CI `[-0.0602, +0.0265]`, `p=0.7266`, not significant), while scoping saved `32.4%` latency.
+- **Saved artifacts:** `research/results/tables/held_out_test_{e0_e5_results.json,summary_metrics.json,experimental_summary.md}` and `research/results/figures/held_out_test_{metric_comparison,risk_coverage,latency_comparison,category_breakdown}.png` (also copied to `/Users/pragyan2905/Downloads/held_out_test_results/`).
