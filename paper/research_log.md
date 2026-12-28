@@ -925,3 +925,26 @@ Auditing `dev_dry_run_stress.json` revealed that `92.31%` accuracy with `0%` rec
     - `band=None` (`fb=20/25 = 0.80`): **`4,224.80 ms/q`**
     - `band=0.25` (`fb=4/25 = 0.16`): **`1,649.51 ms/q`** (**`2.56×` faster verification**, **`5×` fewer fallbacks**, identical `SYN-16` & `DEV-10` decisions!).
 - **Honest Limitations:** `SYN-16` (`n=16`) saturated at `1.000` for `V3_full`, so `nli_thresholds`, `evidence_alignment`, and `max_recheck_windows` are flat on `dev` — **do NOT claim they are empirically optimal**. Final operating-point selection is deferred strictly to the **pre-registered `12`-point grid** in `paper/v3_calibration_grid.md` on the **fresh `20`-question calibration split** prior to unlocking the fresh `40`-question held-out test.
+
+---
+
+## 37. v3 Freeze at `ab8a18e`, Evaluation Fixes, C01–C12 Runner & Fresh `20 + 40` Draft Natural Benchmark (`[LOG-43]`)
+
+- **Architectural Freeze:** Verifier v3 core architecture (`research/v3/{configs,context_extractor,disagreement_recheck,evidence_mapper,generation_prompts,nli_first_fusion,pipeline,question_requirements,schemas,selective_answering}.py`) is **frozen at commit `ab8a18e`** — zero architectural redesign or heuristic optimization performed.
+  - `frozen_v2_verifier_code_sha256`: `8ab8267d4ef6550eac6f6e70a595c51d6e733dff20eb5c6d856a6da9bd594b14` (unchanged).
+  - Pre-freeze `v3_code_sha256` (`ab8a18e`): `824068beb3cdbddc0ea9ceb1c23f5f5e86f042c48ad0ebf07ba5062829697e36`.
+- **Evaluation-Only & Runner Updates:**
+  1. **Gold evidence ID → retrieved chunk UUID resolution (`research/v3/evaluation.py`):** Added `resolve_gold_evidence_chunk_uuids()` mapping `EV-*` to actual retrieved chunk UUIDs via explicit `chunk_id` or exact `(ts_number, release_version, clause_id)` + text-anchor match. Strictly separated `original_citation_support_rate` (human semantic citation support) from `repaired_evidence_gold_chunk_uuid_match_rate` (structural UUID match ONLY, explicitly NOT semantic citation support).
+  2. **Jointly satisfied gold claims & dual annotation validation (`research/v3/evaluation.py`):** `evaluate_v3_reports()` now credits jointly satisfied compound gold claims in `full_answer_correct` / `valid_partial_answer` / `overall_useful_answer_coverage` while preserving `strict_*` 1-to-1 metrics separately. Added `validate_dual_extraction_annotations()` enforcing separate independent annotation files for `legacy_v2` (`E0`, `E1`, `E2`, `E5_v2`) and `v3.0` (`NLI_policy`, `NLI_recheck`, `V3_base`, `V3_full`).
+  3. **Explicit risk denominators & zero-coverage handling (`research/v3/evaluation.py`, `research/experiments/run_v3_calibration_and_eval.py`):** Added `risk_numerator`, `risk_denominator`, `empirical_selective_risk` (`None` on zero coverage), `clopper_pearson_95_upper` (`None` on zero coverage), and fail-closed `C01`–`C12` calibration runner (`select_calibration_winner` never treats zero coverage as `0%` risk!).
+- **Tests (`pytest tests/ -q`):** **`127 passed, 0 failed, 0 xfailed in 9.14s`** (3 new smoke/unit tests in `tests/test_v3_calibration_and_eval.py`).
+- **Fresh Independent Natural Benchmark Draft (`draft_unverified`, zero evaluation run):**
+  - Prioritized over the `187`-case stress benchmark due to the one-week submission deadline.
+  - **`fresh_calibration_20_draft.jsonl` (`20` items):** All `8` specs (`38.211:4, 38.212:2, 38.213:3, 38.214:3, 38.321:2, 38.322:2, 38.323:2, 38.331:2`), `3` Rel-18-only `insufficient_evidence` + `17` shared answerable.
+  - **`fresh_test_40_draft.jsonl` (`40` items):** All `8` specs (`38.211:5, 38.212:5, 38.213:5, 38.214:5, 38.321:6, 38.322:4, 38.323:4, 38.331:6`), `6` Rel-18-only `insufficient_evidence` + `34` shared answerable.
+  - **Strict isolation verified:** Zero overlap with all `72` prior questions, all `187` controlled stress-test parents, and between fresh `calibration` and `test`.
+  - **All `60` remain `draft_unverified` (`verified_by="pending_human_verification"`).** Human must review/refine draft question phrasing, gold claims, structured attributes, and confirm Rel-18-only absence against official ETSI PDFs before verification.
+- **Exported Review Folders:**
+  - `/Users/pragyan2905/Downloads/fresh_natural_benchmark_review/` (both Markdown annotation packages, both JSONLs, `annotation_guidelines.md`, `v3_calibration_grid.md`).
+  - `/Users/pragyan2905/Downloads/blind_generation_prompt_comparison/` (`dev_prompt_blind_comparison.md` ONLY — key intentionally withheld for blind human selection!).
+- **Remaining Limitations:** Draft fresh questions are template-phrased starting points from verbatim corpus clauses and require human refinement/verification; `187`-case stress set remains secondary/unverified; `nli_thresholds` & `max_recheck_windows` await empirical selection via `C01`–`C12` on the verified fresh `20`-question calibration split.

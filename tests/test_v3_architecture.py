@@ -501,5 +501,5 @@ def test_honest_citation_eval_joint_coverage_and_real_legacy_baselines():
     jc = {"Q1": [GoldClaimCoverageEntry(gold_claim_id="Q1_C1", sufficient_claim_sets=[[cl.claim_id]])]}
     ev = evaluate_v3_reports(bench, {"Q1": rep}, {("Q1", cl.claim_id): ann}, joint_coverage_mapping=jc)
     assert ev["original_citation_support_rate"] == 0.0
-    assert ev["repaired_evidence_gold_hit_rate"] == 0.0
+    assert ev["repaired_evidence_gold_chunk_uuid_match_rate"] == 0.0
     assert ev["joint_gold_claim_coverage"]["micro_joint_coverage"] == 1.0
