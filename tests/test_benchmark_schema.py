@@ -180,7 +180,7 @@ def test_batch20_validates_jointly_without_leakage():
     test20 = [it for it in batch20_items if it.split == DatasetSplit.TEST]
     assert len(cal20) == 10 and len(test20) == 10
     assert all(it.annotation_status == AnnotationStatus.VERIFIED and it.verified_by == "pragyan" for it in cal20)
-    assert all(it.annotation_status == AnnotationStatus.DRAFT_UNVERIFIED and it.verified_by == "pending_human_verification" for it in test20)
+    assert all(it.annotation_status == AnnotationStatus.VERIFIED and it.verified_by == "pragyan" for it in test20)
     assert all(len(item.evidence) >= 1 and all(e.chunk_id for e in item.evidence) for item in batch20_items)
 
     # All 8 specifications must be represented in batch20
@@ -228,7 +228,7 @@ def test_batch30_and_full_benchmark_60_isolated():
     test30 = [it for it in batch30_items if it.split == DatasetSplit.TEST]
     assert len(cal30) == 10 and len(test30) == 20
     assert all(it.annotation_status == AnnotationStatus.VERIFIED and it.verified_by == "pragyan" for it in cal30)
-    assert all(it.annotation_status == AnnotationStatus.DRAFT_UNVERIFIED and it.verified_by == "pending_human_verification" for it in test30)
+    assert all(it.annotation_status == AnnotationStatus.VERIFIED and it.verified_by == "pragyan" for it in test30)
     assert all(len(item.evidence) >= 1 and all(e.chunk_id for e in item.evidence) for item in batch30_items)
 
     # New structured benchmark = 60 items (10 dev, 20 calibration, 30 test)

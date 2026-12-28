@@ -1,0 +1,558 @@
+{
+  "split": "test",
+  "annotation_status": "verified",
+  "annotated_by": "pragyan",
+  "provenance_notes": "Final human sign-off by pragyan (single human reviewer, AI-assisted blind audit; not independent multi-annotator verification). Evaluation-only artifact; never supplied to verifier.",
+  "questions": {
+    "Q-021": [
+      {
+        "gold_claim_id": "Q-021_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": ""
+      },
+      {
+        "gold_claim_id": "Q-021_C2",
+        "sufficient_claim_sets": [
+          [
+            "C2"
+          ]
+        ],
+        "notes": ""
+      }
+    ],
+    "Q-022": [
+      {
+        "gold_claim_id": "Q-022_C1",
+        "sufficient_claim_sets": [],
+        "notes": "Uncovered under proposed annotations (incomplete, ambiguous, contradicted, or unsupported)."
+      },
+      {
+        "gold_claim_id": "Q-022_C2",
+        "sufficient_claim_sets": [],
+        "notes": "Uncovered under proposed annotations (incomplete, ambiguous, contradicted, or unsupported)."
+      },
+      {
+        "gold_claim_id": "Q-022_C3",
+        "sufficient_claim_sets": [],
+        "notes": "Uncovered under proposed annotations (incomplete, ambiguous, contradicted, or unsupported)."
+      }
+    ],
+    "Q-023": [
+      {
+        "gold_claim_id": "Q-023_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1",
+            "C3"
+          ]
+        ],
+        "notes": ""
+      },
+      {
+        "gold_claim_id": "Q-023_C2",
+        "sufficient_claim_sets": [
+          [
+            "C2",
+            "C4"
+          ]
+        ],
+        "notes": ""
+      }
+    ],
+    "Q-024": [
+      {
+        "gold_claim_id": "Q-024_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": ""
+      },
+      {
+        "gold_claim_id": "Q-024_C2",
+        "sufficient_claim_sets": [
+          [
+            "C2",
+            "C3",
+            "C4"
+          ]
+        ],
+        "notes": ""
+      }
+    ],
+    "Q-025": [
+      {
+        "gold_claim_id": "Q-025_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": ""
+      },
+      {
+        "gold_claim_id": "Q-025_C2",
+        "sufficient_claim_sets": [
+          [
+            "C2"
+          ]
+        ],
+        "notes": ""
+      },
+      {
+        "gold_claim_id": "Q-025_C3",
+        "sufficient_claim_sets": [
+          [
+            "C3"
+          ]
+        ],
+        "notes": ""
+      }
+    ],
+    "Q-026": [
+      {
+        "gold_claim_id": "Q-026_C1",
+        "sufficient_claim_sets": [],
+        "notes": "Uncovered under proposed annotations (incomplete, ambiguous, contradicted, or unsupported)."
+      },
+      {
+        "gold_claim_id": "Q-026_C2",
+        "sufficient_claim_sets": [],
+        "notes": "Uncovered under proposed annotations (incomplete, ambiguous, contradicted, or unsupported)."
+      }
+    ],
+    "Q-027": [
+      {
+        "gold_claim_id": "Q-027_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1",
+            "C2"
+          ]
+        ],
+        "notes": ""
+      },
+      {
+        "gold_claim_id": "Q-027_C2",
+        "sufficient_claim_sets": [],
+        "notes": "Uncovered under proposed annotations (incomplete, ambiguous, contradicted, or unsupported)."
+      }
+    ],
+    "Q-028": [
+      {
+        "gold_claim_id": "Q-028_C1",
+        "sufficient_claim_sets": [],
+        "notes": "Uncovered under proposed annotations (incomplete, ambiguous, contradicted, or unsupported)."
+      }
+    ],
+    "Q-029": [
+      {
+        "gold_claim_id": "Q-029_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1",
+            "C2",
+            "C3"
+          ]
+        ],
+        "notes": "Joint credit ONLY for the three invariant numerical facts independently supported by both releases (no cross-release list coverage)."
+      },
+      {
+        "gold_claim_id": "Q-029_C2",
+        "sufficient_claim_sets": [],
+        "notes": "Uncovered under proposed annotations (incomplete, ambiguous, contradicted, or unsupported)."
+      },
+      {
+        "gold_claim_id": "Q-029_C3",
+        "sufficient_claim_sets": [],
+        "notes": "Uncovered under proposed annotations (incomplete, ambiguous, contradicted, or unsupported)."
+      }
+    ],
+    "Q-030": [
+      {
+        "gold_claim_id": "Q-030_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1",
+            "C2"
+          ]
+        ],
+        "notes": ""
+      },
+      {
+        "gold_claim_id": "Q-030_C2",
+        "sufficient_claim_sets": [],
+        "notes": "Uncovered under proposed annotations (incomplete, ambiguous, contradicted, or unsupported)."
+      }
+    ],
+    "Q-041": [
+      {
+        "gold_claim_id": "Q-041_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1",
+            "C2"
+          ]
+        ],
+        "notes": ""
+      },
+      {
+        "gold_claim_id": "Q-041_C2",
+        "sufficient_claim_sets": [
+          [
+            "C3"
+          ]
+        ],
+        "notes": ""
+      }
+    ],
+    "Q-042": [
+      {
+        "gold_claim_id": "Q-042_C1",
+        "sufficient_claim_sets": [],
+        "notes": "Uncovered under proposed annotations (incomplete, ambiguous, contradicted, or unsupported)."
+      },
+      {
+        "gold_claim_id": "Q-042_C2",
+        "sufficient_claim_sets": [
+          [
+            "C7"
+          ]
+        ],
+        "notes": ""
+      }
+    ],
+    "Q-043": [
+      {
+        "gold_claim_id": "Q-043_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": ""
+      },
+      {
+        "gold_claim_id": "Q-043_C2",
+        "sufficient_claim_sets": [
+          [
+            "C2"
+          ]
+        ],
+        "notes": ""
+      }
+    ],
+    "Q-044": [
+      {
+        "gold_claim_id": "Q-044_C1",
+        "sufficient_claim_sets": [
+          [
+            "C2",
+            "C3",
+            "C4"
+          ]
+        ],
+        "notes": ""
+      },
+      {
+        "gold_claim_id": "Q-044_C2",
+        "sufficient_claim_sets": [],
+        "notes": "Uncovered under proposed annotations (incomplete, ambiguous, contradicted, or unsupported)."
+      }
+    ],
+    "Q-045": [
+      {
+        "gold_claim_id": "Q-045_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": ""
+      },
+      {
+        "gold_claim_id": "Q-045_C2",
+        "sufficient_claim_sets": [
+          [
+            "C2"
+          ]
+        ],
+        "notes": ""
+      }
+    ],
+    "Q-046": [
+      {
+        "gold_claim_id": "Q-046_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": ""
+      },
+      {
+        "gold_claim_id": "Q-046_C2",
+        "sufficient_claim_sets": [
+          [
+            "C2"
+          ]
+        ],
+        "notes": ""
+      }
+    ],
+    "Q-047": [
+      {
+        "gold_claim_id": "Q-047_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": ""
+      },
+      {
+        "gold_claim_id": "Q-047_C2",
+        "sufficient_claim_sets": [],
+        "notes": "Uncovered under proposed annotations (incomplete, ambiguous, contradicted, or unsupported)."
+      }
+    ],
+    "Q-048": [
+      {
+        "gold_claim_id": "Q-048_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1",
+            "C2"
+          ]
+        ],
+        "notes": ""
+      }
+    ],
+    "Q-049": [
+      {
+        "gold_claim_id": "Q-049_C1",
+        "sufficient_claim_sets": [],
+        "notes": "Uncovered under proposed annotations (incomplete, ambiguous, contradicted, or unsupported)."
+      },
+      {
+        "gold_claim_id": "Q-049_C2",
+        "sufficient_claim_sets": [],
+        "notes": "Uncovered under proposed annotations (incomplete, ambiguous, contradicted, or unsupported)."
+      }
+    ],
+    "Q-050": [
+      {
+        "gold_claim_id": "Q-050_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": ""
+      },
+      {
+        "gold_claim_id": "Q-050_C2",
+        "sufficient_claim_sets": [],
+        "notes": "Uncovered under proposed annotations (incomplete, ambiguous, contradicted, or unsupported)."
+      }
+    ],
+    "Q-051": [
+      {
+        "gold_claim_id": "Q-051_C1",
+        "sufficient_claim_sets": [],
+        "notes": "Uncovered under proposed annotations (incomplete, ambiguous, contradicted, or unsupported)."
+      },
+      {
+        "gold_claim_id": "Q-051_C2",
+        "sufficient_claim_sets": [
+          [
+            "C3"
+          ]
+        ],
+        "notes": ""
+      },
+      {
+        "gold_claim_id": "Q-051_C3",
+        "sufficient_claim_sets": [
+          [
+            "C4",
+            "C5"
+          ]
+        ],
+        "notes": ""
+      }
+    ],
+    "Q-052": [
+      {
+        "gold_claim_id": "Q-052_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": ""
+      },
+      {
+        "gold_claim_id": "Q-052_C2",
+        "sufficient_claim_sets": [
+          [
+            "C3"
+          ]
+        ],
+        "notes": ""
+      },
+      {
+        "gold_claim_id": "Q-052_C3",
+        "sufficient_claim_sets": [],
+        "notes": "Uncovered under proposed annotations (incomplete, ambiguous, contradicted, or unsupported)."
+      }
+    ],
+    "Q-053": [
+      {
+        "gold_claim_id": "Q-053_C1",
+        "sufficient_claim_sets": [
+          [
+            "C2"
+          ]
+        ],
+        "notes": ""
+      },
+      {
+        "gold_claim_id": "Q-053_C2",
+        "sufficient_claim_sets": [
+          [
+            "C3"
+          ]
+        ],
+        "notes": ""
+      }
+    ],
+    "Q-054": [
+      {
+        "gold_claim_id": "Q-054_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1",
+            "C2",
+            "C3"
+          ]
+        ],
+        "notes": ""
+      },
+      {
+        "gold_claim_id": "Q-054_C2",
+        "sufficient_claim_sets": [],
+        "notes": "Uncovered under proposed annotations (incomplete, ambiguous, contradicted, or unsupported)."
+      },
+      {
+        "gold_claim_id": "Q-054_C3",
+        "sufficient_claim_sets": [
+          [
+            "C7"
+          ]
+        ],
+        "notes": ""
+      }
+    ],
+    "Q-055": [
+      {
+        "gold_claim_id": "Q-055_C1",
+        "sufficient_claim_sets": [],
+        "notes": "Uncovered under proposed annotations (incomplete, ambiguous, contradicted, or unsupported)."
+      },
+      {
+        "gold_claim_id": "Q-055_C2",
+        "sufficient_claim_sets": [
+          [
+            "C7"
+          ]
+        ],
+        "notes": ""
+      },
+      {
+        "gold_claim_id": "Q-055_C3",
+        "sufficient_claim_sets": [
+          [
+            "C8",
+            "C9"
+          ]
+        ],
+        "notes": ""
+      },
+      {
+        "gold_claim_id": "Q-055_C4",
+        "sufficient_claim_sets": [],
+        "notes": "Uncovered under proposed annotations (incomplete, ambiguous, contradicted, or unsupported)."
+      }
+    ],
+    "Q-056": [
+      {
+        "gold_claim_id": "Q-056_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": ""
+      },
+      {
+        "gold_claim_id": "Q-056_C2",
+        "sufficient_claim_sets": [],
+        "notes": "Uncovered under proposed annotations (incomplete, ambiguous, contradicted, or unsupported)."
+      },
+      {
+        "gold_claim_id": "Q-056_C3",
+        "sufficient_claim_sets": [],
+        "notes": "Uncovered under proposed annotations (incomplete, ambiguous, contradicted, or unsupported)."
+      }
+    ],
+    "Q-057": [
+      {
+        "gold_claim_id": "Q-057_C1",
+        "sufficient_claim_sets": [],
+        "notes": "Uncovered under proposed annotations (incomplete, ambiguous, contradicted, or unsupported)."
+      },
+      {
+        "gold_claim_id": "Q-057_C2",
+        "sufficient_claim_sets": [
+          [
+            "C2",
+            "C6",
+            "C8"
+          ]
+        ],
+        "notes": ""
+      }
+    ],
+    "Q-058": [
+      {
+        "gold_claim_id": "Q-058_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": ""
+      }
+    ],
+    "Q-059": [
+      {
+        "gold_claim_id": "Q-059_C1",
+        "sufficient_claim_sets": [],
+        "notes": "Uncovered under proposed annotations (incomplete, ambiguous, contradicted, or unsupported)."
+      }
+    ],
+    "Q-060": [
+      {
+        "gold_claim_id": "Q-060_C1",
+        "sufficient_claim_sets": [],
+        "notes": "Uncovered under proposed annotations (incomplete, ambiguous, contradicted, or unsupported)."
+      }
+    ]
+  }
+}

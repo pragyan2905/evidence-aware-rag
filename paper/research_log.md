@@ -750,3 +750,36 @@ Auditing `dev_dry_run_stress.json` revealed that `92.31%` accuracy with `0%` rec
   - `research/data/gold_labels/test_claim_audit_draft.jsonl`: **`126` `draft_unverified` claims** across `30` test questions (`Q-021`:2, `Q-022`:6, `Q-023`:4, `Q-024`:4, `Q-025`:3, `Q-026`:2, `Q-027`:3, `Q-028`:1, `Q-029`:6, `Q-030`:6, `Q-041`:3, `Q-042`:7, `Q-043`:2, `Q-044`:5, `Q-045`:2, `Q-046`:3, `Q-047`:5, `Q-048`:2, `Q-049`:8, `Q-050`:3, `Q-051`:5, `Q-052`:3, `Q-053`:3, `Q-054`:8, `Q-055`:13, `Q-056`:3, `Q-057`:8, `Q-058`:2, `Q-059`:2, `Q-060`:2); SHA-256 `160f9ef856093805606e078b0d8dd5230e9a41435e88d00b63cce1f6b9b653d3`.
   - `test_claim_audit_package.md`: SHA-256 `53168ce041009a58115f095b9b2461e465c573e1fe087a55fa3e2a495b6bb69f`.
   - Exported all three deliverables (`test_claim_audit_package.md`, `test_claim_audit_draft.jsonl`, `test_e0_generations.jsonl`) to `/Users/pragyan2905/Downloads/`. Held-out evaluation **NOT** executed pending completion of human claim annotation.
+
+---
+
+## 30. Import of AI-Assisted Held-Out Claim Proposals & `64`-Entry Joint Coverage Draft (`[LOG-36]`)
+
+- **Status:** All `126` generated claims in `research/data/gold_labels/test_claim_audit_draft.jsonl` and all `64` gold-claim entries in `research/data/gold_labels/test_joint_gold_coverage.json` remain **`draft_unverified`** (`annotated_by="pending_human_verification"`) pending single-human-reviewer sign-off by `pragyan` (not independent multi-annotator verification).
+- **Pre-import archive:** Original unlabelled `126`-claim draft preserved at `research/results/raw/test_claim_audit_pre_import_126_draft.jsonl`.
+- **Integrity:** `126/126` records matched by exact `(question_id, claim_id, immutable claim_hash)`; `claim_text`, `inline_citations`, cached answers, evidence, locked `60`-question benchmark, frozen v2 verifier (`8ab8267d...`), and thresholds (`min_supported_ratio=1.0`, `abstain_on_critical_failure=True`) untouched. Zero held-out evaluation executed.
+- **Proposed distributions (`126` claims):** `factually_correct` (`true=98`, `unknown=20`, `false=8`), `retrieved_evidence_supported` (`entailed=93`, `partially_supported=15`, `ambiguous=10`, `not_stated=5`, `contradicted=3`), `citation_supported` (`true=80`, `false=46`), `completeness_tag` (`essential_gold_match=25`, `auxiliary=96`, `unexpected_extra=5`).
+- **Joint coverage draft (`64` gold claims):** `38` with `>=1` candidate set (`25` singleton + `13` joint, `0` overlaps; `Q-029_C1` restricted strictly to invariant numerical facts across both releases), `26` explicitly uncovered (`sufficient_claim_sets: []`).
+- **Flagged borderline items for human sign-off (no silent edits):** `Q-026 C1/C2` (double negation vs parentheticals), `Q-054 C6` (`COUNT` vs explicit `32 bits`), `Q-059 C1/C2` (`P_CMAX` stripped from `.txt` corpus), and `Q-057 C4` (negative field-absence claim without inline citation). Full cross-check exported to Downloads (`test_claim_import_disagreement_report.md`).
+
+---
+
+## 31. Final Human Sign-Off on `126` Test Claims & `64` Joint Coverage Entries (`[LOG-37]`)
+
+### Adjudication of Four Disputed / Borderline Cases
+1. **`Q-026 C1, C2` — Retained `false` / `contradicted` / `citation_supported=false` / `auxiliary`:** Raw Gemini text literally prohibits `"not segmenting"` and `"not including any RLC headers"` (double negation directly contradicting TS 38.322 cl. `4.2.1.1.2`), even though parentheticals state the intended rules; retained literal judgment rather than applying a charitable override.
+2. **`Q-054 C6` — Updated to `factually_correct="unknown"`, `retrieved_evidence_supported="not_stated"` (retaining `citation_supported=false`, `completeness_tag="unexpected_extra"`, `matched_gold_claim_id=null`):** While NR PDCP `COUNT` is 32 bits, the generated claim says `"the full COUNT length (or associated sub-fields depending on configuration such as Length of PDCP SN)"` without stating 32 bits, making it indeterminate/ungrounded rather than definitively contradicted.
+3. **`Q-059 C1, C2` — Retained `unknown` / `partially_supported` / `citation_supported=false` / `auxiliary`:** Because `.txt` extraction stripped inline threshold symbols from `ts_38_213_rel18.txt` cl. `16.2.5`, Gemini's `$P_{\text{CMAX}}$` cannot be independently verified from the indexed corpus alone (conservative corpus-grounded labeling preserved).
+4. **`Q-057 C4` — Retained `true` / `entailed` / `citation_supported=false` / `auxiliary`:** *"It does not carry an embedded SCI format."* Grounded by the complete `8.3.1.2` field listing (no embedded SCI field in SCI 1-B), while `citation_supported=false` accurately penalizes the missing inline citation.
+
+### Locked Verified State & SHA-256 Hashes
+- **Provenance:** Final human sign-off by `pragyan` (single human reviewer, AI-assisted blind audit; not independent multi-annotator verification).
+- **Verified `126`-claim distributions (`research/data/gold_labels/test_claim_audit_draft.jsonl`):**
+  - `factually_correct`: `true=98`, `unknown=21`, `false=7`
+  - `retrieved_evidence_supported`: `entailed=93`, `partially_supported=15`, `ambiguous=10`, `not_stated=6`, `contradicted=2`
+  - `citation_supported`: `true=80`, `false=46`
+  - `completeness_tag`: `essential_gold_match=25`, `auxiliary=96`, `unexpected_extra=5`
+- **Verified SHA-256 hashes:**
+  - `research/data/gold_labels/test_claim_audit_draft.jsonl`: `39c0f5d44f3bda41f0580ad2a2e4c923fa48f14e68499f387840f7dbdc5a360b`
+  - `research/data/gold_labels/test_joint_gold_coverage.json`: `c967fcd1488856834160a04df8b98407293d192bc61552ae4146fd8eb00b100c` (`64/64` gold claims: `38` covered via `25` singleton + `13` joint, `26` explicitly uncovered).
+- **Tests:** Updated only the two stale pre-lock status assertions in `tests/test_benchmark_schema.py` (`test20`, `test30`) from `DRAFT_UNVERIFIED`/`pending_human_verification` to `VERIFIED`/`pragyan`; all substantive schema, uniqueness, and cross-split isolation checks preserved.
