@@ -690,3 +690,56 @@ Auditing `dev_dry_run_stress.json` revealed that `92.31%` accuracy with `0%` rec
 - **Regression test status:** Research suite `pytest tests/ -q`: **`109 passed, 0 failed, 0 xfailed`** (in `8.40s`). Original application suite (`existing_application/tests/run_pipeline_test.py`) still separately affected by optional `ddgs` dependency collection issue.
 - **Recommendation:** Freeze **v2** (`8ab8267d...`, `min_supported_ratio=1.0, abstain_on_critical_failure=True`) for held-out `test` evaluation alongside independent `E1_guardrails` and `E2_nli_only` baselines, because it preserves identical non-inflated recall/coverage while eliminating the spurious `same_release_conflict` echo, fixing `Q-010_C3`, and correcting retained-content, `AURC`, and citation-support reporting. Only the untouched `test` split (`30` items) can provide an independent assessment of v2 vs `E2_nli_only`.
 - **Approval & Freeze Status:** Approved by `pragyan` at commit `8d24db9` (`min_supported_ratio=1.0`, `abstain_on_critical_failure=True`). All verifier code, thresholds, evaluation definitions, and experimental configurations are now frozen; no further algorithm development is authorized. All `30` `test` items exported as `draft_unverified` (`test_annotation_package.md`) for human review before any test generation or held-out evaluation.
+
+---
+
+## 27. Held-Out Test Benchmark Audit Corrections (`[LOG-33]`)
+
+### Scope & Freeze Status
+- Applied human-reviewed audit corrections to the `30` held-out `test` items (`Q-021`–`Q-030` in `natural_questions_batch20.jsonl`, `Q-041`–`Q-060` in `natural_questions_batch30.jsonl`).
+- **All `30` test items remain `draft_unverified` (`verified_by="pending_human_verification"`) pending final human sign-off.**
+- Removed duplicate `research/data/questions/test_questions.jsonl` from the canonical benchmark directory; exported standalone `test_questions.jsonl` and `test_correction_report.md` only to Downloads.
+- **Frozen v2 verifier (`8ab8267d...`), thresholds (`min_supported_ratio=1.0`, `abstain_on_critical_failure=True`), retrieval pipeline, generation configuration, and evaluation methodology untouched.** Zero test answers generated; zero test experiments run.
+
+### Counts & Dataset Integrity
+- **Gold-claim count on `test` split:** **`61` → `64`** (`+3`: added `Q-051_C3`, `Q-052_C3`, `Q-055_C3` and renumbered old `Q-055_C3` → `Q-055_C4`).
+- **Verbatim `verified_quote` anchors:** Replaced all `28` non-verbatim quotes with exact contiguous substrings verified against `evidence[].text` (`30 / 30` exact substring matches).
+- **60-question canonical validation (`validate_benchmark_dataset`):** `valid=True`, `dev=10`, `calibration=20`, `test=30`, `verified=30`, `draft_unverified=30`, `60/60` unique IDs, `0` errors, `0` warnings.
+
+### Independent Corpus Cross-Checks & Substantive Corrections
+- **`Q-022`:** Preserved CRC scrambling condition in `C1`–`C3` texts/attributes and added `EV-022_A` to `C2`–`C3`.
+- **`Q-023`:** Verified both `6.1.3.4 Timing Advance Command MAC CE` and `6.1.3.4a Absolute Timing Advance Command MAC CE` exist in `ts_38_321_rel17.txt` (shared chunk `EV-023`); updated question & `gold_clause_ids` to `["6.1.3.4", "6.1.3.4a"]` and attributed `C2` to `6.1.3.4a`.
+- **`Q-025`:** Added parent `pdcp-Duplication` configuration condition to `C1`–`C3` texts and attributes.
+- **`Q-027`:** Preserved `"as if the field were absent"` wording in both the optional-field and clause `10.4` branches.
+- **`Q-028` (`ScheduledCell-ListDCI-1-3` exact search across all `16` corpus files):** `0` hits in all `8` Rel-17 files (`ts_38_214_rel17.txt=0`, `ts_38_213_rel17.txt=0`, `ts_38_212_rel17.txt=0`); `3` hits in Rel-18 (`ts_38_214_rel18.txt=2`, `ts_38_213_rel18.txt=1`). Removed unsupported release-wide absence/introduction assertions; retained `evidence_sufficiency="insufficient"` and `expected_behavior="abstain"`.
+- **`Q-029` & `Q-049`:** Preserved `evidence_sufficiency="ambiguous"` and set `expected_behavior="answer"` for complete cross-release comparisons. Added Rel-18 `R`-replaces-`L` exception (`Q-029`) and triggered `STATUS PDU` + `t-StatusProhibit` condition (`Q-049`).
+- **`Q-030` & `Q-055`:** Preserved upper-layer suspend / `t-Reordering` running / MRB exception (`Q-030`) and added separate `Q-055_C3` for `RX_DELIV` updating, renumbering timer claim to `Q-055_C4`. **Unresolved artifact note:** `.txt` extraction flattens nested bullets to single-level `-\t` in `ts_38_323_rel17.txt` (`5.1.4`) and `ts_38_323_rel18.txt` (`5.16.2`); confirm final timer-bullet nesting against original Word/PDF specs.
+- **`Q-042`, `Q-046`, `Q-047`, `Q-051`, `Q-052`, `Q-053`, `Q-054`, `Q-056`, `Q-057`:** Applied all requested qualifiers/splits (`Q-042` capability qualifier; `Q-046` `>=2` RLC entities + DSR/Buffer Size context; `Q-047` UL-SCH/LCP/not-cancelled; `Q-051_C3` delta config rule with `"unless explicitly stated otherwise"`; `Q-052_C3` descriptive initial deactivation; `Q-053` lower-layer UMD PDU submission; `Q-054` clause `5.3` + full bitmap length formula; `Q-056` UE-based TA config + target SpCell measurement + clause `5.12` MAC reset; `Q-057` `sl-SRC-ID-LenDedicatedSL-PRS-RP` + `0 bit otherwise` and removed unsupported stage assertions).
+- **`Q-058`–`Q-060` (external specs confirmed absent from 16-file corpus: `TS 37.324`, `TS 38.101-1`, `TS 38.215`):** Rewrote `C1` to `entailed` delegation/reference claims preserving exact conditions (`Q-058` no-associated-MRB, `Q-059` TS 38.101-1 power-reduction requirement with stripped math symbols noted, `Q-060` TS 38.215 reference & `nr-RSCPD` reporting) while keeping question-level `evidence_sufficiency="insufficient"` and `expected_behavior="abstain"`. Corpus inventory facts kept separate in `notes`.
+
+---
+
+## 28. Final Pre-Lock Test Corrections & Corpus-Extraction Limitations (`[LOG-34]`)
+
+- **Status:** All `30` held-out test items remain `draft_unverified` pending final human confirmation (`64` gold claims, `30/30` exact verbatim `verified_quote` anchors, `validate_benchmark_dataset` `valid=True`, `0` errors, `0` warnings). Frozen v2 verifier (`8ab8267d...`), thresholds (`min_supported_ratio=1.0`, `abstain_on_critical_failure=True`), retrieval, generation, and evaluation methodology unchanged.
+- **`Q-030` (TS 38.323 cl. `5.1.4`):** Both stopping/resetting `t-Reordering` and delivering stored PDCP SDUs are conditioned on `t-Reordering` running; `RX_NEXT`/`RX_DELIV` initialization remains outside that timer condition (except for MRB). **Revision check:** Corpus file `ts_38_323_rel17.txt` is **`3GPP TS 38.323 V17.5.0 (2023-06)`**, a minor revision discrepancy relative to the referenced ETSI PDF `V17.4.0` (clause `5.1.4` text matches).
+- **`Q-055` (TS 38.323 cl. `5.16.2`):** Added outer `RX_DELIV <= largest discarded COUNT` condition to both timer branches of `Q-055_C4`, `expected_answer`, and attributes; preserved consecutive delivery including discarded SDU COUNT positions with header decompression (if not decompressed before) in `Q-055_C3` and `expected_answer`. **Revision check:** Corpus file `ts_38_323_rel18.txt` is **`3GPP TS 38.323 V18.5.0 (2025-03)`**, exact match to the referenced ETSI PDF `V18.5.0`.
+- **`Q-059`:** Set `Q-059_C1.attributes.unit = null` because extracted evidence does not explicitly establish `dBm`; retained `insufficient` / `abstain`.
+- **`Q-028`:** Kept `insufficient` / `abstain`; moved corpus search counts (`0` Rel-17 / `3` Rel-18 hits for `ScheduledCell-ListDCI-1-3`) into `notes` so they are not required in a correct generated answer.
+- **Corpus-extraction limitations (indexed evidence NOT modified or reconstructed):**
+  1. Loss of nested procedural bullet indentation (flattened to single-level `-\t` markers) in `.txt` conversions (e.g., `TS 38.323` `5.1.4`, `5.16.2`).
+  2. Stripping of inline mathematical symbols/formulas (e.g., `TS 38.213` `16.2.5`, leaving blank placeholders around `[8-1, TS 38.101-1]`).
+
+---
+
+## 29. Held-Out Benchmark Lock (`60 / 60` Verified) & SHA-256 Hashes (`[LOG-35]`)
+
+- **Approval & Provenance:** Approved by `pragyan` (single human reviewer, AI-assisted evidence auditing; not independent multi-annotator verification). All `30` `test` items (`Q-021`–`Q-030`, `Q-041`–`Q-060`; `64` gold claims) marked `annotation_status="verified"`, `verified_by="pragyan"`.
+- **Canonical validation (`validate_benchmark_dataset`):** `valid=True`, `total_items=60` (`dev=10`, `calibration=20`, `test=30`), `verified=60`, `draft_unverified=0`, `0` errors, `0` warnings.
+- **Locked SHA-256 hashes** (also saved at `research/results/locked_benchmark_hashes.json`):
+  - `natural_questions_pilot10.jsonl`: `26e41d6697bba0bf2d87d028c39e35898b2f17e5d761cd8522925b1e9ee44ca5`
+  - `natural_questions_batch20.jsonl`: `e48a7db25127052186136b8873907997e4a3d033c55998ed441deb275934afcf`
+  - `natural_questions_batch30.jsonl`: `3b865d89f61ca756c4701f411a06ffd5a402a79613be0f5df1b099613b84e907`
+  - `canonical_60_sorted_json`: `52f59681f2fc0fba2ddf2b653088ab7a5b0bd936acf4a29f1c28bf0f6f601711`
+  - `test_30_sorted_json`: `e9ece3050d61728c1fba9b64fedc216c14039e3f27a3955efc976d7e2131292b`
+- **Freeze status:** Frozen v2 verifier (`8ab8267d...`), thresholds (`min_supported_ratio=1.0`, `abstain_on_critical_failure=True`), retrieval (`enable_hyde=False, top_k=5, max_context_tokens=4000, web_fallback=False`), and generator (`gemini-3.5-flash-lite`) remain untouched.

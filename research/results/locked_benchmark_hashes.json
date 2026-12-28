@@ -1,0 +1,39 @@
+{
+  "marked_verified_count": 30,
+  "test_gold_claims_count": 64,
+  "validation": {
+    "valid": true,
+    "total_items": 60,
+    "split_counts": {
+      "dev": 10,
+      "calibration": 20,
+      "test": 30
+    },
+    "category_counts": {
+      "direct_factual": 8,
+      "numeric_parameter": 9,
+      "entity_relationship": 9,
+      "conditional_requirement": 10,
+      "normative_modality": 9,
+      "multi_clause_reasoning": 8,
+      "insufficient_evidence": 7,
+      "contradictory_evidence": 0,
+      "multi_claim_multi_clause": 0,
+      "release_version_sensitive": 0,
+      "adversarial_misleading": 0
+    },
+    "annotation_status_counts": {
+      "draft_unverified": 0,
+      "verified": 60
+    },
+    "errors": [],
+    "warnings": []
+  },
+  "sha256": {
+    "natural_questions_pilot10.jsonl": "26e41d6697bba0bf2d87d028c39e35898b2f17e5d761cd8522925b1e9ee44ca5",
+    "natural_questions_batch20.jsonl": "e48a7db25127052186136b8873907997e4a3d033c55998ed441deb275934afcf",
+    "natural_questions_batch30.jsonl": "3b865d89f61ca756c4701f411a06ffd5a402a79613be0f5df1b099613b84e907",
+    "canonical_60_sorted_json": "52f59681f2fc0fba2ddf2b653088ab7a5b0bd936acf4a29f1c28bf0f6f601711",
+    "test_30_sorted_json": "e9ece3050d61728c1fba9b64fedc216c14039e3f27a3955efc976d7e2131292b"
+  }
+}
