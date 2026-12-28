@@ -1,132 +1,74 @@
-# Verifier v3 Improvement Plan (Design Proposal Only — NOT Implemented)
+# Verifier v3 Architecture & Improvement Plan (Revised — Design Only, NOT Implemented)
 
-> **Freeze & Independence Notice:** This document is strictly a post-evaluation engineering roadmap derived from the observed failure modes of frozen **v2** (`8ab8267d...`) across the `calibration` (`n=20`, `79` claims) and `test` (`n=30`, `126` claims) splits. **No v3 code changes have been implemented.** All existing v1/v2 code, thresholds, cached generations, and held-out results are preserved untouched. **Any v3 system MUST be evaluated on a newly collected, independent held-out benchmark** — the existing `30`-question `test` split is now consumed for diagnostics and cannot serve as an independent evaluation of v3.
+> **Hard Constraints & Freeze Notice:** Apple Silicon M4 (16 GB unified memory), local/free-tier only, no paid APIs, no fine-tuning, no generative LLM judge, reuse cached `MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli`, preserve existing Qdrant retrieval initially, preserve all frozen v1/v2 artifacts/labels/caches. **Zero v3 code implemented.** All previous held-out natural questions (`n=30`) are now **diagnostic data** and must NEVER be presented as independent v3 results.
 
----
-
-## Executive Diagnosis of Frozen v2
-
-On the untouched held-out `test` split (`n=30`, `126` claims, `26` answerable / `4` unanswerable), frozen **v2** achieved `4/4` (`100%`) unanswerable rejection (notably catching `Q-028` wrong-release attribution missed by `E1`/`E2`), but suffered severe over-abstention: **`23/26` (`88.5%`) false abstentions**, **`10.0%` coverage** (`3/30`), **`33.3%` selective risk** (`1/3` error on `Q-030 C4`), and **lower claim-verification accuracy than standalone DeBERTa NLI (`E2`)** (`-0.1429`, 95% grouped CI `[-0.2672, -0.0250]`, `F1` `0.5036` vs `0.6946`).
+*(See [v2_failure_analysis.md](file:///Users/pragyan2905/research_paper/paper/v2_failure_analysis.md) for the exact empirical diagnosis motivating each component, and [v3_fusion_decision_table.md](file:///Users/pragyan2905/research_paper/paper/v3_fusion_decision_table.md) for the formal rule table.)*
 
 ---
 
-## Detailed Improvement Matrix
+## B1. Question Requirement Extraction (`research/verification/question_requirements.py`, planned)
+- **Type:** Deterministic lightweight parser *(zero LLM calls, zero gold inputs)*.
+- **Extracts:** requested entities, parameters/identifiers (`T\d{3}`, camelCase/hyphenated 3GPP IEs), requested numeric quantities/units, requested releases (`Rel-17`/`Rel-18`), explicit conditions, subquestions (split on `and`/`versus`/numbered clauses), comparison requirements, and expected answer type (`fact`, `comparison`, `numeric`, `procedure`, `normative`).
+- **Claim mapping:** Maps extracted generated claims to requirements via deterministic entity/parameter/lexical overlap (strictly inference-time — **never** reads gold claims, gold attributes, human completeness tags, mutation labels, or reference answers).
+- **Claim tiers:** `essential` (directly addresses a requested requirement), `supporting` (dependency/precondition of an essential claim), `auxiliary` (bonus context), `header` (non-substantive intro like `"According to clause X:"`).
+- **Risk / limitation:** Heuristic subquestion splitting may misclassify an essential caveat as `auxiliary` (mitigated by B2 dependency links).
 
-Each proposed change clearly separates **architectural correctness fixes** from **tunable heuristics** and notes its explicit **assumptions, thresholds, complexity, benefits, trade-offs, and required experiments**.
-
-### 1. Excessive False Abstention & Rigid All-or-Nothing Policy (`abstention`)
-- **Type:** Tunable heuristic / policy design *(not a bug in arithmetic)*.
-- **Root cause:** Frozen `min_supported_ratio=1.0` + `abstain_on_critical_failure=True` forces abstention whenever **even one** auxiliary/minor claim in a multi-claim answer fails any sub-verifier (`E5` abstained on `27/30` test queries; `23/26` answerable lost).
-- **Proposed solution:** Distinguish **essential/core claims** from **auxiliary/introductory claims** (e.g., excluding non-substantive headers like `Q-044 C1`, `Q-052 C2`, `Q-053 C1`), and adopt **selective claim retention (`partial_answer`)** rather than full abstention when an essential claim set is verified and dangling discourse openers are absent.
-- **Affected modules:** `research/verification/combined_verifier.py` (`decide_combined_abstention`), `research/verification/claim_extraction.py` (`is_critical` flag).
-- **Complexity:** Medium.
-- **Assumptions & thresholds:** `min_supported_ratio` and `abstain_on_critical_failure` are uncalibrated policy parameters; critical vs auxiliary classification heuristic requires validation without gold labels.
-- **Expected benefits:** Substantially higher answer coverage (`10%` → `40–65%` target range) while preserving unanswerable rejection.
-- **Potential disadvantages:** Partial answers risk hiding omitted caveats or creating misleadingly terse responses unless dependency checks prevent dangling context.
-- **Required experiments:** Re-sweep operating points on a **new** independent calibration split; measure risk–coverage, strict/joint completeness, and human-rated partial-answer safety.
-
-### 2. Deterministic False Rejections (`entity_attribute`, `numeric`, `modality`, `condition`)
-- **Type:** Mix of architectural correctness (scope alignment) & brittle regex heuristics.
-- **Root cause:** On held-out `test`, `E4` rejected `80/126` claims — driven by `attr:entity_mismatch` (`9`), `numeric:value_mismatch` (`8`), `modality:polarity_reversal` (`8`), `attr:value_or_unit_mismatch` (`7`), `condition:unsupported_generalization` (`5`), and `condition:overspecification` (`5`) — often on valid paraphrases or multi-sentence prose where a regex matched the wrong subject/number in the evidence passage.
-- **Proposed solution:**
-  1. **Clause-pair alignment before attribute comparison:** Align each claim to its highest-overlap *sentence/bullet span* inside the mapped chunk rather than pooling values/entities across the entire 512-token chunk.
-  2. **Downgrade low-confidence regex mismatches** (e.g., when entity/parameter alignment confidence falls below a threshold) to `extraction_uncertain` rather than hard `MISMATCH`.
-- **Affected modules:** `research/verification/attribute_extractor.py`, `numeric_consistency.py`, `modality_verification.py`, `condition_verification.py`.
-- **Complexity:** Medium–High.
-- **Assumptions & thresholds:** Requires explicit alignment-confidence cutoff (uncalibrated heuristic until validated).
-- **Expected benefits:** Cuts false rejections on valid multi-clause answers (`E3` recall was only `11.8%` on `test` and `10.8%` on `cal`).
-- **Potential disadvantages:** Looser matching risks letting genuine subtle near-miss errors slip through (higher false-acceptance risk on the controlled stress test).
-- **Required experiments:** Ablate each sub-verifier individually on the **verified balanced controlled stress test** (`170` cases) AND on a new natural benchmark.
-
-### 3. NLI-First Verification with Targeted Deterministic Safeguards
-- **Type:** Architectural redesign of fusion precedence.
-- **Root cause:** In v2, **every** deterministic `MISMATCH` unconditionally overrides high-confidence NLI entailment (`R2`–`R5`), even when the deterministic parser mis-aligned an unrelated token — explaining why `E4` trailed standalone `E2_nli_only` on **both** `calibration` (`-0.1646`) and `test` (`-0.1429`). Conversely, `E2` was fooled on `Q-028` where Step 5 release verification excelled.
-- **Proposed solution:** Invert default precedence to **NLI-first with high-precision deterministic vetoes** only for the categories where structured checks have demonstrated near-zero false-positive rates:
-  1. **Hard veto:** Release-attribution mismatches (`supported_in_other_release_only`, `missing_release_qualifier` on verified multi-release chunks) and explicit `unsupported_absence_claim`.
-  2. **Hard veto:** Exact numeric/unit contradictions **only** when the same `(entity, parameter)` identifier matches verbatim in both claim and aligned evidence sentence.
-  3. **Soft warning / abstention tie-breaker:** Low-confidence `entity`, `modality`, and `condition` regex flags (preventing blind veto of strong NLI entailment on prose paraphrases).
-- **Affected modules:** `research/verification/combined_verifier.py` (`fuse_claim_verdicts`).
-- **Complexity:** Medium.
-- **Assumptions & thresholds:** Assumes high-precision subset of deterministic rules generalizes beyond `Q-028`; requires an explicit NLI entailment threshold (currently uncalibrated `0.50`) and verbatim-identifier matching requirement.
-- **Expected benefits:** Targets **`E2`-level recall/coverage or better** while retaining v2's `Q-028`-style release-attribution safeguard.
-- **Potential disadvantages:** Softening deterministic vetoes reduces sensitivity to subtle paraphrases that fool DeBERTa (e.g., `shall` → `may`, `<=` → `<`, nested-condition drops).
-- **Required experiments:** Controlled head-to-head: `v2` vs `E2_nli_only` vs `v3 NLI-first + vetoes` on both the verified stress test and a new natural held-out set, reporting `balanced_accuracy`, `macro_f1`, `contradiction_rejection_rate`, and `false_abstention_rate`.
-
-### 4. Separation of Confirmed Contradictions from Extraction Uncertainty (`Q-030 C4` failure)
+## B2. Context-Preserving Claim Extraction (`claim_extraction.py`, planned)
 - **Type:** Architectural correctness fix.
-- **Root cause:** On `Q-030 C4`, `entity_attribute` and `condition` returned `extraction_uncertain` while DeBERTa NLI returned `entailment` on flattened `.txt` evidence; rule `R9_nli_compensated_uncertainty` silently accepted the unconditioned delivery bullet as `VERIFIED_SUPPORT`, causing `E5`'s single held-out error (`1/3` = `33.3%` risk).
-- **Proposed solution:** Introduce a distinct downstream state **`nli_only_unconfirmed_structure`** (never merged into `VERIFIED_SUPPORT`) when NLI says `entailment` but a **conditional or normative** sub-verifier returns `extraction_uncertain` on a procedural chunk (`1>`, `2>`, or bulleted `shall:`). Surface it transparently in abstention/confidence policies instead of silently awarding full verified status.
-- **Affected modules:** `research/verification/schemas.py`, `combined_verifier.py`.
-- **Complexity:** Low–Medium.
-- **Assumptions & thresholds:** Procedural-chunk marker detector (`1>`, bulleted `shall:`) is domain-specific to 3GPP specs.
-- **Expected benefits:** Honest separation between *"verified by both semantics and structure"* vs *"semantics only; structure unparsed"*.
-- **Potential disadvantages:** Slightly more conservative `VERIFIED_SUPPORT` counts if applied rigidly.
-- **Required experiments:** Evaluate selective risk stratified by `fusion_rule_triggered` (`R9_combined_support` vs `R9_nli_compensated_uncertainty` vs `nli_only_unconfirmed_structure`).
+- **Preserves:** parent conditions, nested procedural branches, exceptions (`unless`, `except`), release qualifiers, shared subjects/entities across bullets, units & numeric boundaries, citation scope (quote/semicolon propagation), and cross-sentence dependencies (`parent_context_claim_id`, `branch_group_id`).
+- **Hard guarantee:** Never silently rewrites semantic content of a generated claim (keeps `raw_text` verbatim alongside inherited-context metadata!).
+- **Motivation:** `Q-030 C5/C6`, `Q-044 C1`, `Q-048`, `Q-052 C2`, `Q-053 C1`, `Q-055 C10–C13` showed fragmentation inflating claim counts (`4.26` vs `3.67` on `E5` abstained vs answered) and stripping inherited conditions.
 
-### 5. Preservation of Document Hierarchy and Mathematical Expressions (Upstream Corpus)
-- **Type:** Upstream data-engineering / architectural correctness fix.
-- **Root cause:** Converting 3GPP Word/PDF specifications to plain `.txt` **flattened nested bullet indentation to single-level `-\t`** (`TS 38.323` `5.1.4` `Q-030`, `5.16.2` `Q-055`) and **stripped inline mathematical symbols** (`TS 38.213` `16.2.5` `Q-059`, leaving blank spaces around `[8-1, TS 38.101-1]`, plus missing formulas in `TS 38.212`). Neither NLI nor deterministic verifiers can reason reliably over missing hierarchy or deleted formulas.
-- **Proposed solution:** Re-parse source **ETSI DOCX / PDF** directly using structure-preserving extraction (`python-docx` list-level XML `w:ilvl` → explicit `1>`/`2>`/`3>` or indented Markdown; MathML/OMML → LaTeX strings) and store chunk-level `clause_hierarchy` metadata.
-- **Affected modules:** `existing_application/scripts/parse_3gpp.py` (new/updated ingestion), `qdrant_storage` index rebuild (separate versioned index — preserve original index untouched!).
-- **Complexity:** High (one-time ingestion engineering + re-indexing).
-- **Assumptions & thresholds:** Assumes original ETSI `.docx`/`.pdf` sources are downloaded for the same spec revisions (`V17.5.0`, `V18.5.0`, etc.).
-- **Expected benefits:** Fixes the root cause of `Q-030`, `Q-055`, and `Q-059` errors for **every** verifier (`E1`–`E5`) and the generator itself.
-- **Potential disadvantages:** Changing the corpus/index alters retrieval results, requiring a **clean new benchmark generation & annotation baseline** to avoid confounding corpus vs verifier gains.
-- **Required experiments:** Isolated A/B ablation comparing **identical frozen v2 verifier** on flattened `.txt` index vs hierarchy+math-preserving index.
+## B3. NLI-First Fusion with Targeted High-Precision Safeguards
+- **Type:** Architectural fusion redesign *(see full rule matrix in `v3_fusion_decision_table.md`)*.
+- **Motivation:** In `18/27` (`66.7%`) supported claims lost between `E2` and `E4`, `E4`'s own scoped DeBERTa returned `entailment` — yet v2's deterministic rules vetoed it!
+- **Principle:** Local DeBERTa NLI is the **primary semantic-support signal**; deterministic verifiers act as **targeted safeguards** that can issue a **hard veto ONLY when** entity, action, parameter, condition, branch, release, and evidence scope are reliably aligned:
+  1. Incorrect release attribution (`supported_in_other_release_only`, verified `missing_release_qualifier` on multi-release chunks) — preserves `Q-028`.
+  2. Explicit numeric/unit contradiction with verbatim shared `(entity, parameter)` identifier.
+  3. Reversed inequality (`<=` vs `>=`, `<` vs `>`).
+  4. Confirmed wrong entity or parameter in aligned sentence.
+  5. Confirmed normative polarity reversal (`shall` vs `shall not`).
+  6. Demonstrably omitted essential condition (with high-confidence parent-clause alignment).
+  7. Incorrect branch attribution (`if` vs `else` aligned).
+- **8 Explicit Output States:** `verified_support`, `confirmed_contradiction`, `unsupported_strengthening`, `information_loss`, `insufficient_evidence`, `extraction_uncertainty`, `citation_failure`, `unresolved_semantic_conflict`. Simple lexical mismatch or uncertain extraction is **never** classified as `confirmed_contradiction`.
 
-### 6. Improved Citation Mapping (`citation_missing` was #1 rejection reason!)
-- **Type:** Architectural correctness fix (`claim_extraction.py` + `evidence_mapping.py`).
-- **Root cause:** `citation_missing` was the **single largest `E4` rejection reason** on both `calibration` (`11/79`) and `test` (`16/126`), driven by a mix of (a) generator omitting `[uuid]` on introductory/bullet lines (`Q-018 C1`, `Q-034 C2`, `Q-042 C1–C4`), (b) mid-quote splitting dropping a trailing `[uuid]` (`Q-016 C4`), and (c) multi-chunk answers where a cited clause sits in sibling chunk #2 (`Q-046 C3`).
-- **Proposed solution:**
-  1. **Quote-span & list-scope citation propagation:** Keep inline `[uuid]` attached to all atomic claims split from within the same quotation marks or semicolon-joined clause (never fabricate citations across unrelated paragraphs).
-  2. **Separate `citation_valid` from `claim_factually_supported`:** Treat missing inline citation as an **attribution warning** (`citation_unattributed`) rather than conflating it with factual contradiction (`MISSING_EVIDENCE` / hard block) when a retrieved passage supports the claim — while still requiring attribution in strict citation-grounded modes.
-  3. **Prompt/format compliance:** Enforce per-bullet `[chunk_id]` citation formatting in `step11_generation` (for future generations only).
-- **Affected modules:** `research/verification/claim_extraction.py`, `evidence_mapping.py`, `citation_check.py`, `combined_verifier.py` (`R1`).
-- **Complexity:** Low–Medium.
-- **Assumptions & thresholds:** Must never invent citations for truly ungrounded/speculative sentences (e.g., `Q-040 C2–C5`).
-- **Expected benefits:** Eliminates extractor-induced citation drops and stops penalizing factually valid claims purely for paragraph-level citation placement.
-- **Potential disadvantages:** Risk of masking genuinely uncited hallucinations if unattributed claims are accepted too liberally.
-- **Required experiments:** Measure `accepted_claim_citation_support_rate`, `citation_unattributed` false-positive rate, and hallucinated-citation rate separately.
+## B4. Disagreement-Triggered Second-Pass Verification (Bounded, Zero API)
+- **Type:** Lightweight fallback using the **same cached local DeBERTa model** (`0` Gemini calls).
+- **Trigger:** Fired **only** when components disagree (e.g., NLI `entailment` vs soft deterministic warning, or NLI `neutral` on an `essential` claim with high lexical overlap).
+- **Evidence pool (ordered, strictly bounded to `<= 4` windows / claim, `<= 1` fallback pass):**
+  1. Originally cited chunk
+  2. Highest-overlap claim-aligned sentence
+  3. Parent procedural context (if recovered via B7)
+  4. Neighbouring sentences (`±2`) inside same chunk
+  5. Other *compatible-release* chunks already in `selected_evidence`
+- **Anti-gaming rule:** **NEVER cherry-pick the max entailment score across unrelated windows.** Preserve all relevant contradictory windows and keep conditions + release scope attached.
+- **Latency budget:** Triggers on estimated `20–35%` of claims → adds `~0.4–0.9 s/query` worst-case (`~2.5–3.2 s/query` total verification vs `18.5 s` end-to-end RAG). If still conflicting/uncertain → `unresolved_semantic_conflict` or `extraction_uncertainty`.
 
-### 7. Selective Retention & Dependency-Aware Partial Answering
-- **Type:** Post-processing correctness & UX design.
-- **Root cause:** Current `partial_answer` drops sentences independently with a simple regex opener check (`_DANGLING_OPENER_RE`), which risks breaking cross-sentence conditions (e.g., dropping an `if` header while keeping an `else` action).
-- **Proposed solution:** Attach `parent_context_claim_id` / `branch_group_id` edges during claim extraction so selective retention keeps or removes **complete conditional groups atomically** (all-or-none per condition block) and emits a concise disclaimer naming omitted uncertain items.
-- **Affected modules:** `research/verification/claim_extraction.py`, `combined_verifier.py`.
-- **Complexity:** Medium.
-- **Assumptions & thresholds:** Atomic-group dependency graph is heuristic on raw LLM prose.
-- **Expected benefits:** Safer partial answers without silently stripping essential preconditions.
-- **Potential disadvantages:** Coarser retention units can lower partial-answer coverage compared to independent sentence retention.
-- **Required experiments:** Human evaluation of partial-answer faithfulness and completeness vs full-answer/abstain baselines.
+## B5. Dependency-Aware Selective Answering
+- **Type:** Policy redesign replacing rigid global `min_supported_ratio=1.0`.
+- **Three decisions (deterministic extractive reconstruction — zero extra LLM calls):**
+  - `answer`: All `essential` requirements (plus their dependency closure) are sufficiently supported.
+  - `partial_answer`: `>=1` independently useful `essential` requirement (plus full dependency closure: condition, exception, entity, release, numeric qualifier) is supported; unresolved requirements are **explicitly listed** as unanswered.
+  - `abstain`: No meaningful `essential` requirement is supported, OR unresolved dependencies would render the retained text misleading.
+- **Key gain:** Unsupported `auxiliary`/`header` claims (which alone blocked **`13/23` (`56.5%`)** answerable queries in frozen `E5`!) are dropped cleanly without blocking valid essential claims.
 
-### 8. Better Fusion & Statistical Risk Calibration (Conformal / Split-Valid)
-- **Type:** Tunable calibration methodology (requires larger sample!).
-- **Root cause:** Our `n=20` calibration split selected `min_supported_ratio=1.0` (`0%` empirical risk on `4/20` answered), which collapsed to **`33.3%` risk on `3/30` answered** on held-out `test` — proving empirically that naive grid search on `n=20` does **not** yield a finite-sample risk guarantee.
-- **Proposed solution:** Replace point-estimate empirical risk selection with **Learn-then-Test (LTT) / Clopper–Pearson upper-confidence-bound risk control** (targeting e.g. $P(\text{risk} \le \alpha) \ge 1 - \delta$) on a substantially larger calibration set (`n >= 100–200` questions, preferably multi-annotator verified), optimizing a continuous scalar score (calibrated via Platt/temperature scaling on out-of-fold NLI logits + structured indicators) rather than a coarse 5-point `min_supported_ratio` grid.
-- **Affected modules:** `research/experiments/run_calibration.py`, `research/evaluation/risk_coverage.py`, new `research/verification/calibration.py`.
-- **Complexity:** High (statistical + data collection effort).
-- **Assumptions & thresholds:** Exchangeability between calibration and test splits; Clopper–Pearson requires independent question units (zero source-clause leakage).
-- **Expected benefits:** Statistically valid finite-sample risk guarantees instead of brittle `n=20` point targets.
-- **Potential disadvantages:** Requires much larger human-verified calibration/test datasets (`100–200+` questions) — at `n=20`, exact upper bounds are vacuously wide (`1.0` cannot be beaten cleanly at `δ=0.05` when `k=4`).
-- **Required experiments:** Compare empirical vs upper-bounded risk-control curves on a new `>=100`-question multi-annotator benchmark.
+## B6. Citation Handling Separation & Conservative Recovery
+- **Type:** Architectural correctness fix.
+- **Decouples:** `factual_correctness`, `evidence_support`, `technical_fidelity`, and `citation_attribution`.
+- **Conservative recovery (zero fabrication):** Propagate inline `[uuid]` within the same quoted block or semicolon-joined clause; match against *already retrieved* chunks when a valid inline citation points to a sibling chunk from the same clause (`Q-046 C3` pattern). Report **original citation support** and **repaired citation support** strictly separately.
 
----
+## B7. Source Structure Recovery (Light Verification-Time Layer)
+- **DOCX/PDF availability audit (observed on disk):** **`0` `.docx` and `0` `.pdf` files exist anywhere in the repository**; `existing_application/data/` holds only the `16` extracted `.txt` files (`ts_38_211..38_331_rel17/18.txt`).
+- **Design:** Once original ETSI `.docx`/`.pdf` sources for the exact revisions (`V17.5.0`, `V18.5.0`, etc.) are fetched offline, build a sidecar JSON map (`chunk_id` → Word `w:ilvl` nesting levels, table headers, MathML/LaTeX expressions, conditional parent spans) queried **only at verification time**. Preserve the current Qdrant index initially; treat any full corpus re-index or retrieval change as a **separate experimental intervention**. If sidecar alignment fails → return explicit `extraction_uncertainty`.
 
-## Summary Priority Table
-
-| Priority | Improvement | Category | Complexity | Data Needed |
-|---|---|---|---|---|
-| 1 | NLI-first fusion with targeted release/exact-ID vetoes | Architectural | Medium | New held-out split |
-| 2 | Document hierarchy + math preservation (DOCX/PDF ingestion) | Correctness | High | Same specs, re-indexed |
-| 3 | Quote/list citation propagation + attribution vs contradiction split | Correctness | Low–Medium | New claim audit |
-| 4 | Separate `nli_only_unconfirmed_structure` from `VERIFIED_SUPPORT` | Correctness | Low–Medium | Stress + new natural |
-| 5 | Clause-pair alignment before deterministic checks | Correctness / Heuristic | Medium–High | Balanced stress test |
-| 6 | Atomic conditional-group selective retention (`partial_answer`) | Policy / UX | Medium | Human safety rating |
-| 7 | Finite-sample risk calibration (LTT / Clopper–Pearson) | Statistical | High | `>=100–200` cal/test Qs |
-| 8 | Multi-annotator verification (Cohen's κ / Fleiss' κ) | Methodology | Operational | 2+ domain annotators |
-
----
-
-## Next Scientific Step (Before Implementing v3)
-1. Manually review and verify the newly prepared **`170`-case balanced controlled stress-test benchmark** (`controlled_stress_tests_draft.jsonl`), then run **frozen v2** on it as an independent diagnostic baseline *(do NOT modify v2)*.
-2. Only after establishing the v2 stress-test baseline and collecting a **new, larger, uninspected held-out natural benchmark**, implement and evaluate **v3** cleanly as a separate versioned branch/tag so **v1, v2, and v3** remain strictly comparable.
+## B8. Low-Dimensional Calibration & Corrected Statistical Risk Bound
+- **Explicit correction of prior Clopper–Pearson note:** For a **fixed** policy observing **`k = 0` errors out of `n = 4` independent answered examples**, the exact one-sided `95%` (`δ = 0.05`) upper bound is:
+  $$p_{\text{upper}} = 1 - \delta^{1/n} = 1 - 0.05^{1/4} \approx \mathbf{52.71\%}$$
+  (and for `k = 1` error out of `n = 3` answered on held-out `test`, the bound is far wider: `~90.6%`!).
+- **Multi-policy selection penalty:** Searching `M` candidate policies inflates false-discovery risk; apply Bonferroni (`δ / M`) or Learn-then-Test (LTT) fixed-sequence testing when selecting thresholds.
+- **Comparison strategy for small data:**
+  1. Fixed interpretable rule policy (zero fitted parameters — safest when `n < 50`).
+  2. Grouped `k`-fold CV on dev/cal data (clustered by `source_group`).
+  3. Empirical risk–coverage curve reporting (descriptive only, never framed as a guarantee).
+  4. Finite-sample risk control (Clopper–Pearson / LTT) **only** if an independent `n >= 100–200` calibration set becomes available.
+- **Explicit exclusion:** Do **NOT** introduce learned fusion weights, Platt scaling, or conformal guarantees on `n = 20–50` data without methodological justification.

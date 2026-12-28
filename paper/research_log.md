@@ -839,3 +839,21 @@ Auditing `dev_dry_run_stress.json` revealed that `92.31%` accuracy with `0%` rec
 
 ### C. Verifier v3 Improvement Plan (Design Only — Zero Code Changes)
 - Created `paper/verifier_v3_improvement_plan.md` documenting root causes, proposed solutions, affected modules, complexity, assumptions/thresholds, benefits, disadvantages, and required experiments across all 8 limitation areas. Frozen v2 remains completely untouched.
+
+---
+
+## 34. Verifier v3 Strategy Revision, Independent `E2` vs `E4` Failure Analysis & Corrected `188`-Case Stress Tests (`[LOG-40]`)
+
+- **Strict freeze verified:** Zero v3 code implemented; zero edits to `research/verification/*`, thresholds, held-out labels, or cached generations; frozen v2 `verifier_code_sha256` confirmed unchanged at `8ab8267d4ef6550eac6f6e70a595c51d6e733dff20eb5c6d856a6da9bd594b14`. Zero held-out or stress-test evaluations executed.
+- **Reproduced `E2` vs `E4` paired 2×2 table (`n=126` verified test claims):** `both_acc`: `31` sup / `10` unsup; `E2_only`: `27` sup / `6` unsup; `E4_only`: `4` sup / `1` unsup; `both_rej`: `31` sup / `16` unsup.
+- **Post-hoc diagnosis (`paper/v2_failure_analysis.md`):**
+  - In **`18 / 27` (`66.7%`)** supported claims lost between `E2` and `E4`, `E4`'s own scoped DeBERTa returned `entailment` yet v2 deterministic rules vetoed it (`R2`: `8`, `R3`: `6`, `R4`: `4`, `R8`: `3`, `R12`: `3`, `R5`: `2`, `R7`: `1`).
+  - Of `6` unsupported claims caught by `E4` but missed by `E2`, only `2/6` (`Q-028 C1` release, `Q-051 C2` condition branch) were intended technical-safeguard detections; `4/6` were incidental (`attr`/`release` missing).
+  - On `13 / 23` (`56.5%`) answerable queries abstained by `E5`, **all** `E4`-rejected claims were `auxiliary`.
+  - Cached `E0` theoretical completeness ceiling: `0.3937` strict (`25/64`), `0.5938` joint (`38/64`). Of `26` uncovered gold claims, `23` (`88.5%`) were available in retrieved chunks and `3` (`Q-027_C2`, `Q-028_C1`, `Q-055_C1`) were missing from retrieval.
+- **Source structure audit (B7):** `0` `.docx` and `0` `.pdf` files exist in the repository; only the `16` extracted `.txt` files exist in `existing_application/data/`.
+- **Clopper–Pearson correction (B8):** For a **fixed** policy observing `k=0` errors in `n=4` independent answered examples, the one-sided `95%` upper bound is `1 - 0.05^(1/4) ≈ 52.71%` (not vacuously `1.0`). Multi-policy selection requires Bonferroni/LTT adjustment.
+- **Controlled stress-test corrections (`Part C`, `draft_unverified`, NOT executed):**
+  - Rebuilt `research/data/questions/controlled_stress_tests_draft.jsonl` (`188` cases: `dev=45`, `calibration=50`, `test=93`; **`98` `entailed` (`52.1%`) vs `90` non-`entailed` (`47.9%`: `contradicted=61`, `partially_supported=26`, `not_stated=3`)**, `valid=True`, `0` errors).
+  - Fixed: removed malformed `ST_Q029_Q-029_C1_REL` (`Rel-18 and Rel-18`), removed `6` duplicate `Q-008_C2`/`Q-001_C2` claim texts, reassessed `ST_Q010_Q-010_C3_REL` → `not_stated`, fixed `'dL DCCH'` casing, updated mutated `attributes` (logged deltas in `notes`), and added `4` authentic `may → shall` `modality_mismatch` strengthening items (`Q-042`, `Q-048`, `Q-051`, `Q-052`).
+- **Design deliverables created:** `paper/v2_failure_analysis.md`, revised `paper/verifier_v3_improvement_plan.md` (B1–B8), `paper/v3_fusion_decision_table.md`, `paper/v3_experimental_protocol.md`, `paper/v3_compute_and_annotation_budget.md`, `research/data/gold_labels/stress_test_correction_report.md`, updated `stress_test_annotation_package.md` & `stress_test_distribution_summary.md`, and review ZIP `/Users/pragyan2905/Downloads/v3_design_review_package.zip`.
