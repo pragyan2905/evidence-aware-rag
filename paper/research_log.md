@@ -948,3 +948,12 @@ Auditing `dev_dry_run_stress.json` revealed that `92.31%` accuracy with `0%` rec
   - `/Users/pragyan2905/Downloads/fresh_natural_benchmark_review/` (both Markdown annotation packages, both JSONLs, `annotation_guidelines.md`, `v3_calibration_grid.md`).
   - `/Users/pragyan2905/Downloads/blind_generation_prompt_comparison/` (`dev_prompt_blind_comparison.md` ONLY — key intentionally withheld for blind human selection!).
 - **Remaining Limitations:** Draft fresh questions are template-phrased starting points from verbatim corpus clauses and require human refinement/verification; `187`-case stress set remains secondary/unverified; `nli_thresholds` & `max_recheck_windows` await empirical selection via `C01`–`C12` on the verified fresh `20`-question calibration split.
+
+---
+
+## 38. Decoded Blind Prompt Selection & Revised `FCAL-001`–`FCAL-020` Draft Calibration Set (`[LOG-44]`)
+
+- **Frozen Architecture & Isolation:** Frozen v2 (`8ab8267d4ef6550eac6f6e70a595c51d6e733dff20eb5c6d856a6da9bd594b14`), frozen v3 (`ab8a18e`), `fresh_test_40_draft.jsonl`, and `paper/v3_calibration_grid.md` remain **untouched**.
+- **Blind A/B Prompt Key Decoded (`dev_prompt_blind_key.json`):** `Q-001..Q-010` preferences (`B, A, Tie, B, B, B, A, A, B, B`) decode to **`constrained_v3` = 7**, **`orig_v1` = 2**, **`Tie` = 1** (`constrained_v3` recommended pending human approval).
+- **`FCAL-001`–`FCAL-003` Rel-17 Absence Audit:** Confirmed **`0` hits** across all 8 `ts_*_rel17.txt` files for equivalent terminology (`sidelink PRS`/`SL-PRS` in `TS 38.211 V17.10.0` vs `V18.10.0`; `UTO-UCI`/`unused transmission occasion` in `TS 38.213 V17.13.0` vs `V18.9.0`; `bandwidth aggregation`/`prs-BandwidthAggregation`/`linkage.*PRS` in `TS 38.214 V17.16.0` vs `V18.11.0`).
+- **Source Isolation & Revised Calibration Dataset:** Applied all `20` revised Q/A pairs, rebuilt **`36` atomic gold claims** and structured `ClaimAttributes` from verbatim corpus passages (`20/20` `verified_quote` checks passed; `0` exact clause overlap; `0` 100-char passage shingle overlap; `4` structural parent-child section links documented in `fresh_calibration_20_review_report.md`). All `20` items remain **`draft_unverified`** (`verified_by="pending_human_verification"`).
