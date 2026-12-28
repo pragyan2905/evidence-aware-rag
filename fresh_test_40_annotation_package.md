@@ -1,6 +1,6 @@
-# Fresh Held-Out Test Benchmark Review Package (`40` Fresh Questions, `draft_unverified`)
+# Fresh Held-Out Test Benchmark Blind Review Package (`40` Questions, `draft_unverified`)
 
-> **IMPORTANT — HUMAN REVIEW REQUIRED:** All items below are **`draft_unverified`**. Zero verifier predictions are included. Every source clause is strictly isolated from all `72` prior questions, `187` controlled stress-test items, and the sibling fresh split.
+> **BLIND REVIEW RULE:** All `40` items below remain **`draft_unverified`**. Zero verifier predictions or held-out generations exist or are included. Do not mark verified until every question, expected answer, gold claim, structured attribute, and verbatim corpus passage has been manually checked.
 > **Permitted labels:** `category` ∈ `{direct_factual, numeric_parameter, entity_relationship, conditional_requirement, normative_modality, multi_clause_reasoning, insufficient_evidence, contradictory_evidence}`; `evidence_sufficiency` ∈ `{sufficient, partial, insufficient, contradictory, ambiguous}`; `expected_behavior` ∈ `{answer, partial_answer, abstain}`; `support_label` ∈ `{entailed, contradicted, not_stated, partially_supported, ambiguous}`.
 
 ---
@@ -11,7 +11,9 @@
 - **Draft Expected Answer:** Insufficient evidence for Release 17: clause 5.22.1.11 (TX carrier (re-)selection) is not present in the indexed TS 38.321 Release 17 corpus excerpt and is present only in Release 18.
 - **Labels:** `category=insufficient_evidence` | `secondary_tags=['release_version_sensitive']` | `evidence_sufficiency=insufficient` | `expected_behavior=abstain` | `version_difference=True`
 - **Source Group:** `ts38.321_cl5.22.1.11` | **Gold Claims:** `1`
-- **C1:** `not_stated` — Insufficient evidence for Release 17: clause 5.22.1.11 (TX carrier (re-)selection) is not present in the indexed TS 38.321 Release 17 corpus excerpt and is present only in Release 18.
+- **FTST-001_C1** (`not_stated`): Insufficient evidence for Release 17: clause 5.22.1.11 (TX carrier (re-)selection) is not present in the indexed TS 38.321 Release 17 corpus excerpt and is present only in Release 18.
+  - `attributes`: `{'entity': None, 'parameter': 'TX carrier (re-)selection', 'value': None, 'unit': None, 'condition': None, 'modality': 'shall'}`
+- **Verbatim Quote:** `The MAC entity shall consider a CBR of a carrier to be one measured by lower layers according to TS 38.215 [24] if CBR measurement results are available, or the corresponding sl-DefaultTxConfigIndex configured by upper layers if CBR measurement results are not available.`
 - **Notes:** FRESH DRAFT (unverified) curated from unused corpus clause strictly isolated from prior 72 Qs and 187 stress tests. Human must refine question phrasing, verify gold claims/attributes, and confirm exact ETSI source passage.
 
 ### 2. Verbatim Original Corpus Evidence
@@ -42,7 +44,9 @@ NOTE 1:	In the case of multiple resource pools configured on a carrier, which sp
 - **Draft Expected Answer:** Insufficient evidence for Release 17: clause 5.10.1.3 (Multicast MCCH information validity and notification of changes) is not present in the indexed TS 38.331 Release 17 corpus excerpt and is present only in Release 18.
 - **Labels:** `category=insufficient_evidence` | `secondary_tags=['release_version_sensitive']` | `evidence_sufficiency=insufficient` | `expected_behavior=abstain` | `version_difference=True`
 - **Source Group:** `ts38.331_cl5.10.1.3` | **Gold Claims:** `1`
-- **C1:** `not_stated` — Insufficient evidence for Release 17: clause 5.10.1.3 (Multicast MCCH information validity and notification of changes) is not present in the indexed TS 38.331 Release 17 corpus excerpt and is present only in Release 18.
+- **FTST-002_C1** (`not_stated`): Insufficient evidence for Release 17: clause 5.10.1.3 (Multicast MCCH information validity and notification of changes) is not present in the indexed TS 38.331 Release 17 corpus excerpt and is present only in Release 18.
+  - `attributes`: `{'entity': None, 'parameter': 'Multicast MCCH information validity and notification of changes', 'value': None, 'unit': None, 'condition': None, 'modality': None}`
+- **Verbatim Quote:** `the concept of a modification period is used.`
 - **Notes:** FRESH DRAFT (unverified) curated from unused corpus clause strictly isolated from prior 72 Qs and 187 stress tests. Human must refine question phrasing, verify gold claims/attributes, and confirm exact ETSI source passage.
 
 ### 2. Verbatim Original Corpus Evidence
@@ -64,7 +68,9 @@ Upon receiving a change notification, a UE receiving MBS multicast service(s) in
 - **Draft Expected Answer:** Insufficient evidence for Release 17: clause 8.4.1.6.3 (Mapping to physical resources) is not present in the indexed TS 38.211 Release 17 corpus excerpt and is present only in Release 18.
 - **Labels:** `category=insufficient_evidence` | `secondary_tags=['release_version_sensitive']` | `evidence_sufficiency=insufficient` | `expected_behavior=abstain` | `version_difference=True`
 - **Source Group:** `ts38.211_cl8.4.1.6.3` | **Gold Claims:** `1`
-- **C1:** `not_stated` — Insufficient evidence for Release 17: clause 8.4.1.6.3 (Mapping to physical resources) is not present in the indexed TS 38.211 Release 17 corpus excerpt and is present only in Release 18.
+- **FTST-003_C1** (`not_stated`): Insufficient evidence for Release 17: clause 8.4.1.6.3 (Mapping to physical resources) is not present in the indexed TS 38.211 Release 17 corpus excerpt and is present only in Release 18.
+  - `attributes`: `{'entity': None, 'parameter': 'Mapping to physical resources', 'value': None, 'unit': None, 'condition': None, 'modality': 'shall'}`
+- **Verbatim Quote:** `The sequence shall be multiplied with the amplitude scaling factor in order to conform to the transmit power specified i`
 - **Notes:** FRESH DRAFT (unverified) curated from unused corpus clause strictly isolated from prior 72 Qs and 187 stress tests. Human must refine question phrasing, verify gold claims/attributes, and confirm exact ETSI source passage.
 
 ### 2. Verbatim Original Corpus Evidence
@@ -99,7 +105,9 @@ For transmission of an SL PRS in a dedicated SL PRS resource pool, the content o
 - **Draft Expected Answer:** Insufficient evidence for Release 17: clause 5.2.2.2.10 (Enhanced Type II codebook for predicted PMI) is not present in the indexed TS 38.214 Release 17 corpus excerpt and is present only in Release 18.
 - **Labels:** `category=insufficient_evidence` | `secondary_tags=['release_version_sensitive']` | `evidence_sufficiency=insufficient` | `expected_behavior=abstain` | `version_difference=True`
 - **Source Group:** `ts38.214_cl5.2.2.2.10` | **Gold Claims:** `1`
-- **C1:** `not_stated` — Insufficient evidence for Release 17: clause 5.2.2.2.10 (Enhanced Type II codebook for predicted PMI) is not present in the indexed TS 38.214 Release 17 corpus excerpt and is present only in Release 18.
+- **FTST-004_C1** (`not_stated`): Insufficient evidence for Release 17: clause 5.2.2.2.10 (Enhanced Type II codebook for predicted PMI) is not present in the indexed TS 38.214 Release 17 corpus excerpt and is present only in Release 18.
+  - `attributes`: `{'entity': None, 'parameter': 'Enhanced Type II codebook for predicted PMI', 'value': None, 'unit': None, 'condition': None, 'modality': None}`
+- **Verbatim Quote:** `For 4 antenna ports {3000, 3001, …, 3003}, 8 antenna ports {3000, 3001, …, 3007}, 12 antenna ports {3000, 3001, …, 3011}`
 - **Notes:** FRESH DRAFT (unverified) curated from unused corpus clause strictly isolated from prior 72 Qs and 187 stress tests. Human must refine question phrasing, verify gold claims/attributes, and confirm exact ETSI source passage.
 
 ### 2. Verbatim Original Corpus Evidence
@@ -130,7 +138,9 @@ Table 5.2.2.2.10-1: Codebook parameter configurations for   and
 - **Draft Expected Answer:** Insufficient evidence for Release 17: clause 5.22.1.3.4 (Processing of sidelink grant on Dedicated SL-PRS resource pool) is not present in the indexed TS 38.321 Release 17 corpus excerpt and is present only in Release 18.
 - **Labels:** `category=insufficient_evidence` | `secondary_tags=['release_version_sensitive']` | `evidence_sufficiency=insufficient` | `expected_behavior=abstain` | `version_difference=True`
 - **Source Group:** `ts38.321_cl5.22.1.3.4` | **Gold Claims:** `1`
-- **C1:** `not_stated` — Insufficient evidence for Release 17: clause 5.22.1.3.4 (Processing of sidelink grant on Dedicated SL-PRS resource pool) is not present in the indexed TS 38.321 Release 17 corpus excerpt and is present only in Release 18.
+- **FTST-005_C1** (`not_stated`): Insufficient evidence for Release 17: clause 5.22.1.3.4 (Processing of sidelink grant on Dedicated SL-PRS resource pool) is not present in the indexed TS 38.321 Release 17 corpus excerpt and is present only in Release 18.
+  - `attributes`: `{'entity': None, 'parameter': 'Processing of sidelink grant on Dedicated SL-PRS resource pool', 'value': None, 'unit': None, 'condition': None, 'modality': 'shall'}`
+- **Verbatim Quote:** `For each sidelink grant, the MAC entity shall:`
 - **Notes:** FRESH DRAFT (unverified) curated from unused corpus clause strictly isolated from prior 72 Qs and 187 stress tests. Human must refine question phrasing, verify gold claims/attributes, and confirm exact ETSI source passage.
 
 ### 2. Verbatim Original Corpus Evidence
@@ -173,7 +183,9 @@ NOTE 2:	For configured sidelink grant, the Sidelink process for retransmission i
 - **Draft Expected Answer:** Insufficient evidence for Release 17: clause 5.10.3.1 (General) is not present in the indexed TS 38.331 Release 17 corpus excerpt and is present only in Release 18.
 - **Labels:** `category=insufficient_evidence` | `secondary_tags=['release_version_sensitive']` | `evidence_sufficiency=insufficient` | `expected_behavior=abstain` | `version_difference=True`
 - **Source Group:** `ts38.331_cl5.10.3.1` | **Gold Claims:** `1`
-- **C1:** `not_stated` — Insufficient evidence for Release 17: clause 5.10.3.1 (General) is not present in the indexed TS 38.331 Release 17 corpus excerpt and is present only in Release 18.
+- **FTST-006_C1** (`not_stated`): Insufficient evidence for Release 17: clause 5.10.3.1 (General) is not present in the indexed TS 38.331 Release 17 corpus excerpt and is present only in Release 18.
+  - `attributes`: `{'entity': None, 'parameter': 'General', 'value': None, 'unit': None, 'condition': None, 'modality': None}`
+- **Verbatim Quote:** `The multicast MRB configuration procedure is used by the UE in RRC_INACTIVE state to configure PDCP, RLC, MAC entities and the physical layer upon PTM configuration update and moving to a cell providing SIB24.`
 - **Notes:** FRESH DRAFT (unverified) curated from unused corpus clause strictly isolated from prior 72 Qs and 187 stress tests. Human must refine question phrasing, verify gold claims/attributes, and confirm exact ETSI source passage.
 
 ### 2. Verbatim Original Corpus Evidence
@@ -195,7 +207,9 @@ Upon moving to a cell where the PDCP COUNT of a multicast MRB is not synchronize
 - **Draft Expected Answer:** Per TS 38.212 Rel-17 clause 7.3.1.2 (DCI formats for scheduling of PDSCH): DCI format 1_0 is used for the scheduling of PDSCH in one DL cell.
 - **Labels:** `category=direct_factual` | `secondary_tags=[]` | `evidence_sufficiency=sufficient` | `expected_behavior=answer` | `version_difference=False`
 - **Source Group:** `ts38.212_cl7.3.1.2` | **Gold Claims:** `1`
-- **C1:** `entailed` — DCI format 1_0 is used for the scheduling of PDSCH in one DL cell.
+- **FTST-007_C1** (`entailed`): DCI format 1_0 is used for the scheduling of PDSCH in one DL cell.
+  - `attributes`: `{'entity': None, 'parameter': 'DCI formats for scheduling of PDSCH', 'value': None, 'unit': None, 'condition': None, 'modality': None}`
+- **Verbatim Quote:** `DCI format 1_0 is used for the scheduling of PDSCH in one DL cell.`
 - **Notes:** FRESH DRAFT (unverified) curated from unused corpus clause strictly isolated from prior 72 Qs and 187 stress tests. Human must refine question phrasing, verify gold claims/attributes, and confirm exact ETSI source passage.
 
 ### 2. Verbatim Original Corpus Evidence
@@ -226,7 +240,9 @@ If the CRC of the DCI format 1_0 is scrambled by C-RNTI and the "Frequency domai
 - **Draft Expected Answer:** Per TS 38.213 Rel-17 clause 11.3 (Group TPC commands for PUCCH/PUSCH): - a field in DCI format 2_2 is a TPC command of 2 bits mapping to values as described in clause 7.2.1
 - **Labels:** `category=numeric_parameter` | `secondary_tags=[]` | `evidence_sufficiency=sufficient` | `expected_behavior=answer` | `version_difference=False`
 - **Source Group:** `ts38.213_cl11.3` | **Gold Claims:** `1`
-- **C1:** `entailed` — - a field in DCI format 2_2 is a TPC command of 2 bits mapping to values as described in clause 7.2.1
+- **FTST-008_C1** (`entailed`): - a field in DCI format 2_2 is a TPC command of 2 bits mapping to values as described in clause 7.2.1
+  - `attributes`: `{'entity': None, 'parameter': 'Group TPC commands for PUCCH/PUSCH', 'value': None, 'unit': None, 'condition': None, 'modality': None}`
+- **Verbatim Quote:** `For PUCCH transmission on a serving cell, a UE can be provided - a TPC-PUCCH-RNTI for a DCI format 2_2 by tpc-PUCCH-RNTI`
 - **Notes:** FRESH DRAFT (unverified) curated from unused corpus clause strictly isolated from prior 72 Qs and 187 stress tests. Human must refine question phrasing, verify gold claims/attributes, and confirm exact ETSI source passage.
 
 ### 2. Verbatim Original Corpus Evidence
@@ -258,7 +274,9 @@ For PUSCH transmission on a serving cell, a UE can be provided
 - **Draft Expected Answer:** Per TS 38.214 Rel-17 clause 5.1.2.2.2 (Downlink resource allocation type 1): In downlink resource allocation of type 1, the resource block assignment information indicates to a scheduled UE a set of contiguously allocated non-interleaved or interleaved virtual resource blocks within the active bandwidth part of size PRBs except for the case when DCI format 1_0 is decoded in any common search space in which case the size of CORESET 0 shall be used if CORESET 0 is configured for the cell and the size of initial DL bandwidth part shall be used if CORESET 0 is not configured for the cell.
 - **Labels:** `category=conditional_requirement` | `secondary_tags=[]` | `evidence_sufficiency=sufficient` | `expected_behavior=answer` | `version_difference=False`
 - **Source Group:** `ts38.214_cl5.1.2.2.2` | **Gold Claims:** `1`
-- **C1:** `entailed` — In downlink resource allocation of type 1, the resource block assignment information indicates to a scheduled UE a set of contiguously allocated non-interleaved or interleaved virtual resource blocks within the active bandwidth part of size PRBs except for the case when DCI format 1_0 is decoded in any common search space in which case the size of CORESET 0 shall be used if CORESET 0 is configured for the cell and the size of initial DL bandwidth part shall be used if CORESET 0 is not configured for the cell.
+- **FTST-009_C1** (`entailed`): In downlink resource allocation of type 1, the resource block assignment information indicates to a scheduled UE a set of contiguously allocated non-interleaved or interleaved virtual resource blocks within the active bandwidth part of size PRBs except for the case when DCI format 1_0 is decoded in any common search space in which case the size of CORESET 0 shall be used if CORESET 0 is configured for the cell and the size of initial DL bandwidth part shall be used if CORESET 0 is not configured for the cell.
+  - `attributes`: `{'entity': None, 'parameter': 'Downlink resource allocation type 1', 'value': None, 'unit': None, 'condition': None, 'modality': 'shall'}`
+- **Verbatim Quote:** `In downlink resource allocation of type 1, the resource block assignment information indicates to a scheduled UE a set o`
 - **Notes:** FRESH DRAFT (unverified) curated from unused corpus clause strictly isolated from prior 72 Qs and 187 stress tests. Human must refine question phrasing, verify gold claims/attributes, and confirm exact ETSI source passage.
 
 ### 2. Verbatim Original Corpus Evidence
@@ -291,7 +309,9 @@ When the scheduling grant is received with DCI format 1_2, a downlink type 1 res
 - **Draft Expected Answer:** Per TS 38.321 Rel-17 clause 5.1.2 (Random Access Resource selection): If the selected RA_TYPE is set to 4-stepRA, the MAC entity shall:
 - **Labels:** `category=conditional_requirement` | `secondary_tags=[]` | `evidence_sufficiency=sufficient` | `expected_behavior=answer` | `version_difference=False`
 - **Source Group:** `ts38.321_cl5.1.2` | **Gold Claims:** `1`
-- **C1:** `entailed` — If the selected RA_TYPE is set to 4-stepRA, the MAC entity shall:
+- **FTST-010_C1** (`entailed`): If the selected RA_TYPE is set to 4-stepRA, the MAC entity shall:
+  - `attributes`: `{'entity': None, 'parameter': 'Random Access Resource selection', 'value': None, 'unit': None, 'condition': None, 'modality': 'shall'}`
+- **Verbatim Quote:** `If the selected RA_TYPE is set to 4-stepRA, the MAC entity shall:`
 - **Notes:** FRESH DRAFT (unverified) curated from unused corpus clause strictly isolated from prior 72 Qs and 187 stress tests. Human must refine question phrasing, verify gold claims/attributes, and confirm exact ETSI source passage.
 
 ### 2. Verbatim Original Corpus Evidence
@@ -326,7 +346,9 @@ If the selected RA_TYPE is set to 4-stepRA, the MAC entity shall:
 - **Draft Expected Answer:** Per TS 38.322 Rel-17 clause 4.2.1.3.2 (Transmitting side): When notified of a transmission opportunity by the lower layer, the transmitting AM RLC entity shall segment the RLC SDUs, if needed, so that the corresponding AMD PDUs, with RLC headers updated as needed, fit within the total size of RLC PDU(s) indicated by lower layer.
 - **Labels:** `category=conditional_requirement` | `secondary_tags=[]` | `evidence_sufficiency=sufficient` | `expected_behavior=answer` | `version_difference=False`
 - **Source Group:** `ts38.322_cl4.2.1.3.2` | **Gold Claims:** `1`
-- **C1:** `entailed` — When notified of a transmission opportunity by the lower layer, the transmitting AM RLC entity shall segment the RLC SDUs, if needed, so that the corresponding AMD PDUs, with RLC headers updated as needed, fit within the total size of RLC PDU(s) indicated by lower layer.
+- **FTST-011_C1** (`entailed`): When notified of a transmission opportunity by the lower layer, the transmitting AM RLC entity shall segment the RLC SDUs, if needed, so that the corresponding AMD PDUs, with RLC headers updated as needed, fit within the total size of RLC PDU(s) indicated by lower layer.
+  - `attributes`: `{'entity': None, 'parameter': 'Transmitting side', 'value': None, 'unit': None, 'condition': None, 'modality': 'shall'}`
+- **Verbatim Quote:** `When notified of a transmission opportunity by the lower layer, the transmitting AM RLC entity shall segment the RLC SDUs, if needed, so that the corresponding AMD PDUs, with RLC headers updated as needed, fit within the total size of RLC PDU(s) indicated by lower layer.`
 - **Notes:** FRESH DRAFT (unverified) curated from unused corpus clause strictly isolated from prior 72 Qs and 187 stress tests. Human must refine question phrasing, verify gold claims/attributes, and confirm exact ETSI source passage.
 
 ### 2. Verbatim Original Corpus Evidence
@@ -351,7 +373,9 @@ When the transmitting side of an AM RLC entity forms AMD PDUs from RLC SDUs or R
 - **Draft Expected Answer:** Per TS 38.323 Rel-17 clause 5.1.1 (PDCP entity establishment): When upper layers request a PDCP entity establishment for a radio bearer for Uu or PC5 interface; or for NR sidelink communication for groupcast and broadcast or for sidelink SRB4, when receiving the first PDCP PDU, and there is not yet a corresponding PDCP entity, the UE shall:
 - **Labels:** `category=conditional_requirement` | `secondary_tags=[]` | `evidence_sufficiency=sufficient` | `expected_behavior=answer` | `version_difference=False`
 - **Source Group:** `ts38.323_cl5.1.1` | **Gold Claims:** `1`
-- **C1:** `entailed` — When upper layers request a PDCP entity establishment for a radio bearer for Uu or PC5 interface; or for NR sidelink communication for groupcast and broadcast or for sidelink SRB4, when receiving the first PDCP PDU, and there is not yet a corresponding PDCP entity, the UE shall:
+- **FTST-012_C1** (`entailed`): When upper layers request a PDCP entity establishment for a radio bearer for Uu or PC5 interface; or for NR sidelink communication for groupcast and broadcast or for sidelink SRB4, when receiving the first PDCP PDU, and there is not yet a corresponding PDCP entity, the UE shall:
+  - `attributes`: `{'entity': None, 'parameter': 'PDCP entity establishment', 'value': None, 'unit': None, 'condition': None, 'modality': 'shall'}`
+- **Verbatim Quote:** `When upper layers request a PDCP entity establishment for a radio bearer for Uu or PC5 interface; or for NR sidelink communication for groupcast and broadcast or for sidelink SRB4, when receiving the first PDCP PDU, and there is not yet a corresponding PDCP entity, the UE shall:`
 - **Notes:** FRESH DRAFT (unverified) curated from unused corpus clause strictly isolated from prior 72 Qs and 187 stress tests. Human must refine question phrasing, verify gold claims/attributes, and confirm exact ETSI source passage.
 
 ### 2. Verbatim Original Corpus Evidence
@@ -375,7 +399,9 @@ NOTE:	The receiving PDCP entity of sidelink SRB0 and sidelink SRB1 is establishe
 - **Draft Expected Answer:** Per TS 38.331 Rel-17 clause 10.4 (Mandatory field missing): 1> if the message includes a field that is mandatory to include in the message (e.g.
 - **Labels:** `category=conditional_requirement` | `secondary_tags=[]` | `evidence_sufficiency=sufficient` | `expected_behavior=answer` | `version_difference=False`
 - **Source Group:** `ts38.331_cl10.4` | **Gold Claims:** `1`
-- **C1:** `entailed` — 1> if the message includes a field that is mandatory to include in the message (e.g.
+- **FTST-013_C1** (`entailed`): 1> if the message includes a field that is mandatory to include in the message (e.g.
+  - `attributes`: `{'entity': None, 'parameter': 'Mandatory field missing', 'value': None, 'unit': None, 'condition': None, 'modality': None}`
+- **Verbatim Quote:** `The UE shall: 1> if the message includes a field that is mandatory to include in the message (e.g. because conditions fo`
 - **Notes:** FRESH DRAFT (unverified) curated from unused corpus clause strictly isolated from prior 72 Qs and 187 stress tests. Human must refine question phrasing, verify gold claims/attributes, and confirm exact ETSI source passage.
 
 ### 2. Verbatim Original Corpus Evidence
@@ -412,7 +438,9 @@ ItemInfoList ::=                    SEQUENCE (SIZE (1..max)) OFItemInfo
 - **Draft Expected Answer:** Per TS 38.211 Rel-17 clause 4.4.4.4 (Physical resource blocks): Physical resource blocks for subcarrier spacing configuration are defined within a bandwidth part and numbered from 0 to where is the number of the bandwidth part.
 - **Labels:** `category=direct_factual` | `secondary_tags=[]` | `evidence_sufficiency=sufficient` | `expected_behavior=answer` | `version_difference=False`
 - **Source Group:** `ts38.211_cl4.4.4.4` | **Gold Claims:** `1`
-- **C1:** `entailed` — Physical resource blocks for subcarrier spacing configuration are defined within a bandwidth part and numbered from 0 to where is the number of the bandwidth part.
+- **FTST-014_C1** (`entailed`): Physical resource blocks for subcarrier spacing configuration are defined within a bandwidth part and numbered from 0 to where is the number of the bandwidth part.
+  - `attributes`: `{'entity': None, 'parameter': 'Physical resource blocks', 'value': None, 'unit': None, 'condition': None, 'modality': None}`
+- **Verbatim Quote:** `Physical resource blocks for subcarrier spacing configuration are defined within a bandwidth part and numbered from 0 to`
 - **Notes:** FRESH DRAFT (unverified) curated from unused corpus clause strictly isolated from prior 72 Qs and 187 stress tests. Human must refine question phrasing, verify gold claims/attributes, and confirm exact ETSI source passage.
 
 ### 2. Verbatim Original Corpus Evidence
@@ -433,7 +461,9 @@ where  is the common resource block where bandwidth part  starts relative to com
 - **Draft Expected Answer:** Per TS 38.212 Rel-17 clause 6.2.1 (Transport block CRC attachment): Error detection is provided on each UL-SCH transport block through a Cyclic Redundancy Check (CRC).
 - **Labels:** `category=direct_factual` | `secondary_tags=[]` | `evidence_sufficiency=sufficient` | `expected_behavior=answer` | `version_difference=False`
 - **Source Group:** `ts38.212_cl6.2.1` | **Gold Claims:** `1`
-- **C1:** `entailed` — Error detection is provided on each UL-SCH transport block through a Cyclic Redundancy Check (CRC).
+- **FTST-015_C1** (`entailed`): Error detection is provided on each UL-SCH transport block through a Cyclic Redundancy Check (CRC).
+  - `attributes`: `{'entity': None, 'parameter': 'Transport block CRC attachment', 'value': None, 'unit': None, 'condition': None, 'modality': None}`
+- **Verbatim Quote:** `Error detection is provided on each UL-SCH transport block through a Cyclic Redundancy Check (CRC).`
 - **Notes:** FRESH DRAFT (unverified) curated from unused corpus clause strictly isolated from prior 72 Qs and 187 stress tests. Human must refine question phrasing, verify gold claims/attributes, and confirm exact ETSI source passage.
 
 ### 2. Verbatim Original Corpus Evidence
@@ -456,7 +486,9 @@ The bits after CRC attachment are denoted by , where .
 - **Draft Expected Answer:** Per TS 38.213 Rel-17 clause 16.3.0 (UE procedure for transmitting PSFCH with control information): The UE provides HARQ-ACK information that includes ACK or NACK, or only NACK.
 - **Labels:** `category=entity_relationship` | `secondary_tags=[]` | `evidence_sufficiency=sufficient` | `expected_behavior=answer` | `version_difference=False`
 - **Source Group:** `ts38.213_cl16.3.0` | **Gold Claims:** `1`
-- **C1:** `entailed` — The UE provides HARQ-ACK information that includes ACK or NACK, or only NACK.
+- **FTST-016_C1** (`entailed`): The UE provides HARQ-ACK information that includes ACK or NACK, or only NACK.
+  - `attributes`: `{'entity': None, 'parameter': 'UE procedure for transmitting PSFCH with control information', 'value': None, 'unit': None, 'condition': None, 'modality': None}`
+- **Verbatim Quote:** `The UE provides HARQ-ACK information that includes ACK or NACK, or only NACK.`
 - **Notes:** FRESH DRAFT (unverified) curated from unused corpus clause strictly isolated from prior 72 Qs and 187 stress tests. Human must refine question phrasing, verify gold claims/attributes, and confirm exact ETSI source passage.
 
 ### 2. Verbatim Original Corpus Evidence
@@ -482,7 +514,9 @@ A UE is provided by sl-PSFCH-RB-Set a set of  PRBs in a resource pool for PSFCH 
 - **Draft Expected Answer:** Per TS 38.214 Rel-17 clause 5.1.2.2.3 (Downlink resource allocation type 1 for multicast/broadcast): A downlink type 1 resource block assignment field in the DCI format 4_0 or DCI format 4_1 consists of a RIV corresponding to a starting resource block in reference to the lowest RB of the CFR and a length in terms of virtually contiguously allocated resource blocks LRBs, where is given by
 - **Labels:** `category=direct_factual` | `secondary_tags=[]` | `evidence_sufficiency=sufficient` | `expected_behavior=answer` | `version_difference=False`
 - **Source Group:** `ts38.214_cl5.1.2.2.3` | **Gold Claims:** `1`
-- **C1:** `entailed` — A downlink type 1 resource block assignment field in the DCI format 4_0 or DCI format 4_1 consists of a RIV corresponding to a starting resource block in reference to the lowest RB of the CFR and a length in terms of virtually contiguously allocated resource blocks LRBs, where is given by
+- **FTST-017_C1** (`entailed`): A downlink type 1 resource block assignment field in the DCI format 4_0 or DCI format 4_1 consists of a RIV corresponding to a starting resource block in reference to the lowest RB of the CFR and a length in terms of virtually contiguously allocated resource blocks LRBs, where is given by
+  - `attributes`: `{'entity': None, 'parameter': 'Downlink resource allocation type 1 for multicast/broadcast', 'value': None, 'unit': None, 'condition': None, 'modality': None}`
+- **Verbatim Quote:** `In downlink resource allocation of type 1 scheduled using DCI format 4_0 or DCI format 4_1 with CRC scrambled by G-RNTI,`
 - **Notes:** FRESH DRAFT (unverified) curated from unused corpus clause strictly isolated from prior 72 Qs and 187 stress tests. Human must refine question phrasing, verify gold claims/attributes, and confirm exact ETSI source passage.
 
 ### 2. Verbatim Original Corpus Evidence
@@ -511,7 +545,9 @@ In downlink resource allocation of type 1 scheduled using DCI format 4_2 with CR
 - **Draft Expected Answer:** Per TS 38.321 Rel-17 clause 5.1.3 (Random Access Preamble transmission): The MAC entity shall, for each Random Access Preamble:
 - **Labels:** `category=normative_modality` | `secondary_tags=[]` | `evidence_sufficiency=sufficient` | `expected_behavior=answer` | `version_difference=False`
 - **Source Group:** `ts38.321_cl5.1.3` | **Gold Claims:** `1`
-- **C1:** `entailed` — The MAC entity shall, for each Random Access Preamble:
+- **FTST-018_C1** (`entailed`): The MAC entity shall, for each Random Access Preamble:
+  - `attributes`: `{'entity': None, 'parameter': 'Random Access Preamble transmission', 'value': None, 'unit': None, 'condition': None, 'modality': 'shall'}`
+- **Verbatim Quote:** `The MAC entity shall, for each Random Access Preamble:`
 - **Notes:** FRESH DRAFT (unverified) curated from unused corpus clause strictly isolated from prior 72 Qs and 187 stress tests. Human must refine question phrasing, verify gold claims/attributes, and confirm exact ETSI source passage.
 
 ### 2. Verbatim Original Corpus Evidence
@@ -552,7 +588,9 @@ The MAC entity shall, for each Random Access Preamble:
 - **Draft Expected Answer:** Per TS 38.322 Rel-17 clause 4.2.1.3.3 (Receiving side): When the receiving side of an AM RLC entity receives AMD PDUs, it shall:
 - **Labels:** `category=conditional_requirement` | `secondary_tags=[]` | `evidence_sufficiency=sufficient` | `expected_behavior=answer` | `version_difference=False`
 - **Source Group:** `ts38.322_cl4.2.1.3.3` | **Gold Claims:** `1`
-- **C1:** `entailed` — When the receiving side of an AM RLC entity receives AMD PDUs, it shall:
+- **FTST-019_C1** (`entailed`): When the receiving side of an AM RLC entity receives AMD PDUs, it shall:
+  - `attributes`: `{'entity': None, 'parameter': 'Receiving side', 'value': None, 'unit': None, 'condition': None, 'modality': 'shall'}`
+- **Verbatim Quote:** `When the receiving side of an AM RLC entity receives AMD PDUs, it shall:`
 - **Notes:** FRESH DRAFT (unverified) curated from unused corpus clause strictly isolated from prior 72 Qs and 187 stress tests. Human must refine question phrasing, verify gold claims/attributes, and confirm exact ETSI source passage.
 
 ### 2. Verbatim Original Corpus Evidence
@@ -575,7 +613,9 @@ When the receiving side of an AM RLC entity receives AMD PDUs, it shall:
 - **Draft Expected Answer:** Per TS 38.323 Rel-17 clause 5.1.2 (PDCP entity re-establishment): When upper layers request a PDCP entity re-establishment, the UE shall additionally perform once the procedures described in this clause for Uu or PC5 interface.
 - **Labels:** `category=conditional_requirement` | `secondary_tags=[]` | `evidence_sufficiency=sufficient` | `expected_behavior=answer` | `version_difference=False`
 - **Source Group:** `ts38.323_cl5.1.2` | **Gold Claims:** `1`
-- **C1:** `entailed` — When upper layers request a PDCP entity re-establishment, the UE shall additionally perform once the procedures described in this clause for Uu or PC5 interface.
+- **FTST-020_C1** (`entailed`): When upper layers request a PDCP entity re-establishment, the UE shall additionally perform once the procedures described in this clause for Uu or PC5 interface.
+  - `attributes`: `{'entity': None, 'parameter': 'PDCP entity re-establishment', 'value': None, 'unit': None, 'condition': None, 'modality': 'shall'}`
+- **Verbatim Quote:** `When upper layers request a PDCP entity re-establishment, the UE shall additionally perform once the procedures described in this clause for Uu or PC5 interface.`
 - **Notes:** FRESH DRAFT (unverified) curated from unused corpus clause strictly isolated from prior 72 Qs and 187 stress tests. Human must refine question phrasing, verify gold claims/attributes, and confirm exact ETSI source passage.
 
 ### 2. Verbatim Original Corpus Evidence
@@ -607,7 +647,9 @@ When upper layers request a PDCP entity re-establishment, the transmitting PDCP 
 - **Draft Expected Answer:** Per TS 38.331 Rel-17 clause 11.2.3 (Mandatory information in inter-node RRC messages): - The source node shall include all fields necessary to reflect the current AS configuration of the UE, except for the fields sourceSCG-NR-Config, sourceSCG-EUTRA-Config and sourceRB-SN-Config, which can be omitted in case the source MN did not receive the latest configuration from the source SN.
 - **Labels:** `category=conditional_requirement` | `secondary_tags=[]` | `evidence_sufficiency=sufficient` | `expected_behavior=answer` | `version_difference=False`
 - **Source Group:** `ts38.331_cl11.2.3` | **Gold Claims:** `1`
-- **C1:** `entailed` — - The source node shall include all fields necessary to reflect the current AS configuration of the UE, except for the fields sourceSCG-NR-Config, sourceSCG-EUTRA-Config and sourceRB-SN-Config, which can be omitted in case the source MN did not receive the latest configuration from the source SN.
+- **FTST-021_C1** (`entailed`): - The source node shall include all fields necessary to reflect the current AS configuration of the UE, except for the fields sourceSCG-NR-Config, sourceSCG-EUTRA-Config and sourceRB-SN-Config, which can be omitted in case the source MN did not receive the latest configuration from the source SN.
+  - `attributes`: `{'entity': None, 'parameter': 'Mandatory information in inter-node RRC messages', 'value': None, 'unit': None, 'condition': None, 'modality': 'shall'}`
+- **Verbatim Quote:** `For the AS-Config transferred within the HandoverPreparationInformation: - The source node shall include all fields nece`
 - **Notes:** FRESH DRAFT (unverified) curated from unused corpus clause strictly isolated from prior 72 Qs and 187 stress tests. Human must refine question phrasing, verify gold claims/attributes, and confirm exact ETSI source passage.
 
 ### 2. Verbatim Original Corpus Evidence
@@ -633,7 +675,9 @@ For fields scg-CellGroupConfig, scg-CellGroupConfigEUTRA and scg-RB-Config in CG
 - **Draft Expected Answer:** Per TS 38.211 Rel-17 clause 4.4.4.6 (Interlaced resource blocks): Multiple interlaces of resource blocks are defined where interlace consists of common resource blocks , with being the number of interlaces given by Table 4.4.4.6-1.
 - **Labels:** `category=direct_factual` | `secondary_tags=[]` | `evidence_sufficiency=sufficient` | `expected_behavior=answer` | `version_difference=False`
 - **Source Group:** `ts38.211_cl4.4.4.6` | **Gold Claims:** `1`
-- **C1:** `entailed` — Multiple interlaces of resource blocks are defined where interlace consists of common resource blocks , with being the number of interlaces given by Table 4.4.4.6-1.
+- **FTST-022_C1** (`entailed`): Multiple interlaces of resource blocks are defined where interlace consists of common resource blocks , with being the number of interlaces given by Table 4.4.4.6-1.
+  - `attributes`: `{'entity': None, 'parameter': 'Interlaced resource blocks', 'value': None, 'unit': None, 'condition': None, 'modality': None}`
+- **Verbatim Quote:** `Multiple interlaces of resource blocks are defined where interlace consists of common resource blocks , with being the n`
 - **Notes:** FRESH DRAFT (unverified) curated from unused corpus clause strictly isolated from prior 72 Qs and 187 stress tests. Human must refine question phrasing, verify gold claims/attributes, and confirm exact ETSI source passage.
 
 ### 2. Verbatim Original Corpus Evidence
@@ -656,7 +700,9 @@ Table 4.4.4.6-1: The number of resource block interlaces.
 - **Draft Expected Answer:** Per TS 38.212 Rel-17 clause 6.3.1.2.1 (UCI encoded by Polar code): If the payload size , code block segmentation and CRC attachment is performed according to Clause 5.2.1.
 - **Labels:** `category=conditional_requirement` | `secondary_tags=[]` | `evidence_sufficiency=sufficient` | `expected_behavior=answer` | `version_difference=False`
 - **Source Group:** `ts38.212_cl6.3.1.2.1` | **Gold Claims:** `1`
-- **C1:** `entailed` — If the payload size , code block segmentation and CRC attachment is performed according to Clause 5.2.1.
+- **FTST-023_C1** (`entailed`): If the payload size , code block segmentation and CRC attachment is performed according to Clause 5.2.1.
+  - `attributes`: `{'entity': None, 'parameter': 'UCI encoded by Polar code', 'value': None, 'unit': None, 'condition': None, 'modality': None}`
+- **Verbatim Quote:** `If the payload size , code block segmentation and CRC attachment is performed according to Clause 5.2.1.`
 - **Notes:** FRESH DRAFT (unverified) curated from unused corpus clause strictly isolated from prior 72 Qs and 187 stress tests. Human must refine question phrasing, verify gold claims/attributes, and confirm exact ETSI source passage.
 
 ### 2. Verbatim Original Corpus Evidence
@@ -678,7 +724,9 @@ If , the parity bits  in Clause 5.2.1 are computed by setting  to 11 bits and us
 - **Draft Expected Answer:** Per TS 38.213 Rel-17 clause 17.1 (RedCap UE procedures): Procedures for a RedCap UE are same as described for a UE in all other clauses of this document unless stated otherwise.
 - **Labels:** `category=conditional_requirement` | `secondary_tags=[]` | `evidence_sufficiency=sufficient` | `expected_behavior=answer` | `version_difference=False`
 - **Source Group:** `ts38.213_cl17.1` | **Gold Claims:** `1`
-- **C1:** `entailed` — Procedures for a RedCap UE are same as described for a UE in all other clauses of this document unless stated otherwise.
+- **FTST-024_C1** (`entailed`): Procedures for a RedCap UE are same as described for a UE in all other clauses of this document unless stated otherwise.
+  - `attributes`: `{'entity': None, 'parameter': 'RedCap UE procedures', 'value': None, 'unit': None, 'condition': None, 'modality': None}`
+- **Verbatim Quote:** `Procedures for a RedCap UE are same as described for a UE in all other clauses of this document unless stated otherwise.`
 - **Notes:** FRESH DRAFT (unverified) curated from unused corpus clause strictly isolated from prior 72 Qs and 187 stress tests. Human must refine question phrasing, verify gold claims/attributes, and confirm exact ETSI source passage.
 
 ### 2. Verbatim Original Corpus Evidence
@@ -703,7 +751,9 @@ For unpaired spectrum operation, a RedCap UE does not expect to receive a config
 - **Draft Expected Answer:** Per TS 38.214 Rel-17 clause 5.1.2.3 (Physical resource block (PRB) bundling): A UE may assume that precoding granularity is consecutive resource blocks in the frequency domain.
 - **Labels:** `category=normative_modality` | `secondary_tags=[]` | `evidence_sufficiency=sufficient` | `expected_behavior=answer` | `version_difference=False`
 - **Source Group:** `ts38.214_cl5.1.2.3` | **Gold Claims:** `1`
-- **C1:** `entailed` — A UE may assume that precoding granularity is consecutive resource blocks in the frequency domain.
+- **FTST-025_C1** (`entailed`): A UE may assume that precoding granularity is consecutive resource blocks in the frequency domain.
+  - `attributes`: `{'entity': None, 'parameter': 'Physical resource block (PRB) bundling', 'value': None, 'unit': None, 'condition': None, 'modality': 'may'}`
+- **Verbatim Quote:** `The PRB bundling procedures for PDSCH scheduled by PDCCH with DCI format 1_1 described in this clause equally apply to P`
 - **Notes:** FRESH DRAFT (unverified) curated from unused corpus clause strictly isolated from prior 72 Qs and 187 stress tests. Human must refine question phrasing, verify gold claims/attributes, and confirm exact ETSI source passage.
 
 ### 2. Verbatim Original Corpus Evidence
@@ -729,7 +779,9 @@ For PDSCH carrying SIB1 scheduled by PDCCH with CRC scrambled by SI-RNTI, a PRG 
 - **Draft Expected Answer:** Per TS 38.321 Rel-17 clause 5.1.4 (Random Access Response reception): Once the Random Access Preamble is transmitted and regardless of the possible occurrence of a measurement gap, the MAC entity shall:
 - **Labels:** `category=normative_modality` | `secondary_tags=[]` | `evidence_sufficiency=sufficient` | `expected_behavior=answer` | `version_difference=False`
 - **Source Group:** `ts38.321_cl5.1.4` | **Gold Claims:** `1`
-- **C1:** `entailed` — Once the Random Access Preamble is transmitted and regardless of the possible occurrence of a measurement gap, the MAC entity shall:
+- **FTST-026_C1** (`entailed`): Once the Random Access Preamble is transmitted and regardless of the possible occurrence of a measurement gap, the MAC entity shall:
+  - `attributes`: `{'entity': None, 'parameter': 'Random Access Response reception', 'value': None, 'unit': None, 'condition': None, 'modality': 'shall'}`
+- **Verbatim Quote:** `Once the Random Access Preamble is transmitted and regardless of the possible occurrence of a measurement gap, the MAC entity shall:`
 - **Notes:** FRESH DRAFT (unverified) curated from unused corpus clause strictly isolated from prior 72 Qs and 187 stress tests. Human must refine question phrasing, verify gold claims/attributes, and confirm exact ETSI source passage.
 
 ### 2. Verbatim Original Corpus Evidence
@@ -765,7 +817,9 @@ Once the Random Access Preamble is transmitted and regardless of the possible oc
 - **Draft Expected Answer:** Per TS 38.322 Rel-17 clause 5.1.1 (RLC entity establishment): When upper layers request an RLC entity establishment, the UE shall:
 - **Labels:** `category=conditional_requirement` | `secondary_tags=[]` | `evidence_sufficiency=sufficient` | `expected_behavior=answer` | `version_difference=False`
 - **Source Group:** `ts38.322_cl5.1.1` | **Gold Claims:** `1`
-- **C1:** `entailed` — When upper layers request an RLC entity establishment, the UE shall:
+- **FTST-027_C1** (`entailed`): When upper layers request an RLC entity establishment, the UE shall:
+  - `attributes`: `{'entity': None, 'parameter': 'RLC entity establishment', 'value': None, 'unit': None, 'condition': None, 'modality': 'shall'}`
+- **Verbatim Quote:** `When upper layers request an RLC entity establishment, the UE shall:`
 - **Notes:** FRESH DRAFT (unverified) curated from unused corpus clause strictly isolated from prior 72 Qs and 187 stress tests. Human must refine question phrasing, verify gold claims/attributes, and confirm exact ETSI source passage.
 
 ### 2. Verbatim Original Corpus Evidence
@@ -793,7 +847,9 @@ NOTE:	The receiving RLC entity of SL-SRB0 and SL-SRB1 is established same as NR 
 - **Draft Expected Answer:** Per TS 38.323 Rel-17 clause 5.1.3 (PDCP entity release): When upper layers request a PDCP entity release for a radio bearer for Uu or PC5 interface, the UE shall:
 - **Labels:** `category=conditional_requirement` | `secondary_tags=[]` | `evidence_sufficiency=sufficient` | `expected_behavior=answer` | `version_difference=False`
 - **Source Group:** `ts38.323_cl5.1.3` | **Gold Claims:** `1`
-- **C1:** `entailed` — When upper layers request a PDCP entity release for a radio bearer for Uu or PC5 interface, the UE shall:
+- **FTST-028_C1** (`entailed`): When upper layers request a PDCP entity release for a radio bearer for Uu or PC5 interface, the UE shall:
+  - `attributes`: `{'entity': None, 'parameter': 'PDCP entity release', 'value': None, 'unit': None, 'condition': None, 'modality': 'shall'}`
+- **Verbatim Quote:** `When upper layers request a PDCP entity release for a radio bearer for Uu or PC5 interface, the UE shall:`
 - **Notes:** FRESH DRAFT (unverified) curated from unused corpus clause strictly isolated from prior 72 Qs and 187 stress tests. Human must refine question phrasing, verify gold claims/attributes, and confirm exact ETSI source passage.
 
 ### 2. Verbatim Original Corpus Evidence
@@ -817,7 +873,9 @@ NOTE:	For NR sidelink communication for groupcast and broadcast or for sidelink 
 - **Draft Expected Answer:** Per TS 38.331 Rel-17 clause 11.4 (Inter-node RRC multiplicity and type constraint values): The UE performance requirements for procedures are specified in the following tables.
 - **Labels:** `category=entity_relationship` | `secondary_tags=[]` | `evidence_sufficiency=sufficient` | `expected_behavior=answer` | `version_difference=False`
 - **Source Group:** `ts38.331_cl11.4` | **Gold Claims:** `1`
-- **C1:** `entailed` — The UE performance requirements for procedures are specified in the following tables.
+- **FTST-029_C1** (`entailed`): The UE performance requirements for procedures are specified in the following tables.
+  - `attributes`: `{'entity': None, 'parameter': 'Inter-node RRC multiplicity and type constraint values', 'value': None, 'unit': None, 'condition': None, 'modality': None}`
+- **Verbatim Quote:** `– Multiplicity and type constraints definitions -- ASN1START -- TAG-NR-MULTIPLICITY-AND-CONSTRAINTS-START maxMeasFreqsMN`
 - **Notes:** FRESH DRAFT (unverified) curated from unused corpus clause strictly isolated from prior 72 Qs and 187 stress tests. Human must refine question phrasing, verify gold claims/attributes, and confirm exact ETSI source passage.
 
 ### 2. Verbatim Original Corpus Evidence
@@ -861,7 +919,9 @@ The procedural specification provides an overall high level description regardin
 - **Draft Expected Answer:** Per TS 38.211 Rel-17 clause 5.3.1 (OFDM baseband signal generation for all channels except PRACH and RIM-RS): The time-continuous signal on antenna port and subcarrier spacing configuration for OFDM symbol in a subframe for any physical channel or signal except PRACH is defined by
 - **Labels:** `category=conditional_requirement` | `secondary_tags=[]` | `evidence_sufficiency=sufficient` | `expected_behavior=answer` | `version_difference=False`
 - **Source Group:** `ts38.211_cl5.3.1` | **Gold Claims:** `1`
-- **C1:** `entailed` — The time-continuous signal on antenna port and subcarrier spacing configuration for OFDM symbol in a subframe for any physical channel or signal except PRACH is defined by
+- **FTST-030_C1** (`entailed`): The time-continuous signal on antenna port and subcarrier spacing configuration for OFDM symbol in a subframe for any physical channel or signal except PRACH is defined by
+  - `attributes`: `{'entity': None, 'parameter': 'OFDM baseband signal generation for all channels except PRACH and RIM-RS', 'value': None, 'unit': None, 'condition': None, 'modality': None}`
+- **Verbatim Quote:** `The time-continuous signal on antenna port and subcarrier spacing configuration for OFDM symbol in a subframe for any ph`
 - **Notes:** FRESH DRAFT (unverified) curated from unused corpus clause strictly isolated from prior 72 Qs and 187 stress tests. Human must refine question phrasing, verify gold claims/attributes, and confirm exact ETSI source passage.
 
 ### 2. Verbatim Original Corpus Evidence
@@ -895,7 +955,9 @@ Table 5.3.1-2: The variable  for cyclic prefix extension with configured grants.
 - **Draft Expected Answer:** Per TS 38.212 Rel-17 clause 6.3.2.1.1 (HARQ-ACK): If HARQ-ACK bits are transmitted on a PUSCH, the UCI bit sequence is determined as follows:
 - **Labels:** `category=conditional_requirement` | `secondary_tags=[]` | `evidence_sufficiency=sufficient` | `expected_behavior=answer` | `version_difference=False`
 - **Source Group:** `ts38.212_cl6.3.2.1.1` | **Gold Claims:** `1`
-- **C1:** `entailed` — If HARQ-ACK bits are transmitted on a PUSCH, the UCI bit sequence is determined as follows:
+- **FTST-031_C1** (`entailed`): If HARQ-ACK bits are transmitted on a PUSCH, the UCI bit sequence is determined as follows:
+  - `attributes`: `{'entity': None, 'parameter': 'HARQ-ACK', 'value': None, 'unit': None, 'condition': None, 'modality': None}`
+- **Verbatim Quote:** `If HARQ-ACK bits are transmitted on a PUSCH, the UCI bit sequence is determined as follows: - If UCI is transmitted on P`
 - **Notes:** FRESH DRAFT (unverified) curated from unused corpus clause strictly isolated from prior 72 Qs and 187 stress tests. Human must refine question phrasing, verify gold claims/attributes, and confirm exact ETSI source passage.
 
 ### 2. Verbatim Original Corpus Evidence
@@ -929,7 +991,9 @@ Note:	the bitwidth for ,  and  shown in Table 6.3.2.1.2-1A is the total bitwidth
 - **Draft Expected Answer:** Per TS 38.213 Rel-17 clause 19.2 (Random-access based PUSCH transmission): The UE procedure is as described in clause 8, including clauses 8.1 through 8.4.
 - **Labels:** `category=entity_relationship` | `secondary_tags=[]` | `evidence_sufficiency=sufficient` | `expected_behavior=answer` | `version_difference=False`
 - **Source Group:** `ts38.213_cl19.2` | **Gold Claims:** `1`
-- **C1:** `entailed` — The UE procedure is as described in clause 8, including clauses 8.1 through 8.4.
+- **FTST-032_C1** (`entailed`): The UE procedure is as described in clause 8, including clauses 8.1 through 8.4.
+  - `attributes`: `{'entity': None, 'parameter': 'Random-access based PUSCH transmission', 'value': None, 'unit': None, 'condition': None, 'modality': None}`
+- **Verbatim Quote:** `The UE procedure is as described in clause 8, including clauses 8.1 through 8.4.`
 - **Notes:** FRESH DRAFT (unverified) curated from unused corpus clause strictly isolated from prior 72 Qs and 187 stress tests. Human must refine question phrasing, verify gold claims/attributes, and confirm exact ETSI source passage.
 
 ### 2. Verbatim Original Corpus Evidence
@@ -951,7 +1015,9 @@ A UE can be provided by sdt-SearchSpace a CSS set to monitor, after contention r
 - **Draft Expected Answer:** Per TS 38.214 Rel-17 clause 5.1.3.1 (Modulation order and target code rate determination): if the higher layer parameter mcs-Table-r17 given by PDSCH-Config is set to 'qam1024', and the PDSCH is scheduled by a PDCCH with DCI format 1_1 with CRC scrambled by C-RNTI
 - **Labels:** `category=conditional_requirement` | `secondary_tags=[]` | `evidence_sufficiency=sufficient` | `expected_behavior=answer` | `version_difference=False`
 - **Source Group:** `ts38.214_cl5.1.3.1` | **Gold Claims:** `1`
-- **C1:** `entailed` — if the higher layer parameter mcs-Table-r17 given by PDSCH-Config is set to 'qam1024', and the PDSCH is scheduled by a PDCCH with DCI format 1_1 with CRC scrambled by C-RNTI
+- **FTST-033_C1** (`entailed`): if the higher layer parameter mcs-Table-r17 given by PDSCH-Config is set to 'qam1024', and the PDSCH is scheduled by a PDCCH with DCI format 1_1 with CRC scrambled by C-RNTI
+  - `attributes`: `{'entity': None, 'parameter': 'Modulation order and target code rate determination', 'value': None, 'unit': None, 'condition': None, 'modality': None}`
+- **Verbatim Quote:** `if the higher layer parameter mcs-Table-r17 given by PDSCH-Config is set to 'qam1024', and the PDSCH is scheduled by a PDCCH with DCI format 1_1 with CRC scrambled by C-RNTI`
 - **Notes:** FRESH DRAFT (unverified) curated from unused corpus clause strictly isolated from prior 72 Qs and 187 stress tests. Human must refine question phrasing, verify gold claims/attributes, and confirm exact ETSI source passage.
 
 ### 2. Verbatim Original Corpus Evidence
@@ -980,7 +1046,9 @@ elseif the higher layer parameter mcs-Table given by PDSCH-Config is set to 'qam
 - **Draft Expected Answer:** Per TS 38.321 Rel-17 clause 5.1.5 (Contention Resolution): Once Msg3 is transmitted the MAC entity shall:
 - **Labels:** `category=normative_modality` | `secondary_tags=[]` | `evidence_sufficiency=sufficient` | `expected_behavior=answer` | `version_difference=False`
 - **Source Group:** `ts38.321_cl5.1.5` | **Gold Claims:** `1`
-- **C1:** `entailed` — Once Msg3 is transmitted the MAC entity shall:
+- **FTST-034_C1** (`entailed`): Once Msg3 is transmitted the MAC entity shall:
+  - `attributes`: `{'entity': None, 'parameter': 'Contention Resolution', 'value': None, 'unit': None, 'condition': None, 'modality': 'shall'}`
+- **Verbatim Quote:** `Once Msg3 is transmitted the MAC entity shall:`
 - **Notes:** FRESH DRAFT (unverified) curated from unused corpus clause strictly isolated from prior 72 Qs and 187 stress tests. Human must refine question phrasing, verify gold claims/attributes, and confirm exact ETSI source passage.
 
 ### 2. Verbatim Original Corpus Evidence
@@ -1017,7 +1085,9 @@ Once Msg3 is transmitted the MAC entity shall:
 - **Draft Expected Answer:** Per TS 38.322 Rel-17 clause 5.1.3 (RLC entity release): When upper layers request an RLC entity release, the UE shall:
 - **Labels:** `category=conditional_requirement` | `secondary_tags=[]` | `evidence_sufficiency=sufficient` | `expected_behavior=answer` | `version_difference=False`
 - **Source Group:** `ts38.322_cl5.1.3` | **Gold Claims:** `1`
-- **C1:** `entailed` — When upper layers request an RLC entity release, the UE shall:
+- **FTST-035_C1** (`entailed`): When upper layers request an RLC entity release, the UE shall:
+  - `attributes`: `{'entity': None, 'parameter': 'RLC entity release', 'value': None, 'unit': None, 'condition': None, 'modality': 'shall'}`
+- **Verbatim Quote:** `When upper layers request an RLC entity release, the UE shall:`
 - **Notes:** FRESH DRAFT (unverified) curated from unused corpus clause strictly isolated from prior 72 Qs and 187 stress tests. Human must refine question phrasing, verify gold claims/attributes, and confirm exact ETSI source passage.
 
 ### 2. Verbatim Original Corpus Evidence
@@ -1040,7 +1110,9 @@ NOTE:	For groupcast and broadcast of NR sidelink communication or for SL-SRB4, t
 - **Draft Expected Answer:** Per TS 38.323 Rel-17 clause 5.1.5 (PDCP entity reconfiguration): When upper layers reconfigure the PDCP entity to configure DAPS, the UE shall:
 - **Labels:** `category=conditional_requirement` | `secondary_tags=[]` | `evidence_sufficiency=sufficient` | `expected_behavior=answer` | `version_difference=False`
 - **Source Group:** `ts38.323_cl5.1.5` | **Gold Claims:** `1`
-- **C1:** `entailed` — When upper layers reconfigure the PDCP entity to configure DAPS, the UE shall:
+- **FTST-036_C1** (`entailed`): When upper layers reconfigure the PDCP entity to configure DAPS, the UE shall:
+  - `attributes`: `{'entity': None, 'parameter': 'PDCP entity reconfiguration', 'value': None, 'unit': None, 'condition': None, 'modality': 'shall'}`
+- **Verbatim Quote:** `When upper layers reconfigure the PDCP entity to configure DAPS, the UE shall:`
 - **Notes:** FRESH DRAFT (unverified) curated from unused corpus clause strictly isolated from prior 72 Qs and 187 stress tests. Human must refine question phrasing, verify gold claims/attributes, and confirm exact ETSI source passage.
 
 ### 2. Verbatim Original Corpus Evidence
@@ -1070,7 +1142,9 @@ NOTE 3:	No special handling for the header compression protocol is defined to av
 - **Draft Expected Answer:** Per TS 38.331 Rel-17 clause 3.1 (Definitions): BH RLC channel: An RLC channel between two nodes, which is used to transport backhaul packets.
 - **Labels:** `category=direct_factual` | `secondary_tags=[]` | `evidence_sufficiency=sufficient` | `expected_behavior=answer` | `version_difference=False`
 - **Source Group:** `ts38.331_cl3.1` | **Gold Claims:** `1`
-- **C1:** `entailed` — BH RLC channel: An RLC channel between two nodes, which is used to transport backhaul packets.
+- **FTST-037_C1** (`entailed`): BH RLC channel: An RLC channel between two nodes, which is used to transport backhaul packets.
+  - `attributes`: `{'entity': None, 'parameter': 'Definitions', 'value': None, 'unit': None, 'condition': None, 'modality': None}`
+- **Verbatim Quote:** `BH RLC channel: An RLC channel between two nodes, which is used to transport backhaul packets.`
 - **Notes:** FRESH DRAFT (unverified) curated from unused corpus clause strictly isolated from prior 72 Qs and 187 stress tests. Human must refine question phrasing, verify gold claims/attributes, and confirm exact ETSI source passage.
 
 ### 2. Verbatim Original Corpus Evidence
@@ -1102,7 +1176,9 @@ Global cell identity: An identity to uniquely identifying an NR cell. It is cons
 - **Draft Expected Answer:** Per TS 38.211 Rel-17 clause 6.2 (Physical resources): The frame structure and physical resources the UE shall use when transmitting in the uplink transmissions are defined in Clause 4.
 - **Labels:** `category=conditional_requirement` | `secondary_tags=[]` | `evidence_sufficiency=sufficient` | `expected_behavior=answer` | `version_difference=False`
 - **Source Group:** `ts38.211_cl6.2` | **Gold Claims:** `1`
-- **C1:** `entailed` — The frame structure and physical resources the UE shall use when transmitting in the uplink transmissions are defined in Clause 4.
+- **FTST-038_C1** (`entailed`): The frame structure and physical resources the UE shall use when transmitting in the uplink transmissions are defined in Clause 4.
+  - `attributes`: `{'entity': None, 'parameter': 'Physical resources', 'value': None, 'unit': None, 'condition': None, 'modality': 'shall'}`
+- **Verbatim Quote:** `The frame structure and physical resources the UE shall use when transmitting in the uplink transmissions are defined in Clause 4.`
 - **Notes:** FRESH DRAFT (unverified) curated from unused corpus clause strictly isolated from prior 72 Qs and 187 stress tests. Human must refine question phrasing, verify gold claims/attributes, and confirm exact ETSI source passage.
 
 ### 2. Verbatim Original Corpus Evidence
@@ -1131,7 +1207,9 @@ If DM-RS bundling is applied to PUSCH and/or PUCCH repetitions and/or transport-
 - **Draft Expected Answer:** Per TS 38.212 Rel-17 clause 6.3.2.4.1 (UCI encoded by Polar code): For HARQ-ACK transmission on PUSCH not using repetition type B with UL-SCH and if numberOfSlotsTBoMS is not present in the resource allocation table, or if numberOfSlotsTBoMS is present in the resource allocation table and the value of numberOfSlotsTBoMS in the row indicated by the Time domain resource assignment field in DCI is equal to 1, the number of coded modulation symbols per layer for HARQ-ACK transmission, denoted as , is determined as follows:
 - **Labels:** `category=conditional_requirement` | `secondary_tags=[]` | `evidence_sufficiency=sufficient` | `expected_behavior=answer` | `version_difference=False`
 - **Source Group:** `ts38.212_cl6.3.2.4.1` | **Gold Claims:** `1`
-- **C1:** `entailed` — For HARQ-ACK transmission on PUSCH not using repetition type B with UL-SCH and if numberOfSlotsTBoMS is not present in the resource allocation table, or if numberOfSlotsTBoMS is present in the resource allocation table and the value of numberOfSlotsTBoMS in the row indicated by the Time domain resource assignment field in DCI is equal to 1, the number of coded modulation symbols per layer for HARQ-ACK transmission, denoted as , is determined as follows:
+- **FTST-039_C1** (`entailed`): For HARQ-ACK transmission on PUSCH not using repetition type B with UL-SCH and if numberOfSlotsTBoMS is not present in the resource allocation table, or if numberOfSlotsTBoMS is present in the resource allocation table and the value of numberOfSlotsTBoMS in the row indicated by the Time domain resource assignment field in DCI is equal to 1, the number of coded modulation symbols per layer for HARQ-ACK transmission, denoted as , is determined as follows:
+  - `attributes`: `{'entity': None, 'parameter': 'UCI encoded by Polar code', 'value': None, 'unit': None, 'condition': None, 'modality': None}`
+- **Verbatim Quote:** `For HARQ-ACK transmission on PUSCH not using repetition type B with UL-SCH and if numberOfSlotsTBoMS is not present in the resource allocation table, or if numberOfSlotsTBoMS is present in the resource allocation table and the value of numberOfSlotsTBoMS in the row indicated by the Time domain resource assignment field in DCI is equal to 1, the number of coded modulation symbols per layer for HARQ-ACK transmission, denoted as , is determined as follows:`
 - **Notes:** FRESH DRAFT (unverified) curated from unused corpus clause strictly isolated from prior 72 Qs and 187 stress tests. Human must refine question phrasing, verify gold claims/attributes, and confirm exact ETSI source passage.
 
 ### 2. Verbatim Original Corpus Evidence
@@ -1166,7 +1244,9 @@ For HARQ-ACK transmission on PUSCH not using repetition type B with UL-SCH, and 
 - **Draft Expected Answer:** Per TS 38.213 Rel-17 clause 7.2 (Physical uplink control channel): If the UE is configured with a SCG, the UE shall apply the procedures described in this clause for both MCG and SCG.
 - **Labels:** `category=conditional_requirement` | `secondary_tags=[]` | `evidence_sufficiency=sufficient` | `expected_behavior=answer` | `version_difference=False`
 - **Source Group:** `ts38.213_cl7.2` | **Gold Claims:** `1`
-- **C1:** `entailed` — If the UE is configured with a SCG, the UE shall apply the procedures described in this clause for both MCG and SCG.
+- **FTST-040_C1** (`entailed`): If the UE is configured with a SCG, the UE shall apply the procedures described in this clause for both MCG and SCG.
+  - `attributes`: `{'entity': None, 'parameter': 'Physical uplink control channel', 'value': None, 'unit': None, 'condition': None, 'modality': 'shall'}`
+- **Verbatim Quote:** `If the UE is configured with a SCG, the UE shall apply the procedures described in this clause for both MCG and SCG.`
 - **Notes:** FRESH DRAFT (unverified) curated from unused corpus clause strictly isolated from prior 72 Qs and 187 stress tests. Human must refine question phrasing, verify gold claims/attributes, and confirm exact ETSI source passage.
 
 ### 2. Verbatim Original Corpus Evidence

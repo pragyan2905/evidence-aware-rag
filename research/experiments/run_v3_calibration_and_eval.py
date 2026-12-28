@@ -27,8 +27,8 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT))
 sys.path.insert(0, str(REPO_ROOT / "existing_application"))
 
-from research.data.benchmark_schema import AnnotationStatus, BenchmarkItem
-from research.evaluation.joint_coverage import GoldClaimCoverageEntry, load_joint_coverage_mapping
+from research.data.benchmark_schema import AnnotationStatus, BenchmarkItem, DatasetSplit
+from research.evaluation.joint_coverage import GoldClaimCoverageEntry, JointCoverageMappingFile, load_joint_coverage_mapping
 from research.experiments.baseline_cache import CachedGenerationRecord, load_cached_generations_jsonl
 from research.v3.configs import V3_CONFIGS, policy_sha256
 from research.v3.disagreement_recheck import clear_recheck_cache
@@ -36,12 +36,163 @@ from research.v3.evaluation import (
     LEGACY_EXTRACTION_VERSION,
     V3ClaimAnnotationRecord,
     evaluate_v3_reports,
+    validate_dual_extraction_annotations,
     validate_v3_annotation_integrity,
 )
 from research.v3.pipeline import run_v3_pipeline
 from research.v3.schemas import EXTRACTION_VERSION, V3ConfigPolicy, V3VerificationReport
 from research.verification.nli_verifier import LocalNLIVerifier
 from research.verification.schemas import NLILabel, NLIVerificationResult
+
+LEGACY_CONFIG_IDS = ("E0", "E1", "E2", "E5_v2")
+V3_ABLATION_CONFIG_IDS = ("NLI_policy", "NLI_recheck", "V3_base", "V3_full")
+FROZEN_V2_SHA256 = "8ab8267d4ef6550eac6f6e70a595c51d6e733dff20eb5c6d856a6da9bd594b14"
+FROZEN_V3_CORE_10_SHA256 = "7798c279b1d40efbe3ee806d379d6f0f74bf7217649eb29ad1fdbf18c27b9208"
+FROZEN_V3_EVAL_SHA256 = "7f4799911976bacf5ef859fc89e390764ac5629bbd4daf3155809bb7ad1b82ad"
+FROZEN_C12_POLICY_SHA256 = "c2ec2ca745ae4efb5e7b2ff6ce8ec92ddcbad3a1c3296460df0cd7a4bed1244b"
+V3_CORE_MODULE_NAMES = (
+    "configs.py",
+    "context_extractor.py",
+    "disagreement_recheck.py",
+    "evidence_mapper.py",
+    "generation_prompts.py",
+    "nli_first_fusion.py",
+    "pipeline.py",
+    "question_requirements.py",
+    "schemas.py",
+    "selective_answering.py",
+)
+
+
+def _v3_core_sha256() -> str:
+    h = hashlib.sha256()
+    v3_dir = REPO_ROOT / "research" / "v3"
+    for name in sorted(V3_CORE_MODULE_NAMES):
+        h.update(name.encode("utf-8"))
+        h.update((v3_dir / name).read_bytes())
+    return h.hexdigest()
+
+
+def verify_heldout_pre_execution_integrity(
+    benchmark_items: Sequence[BenchmarkItem],
+    cached_records: Sequence[CachedGenerationRecord],
+    legacy_annotations: Sequence[V3ClaimAnnotationRecord],
+    v3_annotations: Sequence[V3ClaimAnnotationRecord],
+    calibrated_policy: Optional[V3ConfigPolicy],
+    legacy_jc_file: Optional[JointCoverageMappingFile] = None,
+    v3_jc_file: Optional[JointCoverageMappingFile] = None,
+    legacy_reports: Optional[Dict[str, V3VerificationReport]] = None,
+    v3_reports: Optional[Dict[str, V3VerificationReport]] = None,
+    expected_split: Optional[DatasetSplit] = DatasetSplit.TEST,
+    expected_policy_sha256: str = FROZEN_C12_POLICY_SHA256,
+    expected_v2_sha256: str = FROZEN_V2_SHA256,
+    expected_v3_core_sha256: str = FROZEN_V3_CORE_10_SHA256,
+    expected_v3_eval_sha256: str = FROZEN_V3_EVAL_SHA256,
+    prior_benchmark_paths: Optional[Sequence[Path]] = None,
+    exclusion_manifest_path: Optional[Path] = None,
+) -> Dict[str, Any]:
+    """
+    Fail-closed pre-execution gate before any held-out evaluation runs.
+    Verifies frozen architecture hashes, C12 policy hash, benchmark split purity
+    and clause isolation, question/cache alignment, independent dual annotations,
+    and verified joint-coverage mappings.
+    """
+    actual_v2 = _dir_py_sha256(REPO_ROOT / "research" / "verification")
+    if actual_v2 != expected_v2_sha256:
+        raise ValueError(f"Frozen v2 hash mismatch: {actual_v2} != {expected_v2_sha256}")
+    actual_v3_core = _v3_core_sha256()
+    if actual_v3_core != expected_v3_core_sha256:
+        raise ValueError(f"Frozen v3 core hash mismatch: {actual_v3_core} != {expected_v3_core_sha256}")
+    actual_v3_eval = hashlib.sha256((REPO_ROOT / "research" / "v3" / "evaluation.py").read_bytes()).hexdigest()
+    if actual_v3_eval != expected_v3_eval_sha256:
+        raise ValueError(f"Frozen evaluation.py hash mismatch: {actual_v3_eval} != {expected_v3_eval_sha256}")
+
+    if calibrated_policy is None:
+        raise ValueError("Pre-execution gate failed: calibrated_policy (frozen C12) is required.")
+    actual_pol_sha = policy_sha256(calibrated_policy)
+    if actual_pol_sha != expected_policy_sha256:
+        raise ValueError(f"Calibrated policy hash mismatch: {actual_pol_sha} != {expected_policy_sha256}")
+
+    if not benchmark_items:
+        raise ValueError("Pre-execution gate failed: benchmark_items is empty.")
+    bench_ids = [b.question_id for b in benchmark_items]
+    if len(bench_ids) != len(set(bench_ids)):
+        raise ValueError("Pre-execution gate failed: duplicate question_id in benchmark_items.")
+    unverified = [b.question_id for b in benchmark_items if b.annotation_status != AnnotationStatus.VERIFIED]
+    if unverified:
+        raise ValueError(f"Pre-execution gate failed: unverified benchmark items: {unverified[:10]}")
+    if expected_split is not None:
+        bad_split = [(b.question_id, b.split.value) for b in benchmark_items if b.split != expected_split]
+        if bad_split:
+            raise ValueError(f"Pre-execution gate failed: split mismatch (expected {expected_split.value}): {bad_split[:10]}")
+
+    cur_clauses = {f"{sp}:{cl}" for b in benchmark_items for sp in b.source_specs for cl in b.gold_clause_ids}
+    cur_groups = {b.source_group for b in benchmark_items if b.source_group}
+    if exclusion_manifest_path is not None and exclusion_manifest_path.exists():
+        man = json.loads(exclusion_manifest_path.read_text(encoding="utf-8"))
+        cl_leak = cur_clauses & set(man.get("excluded_clause_pairs", []))
+        gr_leak = cur_groups & set(man.get("excluded_source_groups", []))
+        if cl_leak or gr_leak:
+            raise ValueError(f"Pre-execution gate failed: exclusion manifest leakage clauses={sorted(cl_leak)} groups={sorted(gr_leak)}")
+    for p in (prior_benchmark_paths or []):
+        if p.exists():
+            prior_items = [BenchmarkItem.model_validate_json(ln) for ln in p.read_text(encoding="utf-8").splitlines() if ln.strip()]
+            p_cl = {f"{sp}:{cl}" for b in prior_items for sp in b.source_specs for cl in b.gold_clause_ids}
+            p_gr = {b.source_group for b in prior_items if b.source_group}
+            if (cur_clauses & p_cl) or (cur_groups & p_gr):
+                raise ValueError(f"Pre-execution gate failed: clause/group overlap with {p.name}: clauses={sorted(cur_clauses & p_cl)} groups={sorted(cur_groups & p_gr)}")
+
+    cache_ids = [c.question_id for c in cached_records]
+    if len(cache_ids) != len(set(cache_ids)):
+        raise ValueError("Pre-execution gate failed: duplicate question_id in cached_records.")
+    if set(bench_ids) != set(cache_ids):
+        raise ValueError(f"Pre-execution gate failed: question_id mismatch bench vs cache: {sorted(set(bench_ids) ^ set(cache_ids))[:10]}")
+    cache_by_q = {c.question_id: c for c in cached_records}
+    for b in benchmark_items:
+        if cache_by_q[b.question_id].question.strip() != b.question.strip():
+            raise ValueError(f"Pre-execution gate failed: question text drift on {b.question_id}")
+
+    if not legacy_annotations or not v3_annotations:
+        raise ValueError("Pre-execution gate failed: both legacy and v3 annotations are required.")
+    for name, anns, exp_ver in [
+        ("legacy_annotations", legacy_annotations, LEGACY_EXTRACTION_VERSION),
+        ("v3_annotations", v3_annotations, EXTRACTION_VERSION),
+    ]:
+        bad_st = [(a.question_id, a.claim_id) for a in anns if a.annotation_status != AnnotationStatus.VERIFIED]
+        if bad_st:
+            raise ValueError(f"Pre-execution gate failed: unverified {name}: {bad_st[:10]}")
+        bad_ver = [(a.question_id, a.claim_id, a.extraction_version) for a in anns if a.extraction_version != exp_ver]
+        if bad_ver:
+            raise ValueError(f"Pre-execution gate failed: wrong extraction_version in {name}: {bad_ver[:10]}")
+    if legacy_reports is not None and v3_reports is not None:
+        validate_dual_extraction_annotations(
+            benchmark_items, cached_records, legacy_reports, legacy_annotations, v3_reports, v3_annotations, require_verified=True
+        )
+
+    bench_gold = {b.question_id: {gc.claim_id for gc in b.gold_claims} for b in benchmark_items}
+    for jc_name, jc in [("legacy_joint_coverage", legacy_jc_file), ("v3_joint_coverage", v3_jc_file)]:
+        if jc is None:
+            continue
+        if jc.annotation_status != AnnotationStatus.VERIFIED:
+            raise ValueError(f"Pre-execution gate failed: {jc_name} is not verified.")
+        if set(jc.questions.keys()) != set(bench_ids):
+            raise ValueError(f"Pre-execution gate failed: {jc_name} question_id mismatch: {sorted(set(jc.questions.keys()) ^ set(bench_ids))[:10]}")
+        for qid, entries in jc.questions.items():
+            for e in entries:
+                if e.gold_claim_id not in bench_gold[qid]:
+                    raise ValueError(f"Pre-execution gate failed: unknown gold_claim_id {e.gold_claim_id} in {jc_name} for {qid}")
+
+    return {
+        "gate_passed": True,
+        "n_questions": len(benchmark_items),
+        "split": expected_split.value if expected_split else "any",
+        "frozen_v2_sha256": actual_v2,
+        "frozen_v3_core_10_sha256": actual_v3_core,
+        "frozen_v3_eval_sha256": actual_v3_eval,
+        "calibrated_policy_sha256": actual_pol_sha,
+        "legacy_annotations_count": len(legacy_annotations),
+        "v3_annotations_count": len(v3_annotations),
+    }
 
 
 class DeterministicPairCacheVerifier:
@@ -388,13 +539,16 @@ def main() -> None:
     parser.add_argument("--v3-joint-coverage", type=Path, default=None)
     parser.add_argument("--legacy-joint-coverage", type=Path, default=None)
     parser.add_argument("--frozen-policy-json", type=Path, default=None)
+    parser.add_argument("--expected-policy-sha256", type=str, default=FROZEN_C12_POLICY_SHA256)
+    parser.add_argument("--enforce-heldout-gate", action="store_true")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
 
     bench = _load_benchmark_jsonl(args.benchmark, require_verified=True)
     cached = load_cached_generations_jsonl(str(args.cached_generations))
     v3_anns = _load_annotations_jsonl(args.v3_annotations)
-    v3_jc = load_joint_coverage_mapping(str(args.v3_joint_coverage), require_verified=True).questions if args.v3_joint_coverage else None
+    v3_jc_file = load_joint_coverage_mapping(str(args.v3_joint_coverage), require_verified=True) if args.v3_joint_coverage else None
+    v3_jc = v3_jc_file.questions if v3_jc_file else None
     nli = LocalNLIVerifier(local_files_only=True)
     nli.load()
 
@@ -404,12 +558,31 @@ def main() -> None:
         if args.legacy_annotations is None:
             raise ValueError("--legacy-annotations is required in --mode evaluate (never reuse v3 annotations for legacy baselines!).")
         leg_anns = _load_annotations_jsonl(args.legacy_annotations)
-        leg_jc = load_joint_coverage_mapping(str(args.legacy_joint_coverage), require_verified=True).questions if args.legacy_joint_coverage else None
+        leg_jc_file = load_joint_coverage_mapping(str(args.legacy_joint_coverage), require_verified=True) if args.legacy_joint_coverage else None
+        leg_jc = leg_jc_file.questions if leg_jc_file else None
         cal_pol = V3ConfigPolicy.model_validate_json(args.frozen_policy_json.read_text(encoding="utf-8")) if args.frozen_policy_json else None
+        is_test_split = any(b.split == DatasetSplit.TEST for b in bench)
+        gate_audit = None
+        if args.enforce_heldout_gate or is_test_split:
+            gate_audit = verify_heldout_pre_execution_integrity(
+                bench,
+                cached,
+                leg_anns,
+                v3_anns,
+                calibrated_policy=cal_pol,
+                legacy_jc_file=leg_jc_file,
+                v3_jc_file=v3_jc_file,
+                expected_split=(DatasetSplit.TEST if is_test_split else None),
+                expected_policy_sha256=args.expected_policy_sha256,
+                prior_benchmark_paths=[REPO_ROOT / "research" / "data" / "questions" / "fresh_calibration_20_verified.jsonl"],
+                exclusion_manifest_path=REPO_ROOT / "research" / "data" / "questions" / "fresh_benchmark_exclusion_manifest.json",
+            )
         out = run_full_evaluation(
             bench, cached, leg_anns, v3_anns, nli,
             calibrated_policy=cal_pol, legacy_joint_coverage=leg_jc, v3_joint_coverage=v3_jc, require_verified=True,
         )
+        if gate_audit is not None:
+            out["heldout_pre_execution_gate"] = gate_audit
 
     out["dataset_sha256"] = hashlib.sha256(args.benchmark.read_bytes()).hexdigest()
     args.output.parent.mkdir(parents=True, exist_ok=True)
