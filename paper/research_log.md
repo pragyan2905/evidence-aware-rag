@@ -805,3 +805,37 @@ Auditing `dev_dry_run_stress.json` revealed that `92.31%` accuracy with `0%` rec
   4. `E4 vs E3` highlights why cluster-aware CIs matter: diff `+0.1032`, 95% grouped bootstrap CI `[-0.0147, +0.2222]` (crosses `0`), vs exploratory unadjusted McNemar `p=0.0410`.
   5. `E4 vs E4_unscoped`: `-0.0159` (CI `[-0.0602, +0.0265]`, `p=0.7266`, not significant), while scoping saved `32.4%` latency.
 - **Saved artifacts:** `research/results/tables/held_out_test_{e0_e5_results.json,summary_metrics.json,experimental_summary.md}` and `research/results/figures/held_out_test_{metric_comparison,risk_coverage,latency_comparison,category_breakdown}.png` (also copied to `/Users/pragyan2905/Downloads/held_out_test_results/`).
+
+---
+
+## 33. Post-Evaluation Audit, Draft Controlled Stress-Test Benchmark & v3 Improvement Plan (`[LOG-39]`)
+
+### A. Final Natural Held-Out Audit (`n=30`: `26` Answerable, `4` Unanswerable; `126` Claims)
+- **Exact 4-way outcome counts (`CA` / `IA` / `CAb` / `IAb`):**
+  | Config | `CA` | `IA` (`ans_err + unans_err`) | `CAb` | `IAb` (FAR on `26`) | Overall Acc | Verif Lat Mean (ms) |
+  |---|---:|---:|---:|---:|---:|---:|
+  | `E0_baseline` / `Trivial Always-Answer` | `17` | `13` (`9 + 4`) | `0` | `0` (`0.0%`) | `0.5667` | `0.0` |
+  | `E1_guardrails_baseline` | `11` | `8` (`5 + 3`) | `1` | `10` (`38.5%`) | `0.4000` | `1.9` |
+  | `E2_nli_only_baseline` | `6` | `3` (`2 + 1`) | `3` | `18` (`69.2%`) | `0.3000` | `3,275.2` |
+  | `E3` / `E4_unscoped` / `E4` *(non-abstaining)* | `17` | `13` (`9 + 4`) | `0` | `0` (`0.0%`) | `0.5667` | `57.0` / `3,171.7` / `2,144.6` |
+  | **`E5_combined_abstention` (frozen `1.0`)** | **`2`** | **`1` (`1 + 0`)** | **`4`** | **`23` (`88.5%`)** | **`0.2000`** | **`2,176.1`** |
+  | `Trivial Always-Abstain` | `0` | `0` | `4` | `26` (`100.0%`) | `0.1333` | `—` |
+- **Key audit disclosures:**
+  1. **`E5` achieved `100%` unanswerable rejection on only `4` unanswerable questions while incorrectly abstaining on `23/26` (`88.5%`) answerable questions.**
+  2. **Calibration risk target did NOT generalize:** `0%` empirical risk (`≤10%` target on `4/20` answered calibration queries) shifted to **`33.3%` risk** (`1/3` answered held-out test queries).
+  3. **Verification latency vs end-to-end RAG latency:** On `test_e0_generations.jsonl`, baseline retrieval mean/median = `15,118.0 / 14,874.3 ms`, generation mean/median = `3,333.2 / 2,684.3 ms`, end-to-end (`Ret+Gen`) = **`18,451.1 / 18,199.3 ms`**. Verification overhead adds `~11.8%` (`E5`: `2,176.1 ms`) vs `~17.8%` (`E2`: `3,275.2 ms`).
+  4. **Class distribution & denominators (`126` verified test claims):** `93` entailed positive vs `33` non-entailed negative (`trivial_always_reject_accuracy = 0.2619`); `21` `unknown` factual claims excluded from binary `claim_factual_agreement` denominator (`n=105`). `AURC` values span differing coverage intervals and are **not directly comparable**.
+  5. **`Q-028` framing:** Treated strictly as an **illustrative case study** of wrong-release attribution detection, NOT proof of universal superiority. Zero `release:same_release_conflict` flags on `test` alone does NOT prove absence of regressions.
+
+### B. Controlled Stress-Test Benchmark Preparation (`draft_unverified`, NOT Executed)
+- **Audit finding:** Only generator tooling (`research/data/stress_test_builder.py`) existed previously; no controlled stress-test JSONL dataset had been created.
+- **Prepared dataset (`research/experiments/build_controlled_stress_tests.py` → `research/data/questions/controlled_stress_tests_draft.jsonl`):**
+  - **`170` `draft_unverified` cases** across `18` systematically selected parent questions (`dev`: `5` / `51` cases; `calibration`: `6` / `50` cases; `test`: `7` / `69` cases) — **NOT selected from observed held-out verifier successes or failures**.
+  - **Class balance:** `87` `entailed` (`51.2%`) vs `83` non-entailed (`48.8%`: `contradicted=58`, `partially_supported=23`, `not_stated=2`).
+  - **Validation:** `validate_stress_test_dataset` → `valid=True`, `0` errors, strict `(split, source_group)` isolation verified.
+  - **Coverage gap flagged for review:** `modality_mismatch` (strengthening `may`/`should` → `shall`) has `0` auto-generated items among these 18 parents; reviewer may optionally add 2–3 `may→shall` items from existing clauses (`Q-042`, `Q-051`, `Q-052`).
+- **Pre-planned vs post-hoc distinction:** Pre-planned evaluations = natural `E0`–`E5` + `E4_unscoped` + balanced controlled stress test (pending human verification). Any future v3 changes or diagnostics triggered by held-out failures are explicitly **post-hoc** and require a **new independent held-out benchmark**.
+- **Review package exported to Downloads (`/Users/pragyan2905/Downloads/stress_test_review_package/`):** `controlled_stress_tests_draft.jsonl`, `stress_test_annotation_package.md`, `annotation_guidelines.md`, `stress_test_distribution_summary.md`. **Stress tests NOT executed.**
+
+### C. Verifier v3 Improvement Plan (Design Only — Zero Code Changes)
+- Created `paper/verifier_v3_improvement_plan.md` documenting root causes, proposed solutions, affected modules, complexity, assumptions/thresholds, benefits, disadvantages, and required experiments across all 8 limitation areas. Frozen v2 remains completely untouched.

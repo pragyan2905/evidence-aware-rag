@@ -123,3 +123,13 @@ All configurations run on **identical cached RAG generations** (`e0_generations.
 - **v2 verifier revision (`verifier_code_sha256: 8ab8267d4ef6550eac6f6e70a595c51d6e733dff20eb5c6d856a6da9bd594b14`):** Archived v1 under `research/results/archive_v1/`; fixed local clause-fragment verb-to-identifier binding in `release_verification.py` (fixing `Q-010_C3` without hardcoding IDs) and separated `subverifier_mismatch_echo` from `action_verb_antonym_conflict` in `combined_verifier.py` (eliminating `17` echoed `release:same_release_conflict` direct-contradiction escalations).
 - **Calibration independence warning:** Because `calibration` (`n=20`, `79` claims) informed v2 diagnostics and verification of the polarity/echo fixes, **`calibration` is no longer an independent assessment of v2 performance.** The untouched `test` split (`30` `draft_unverified` items pending human verification) must remain strictly isolated until final approval.
 - **Frozen operating point (recommended for held-out `test` run alongside `E1`/`E2` baselines):** `min_supported_ratio=1.0`, `abstain_on_critical_failure=True` (`research/results/frozen_calibration_v2_config.json`).
+
+---
+
+## 13. Pre-Planned vs Post-Hoc Diagnostic Experiments & v3 Governance (`[LOG-39]`)
+- **Pre-planned experiments (completed or awaiting annotation):**
+  1. Frozen natural held-out `test` evaluation (`n=30`, `126` claims, `64` gold claims) across `E0`–`E5` and `E4_unscoped` (**completed**, commit `cbc09e7`; preserved unmodified including unfavorable results).
+  2. Balanced controlled stress-test evaluation (`research/data/questions/controlled_stress_tests_draft.jsonl`, **`170` `draft_unverified` cases**, `87` `entailed` vs `83` non-entailed across `18` parents and all `3` splits). **Must NOT be executed until human review marks items `verified`.**
+- **Post-hoc / future work (NOT part of frozen v2 evaluation):**
+  - Any verifier redesign described in `paper/verifier_v3_improvement_plan.md` (NLI-first fusion with targeted vetoes, DOCX/PDF hierarchy+math extraction, quote/list citation propagation, finite-sample LTT/Clopper–Pearson calibration) is strictly **post-hoc** and MUST be evaluated on a **new, independent held-out benchmark** distinct from the consumed `30`-question `test` split.
+- **Latency & outcome reporting standard:** Always report verification latency separately from end-to-end RAG latency (`Ret+Gen` mean `18,451.1 ms` on `test`), include exact `CA / IA / CAb / IAb` counts + false abstention rate (`E5`: `23/26 = 88.5%`) + trivial always-answer / always-abstain baselines, and never compare `AURC` across different coverage spans.
