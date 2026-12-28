@@ -957,3 +957,26 @@ Auditing `dev_dry_run_stress.json` revealed that `92.31%` accuracy with `0%` rec
 - **Blind A/B Prompt Key Decoded (`dev_prompt_blind_key.json`):** `Q-001..Q-010` preferences (`B, A, Tie, B, B, B, A, A, B, B`) decode to **`constrained_v3` = 7**, **`orig_v1` = 2**, **`Tie` = 1** (`constrained_v3` recommended pending human approval).
 - **`FCAL-001`–`FCAL-003` Rel-17 Absence Audit:** Confirmed **`0` hits** across all 8 `ts_*_rel17.txt` files for equivalent terminology (`sidelink PRS`/`SL-PRS` in `TS 38.211 V17.10.0` vs `V18.10.0`; `UTO-UCI`/`unused transmission occasion` in `TS 38.213 V17.13.0` vs `V18.9.0`; `bandwidth aggregation`/`prs-BandwidthAggregation`/`linkage.*PRS` in `TS 38.214 V17.16.0` vs `V18.11.0`).
 - **Source Isolation & Revised Calibration Dataset:** Applied all `20` revised Q/A pairs, rebuilt **`36` atomic gold claims** and structured `ClaimAttributes` from verbatim corpus passages (`20/20` `verified_quote` checks passed; `0` exact clause overlap; `0` 100-char passage shingle overlap; `4` structural parent-child section links documented in `fresh_calibration_20_review_report.md`). All `20` items remain **`draft_unverified`** (`verified_by="pending_human_verification"`).
+
+---
+
+## 39. Calibration Benchmark Lock, `constrained_v3` Generation & Blind Dual-Extraction Audit Export (`[LOG-45]`)
+
+- **Approved Prompt & Freeze Verified:** User (`pragyan`) approved `constrained_v3` (`7` vs `2`, `1` tie in decoded blind dev comparison). Frozen v2 (`8ab8267d4ef6550eac6f6e70a595c51d6e733dff20eb5c6d856a6da9bd594b14`), frozen v3 architecture (`ab8a18e`), pre-registered `C01`–`C12` grid (`paper/v3_calibration_grid.md`), and all `40` held-out test questions (`fresh_test_40_draft.jsonl`) remain **untouched**.
+- **Correction to `[LOG-44]` / `fresh_calibration_20_review_report.md`:** Corrected clause references for `FCAL-007` (`TS 38.214 cl.5.1.2.2`, parent of `FCAL-015` `TS 38.214 cl.5.1.2.2.1` and held-out `5.1.2.2.2`/`5.1.2.2.3`; prior `5.1` is parent of `FCAL-007` with zero shared passage text).
+- **Final 7 Calibration Corrections & Lock (`research/data/questions/fresh_calibration_20_verified.jsonl`):**
+  1. Restored explicit `3GPP TS XX.XXX Release 17` references in `FCAL-004`–`020`.
+  2. Preserved PUCCH transmission condition in `FCAL-005` question and both gold-claim `condition` attributes.
+  3. Removed unrequested `BCH`/`DL-SCH` channel names from essential `FCAL-011` claims `C1`/`C2`.
+  4. Preserved `"the UE may assume"` and `"last monitoring period"` in `FCAL-014` expected answer and `C1`.
+  5. Explicitly preserved upper-layer delivery as soon as RLC SDUs are available in `FCAL-017` expected answer and `C2`.
+  6. Corrected `FCAL-007`/`FCAL-015` clause references in `fresh_calibration_20_review_report.md` and log.
+  7. Strictly limited `FCAL-001`–`003` absence statements to the **indexed Rel-17 corpus** (not entire 3GPP releases).
+  - **Locked SHA-256 (`fresh_calibration_20_verified.jsonl`, `20` items, `36` atomic gold claims, `verified_by="pragyan"`):** `843f6ab8bae9b15f10edf252dc119389658d11bd9b886a24d2a5ef2ae79a2906`.
+- **Frozen Retrieval & `constrained_v3` Generation (`research/experiments/generate_fresh_calibration_v3.py`):**
+  - Retrieval cache (`research/results/raw/fresh_calibration_20_retrieval_only.jsonl`, `sha256: b902a0a0f68064fa...`): frozen Steps 02–07 (`strict_local=True`, `top_k=5`, `max_context_tokens=4000`, `enable_hyde=False`, `mean_ret_ms=8,600.3 ms`).
+  - Cached generations (`research/results/raw/fresh_calibration_20_generations.jsonl`, `sha256: a04df34d842be420...`): `20/20` valid `gemini-3.5-flash-lite` responses under `constrained_v3` (`answered_from_general_knowledge=0`, `mean_gen_ms=4,010.2 ms`, `mean_len=441.1` chars).
+- **Separate Blind Claim-Audit Exports (ZERO Verifier Predictions, ALL `draft_unverified`):**
+  - **`legacy_v2` (`46` claims):** `research/data/gold_labels/fresh_calibration_legacy_claim_audit_draft.jsonl` (`e67889584525307c...`), `fresh_calibration_legacy_claim_audit_package.md`, and `research/data/gold_labels/fresh_calibration_legacy_joint_coverage_template.json` (`4221a189a514ae7a...`).
+  - **`v3.0` (`39` claims):** `research/data/gold_labels/fresh_calibration_v3_claim_audit_draft.jsonl` (`0a2088e7049347f9...`), `fresh_calibration_v3_claim_audit_package.md`, and `research/data/gold_labels/fresh_calibration_v3_joint_coverage_template.json` (`d209f639fdfefd24...`).
+  - **Calibration (`C01`–`C12`) NOT executed:** Awaits human review of the `legacy_v2` and `v3.0` claim audits and joint-coverage templates.

@@ -1,0 +1,228 @@
+{
+  "split": "fresh_calibration",
+  "annotation_status": "draft_unverified",
+  "annotated_by": "pending_human_verification",
+  "provenance_notes": "Blank template generated from legacy_v2 extraction on locked fresh_calibration_20_verified.jsonl.",
+  "questions": {
+    "FCAL-001": [
+      {
+        "gold_claim_id": "FCAL-001_C1",
+        "sufficient_claim_sets": [],
+        "notes": "pending_human_review"
+      }
+    ],
+    "FCAL-002": [
+      {
+        "gold_claim_id": "FCAL-002_C1",
+        "sufficient_claim_sets": [],
+        "notes": "pending_human_review"
+      }
+    ],
+    "FCAL-003": [
+      {
+        "gold_claim_id": "FCAL-003_C1",
+        "sufficient_claim_sets": [],
+        "notes": "pending_human_review"
+      }
+    ],
+    "FCAL-004": [
+      {
+        "gold_claim_id": "FCAL-004_C1",
+        "sufficient_claim_sets": [],
+        "notes": "pending_human_review"
+      },
+      {
+        "gold_claim_id": "FCAL-004_C2",
+        "sufficient_claim_sets": [],
+        "notes": "pending_human_review"
+      }
+    ],
+    "FCAL-005": [
+      {
+        "gold_claim_id": "FCAL-005_C1",
+        "sufficient_claim_sets": [],
+        "notes": "pending_human_review"
+      },
+      {
+        "gold_claim_id": "FCAL-005_C2",
+        "sufficient_claim_sets": [],
+        "notes": "pending_human_review"
+      }
+    ],
+    "FCAL-006": [
+      {
+        "gold_claim_id": "FCAL-006_C1",
+        "sufficient_claim_sets": [],
+        "notes": "pending_human_review"
+      },
+      {
+        "gold_claim_id": "FCAL-006_C2",
+        "sufficient_claim_sets": [],
+        "notes": "pending_human_review"
+      }
+    ],
+    "FCAL-007": [
+      {
+        "gold_claim_id": "FCAL-007_C1",
+        "sufficient_claim_sets": [],
+        "notes": "pending_human_review"
+      },
+      {
+        "gold_claim_id": "FCAL-007_C2",
+        "sufficient_claim_sets": [],
+        "notes": "pending_human_review"
+      }
+    ],
+    "FCAL-008": [
+      {
+        "gold_claim_id": "FCAL-008_C1",
+        "sufficient_claim_sets": [],
+        "notes": "pending_human_review"
+      },
+      {
+        "gold_claim_id": "FCAL-008_C2",
+        "sufficient_claim_sets": [],
+        "notes": "pending_human_review"
+      }
+    ],
+    "FCAL-009": [
+      {
+        "gold_claim_id": "FCAL-009_C1",
+        "sufficient_claim_sets": [],
+        "notes": "pending_human_review"
+      }
+    ],
+    "FCAL-010": [
+      {
+        "gold_claim_id": "FCAL-010_C1",
+        "sufficient_claim_sets": [],
+        "notes": "pending_human_review"
+      },
+      {
+        "gold_claim_id": "FCAL-010_C2",
+        "sufficient_claim_sets": [],
+        "notes": "pending_human_review"
+      }
+    ],
+    "FCAL-011": [
+      {
+        "gold_claim_id": "FCAL-011_C1",
+        "sufficient_claim_sets": [],
+        "notes": "pending_human_review"
+      },
+      {
+        "gold_claim_id": "FCAL-011_C2",
+        "sufficient_claim_sets": [],
+        "notes": "pending_human_review"
+      },
+      {
+        "gold_claim_id": "FCAL-011_C3",
+        "sufficient_claim_sets": [],
+        "notes": "pending_human_review"
+      }
+    ],
+    "FCAL-012": [
+      {
+        "gold_claim_id": "FCAL-012_C1",
+        "sufficient_claim_sets": [],
+        "notes": "pending_human_review"
+      },
+      {
+        "gold_claim_id": "FCAL-012_C2",
+        "sufficient_claim_sets": [],
+        "notes": "pending_human_review"
+      }
+    ],
+    "FCAL-013": [
+      {
+        "gold_claim_id": "FCAL-013_C1",
+        "sufficient_claim_sets": [],
+        "notes": "pending_human_review"
+      }
+    ],
+    "FCAL-014": [
+      {
+        "gold_claim_id": "FCAL-014_C1",
+        "sufficient_claim_sets": [],
+        "notes": "pending_human_review"
+      },
+      {
+        "gold_claim_id": "FCAL-014_C2",
+        "sufficient_claim_sets": [],
+        "notes": "pending_human_review"
+      }
+    ],
+    "FCAL-015": [
+      {
+        "gold_claim_id": "FCAL-015_C1",
+        "sufficient_claim_sets": [],
+        "notes": "pending_human_review"
+      },
+      {
+        "gold_claim_id": "FCAL-015_C2",
+        "sufficient_claim_sets": [],
+        "notes": "pending_human_review"
+      }
+    ],
+    "FCAL-016": [
+      {
+        "gold_claim_id": "FCAL-016_C1",
+        "sufficient_claim_sets": [],
+        "notes": "pending_human_review"
+      },
+      {
+        "gold_claim_id": "FCAL-016_C2",
+        "sufficient_claim_sets": [],
+        "notes": "pending_human_review"
+      }
+    ],
+    "FCAL-017": [
+      {
+        "gold_claim_id": "FCAL-017_C1",
+        "sufficient_claim_sets": [],
+        "notes": "pending_human_review"
+      },
+      {
+        "gold_claim_id": "FCAL-017_C2",
+        "sufficient_claim_sets": [],
+        "notes": "pending_human_review"
+      },
+      {
+        "gold_claim_id": "FCAL-017_C3",
+        "sufficient_claim_sets": [],
+        "notes": "pending_human_review"
+      }
+    ],
+    "FCAL-018": [
+      {
+        "gold_claim_id": "FCAL-018_C1",
+        "sufficient_claim_sets": [],
+        "notes": "pending_human_review"
+      }
+    ],
+    "FCAL-019": [
+      {
+        "gold_claim_id": "FCAL-019_C1",
+        "sufficient_claim_sets": [],
+        "notes": "pending_human_review"
+      },
+      {
+        "gold_claim_id": "FCAL-019_C2",
+        "sufficient_claim_sets": [],
+        "notes": "pending_human_review"
+      }
+    ],
+    "FCAL-020": [
+      {
+        "gold_claim_id": "FCAL-020_C1",
+        "sufficient_claim_sets": [],
+        "notes": "pending_human_review"
+      },
+      {
+        "gold_claim_id": "FCAL-020_C2",
+        "sufficient_claim_sets": [],
+        "notes": "pending_human_review"
+      }
+    ]
+  }
+}

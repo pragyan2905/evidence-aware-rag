@@ -1,6 +1,6 @@
 # Fresh Calibration (`FCAL-001`–`FCAL-020`) & Blind Prompt Review Report
 
-> **Status:** All `20` calibration items (`36` atomic gold claims) remain **`draft_unverified`** (`verified_by="pending_human_verification"`). Held-out `40` test items (`fresh_test_40_draft.jsonl`), frozen v2/v3 verifier (`ab8a18e`), and pre-registered `C01`–`C12` calibration grid were **not touched**.
+> **Status:** Prompt **`constrained_v3`** approved by `pragyan`. After applying all 7 final calibration corrections, all `20` calibration items (`36` atomic gold claims) are validated and **locked** in `research/data/questions/fresh_calibration_20_verified.jsonl` (`annotation_status="verified"`, `verified_by="pragyan"`, `sha256: 843f6ab8bae9b15f10edf252dc119389658d11bd9b886a24d2a5ef2ae79a2906`). Held-out `40` test items (`fresh_test_40_draft.jsonl`), frozen v2/v3 verifier (`ab8a18e`), and pre-registered `C01`–`C12` calibration grid were **not touched**.
 
 ---
 
@@ -41,17 +41,18 @@ Searched **all 8** Release 17 corpus files (`existing_application/data/ts_38_{21
 ## 3. Source Isolation & Passage Verification (`FCAL-004`–`FCAL-020`)
 
 - **Exact clause overlap:** `0` (`cal` vs `fresh_test_40_draft.jsonl` and all `72` prior questions).
-- **Passage text overlap (100-char shingles):** **`0` overlapping shingles** between `cal` and `test`/prior.
+- **Passage text overlap (100-char shingles):** **`0` overlapping shingles** between `cal` and `test`/prior (and `0` between `FCAL-007` and `FCAL-015`).
 - **Structural parent-child clause numbering links (zero shared text):**
   - `FCAL-013` (`38.212 cl.7.3.1` general `<12 bits` zero-padding intro) is parent section of prior `38.212 cl.7.3.1.x` DCI format clauses.
-  - `FCAL-015` (`38.214 cl.5.1.2.2` RBG indexing) is parent section of a `38.214 cl.5.1.2.2.x` subclause.
-  - `FCAL-005` (`38.212 cl.6.3.1.1.3`) sits under prior `38.212 cl.6.3.1`; `FCAL-007` (`38.214 cl.5.1.2.1`) sits under prior `38.214 cl.5.1`.
-- **Verbatim check:** All `20/20` `verified_quote` anchors and all `FCAL-004`–`FCAL-020` expected-answer facts verified directly against supplied corpus passages. Missing LaTeX/Word math symbols in extracted `.txt` (`FCAL-004`, `005`, `012`, `020`) were **not** invented.
+  - `FCAL-007` (`38.214 cl.5.1.2.2`, downlink resource allocation scheme intro) is parent section of `FCAL-015` (`38.214 cl.5.1.2.2.1`, type 0 RBG bitmap indexing) and of held-out `38.214 cl.5.1.2.2.2`/`5.1.2.2.3`; prior `38.214 cl.5.1` is parent of `FCAL-007`.
+  - `FCAL-005` (`38.212 cl.6.3.1.1.3`) sits under prior `38.212 cl.6.3.1`.
+- **Final 7 corrections applied prior to lock:** (1) Restored explicit `3GPP TS XX.XXX` + `Release 17` references in `FCAL-004`–`020`; (2) Preserved PUCCH transmission condition in `FCAL-005` question & both claim `condition` attributes; (3) Removed unrequested `BCH`/`DL-SCH` channel names from essential `FCAL-011` claims `C1`/`C2`; (4) Preserved `"the UE may assume"` and `"last monitoring period"` in `FCAL-014` answer & `C1`; (5) Preserved upper-layer delivery in `FCAL-017` answer & `C2`; (6) Corrected `FCAL-007` (`5.1.2.2`) & `FCAL-015` (`5.1.2.2.1`) clause references; (7) Strictly restricted `FCAL-001`–`003` absence statements to the **indexed Rel-17 corpus**.
+- **Verbatim check:** All `20/20` `verified_quote` anchors and expected-answer facts verified directly against supplied corpus passages. Missing LaTeX/Word math symbols in extracted `.txt` (`FCAL-004`, `005`, `012`, `020`) were **not** invented.
 
 ---
 
-## 4. Revised `FCAL-001`–`FCAL-020` Summary (`36` Atomic Gold Claims, `draft_unverified`)
+## 4. Locked `FCAL-001`–`FCAL-020` Summary (`36` Atomic Gold Claims, `verified` by `pragyan`)
 
 - **Categories:** `numeric_parameter=5`, `normative_modality=5`, `conditional_requirement=4`, `insufficient_evidence=3`, `entity_relationship=2`, `direct_factual=1`.
 - **Expected behaviors:** `answer=17`, `abstain=3`.
-- **Dataset:** `research/data/questions/fresh_calibration_20_draft.jsonl` | **Package:** `fresh_calibration_20_annotation_package.md`.
+- **Locked Dataset:** `research/data/questions/fresh_calibration_20_verified.jsonl` (`sha256: 843f6ab8bae9b15f10edf252dc119389658d11bd9b886a24d2a5ef2ae79a2906`).
