@@ -1,0 +1,42 @@
+{
+  "Q-001": {
+    "A": "orig_v1",
+    "B": "constrained_v3"
+  },
+  "Q-002": {
+    "A": "constrained_v3",
+    "B": "orig_v1"
+  },
+  "Q-003": {
+    "A": "orig_v1",
+    "B": "constrained_v3"
+  },
+  "Q-004": {
+    "A": "orig_v1",
+    "B": "constrained_v3"
+  },
+  "Q-005": {
+    "A": "orig_v1",
+    "B": "constrained_v3"
+  },
+  "Q-006": {
+    "A": "constrained_v3",
+    "B": "orig_v1"
+  },
+  "Q-007": {
+    "A": "orig_v1",
+    "B": "constrained_v3"
+  },
+  "Q-008": {
+    "A": "constrained_v3",
+    "B": "orig_v1"
+  },
+  "Q-009": {
+    "A": "orig_v1",
+    "B": "constrained_v3"
+  },
+  "Q-010": {
+    "A": "orig_v1",
+    "B": "constrained_v3"
+  }
+}

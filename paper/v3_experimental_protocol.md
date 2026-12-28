@@ -34,9 +34,31 @@ All configurations run **locally on M4 16 GB** over **identical cached generatio
 
 ## 3. Fresh Independent Natural Benchmark Design
 
-- **Zero clause overlap:** Exclude **every** `(ts_number, clause_id)` and `source_group` present in all `60` previous questions, the `12` legacy `dev_pilot` items, and all `188` controlled stress-test cases.
+- **Zero clause overlap:** Exclude **every** `(ts_number, clause_id)` and `source_group` present in all `60` previous questions, the `12` legacy `dev_pilot` items, and all `187` controlled stress-test cases (`21` independent source-clause clusters). Exclusion manifest prepared at `research/data/questions/fresh_benchmark_exclusion_manifest.json` (`72` excluded question IDs, `60` excluded source groups, `84` excluded clause pairs, **`103` unused candidate clauses** across all `8` specs: `38.211:14, 38.212:13, 38.213:9, 38.214:14, 38.321:11, 38.322:11, 38.323:18, 38.331:13`).
+- **Curation timing (strict isolation):** Fresh `20` calibration + `40` held-out test questions are **not curated during v3 development**; curation begins only after architecture, generation prompt, and protocol freeze.
 - **Recommended sizes (honest engineering trade-off):**
   - **Realistic minimum (conference workshop / short paper):** **`60` fresh questions** (`20` calibration + `40` held-out test; ~`10` unanswerable/release-sensitive, ~`50` answerable across all `8` 3GPP specs). Yields `±15%` CI width on answer-level rates.
   - **Preferred target (strong IEEE conference paper):** **`120` fresh questions** (`40` calibration + `80` held-out test; ~`20` unanswerable/release-sensitive, ~`100` answerable; **2 independent annotators** on at least a `30%` overlap subset to report **Cohen's κ**!). Yields `±10%` CI width and tighter Clopper–Pearson bounds.
 - **Stratification:** Balanced across `direct_factual`, `numeric_parameter`, `entity_relationship`, `conditional_requirement`, `normative_modality`, `multi_clause_reasoning`, `insufficient_evidence` (incl. cross-release), and explicit `contradictory_evidence` where genuinely present in the corpus.
-- **Controlled stress-test separation:** Report the verified `188`-case controlled stress benchmark **strictly separately** from natural RAG evaluation.
+- **Controlled stress-test separation:** Report the verified `187`-case controlled stress benchmark (`research/data/questions/controlled_stress_tests_draft.jsonl` + multi-dimensional sidecar `controlled_stress_tests_dimensions_draft.jsonl`) **strictly separately** from natural RAG evaluation.
+
+---
+
+## 4. Observed M4 Dev Compute Profile & Reproduction Commands
+
+- **Environment:** `macOS-15.5-arm64` (M4 16 GB), Python `3.13.5`, `torch 2.10.0`, `transformers 5.27.1`, `sentence_transformers 6.3.0`, `pydantic 2.13.4`, `pytest 8.3.4`.
+- **Cached NLI model:** `MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli` (`6f5cf0a2b59cabb106aca4c287eed12e357e90eb`). Load+warmup: `2,473.8 ms`. Peak RSS: **`813.44 MB`**.
+- **Observed `DEV-10` latency & fallback rate:** `V3_base` (`fb=0.00`, `873.57 ms/q`) vs `V3_full` (`fb=0.76`, `4,615.40 ms/q` — ~2.5× higher fallback rate than initial `0.25–0.35` projection; still ~25% of `18.5 s` E2E RAG).
+- **Known limitations kept visible:** `SYN_02_UNIT_CONV` (DeBERTa neural contradiction on `1 second` vs `1000 ms` despite matching deterministic `numeric`), `SYN_14_UNQUAL_REL` (frozen-v2 `release_verification.py` verb-level blind spot, tracked via `@pytest.mark.xfail(strict=True)`).
+- **Reproduction commands (local, zero paid API calls):**
+  ```bash
+  # Research test suite (excludes existing_application/tests/run_pipeline_test.py optional ddgs dep)
+  pytest tests/ -q
+
+  # Cached DeBERTa dev diagnostics (dev split + synthetic DEV-16 only)
+  python3 -m research.experiments.run_v3_dev_diagnostics
+
+  # Dev prompt pilot (10 free-tier Gemini calls; outputs blind A/B comparison)
+  python3 -m research.experiments.run_dev_prompt_pilot
+  ```
+

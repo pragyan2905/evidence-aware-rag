@@ -90,7 +90,7 @@ def _non_circular_entity_safeguard(
         for m in _TECH_ID_RE.finditer(claim_text)
         if m.group(0).lower() not in {"rel-17", "rel-18", "ue", "gnb"}
     }
-    c_nums = {(nc.value, nc.unit) for nc in extract_numeric_constraints(claim_text) if nc.value is not None}
+    c_nums = {(nc.lower, nc.upper, nc.canonical_dim) for nc in extract_numeric_constraints(claim_text) if nc.lower is not None or nc.upper is not None}
     if not c_ids and not c_nums:
         return V3SafeguardOutcome(safeguard="entity_parameter", status="extraction_uncertain", reason="no_shared_anchor_for_alignment", evidence_ids=list(ev_ids))
 
@@ -103,7 +103,7 @@ def _non_circular_entity_safeguard(
                 continue
             ln_low = ln_s.lower()
             id_match = bool(c_ids and any(tid in ln_low for tid in c_ids))
-            ln_nums = {(nc.value, nc.unit) for nc in extract_numeric_constraints(ln_s) if nc.value is not None}
+            ln_nums = {(nc.lower, nc.upper, nc.canonical_dim) for nc in extract_numeric_constraints(ln_s) if nc.lower is not None or nc.upper is not None}
             num_match = bool(c_nums and (c_nums & ln_nums))
             if id_match and (not c_nums or num_match):
                 ln_ents = extract_entities(ln_s)
@@ -141,17 +141,21 @@ def evaluate_safeguards(
     mapping: V3EvidenceMapping,
     mapped_chunks: Sequence[Any],
     question_context: Optional[str] = None,
+    all_retrieved_chunks: Optional[Sequence[Any]] = None,
 ) -> Dict[str, V3SafeguardOutcome]:
     """Runs the 5 aligned high-precision deterministic safeguards read-only."""
     eids = list(mapping.mapped_evidence_ids)
     ev_texts = [mapping.aligned_spans.get(ch.metadata.chunk_id, ch.text) for ch in mapped_chunks if (ch.text or "").strip()]
-    passages = passages_from_mapped_chunks(mapped_chunks)
+    # For cross-release evolution checks, inspect all retrieved corpus passages (not only
+    # the single cited chunk), so a missing release qualifier can be detected when both
+    # Rel-17 and Rel-18 chunks of the same spec/clause are retrieved.
+    rel_passages = passages_from_mapped_chunks(all_retrieved_chunks if all_retrieved_chunks else mapped_chunks)
     eff_text = _effective_claim_text(claim)
 
     outcomes: Dict[str, V3SafeguardOutcome] = {}
 
     # 1. Release safeguard (strictly release-attribution errors — ignores subverifier_mismatch_echo!)
-    rel_res = verify_release_consistency(claim.claim_id, eff_text, passages, question_context=question_context)
+    rel_res = verify_release_consistency(claim.claim_id, eff_text, rel_passages, question_context=question_context)
     if rel_res.status == BindingStatus.MATCHED:
         outcomes["release"] = V3SafeguardOutcome(
             safeguard="release", status="matched", aligned=True, reason=rel_res.relation_type.value, evidence_ids=eids
@@ -234,9 +238,9 @@ def evaluate_safeguards(
         elif mod_res.status == BindingStatus.MISMATCH:
             rts = [d.relation_type for d in mod_res.comparisons if d.status == BindingStatus.MISMATCH]
             if any(rt in {ModalityRelationType.POLARITY_REVERSAL, ModalityRelationType.NEGATION_SCOPE_MISMATCH} for rt in rts):
-                # Require matching action/target overlap before hard veto (prevents unrelated line polarity FPs)
-                matched_ev_actions = [d for d in mod_res.comparisons if d.status == BindingStatus.MISMATCH and d.matched_evidence_statement is not None]
-                if matched_ev_actions:
+                # Require a conflicting aligned evidence statement (same action) before hard veto
+                aligned_conflicts = [d for d in mod_res.comparisons if d.status == BindingStatus.MISMATCH and d.conflicting_evidence_statement is not None]
+                if aligned_conflicts:
                     outcomes["modality"] = V3SafeguardOutcome(
                         safeguard="modality", status="veto", aligned=True, severity="contradiction", reason=f"modality:{rts[0].value}", evidence_ids=eids
                     )

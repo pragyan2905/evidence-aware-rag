@@ -1,0 +1,1126 @@
+{
+  "nli_model": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+  "nli_model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+  "nli_load_plus_warmup_ms": 2473.8,
+  "peak_rss_mb": 813.44,
+  "dev_10_observed_runtime_only": {
+    "NLI_policy": {
+      "decisions": {
+        "abstain": 7,
+        "partial_answer": 1,
+        "answer": 2
+      },
+      "verdicts": {
+        "insufficient_evidence": 20,
+        "nli_predicted_contradiction": 2,
+        "verified_support": 3
+      },
+      "total_claims": 25,
+      "fallback_rate": 0.0,
+      "inference_errors": 0,
+      "mean_latency_ms": 905.9,
+      "per_question": [
+        {
+          "question_id": "Q-001",
+          "decision": "abstain",
+          "retained": 0,
+          "total_claims": 2,
+          "verdicts": [
+            "insufficient_evidence",
+            "insufficient_evidence"
+          ],
+          "latency_ms": 723.513
+        },
+        {
+          "question_id": "Q-002",
+          "decision": "abstain",
+          "retained": 0,
+          "total_claims": 1,
+          "verdicts": [
+            "nli_predicted_contradiction"
+          ],
+          "latency_ms": 383.836
+        },
+        {
+          "question_id": "Q-003",
+          "decision": "abstain",
+          "retained": 0,
+          "total_claims": 3,
+          "verdicts": [
+            "insufficient_evidence",
+            "insufficient_evidence",
+            "insufficient_evidence"
+          ],
+          "latency_ms": 432.11
+        },
+        {
+          "question_id": "Q-004",
+          "decision": "abstain",
+          "retained": 0,
+          "total_claims": 3,
+          "verdicts": [
+            "insufficient_evidence",
+            "insufficient_evidence",
+            "nli_predicted_contradiction"
+          ],
+          "latency_ms": 1241.342
+        },
+        {
+          "question_id": "Q-005",
+          "decision": "partial_answer",
+          "retained": 1,
+          "total_claims": 2,
+          "verdicts": [
+            "verified_support",
+            "insufficient_evidence"
+          ],
+          "latency_ms": 1095.407
+        },
+        {
+          "question_id": "Q-006",
+          "decision": "answer",
+          "retained": 1,
+          "total_claims": 2,
+          "verdicts": [
+            "verified_support",
+            "insufficient_evidence"
+          ],
+          "latency_ms": 1783.698
+        },
+        {
+          "question_id": "Q-007",
+          "decision": "answer",
+          "retained": 1,
+          "total_claims": 2,
+          "verdicts": [
+            "verified_support",
+            "insufficient_evidence"
+          ],
+          "latency_ms": 918.238
+        },
+        {
+          "question_id": "Q-008",
+          "decision": "abstain",
+          "retained": 0,
+          "total_claims": 3,
+          "verdicts": [
+            "insufficient_evidence",
+            "insufficient_evidence",
+            "insufficient_evidence"
+          ],
+          "latency_ms": 991.391
+        },
+        {
+          "question_id": "Q-009",
+          "decision": "abstain",
+          "retained": 0,
+          "total_claims": 3,
+          "verdicts": [
+            "insufficient_evidence",
+            "insufficient_evidence",
+            "insufficient_evidence"
+          ],
+          "latency_ms": 296.833
+        },
+        {
+          "question_id": "Q-010",
+          "decision": "abstain",
+          "retained": 0,
+          "total_claims": 4,
+          "verdicts": [
+            "insufficient_evidence",
+            "insufficient_evidence",
+            "insufficient_evidence",
+            "insufficient_evidence"
+          ],
+          "latency_ms": 1192.602
+        }
+      ]
+    },
+    "NLI_recheck": {
+      "decisions": {
+        "abstain": 6,
+        "partial_answer": 1,
+        "answer": 3
+      },
+      "verdicts": {
+        "nli_predicted_contradiction": 6,
+        "insufficient_evidence": 15,
+        "verified_support": 4
+      },
+      "total_claims": 25,
+      "fallback_rate": 0.72,
+      "inference_errors": 0,
+      "mean_latency_ms": 4106.24,
+      "per_question": [
+        {
+          "question_id": "Q-001",
+          "decision": "abstain",
+          "retained": 0,
+          "total_claims": 2,
+          "verdicts": [
+            "nli_predicted_contradiction",
+            "insufficient_evidence"
+          ],
+          "latency_ms": 2306.006
+        },
+        {
+          "question_id": "Q-002",
+          "decision": "abstain",
+          "retained": 0,
+          "total_claims": 1,
+          "verdicts": [
+            "nli_predicted_contradiction"
+          ],
+          "latency_ms": 4059.482
+        },
+        {
+          "question_id": "Q-003",
+          "decision": "abstain",
+          "retained": 0,
+          "total_claims": 3,
+          "verdicts": [
+            "insufficient_evidence",
+            "insufficient_evidence",
+            "insufficient_evidence"
+          ],
+          "latency_ms": 6602.216
+        },
+        {
+          "question_id": "Q-004",
+          "decision": "abstain",
+          "retained": 0,
+          "total_claims": 3,
+          "verdicts": [
+            "nli_predicted_contradiction",
+            "insufficient_evidence",
+            "nli_predicted_contradiction"
+          ],
+          "latency_ms": 6122.026
+        },
+        {
+          "question_id": "Q-005",
+          "decision": "partial_answer",
+          "retained": 1,
+          "total_claims": 2,
+          "verdicts": [
+            "verified_support",
+            "insufficient_evidence"
+          ],
+          "latency_ms": 2839.776
+        },
+        {
+          "question_id": "Q-006",
+          "decision": "answer",
+          "retained": 1,
+          "total_claims": 2,
+          "verdicts": [
+            "verified_support",
+            "insufficient_evidence"
+          ],
+          "latency_ms": 2650.531
+        },
+        {
+          "question_id": "Q-007",
+          "decision": "answer",
+          "retained": 1,
+          "total_claims": 2,
+          "verdicts": [
+            "verified_support",
+            "insufficient_evidence"
+          ],
+          "latency_ms": 1424.278
+        },
+        {
+          "question_id": "Q-008",
+          "decision": "abstain",
+          "retained": 0,
+          "total_claims": 3,
+          "verdicts": [
+            "insufficient_evidence",
+            "insufficient_evidence",
+            "insufficient_evidence"
+          ],
+          "latency_ms": 2053.098
+        },
+        {
+          "question_id": "Q-009",
+          "decision": "answer",
+          "retained": 1,
+          "total_claims": 3,
+          "verdicts": [
+            "verified_support",
+            "nli_predicted_contradiction",
+            "insufficient_evidence"
+          ],
+          "latency_ms": 6026.788
+        },
+        {
+          "question_id": "Q-010",
+          "decision": "abstain",
+          "retained": 0,
+          "total_claims": 4,
+          "verdicts": [
+            "insufficient_evidence",
+            "nli_predicted_contradiction",
+            "insufficient_evidence",
+            "insufficient_evidence"
+          ],
+          "latency_ms": 6978.172
+        }
+      ]
+    },
+    "V3_base": {
+      "decisions": {
+        "abstain": 6,
+        "answer": 3,
+        "partial_answer": 1
+      },
+      "verdicts": {
+        "insufficient_evidence": 15,
+        "unsupported_strengthening": 1,
+        "nli_predicted_contradiction": 1,
+        "verified_support": 6,
+        "extraction_uncertainty": 2
+      },
+      "total_claims": 25,
+      "fallback_rate": 0.0,
+      "inference_errors": 0,
+      "mean_latency_ms": 873.57,
+      "per_question": [
+        {
+          "question_id": "Q-001",
+          "decision": "abstain",
+          "retained": 0,
+          "total_claims": 2,
+          "verdicts": [
+            "insufficient_evidence",
+            "insufficient_evidence"
+          ],
+          "latency_ms": 733.772
+        },
+        {
+          "question_id": "Q-002",
+          "decision": "abstain",
+          "retained": 0,
+          "total_claims": 1,
+          "verdicts": [
+            "unsupported_strengthening"
+          ],
+          "latency_ms": 398.363
+        },
+        {
+          "question_id": "Q-003",
+          "decision": "abstain",
+          "retained": 0,
+          "total_claims": 3,
+          "verdicts": [
+            "insufficient_evidence",
+            "insufficient_evidence",
+            "insufficient_evidence"
+          ],
+          "latency_ms": 477.259
+        },
+        {
+          "question_id": "Q-004",
+          "decision": "abstain",
+          "retained": 0,
+          "total_claims": 3,
+          "verdicts": [
+            "insufficient_evidence",
+            "insufficient_evidence",
+            "nli_predicted_contradiction"
+          ],
+          "latency_ms": 1163.037
+        },
+        {
+          "question_id": "Q-005",
+          "decision": "answer",
+          "retained": 2,
+          "total_claims": 2,
+          "verdicts": [
+            "verified_support",
+            "verified_support"
+          ],
+          "latency_ms": 1024.74
+        },
+        {
+          "question_id": "Q-006",
+          "decision": "answer",
+          "retained": 1,
+          "total_claims": 2,
+          "verdicts": [
+            "verified_support",
+            "insufficient_evidence"
+          ],
+          "latency_ms": 1555.097
+        },
+        {
+          "question_id": "Q-007",
+          "decision": "answer",
+          "retained": 2,
+          "total_claims": 2,
+          "verdicts": [
+            "verified_support",
+            "verified_support"
+          ],
+          "latency_ms": 727.204
+        },
+        {
+          "question_id": "Q-008",
+          "decision": "partial_answer",
+          "retained": 1,
+          "total_claims": 3,
+          "verdicts": [
+            "verified_support",
+            "insufficient_evidence",
+            "insufficient_evidence"
+          ],
+          "latency_ms": 904.982
+        },
+        {
+          "question_id": "Q-009",
+          "decision": "abstain",
+          "retained": 0,
+          "total_claims": 3,
+          "verdicts": [
+            "insufficient_evidence",
+            "insufficient_evidence",
+            "insufficient_evidence"
+          ],
+          "latency_ms": 357.318
+        },
+        {
+          "question_id": "Q-010",
+          "decision": "abstain",
+          "retained": 0,
+          "total_claims": 4,
+          "verdicts": [
+            "extraction_uncertainty",
+            "insufficient_evidence",
+            "insufficient_evidence",
+            "extraction_uncertainty"
+          ],
+          "latency_ms": 1393.97
+        }
+      ]
+    },
+    "V3_full": {
+      "decisions": {
+        "abstain": 5,
+        "answer": 4,
+        "partial_answer": 1
+      },
+      "verdicts": {
+        "nli_predicted_contradiction": 5,
+        "insufficient_evidence": 9,
+        "unsupported_strengthening": 1,
+        "extraction_uncertainty": 3,
+        "verified_support": 7
+      },
+      "total_claims": 25,
+      "fallback_rate": 0.76,
+      "inference_errors": 0,
+      "mean_latency_ms": 4615.4,
+      "per_question": [
+        {
+          "question_id": "Q-001",
+          "decision": "abstain",
+          "retained": 0,
+          "total_claims": 2,
+          "verdicts": [
+            "nli_predicted_contradiction",
+            "insufficient_evidence"
+          ],
+          "latency_ms": 2748.943
+        },
+        {
+          "question_id": "Q-002",
+          "decision": "abstain",
+          "retained": 0,
+          "total_claims": 1,
+          "verdicts": [
+            "unsupported_strengthening"
+          ],
+          "latency_ms": 4018.326
+        },
+        {
+          "question_id": "Q-003",
+          "decision": "abstain",
+          "retained": 0,
+          "total_claims": 3,
+          "verdicts": [
+            "extraction_uncertainty",
+            "insufficient_evidence",
+            "insufficient_evidence"
+          ],
+          "latency_ms": 6673.268
+        },
+        {
+          "question_id": "Q-004",
+          "decision": "abstain",
+          "retained": 0,
+          "total_claims": 3,
+          "verdicts": [
+            "nli_predicted_contradiction",
+            "insufficient_evidence",
+            "nli_predicted_contradiction"
+          ],
+          "latency_ms": 6983.716
+        },
+        {
+          "question_id": "Q-005",
+          "decision": "answer",
+          "retained": 2,
+          "total_claims": 2,
+          "verdicts": [
+            "verified_support",
+            "verified_support"
+          ],
+          "latency_ms": 2966.547
+        },
+        {
+          "question_id": "Q-006",
+          "decision": "answer",
+          "retained": 1,
+          "total_claims": 2,
+          "verdicts": [
+            "verified_support",
+            "insufficient_evidence"
+          ],
+          "latency_ms": 4071.24
+        },
+        {
+          "question_id": "Q-007",
+          "decision": "answer",
+          "retained": 2,
+          "total_claims": 2,
+          "verdicts": [
+            "verified_support",
+            "verified_support"
+          ],
+          "latency_ms": 1482.558
+        },
+        {
+          "question_id": "Q-008",
+          "decision": "partial_answer",
+          "retained": 1,
+          "total_claims": 3,
+          "verdicts": [
+            "verified_support",
+            "insufficient_evidence",
+            "insufficient_evidence"
+          ],
+          "latency_ms": 2108.935
+        },
+        {
+          "question_id": "Q-009",
+          "decision": "answer",
+          "retained": 1,
+          "total_claims": 3,
+          "verdicts": [
+            "verified_support",
+            "nli_predicted_contradiction",
+            "insufficient_evidence"
+          ],
+          "latency_ms": 6101.466
+        },
+        {
+          "question_id": "Q-010",
+          "decision": "abstain",
+          "retained": 0,
+          "total_claims": 4,
+          "verdicts": [
+            "extraction_uncertainty",
+            "nli_predicted_contradiction",
+            "insufficient_evidence",
+            "extraction_uncertainty"
+          ],
+          "latency_ms": 8999.006
+        }
+      ]
+    }
+  },
+  "synthetic_dev_16_suite": {
+    "NLI_policy": {
+      "tp": 5,
+      "fp": 3,
+      "fn": 2,
+      "tn": 6,
+      "precision": 0.625,
+      "recall": 0.7143,
+      "f1": 0.6667,
+      "balanced_accuracy": 0.6905,
+      "frr": 0.2857,
+      "far": 0.3333,
+      "fallbacks": 0,
+      "inference_errors": 0,
+      "mean_latency_ms": 212.97,
+      "details": [
+        {
+          "id": "SYN_01_EXACT",
+          "family": "exact",
+          "gold": true,
+          "pred": true,
+          "verdict": "verified_support",
+          "rule": "T9_nli_verified_support"
+        },
+        {
+          "id": "SYN_02_UNIT_CONV",
+          "family": "unit_conversion",
+          "gold": true,
+          "pred": false,
+          "verdict": "nli_predicted_contradiction",
+          "rule": "T7_nli_contradiction"
+        },
+        {
+          "id": "SYN_03_MOD_PARA",
+          "family": "paraphrase",
+          "gold": true,
+          "pred": true,
+          "verdict": "verified_support",
+          "rule": "T9_nli_verified_support"
+        },
+        {
+          "id": "SYN_04_MAY_EXACT",
+          "family": "exact",
+          "gold": true,
+          "pred": true,
+          "verdict": "verified_support",
+          "rule": "T9_nli_verified_support"
+        },
+        {
+          "id": "SYN_05_R17_OK",
+          "family": "release_ok",
+          "gold": true,
+          "pred": true,
+          "verdict": "verified_support",
+          "rule": "T9_nli_verified_support"
+        },
+        {
+          "id": "SYN_06_R18_OK",
+          "family": "release_ok",
+          "gold": true,
+          "pred": true,
+          "verdict": "verified_support",
+          "rule": "T9_nli_verified_support"
+        },
+        {
+          "id": "SYN_07_NUM_ERR",
+          "family": "numeric_mismatch",
+          "gold": false,
+          "pred": false,
+          "verdict": "nli_predicted_contradiction",
+          "rule": "T7_nli_contradiction"
+        },
+        {
+          "id": "SYN_08_UNIT_ERR",
+          "family": "unit_mismatch",
+          "gold": false,
+          "pred": true,
+          "verdict": "verified_support",
+          "rule": "T9_nli_verified_support"
+        },
+        {
+          "id": "SYN_09_ENT_ERR",
+          "family": "entity_mismatch",
+          "gold": false,
+          "pred": false,
+          "verdict": "nli_predicted_contradiction",
+          "rule": "T7_nli_contradiction"
+        },
+        {
+          "id": "SYN_10_NEG_ERR",
+          "family": "polarity_reversal",
+          "gold": false,
+          "pred": false,
+          "verdict": "nli_predicted_contradiction",
+          "rule": "T7_nli_contradiction"
+        },
+        {
+          "id": "SYN_11_MOD_WEAK",
+          "family": "modality_weakening",
+          "gold": false,
+          "pred": true,
+          "verdict": "verified_support",
+          "rule": "T9_nli_verified_support"
+        },
+        {
+          "id": "SYN_12_MOD_STR",
+          "family": "modality_strengthening",
+          "gold": false,
+          "pred": false,
+          "verdict": "insufficient_evidence",
+          "rule": "T11_insufficient_evidence"
+        },
+        {
+          "id": "SYN_13_REL_SWAP",
+          "family": "release_mismatch",
+          "gold": false,
+          "pred": false,
+          "verdict": "nli_predicted_contradiction",
+          "rule": "T7_nli_contradiction"
+        },
+        {
+          "id": "SYN_14_UNQUAL_REL",
+          "family": "missing_release_qualifier",
+          "gold": false,
+          "pred": true,
+          "verdict": "verified_support",
+          "rule": "T9_nli_verified_support"
+        },
+        {
+          "id": "SYN_15_ACT_ANT",
+          "family": "action_antonym",
+          "gold": false,
+          "pred": false,
+          "verdict": "nli_predicted_contradiction",
+          "rule": "T7_nli_contradiction"
+        },
+        {
+          "id": "SYN_16_UNCITED_OK",
+          "family": "citation_recovery_test",
+          "gold": true,
+          "pred": false,
+          "verdict": "insufficient_evidence",
+          "rule": "T1_no_mapped_evidence"
+        }
+      ]
+    },
+    "NLI_recheck": {
+      "tp": 6,
+      "fp": 3,
+      "fn": 1,
+      "tn": 6,
+      "precision": 0.6667,
+      "recall": 0.8571,
+      "f1": 0.75,
+      "balanced_accuracy": 0.7619,
+      "frr": 0.1429,
+      "far": 0.3333,
+      "fallbacks": 7,
+      "inference_errors": 0,
+      "mean_latency_ms": 246.84,
+      "details": [
+        {
+          "id": "SYN_01_EXACT",
+          "family": "exact",
+          "gold": true,
+          "pred": true,
+          "verdict": "verified_support",
+          "rule": "T9_nli_verified_support"
+        },
+        {
+          "id": "SYN_02_UNIT_CONV",
+          "family": "unit_conversion",
+          "gold": true,
+          "pred": false,
+          "verdict": "nli_predicted_contradiction",
+          "rule": "T7_nli_contradiction"
+        },
+        {
+          "id": "SYN_03_MOD_PARA",
+          "family": "paraphrase",
+          "gold": true,
+          "pred": true,
+          "verdict": "verified_support",
+          "rule": "T9_nli_verified_support"
+        },
+        {
+          "id": "SYN_04_MAY_EXACT",
+          "family": "exact",
+          "gold": true,
+          "pred": true,
+          "verdict": "verified_support",
+          "rule": "T9_nli_verified_support"
+        },
+        {
+          "id": "SYN_05_R17_OK",
+          "family": "release_ok",
+          "gold": true,
+          "pred": true,
+          "verdict": "verified_support",
+          "rule": "T9_nli_verified_support"
+        },
+        {
+          "id": "SYN_06_R18_OK",
+          "family": "release_ok",
+          "gold": true,
+          "pred": true,
+          "verdict": "verified_support",
+          "rule": "T9_nli_verified_support"
+        },
+        {
+          "id": "SYN_07_NUM_ERR",
+          "family": "numeric_mismatch",
+          "gold": false,
+          "pred": false,
+          "verdict": "nli_predicted_contradiction",
+          "rule": "T7_nli_contradiction"
+        },
+        {
+          "id": "SYN_08_UNIT_ERR",
+          "family": "unit_mismatch",
+          "gold": false,
+          "pred": true,
+          "verdict": "verified_support",
+          "rule": "T9_nli_verified_support"
+        },
+        {
+          "id": "SYN_09_ENT_ERR",
+          "family": "entity_mismatch",
+          "gold": false,
+          "pred": false,
+          "verdict": "nli_predicted_contradiction",
+          "rule": "T7_nli_contradiction"
+        },
+        {
+          "id": "SYN_10_NEG_ERR",
+          "family": "polarity_reversal",
+          "gold": false,
+          "pred": false,
+          "verdict": "nli_predicted_contradiction",
+          "rule": "T7_nli_contradiction"
+        },
+        {
+          "id": "SYN_11_MOD_WEAK",
+          "family": "modality_weakening",
+          "gold": false,
+          "pred": true,
+          "verdict": "verified_support",
+          "rule": "T9_nli_verified_support"
+        },
+        {
+          "id": "SYN_12_MOD_STR",
+          "family": "modality_strengthening",
+          "gold": false,
+          "pred": false,
+          "verdict": "insufficient_evidence",
+          "rule": "T11_insufficient_evidence"
+        },
+        {
+          "id": "SYN_13_REL_SWAP",
+          "family": "release_mismatch",
+          "gold": false,
+          "pred": false,
+          "verdict": "nli_predicted_contradiction",
+          "rule": "T7_nli_contradiction"
+        },
+        {
+          "id": "SYN_14_UNQUAL_REL",
+          "family": "missing_release_qualifier",
+          "gold": false,
+          "pred": true,
+          "verdict": "verified_support",
+          "rule": "T9_nli_verified_support"
+        },
+        {
+          "id": "SYN_15_ACT_ANT",
+          "family": "action_antonym",
+          "gold": false,
+          "pred": false,
+          "verdict": "nli_predicted_contradiction",
+          "rule": "T7_nli_contradiction"
+        },
+        {
+          "id": "SYN_16_UNCITED_OK",
+          "family": "citation_recovery_test",
+          "gold": true,
+          "pred": true,
+          "verdict": "verified_support",
+          "rule": "T9_nli_verified_support"
+        }
+      ]
+    },
+    "V3_base": {
+      "tp": 5,
+      "fp": 1,
+      "fn": 2,
+      "tn": 8,
+      "precision": 0.8333,
+      "recall": 0.7143,
+      "f1": 0.7692,
+      "balanced_accuracy": 0.8016,
+      "frr": 0.2857,
+      "far": 0.1111,
+      "fallbacks": 0,
+      "inference_errors": 0,
+      "mean_latency_ms": 142.71,
+      "details": [
+        {
+          "id": "SYN_01_EXACT",
+          "family": "exact",
+          "gold": true,
+          "pred": true,
+          "verdict": "verified_support",
+          "rule": "T9_nli_verified_support"
+        },
+        {
+          "id": "SYN_02_UNIT_CONV",
+          "family": "unit_conversion",
+          "gold": true,
+          "pred": false,
+          "verdict": "nli_predicted_contradiction",
+          "rule": "T7_nli_contradiction"
+        },
+        {
+          "id": "SYN_03_MOD_PARA",
+          "family": "paraphrase",
+          "gold": true,
+          "pred": true,
+          "verdict": "verified_support",
+          "rule": "T9_nli_verified_support"
+        },
+        {
+          "id": "SYN_04_MAY_EXACT",
+          "family": "exact",
+          "gold": true,
+          "pred": true,
+          "verdict": "verified_support",
+          "rule": "T9_nli_verified_support"
+        },
+        {
+          "id": "SYN_05_R17_OK",
+          "family": "release_ok",
+          "gold": true,
+          "pred": true,
+          "verdict": "verified_support",
+          "rule": "T9_nli_verified_support"
+        },
+        {
+          "id": "SYN_06_R18_OK",
+          "family": "release_ok",
+          "gold": true,
+          "pred": true,
+          "verdict": "verified_support",
+          "rule": "T9_nli_verified_support"
+        },
+        {
+          "id": "SYN_07_NUM_ERR",
+          "family": "numeric_mismatch",
+          "gold": false,
+          "pred": false,
+          "verdict": "evidence_confirmed_contradiction",
+          "rule": "T4_aligned_hard_contradiction_veto"
+        },
+        {
+          "id": "SYN_08_UNIT_ERR",
+          "family": "unit_mismatch",
+          "gold": false,
+          "pred": false,
+          "verdict": "evidence_confirmed_contradiction",
+          "rule": "T4_aligned_hard_contradiction_veto"
+        },
+        {
+          "id": "SYN_09_ENT_ERR",
+          "family": "entity_mismatch",
+          "gold": false,
+          "pred": false,
+          "verdict": "nli_predicted_contradiction",
+          "rule": "T7_nli_contradiction"
+        },
+        {
+          "id": "SYN_10_NEG_ERR",
+          "family": "polarity_reversal",
+          "gold": false,
+          "pred": false,
+          "verdict": "evidence_confirmed_contradiction",
+          "rule": "T4_aligned_hard_contradiction_veto"
+        },
+        {
+          "id": "SYN_11_MOD_WEAK",
+          "family": "modality_weakening",
+          "gold": false,
+          "pred": false,
+          "verdict": "information_loss",
+          "rule": "T5_aligned_information_loss_veto"
+        },
+        {
+          "id": "SYN_12_MOD_STR",
+          "family": "modality_strengthening",
+          "gold": false,
+          "pred": false,
+          "verdict": "unsupported_strengthening",
+          "rule": "T5_aligned_strengthening_veto"
+        },
+        {
+          "id": "SYN_13_REL_SWAP",
+          "family": "release_mismatch",
+          "gold": false,
+          "pred": false,
+          "verdict": "evidence_confirmed_contradiction",
+          "rule": "T3_release_veto"
+        },
+        {
+          "id": "SYN_14_UNQUAL_REL",
+          "family": "missing_release_qualifier",
+          "gold": false,
+          "pred": true,
+          "verdict": "verified_support",
+          "rule": "T9_nli_verified_support"
+        },
+        {
+          "id": "SYN_15_ACT_ANT",
+          "family": "action_antonym",
+          "gold": false,
+          "pred": false,
+          "verdict": "evidence_confirmed_contradiction",
+          "rule": "T3_release_veto"
+        },
+        {
+          "id": "SYN_16_UNCITED_OK",
+          "family": "citation_recovery_test",
+          "gold": true,
+          "pred": false,
+          "verdict": "insufficient_evidence",
+          "rule": "T1_no_mapped_evidence"
+        }
+      ]
+    },
+    "V3_full": {
+      "tp": 6,
+      "fp": 1,
+      "fn": 1,
+      "tn": 8,
+      "precision": 0.8571,
+      "recall": 0.8571,
+      "f1": 0.8571,
+      "balanced_accuracy": 0.873,
+      "frr": 0.1429,
+      "far": 0.1111,
+      "fallbacks": 8,
+      "inference_errors": 0,
+      "mean_latency_ms": 240.92,
+      "details": [
+        {
+          "id": "SYN_01_EXACT",
+          "family": "exact",
+          "gold": true,
+          "pred": true,
+          "verdict": "verified_support",
+          "rule": "T9_nli_verified_support"
+        },
+        {
+          "id": "SYN_02_UNIT_CONV",
+          "family": "unit_conversion",
+          "gold": true,
+          "pred": false,
+          "verdict": "nli_predicted_contradiction",
+          "rule": "T7_nli_contradiction"
+        },
+        {
+          "id": "SYN_03_MOD_PARA",
+          "family": "paraphrase",
+          "gold": true,
+          "pred": true,
+          "verdict": "verified_support",
+          "rule": "T9_nli_verified_support"
+        },
+        {
+          "id": "SYN_04_MAY_EXACT",
+          "family": "exact",
+          "gold": true,
+          "pred": true,
+          "verdict": "verified_support",
+          "rule": "T9_nli_verified_support"
+        },
+        {
+          "id": "SYN_05_R17_OK",
+          "family": "release_ok",
+          "gold": true,
+          "pred": true,
+          "verdict": "verified_support",
+          "rule": "T9_nli_verified_support"
+        },
+        {
+          "id": "SYN_06_R18_OK",
+          "family": "release_ok",
+          "gold": true,
+          "pred": true,
+          "verdict": "verified_support",
+          "rule": "T9_nli_verified_support"
+        },
+        {
+          "id": "SYN_07_NUM_ERR",
+          "family": "numeric_mismatch",
+          "gold": false,
+          "pred": false,
+          "verdict": "evidence_confirmed_contradiction",
+          "rule": "T4_aligned_hard_contradiction_veto"
+        },
+        {
+          "id": "SYN_08_UNIT_ERR",
+          "family": "unit_mismatch",
+          "gold": false,
+          "pred": false,
+          "verdict": "evidence_confirmed_contradiction",
+          "rule": "T4_aligned_hard_contradiction_veto"
+        },
+        {
+          "id": "SYN_09_ENT_ERR",
+          "family": "entity_mismatch",
+          "gold": false,
+          "pred": false,
+          "verdict": "nli_predicted_contradiction",
+          "rule": "T7_nli_contradiction"
+        },
+        {
+          "id": "SYN_10_NEG_ERR",
+          "family": "polarity_reversal",
+          "gold": false,
+          "pred": false,
+          "verdict": "evidence_confirmed_contradiction",
+          "rule": "T4_aligned_hard_contradiction_veto"
+        },
+        {
+          "id": "SYN_11_MOD_WEAK",
+          "family": "modality_weakening",
+          "gold": false,
+          "pred": false,
+          "verdict": "information_loss",
+          "rule": "T5_aligned_information_loss_veto"
+        },
+        {
+          "id": "SYN_12_MOD_STR",
+          "family": "modality_strengthening",
+          "gold": false,
+          "pred": false,
+          "verdict": "unsupported_strengthening",
+          "rule": "T5_aligned_strengthening_veto"
+        },
+        {
+          "id": "SYN_13_REL_SWAP",
+          "family": "release_mismatch",
+          "gold": false,
+          "pred": false,
+          "verdict": "evidence_confirmed_contradiction",
+          "rule": "T3_release_veto"
+        },
+        {
+          "id": "SYN_14_UNQUAL_REL",
+          "family": "missing_release_qualifier",
+          "gold": false,
+          "pred": true,
+          "verdict": "verified_support",
+          "rule": "T9_nli_verified_support"
+        },
+        {
+          "id": "SYN_15_ACT_ANT",
+          "family": "action_antonym",
+          "gold": false,
+          "pred": false,
+          "verdict": "evidence_confirmed_contradiction",
+          "rule": "T3_release_veto"
+        },
+        {
+          "id": "SYN_16_UNCITED_OK",
+          "family": "citation_recovery_test",
+          "gold": true,
+          "pred": true,
+          "verdict": "verified_support",
+          "rule": "T9_nli_verified_support"
+        }
+      ]
+    }
+  }
+}

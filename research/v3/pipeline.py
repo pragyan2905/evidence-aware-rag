@@ -24,11 +24,49 @@ from research.v3.schemas import (
     V3VerificationReport,
 )
 from research.v3.selective_answering import decide_selective_answer_v3
-from research.verification.nli_verifier import LocalNLIVerifier, aggregate_claim_nli
-from research.verification.schemas import NLIVerificationResult
+from research.verification.nli_verifier import LocalNLIVerifier
+from research.verification.schemas import NLILabel, NLIVerificationResult
 from research.verification.version_check import extract_releases_from_text
 
 _PROCEDURAL_MARK_RE = re.compile(r"(?:^|\n)\s*(?:[1-7]>\s*|[-*]\s+if\b)", re.IGNORECASE)
+
+
+def _aggregate_v3_nli(
+    pair_results: List[NLIVerificationResult],
+    policy: V3ConfigPolicy,
+) -> NLIVerificationResult:
+    """
+    Scope-safe v3 NLI aggregation (replaces blind v2 contradiction_precedence):
+      - Single pair -> returned unchanged.
+      - All inference errors -> return first error record.
+      - Contradiction AND entailment across compatible chunks -> median/neutral
+        flagged for B4 recheck rather than letting one chunk blindly override.
+      - Pure contradiction -> highest-confidence contradiction.
+      - Entailment without contradiction -> median-entailment chunk (not max!).
+    """
+    if len(pair_results) == 1:
+        return pair_results[0]
+    ok = [r for r in pair_results if r.inference_status == "ok"]
+    if not ok:
+        return pair_results[0]
+    cons = [r for r in ok if r.label == NLILabel.CONTRADICTION and r.scores.get("contradiction", 0.0) >= policy.nli_contradiction_threshold]
+    ents = [r for r in ok if r.label == NLILabel.ENTAILMENT and r.scores.get("entailment", 0.0) >= policy.nli_entailment_threshold]
+    if cons and ents:
+        # Preserve ambiguity across compatible chunks instead of blind contradiction override
+        return ok[0].model_copy(
+            update={
+                "label": NLILabel.NEUTRAL,
+                "evidence_chunk_ids": [c for r in ok for c in r.evidence_chunk_ids],
+                "aggregation_strategy": "v3_conflicting_chunks_deferred",
+            }
+        )
+    if cons:
+        best = max(cons, key=lambda r: r.scores.get("contradiction", 0.0))
+        return best.model_copy(update={"evidence_chunk_ids": [c for r in ok for c in r.evidence_chunk_ids], "aggregation_strategy": "v3_consistent_contradiction"})
+    if ents:
+        med = sorted(ents, key=lambda r: r.scores.get("entailment", 0.0))[len(ents) // 2]
+        return med.model_copy(update={"evidence_chunk_ids": [c for r in ok for c in r.evidence_chunk_ids], "aggregation_strategy": "v3_median_entailment"})
+    return ok[0].model_copy(update={"evidence_chunk_ids": [c for r in ok for c in r.evidence_chunk_ids], "aggregation_strategy": "v3_neutral"})
 
 
 def run_v3_pipeline(
@@ -87,7 +125,7 @@ def run_v3_pipeline(
         sgs = {}
         if pol.use_safeguards and mapped_chunks:
             ts0 = time.perf_counter()
-            sgs = evaluate_safeguards(cl, mp, mapped_chunks, question_context=question)
+            sgs = evaluate_safeguards(cl, mp, mapped_chunks, question_context=question, all_retrieved_chunks=evidence_chunks)
             safeguard_ms += (time.perf_counter() - ts0) * 1000.0
 
         # Primary NLI scoring over mapped aligned spans (preserving release metadata!)
@@ -106,11 +144,11 @@ def run_v3_pipeline(
                     prem,
                     hyp,
                     meta.chunk_id,
-                    spec_ids=[meta.ts_number] if getattr(meta, "ts_number", None) else [],
-                    release_versions=[meta.release_version] if getattr(meta, "release_version", None) else [],
+                    source_specs=[meta.ts_number] if getattr(meta, "ts_number", None) else [],
+                    releases=[meta.release_version] if getattr(meta, "release_version", None) else [],
                 )
                 pair_res.append(r)
-            nli_agg = aggregate_claim_nli(cl.claim_id, hyp, pair_res, model_name=verifier.model_name)
+            nli_agg = _aggregate_v3_nli(pair_res, pol)
             if nli_agg.inference_status == "inference_error":
                 inf_err_count += 1
             nli_ms += (time.perf_counter() - tn0) * 1000.0
