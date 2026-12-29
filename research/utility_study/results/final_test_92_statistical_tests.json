@@ -1,0 +1,84 @@
+{
+  "n_test_cases": 92,
+  "n_meaningful_cases": 80,
+  "n_clusters": 11,
+  "mcnemar_strict_accuracy_pairs": [
+    {
+      "system_a": "DeBERTa-MNLI",
+      "system_b": "DeBERTa-MNLI+meta",
+      "n": 92,
+      "a_only_correct_n10": 1,
+      "b_only_correct_n01": 2,
+      "discordant_pairs": 3,
+      "p_value": 1.0,
+      "significant_p05": false,
+      "holm_bonferroni_p": 1.0
+    },
+    {
+      "system_a": "MiniCheck-Flan-T5-Large",
+      "system_b": "MiniCheck-Flan-T5-Large+meta",
+      "n": 92,
+      "a_only_correct_n10": 1,
+      "b_only_correct_n01": 6,
+      "discordant_pairs": 7,
+      "p_value": 0.125,
+      "significant_p05": false,
+      "holm_bonferroni_p": 0.607245
+    },
+    {
+      "system_a": "DeBERTa-MNLI",
+      "system_b": "MiniCheck-Flan-T5-Large",
+      "n": 92,
+      "a_only_correct_n10": 12,
+      "b_only_correct_n01": 22,
+      "discordant_pairs": 34,
+      "p_value": 0.121449,
+      "significant_p05": false,
+      "holm_bonferroni_p": 0.607245
+    },
+    {
+      "system_a": "E1",
+      "system_b": "V3_cal_C12",
+      "n": 92,
+      "a_only_correct_n10": 16,
+      "b_only_correct_n01": 29,
+      "discordant_pairs": 45,
+      "p_value": 0.072454,
+      "significant_p05": false,
+      "holm_bonferroni_p": 0.434724
+    },
+    {
+      "system_a": "E5_v2",
+      "system_b": "V3_cal_C12",
+      "n": 92,
+      "a_only_correct_n10": 9,
+      "b_only_correct_n01": 11,
+      "discordant_pairs": 20,
+      "p_value": 0.823803,
+      "significant_p05": false,
+      "holm_bonferroni_p": 1.0
+    },
+    {
+      "system_a": "E1",
+      "system_b": "DeBERTa-MNLI",
+      "n": 92,
+      "a_only_correct_n10": 10,
+      "b_only_correct_n01": 15,
+      "discordant_pairs": 25,
+      "p_value": 0.424356,
+      "significant_p05": false,
+      "holm_bonferroni_p": 1.0
+    },
+    {
+      "system_a": "E1",
+      "system_b": "MiniCheck-Flan-T5-Large",
+      "n": 92,
+      "a_only_correct_n10": 16,
+      "b_only_correct_n01": 31,
+      "discordant_pairs": 47,
+      "p_value": 0.039986,
+      "significant_p05": true,
+      "holm_bonferroni_p": 0.279902
+    }
+  ]
+}

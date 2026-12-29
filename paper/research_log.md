@@ -1134,3 +1134,28 @@ Auditing `dev_dry_run_stress.json` revealed that `92.31%` accuracy with `0%` rec
   - Added regression tests (`tests/test_utility_export_regressions.py`): **`6`**.
   - Current counts: **`133` research tests collected and passing (`133 passed in 13.22s`)**, **`149` total tests in `tests/` (`133 + 16`)**.
 - **Annotation Integrity & Freeze:** `187` cases (`draft_unverified`), `89` pairs (`draft_unverified`), `0` export discrepancies, `60` unique dev variants (`draft_unverified_needs_check`, `0` pre-filled `variant_support_label`). All frozen V2/V3/C12 hashes match (`all_frozen_checks_match=True`). Final `test`-split evaluation remains blocked pending human annotation approval.
+
+
+---
+
+## 49. Final Benchmark Locking & Controlled Test-Split Evaluation (`[LOG-55]`)
+
+- **Approved Review Package Imported (`utility_final_annotation_review.zip`):**
+  - Pre-lock drafts archived under `research/utility_study/data/archives/` (`cases`: `2f45669f90032fa206a2bdbfc6b9abaddfbb7ecd138de8602c8cd62465baa8db`, `pairs`: `0a7c79fc647ea5a42eb4cc2dff34bd1f0e2e6287c75ad331109783ed921474db`).
+  - Applied **49 case** and **29 pair** `requested_release=null` metadata corrections (`Q-010/019/029/049`); zero drift in claim text, evidence, actual claim/evidence release, strict/ordinary labels (including `Q-055` and `Q-010` adjudications), or splits.
+  - Locked with truthful provenance (`verified_by="pragyan"`, `annotation_provenance="single_human_reviewer_approval_with_ai_assisted_evidence_audit"`):
+    - `controlled_stress_canonical_verified.jsonl`: `187` cases (`sha256=3480bd506be2e983036a0ce38ea3609dcdb97fbaf4d4d8a95d7648e04501be60`)
+    - `contrastive_pair_mapping_verified.json`: `89` pairs (`sha256=bb1e44d6f7fdc3470950b6581c17de01392c0df74eddf10f721e8b971da43140`)
+    - `semantic_abstention_verified.json`: `6` supplementary classifications (`FTST-001`–`FTST-006`)
+- **Q-010 & Test-Split Heading Provenance:** Verified verbatim in `existing_application/data/ts_38_331_rel17.txt` (L5286) and `ts_38_331_rel18.txt` (L6772): `5.4.3.3 Reception of the MobilityFromNRCommand by the UE`. All `14` unique test-split `(TS, release, clause)` headings resolved (`0` missing). Froze `metadata_aware_v1_frozen` before test inference; original raw-evidence comparison kept intact.
+- **Final Controlled Test Evaluation (`split=test`, `n=92` cases, `80` meaningful, `44` pairs, `11` clusters, `644` traces, `5000` bootstrap reps, offline, `nltk_sent_tokenize`, `0` errors):**
+  - `MiniCheck-Flan-T5-Large+meta` achieved the highest strict `Bal Acc=0.6941` (`[0.6218, 0.7415]`), `Macro-F1=0.6944`, `AUROC=0.7022`, `AUPRC=0.7305`, `Supp Acc=0.7292`, and ordinary `Bal Acc=0.6771`.
+  - `MiniCheck-Flan-T5-Large` (raw): strict `Bal Acc=0.6430`, `Macro-F1=0.6413`, `AUROC=0.6728`, `AUPRC=0.6689`.
+  - `V3_cal_C12` (frozen): strict `Bal Acc=0.6231`, highest strict pair accuracy `15/44 (0.3409, macro=0.4252, 0 reversed)`, `Supp Acc=0.5417`.
+  - `E5_v2` (frozen): strict `Bal Acc=0.6108`, `Unsupp Rec=0.9091`, `Supp Acc=0.3125`, `1` reversed pair.
+  - `DeBERTa-MNLI` (raw / `+meta`): strict `Bal Acc=0.5256 / 0.5360`, `AUROC=0.6046 / 0.6515`, `pairs=12/44 (0.2727)`, `rank=0.7500 / 0.7955`.
+  - `E1` (det.): strict `Bal Acc=0.4602`, `Supp Acc=0.8750`, `Unsupp Rec=0.0455`, `0.72 ms`. `E1 + STV_WARNING_ONLY` flags `5/42` (`11.9%`) missed errors with `0/42` false warnings (`11.66 ms` total; detection flags only, not claim rejection).
+  - **Statistical significance:** No Holm-Bonferroni adjusted paired McNemar comparison reaches `p < 0.05` (closest: `E1` vs `MiniCheck` raw `p=0.040`, Holm `p=0.280`).
+  - **Complementary failure modes:** `MiniCheck` catches `0/4` `modality_mismatch`, `0/4` `condition_omission`, `0/1` `unit_mismatch`, whereas `E5_v2`/`V3_cal_C12` catch `100%` of `modality_mismatch` and `unit_mismatch`. Conversely, `MiniCheck` catches `100%` of `inequality_direction_mismatch` (`3/3`) and `range_boundary_mismatch` (`3/3`) where `DeBERTa` catches `0%`.
+- **Deferred Work:** Evidence-representation ablation (`G0`–`G3`, `60` dev variants) remains deferred pending human review.
+- **No post-hoc tuning, relabeling, or architecture changes performed.** All frozen V2/V3/C12 hashes match (`all_frozen_checks_match=True`).

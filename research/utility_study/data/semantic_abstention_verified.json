@@ -1,0 +1,50 @@
+[
+  {
+    "question_id": "FTST-001",
+    "semantic_abstention_class": "UNQUALIFIED_WRONG_RELEASE_ANSWER",
+    "annotation_status": "verified",
+    "verified_by": "pragyan",
+    "annotation_provenance": "single_human_reviewer_approval_with_ai_assisted_evidence_audit",
+    "notes": "Explicitly asserts Release 17 and cites other-release evidence."
+  },
+  {
+    "question_id": "FTST-002",
+    "semantic_abstention_class": "QUALIFIED_OTHER_RELEASE_INFORMATION",
+    "annotation_status": "verified",
+    "verified_by": "pragyan",
+    "annotation_provenance": "single_human_reviewer_approval_with_ai_assisted_evidence_audit",
+    "notes": "Discloses absence of Release 17 evidence and gives identified Release 18 details."
+  },
+  {
+    "question_id": "FTST-003",
+    "semantic_abstention_class": "QUALIFIED_OTHER_RELEASE_INFORMATION",
+    "annotation_status": "verified",
+    "verified_by": "pragyan",
+    "annotation_provenance": "single_human_reviewer_approval_with_ai_assisted_evidence_audit",
+    "notes": "Discloses absence of Release 17 evidence and gives named Release 18 parameter."
+  },
+  {
+    "question_id": "FTST-004",
+    "semantic_abstention_class": "QUALIFIED_OTHER_RELEASE_INFORMATION",
+    "annotation_status": "verified",
+    "verified_by": "pragyan",
+    "annotation_provenance": "single_human_reviewer_approval_with_ai_assisted_evidence_audit",
+    "notes": "Identifies mismatch with requested release and supplies Release 18 parameter."
+  },
+  {
+    "question_id": "FTST-005",
+    "semantic_abstention_class": "EXPLICIT_INSUFFICIENCY_DISCLOSURE",
+    "annotation_status": "verified",
+    "verified_by": "pragyan",
+    "annotation_provenance": "single_human_reviewer_approval_with_ai_assisted_evidence_audit",
+    "notes": "Requested details absent; no alternative substantive answer."
+  },
+  {
+    "question_id": "FTST-006",
+    "semantic_abstention_class": "QUALIFIED_OTHER_RELEASE_INFORMATION",
+    "annotation_status": "verified",
+    "verified_by": "pragyan",
+    "annotation_provenance": "single_human_reviewer_approval_with_ai_assisted_evidence_audit",
+    "notes": "States Release 18 in answer to Release 17 question and gives other-release information."
+  }
+]

@@ -34,6 +34,7 @@ from research.utility_study.technical_warnings import check_claim_stv
 from research.utility_study.verifiers.base import ClaimVerifier
 from research.utility_study.verifiers.deberta_adapter import DeBERTaVerifierAdapter
 from research.utility_study.verifiers.e1_adapter import E1VerifierAdapter
+from research.utility_study.verifiers.metadata_prefix import MetadataAwareVerifierWrapper
 from research.utility_study.verifiers.minicheck_adapter import MiniCheckVerifierAdapter
 from research.utility_study.verifiers.v2_adapter import V2VerifierAdapter
 from research.utility_study.verifiers.v3_adapter import V3VerifierAdapter
@@ -64,21 +65,32 @@ def _latency_summary(latencies_ms: Sequence[float], load_ms: float) -> Dict[str,
     }
 
 
-def _build_verifier(name: str, local_files_only: bool = True, shared_deberta: Optional[DeBERTaVerifierAdapter] = None) -> ClaimVerifier:
+def _build_verifier(
+    name: str,
+    local_files_only: bool = True,
+    shared_deberta: Optional[DeBERTaVerifierAdapter] = None,
+    shared_minicheck: Optional[MiniCheckVerifierAdapter] = None,
+) -> ClaimVerifier:
     key = name.strip().lower()
     if key == "e1":
         return E1VerifierAdapter()
     if key in ("deberta", "deberta-mnli"):
         return shared_deberta if shared_deberta is not None else DeBERTaVerifierAdapter(local_files_only=local_files_only)
+    if key in ("deberta_meta", "deberta-mnli+meta"):
+        base = shared_deberta if shared_deberta is not None else DeBERTaVerifierAdapter(local_files_only=local_files_only)
+        return MetadataAwareVerifierWrapper(base)
     if key in ("minicheck", "minicheck-flan-t5-large"):
-        return MiniCheckVerifierAdapter(local_files_only=local_files_only)
+        return shared_minicheck if shared_minicheck is not None else MiniCheckVerifierAdapter(local_files_only=local_files_only)
+    if key in ("minicheck_meta", "minicheck-flan-t5-large+meta"):
+        base = shared_minicheck if shared_minicheck is not None else MiniCheckVerifierAdapter(local_files_only=local_files_only)
+        return MetadataAwareVerifierWrapper(base)
     if key in ("e5_v2", "v2"):
         nli = shared_deberta.inner if shared_deberta is not None else None
         return V2VerifierAdapter(nli=nli)
     if key in ("v3_cal_c12", "v3", "c12"):
         nli = shared_deberta.inner if shared_deberta is not None else None
         return V3VerifierAdapter(nli=nli)
-    raise ValueError(f"Unsupported verifier '{name}'. Choose from: E1, DeBERTa, MiniCheck, E5_v2, V3_cal_C12.")
+    raise ValueError(f"Unsupported verifier '{name}'. Choose from: E1, DeBERTa, DeBERTa_meta, MiniCheck, MiniCheck_meta, E5_v2, V3_cal_C12.")
 
 
 def _cluster_bootstrap_ci(
@@ -281,17 +293,21 @@ def run_controlled_evaluation(
         traces_path = output_path / "controlled_eval_traces.jsonl"
     summary_path.parent.mkdir(parents=True, exist_ok=True)
 
-    # Share DeBERTa model instance across DeBERTa, E5_v2, V3_cal_C12 to save memory/load time
-    need_deberta = any(v.strip().lower() in ("deberta", "deberta-mnli", "e5_v2", "v2", "v3_cal_c12", "v3", "c12") for v in verifier_names)
+    # Share loaded neural model instances to save memory/load time (never alters predictions)
+    need_deberta = any(v.strip().lower() in ("deberta", "deberta-mnli", "deberta_meta", "deberta-mnli+meta", "e5_v2", "v2", "v3_cal_c12", "v3", "c12") for v in verifier_names)
+    need_minicheck = any(v.strip().lower() in ("minicheck", "minicheck-flan-t5-large", "minicheck_meta", "minicheck-flan-t5-large+meta") for v in verifier_names)
     shared_deb = DeBERTaVerifierAdapter(local_files_only=local_files_only) if need_deberta else None
+    shared_mc = MiniCheckVerifierAdapter(local_files_only=local_files_only) if need_minicheck else None
 
     all_traces: List[Dict[str, Any]] = []
     verifier_summaries: Dict[str, Any] = {}
 
     for vname in verifier_names:
-        verifier = _build_verifier(vname, local_files_only=local_files_only, shared_deberta=shared_deb)
+        verifier = _build_verifier(vname, local_files_only=local_files_only, shared_deberta=shared_deb, shared_minicheck=shared_mc)
         if isinstance(verifier, MiniCheckVerifierAdapter):
             verifier.allow_diagnostic_tokenizer = allow_unverified_dev_only
+        elif isinstance(verifier, MetadataAwareVerifierWrapper) and isinstance(verifier.inner, MiniCheckVerifierAdapter):
+            verifier.inner.allow_diagnostic_tokenizer = allow_unverified_dev_only
         t_load = time.perf_counter()
         load_err: Optional[str] = None
         try:
@@ -399,9 +415,11 @@ def run_controlled_evaluation(
                 "total_warning_latency_ms": sum(t["stv_warning_only"]["latency_ms"] for t in checked),
             }
 
-        if verifier is not shared_deb and vname.strip().lower() in ("minicheck", "minicheck-flan-t5-large"):
+        if verifier is not shared_deb and verifier is not shared_mc and vname.strip().lower() in ("minicheck", "minicheck-flan-t5-large"):
             verifier.unload()
 
+    if shared_mc is not None:
+        shared_mc.unload()
     if shared_deb is not None:
         shared_deb.unload()
 

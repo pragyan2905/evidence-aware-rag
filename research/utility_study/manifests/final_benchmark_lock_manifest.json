@@ -1,0 +1,56 @@
+{
+  "status": "LOCKED_VERIFIED",
+  "verified_by": "pragyan",
+  "annotation_provenance": "single_human_reviewer_approval_with_ai_assisted_evidence_audit",
+  "pre_lock_archives": {
+    "cases": "research/utility_study/data/archives/controlled_stress_canonical_pre_lock_archive.jsonl",
+    "cases_sha256": "2f45669f90032fa206a2bdbfc6b9abaddfbb7ecd138de8602c8cd62465baa8db",
+    "pairs": "research/utility_study/data/archives/contrastive_pair_mapping_pre_lock_archive.json",
+    "pairs_sha256": "0a7c79fc647ea5a42eb4cc2dff34bd1f0e2e6287c75ad331109783ed921474db"
+  },
+  "locked_files": {
+    "cases": "research/utility_study/data/controlled_stress_canonical_verified.jsonl",
+    "cases_sha256": "3480bd506be2e983036a0ce38ea3609dcdb97fbaf4d4d8a95d7648e04501be60",
+    "pairs": "research/utility_study/data/contrastive_pair_mapping_verified.json",
+    "pairs_sha256": "bb1e44d6f7fdc3470950b6581c17de01392c0df74eddf10f721e8b971da43140",
+    "semantic_abstention": "research/utility_study/data/semantic_abstention_verified.json",
+    "semantic_abstention_sha256": "eb30a7634ab75c42beb36f621405f88f3b1170c23e02d114faf64a8cfae6e9b8",
+    "metadata_aware_config": "research/utility_study/manifests/metadata_aware_config.json",
+    "metadata_aware_config_sha256": "f35fa2a4a4d7d7d12b459253ef91438d6204b16b8473d1f67f48db1c9b2082a5"
+  },
+  "metadata_corrections_applied": {
+    "case_requested_release_set_null": 49,
+    "pair_requested_release_set_null": 29
+  },
+  "counts": {
+    "total_cases": 187,
+    "total_pairs": 89,
+    "semantic_abstention_cases": 6,
+    "by_split_cases": {
+      "dev": 45,
+      "calibration": 50,
+      "test": 92
+    },
+    "by_split_pairs": {
+      "dev": 27,
+      "calibration": 18,
+      "test": 44
+    },
+    "test_clusters": 11,
+    "strict_labels": {
+      "entailed": 98,
+      "contradicted": 25,
+      "not_stated": 25,
+      "partially_supported": 39
+    },
+    "logical_labels": {
+      "entailed": 98,
+      "contradicted": 25,
+      "not_stated": 25,
+      "entailed_normative_weakening": 16,
+      "partially_supported": 19,
+      "entailed_narrower_case": 4
+    }
+  },
+  "evidence_variant_ablation_status": "DEFERRED_PENDING_HUMAN_REVIEW"
+}

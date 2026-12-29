@@ -1,0 +1,33 @@
+{
+  "config_id": "metadata_aware_v1_frozen",
+  "purpose": "Supplementary fair baseline giving DeBERTa-MNLI and MiniCheck-Flan-T5-Large authentic per-chunk TS, release, and verified clause-heading headers (no gold labels, mutation types, notes, or requested_release).",
+  "header_template_with_heading": "[Source: 3GPP TS {ts_number} {release_version} | Clause {clause_id}: {heading}]",
+  "header_template_without_heading": "[Source: 3GPP TS {ts_number} {release_version} | Clause {clause_id}]",
+  "headings_manifest": "research/utility_study/manifests/verified_clause_headings.json",
+  "headings_manifest_sha256": "ed95d5160546547b4d8f977c6ad158c1b9ea9df82203e57c3c4881a4e0dc4de6",
+  "n_verified_headings": 30,
+  "test_split_missing_headings": [],
+  "q010_heading_check": {
+    "Rel-17": {
+      "ts_number": "38.331",
+      "release_version": "Rel-17",
+      "clause_id": "5.4.3.3",
+      "heading": "Reception of the MobilityFromNRCommand by the UE",
+      "source_file": "existing_application/data/ts_38_331_rel17.txt",
+      "line_number": 5286
+    },
+    "Rel-18": {
+      "ts_number": "38.331",
+      "release_version": "Rel-18",
+      "clause_id": "5.4.3.3",
+      "heading": "Reception of the MobilityFromNRCommand by the UE",
+      "source_file": "existing_application/data/ts_38_331_rel18.txt",
+      "line_number": 6772
+    }
+  },
+  "models_applied": [
+    "DeBERTa-MNLI",
+    "MiniCheck-Flan-T5-Large"
+  ],
+  "original_raw_evidence_comparison_preserved": true
+}

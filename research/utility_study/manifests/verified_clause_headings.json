@@ -1,0 +1,242 @@
+{
+  "38.212|Rel-17|7.3.1.1.1": {
+    "ts_number": "38.212",
+    "release_version": "Rel-17",
+    "clause_id": "7.3.1.1.1",
+    "heading": "Format 0_0",
+    "source_file": "existing_application/data/ts_38_212_rel17.txt",
+    "line_number": 1825
+  },
+  "38.212|Rel-18|7.3.1.3.10": {
+    "ts_number": "38.212",
+    "release_version": "Rel-18",
+    "clause_id": "7.3.1.3.10",
+    "heading": "Format 2_9",
+    "source_file": "existing_application/data/ts_38_212_rel18.txt",
+    "line_number": 3356
+  },
+  "38.213|Rel-17|4.1": {
+    "ts_number": "38.213",
+    "release_version": "Rel-17",
+    "clause_id": "4.1",
+    "heading": "Cell search",
+    "source_file": "existing_application/data/ts_38_213_rel17.txt",
+    "line_number": 279
+  },
+  "38.213|Rel-18|11.5": {
+    "ts_number": "38.213",
+    "release_version": "Rel-18",
+    "clause_id": "11.5",
+    "heading": "Adaptation of cell operation",
+    "source_file": "existing_application/data/ts_38_213_rel18.txt",
+    "line_number": 3775
+  },
+  "38.213|Rel-18|22.2": {
+    "ts_number": "38.213",
+    "release_version": "Rel-18",
+    "clause_id": "22.2",
+    "heading": "Dynamic-grant PUSCH transmission",
+    "source_file": "existing_application/data/ts_38_213_rel18.txt",
+    "line_number": 4791
+  },
+  "38.214|Rel-18|5.1.6.5.1": {
+    "ts_number": "38.214",
+    "release_version": "Rel-18",
+    "clause_id": "5.1.6.5.1",
+    "heading": "PRS receiver frequency hopping",
+    "source_file": "existing_application/data/ts_38_214_rel18.txt",
+    "line_number": 1121
+  },
+  "38.321|Rel-17|6.1.3.16": {
+    "ts_number": "38.321",
+    "release_version": "Rel-17",
+    "clause_id": "6.1.3.16",
+    "heading": "SP CSI reporting on PUCCH Activation/Deactivation MAC CE",
+    "source_file": "existing_application/data/ts_38_321_rel17.txt",
+    "line_number": 4148
+  },
+  "38.321|Rel-17|6.1.3.4": {
+    "ts_number": "38.321",
+    "release_version": "Rel-17",
+    "clause_id": "6.1.3.4",
+    "heading": "Timing Advance Command MAC CE",
+    "source_file": "existing_application/data/ts_38_321_rel17.txt",
+    "line_number": 4054
+  },
+  "38.321|Rel-18|5.18.33": {
+    "ts_number": "38.321",
+    "release_version": "Rel-18",
+    "clause_id": "5.18.33",
+    "heading": "Enhanced Unified TCI States Activation/Deactivation MAC CE",
+    "source_file": "existing_application/data/ts_38_321_rel18.txt",
+    "line_number": 3694
+  },
+  "38.321|Rel-18|5.18.34": {
+    "ts_number": "38.321",
+    "release_version": "Rel-18",
+    "clause_id": "5.18.34",
+    "heading": "Activation/deactivation of PSI-based SDU discard",
+    "source_file": "existing_application/data/ts_38_321_rel18.txt",
+    "line_number": 3699
+  },
+  "38.321|Rel-18|6.1.3.16": {
+    "ts_number": "38.321",
+    "release_version": "Rel-18",
+    "clause_id": "6.1.3.16",
+    "heading": "SP CSI reporting on PUCCH Activation/Deactivation MAC CE",
+    "source_file": "existing_application/data/ts_38_321_rel18.txt",
+    "line_number": 5365
+  },
+  "38.321|Rel-18|6.1.3.75": {
+    "ts_number": "38.321",
+    "release_version": "Rel-18",
+    "clause_id": "6.1.3.75",
+    "heading": "LTM Cell Switch Command MAC CE",
+    "source_file": "existing_application/data/ts_38_321_rel18.txt",
+    "line_number": 5949
+  },
+  "38.322|Rel-17|5.3.4": {
+    "ts_number": "38.322",
+    "release_version": "Rel-17",
+    "clause_id": "5.3.4",
+    "heading": "Status reporting",
+    "source_file": "existing_application/data/ts_38_322_rel17.txt",
+    "line_number": 500
+  },
+  "38.322|Rel-17|5.5": {
+    "ts_number": "38.322",
+    "release_version": "Rel-17",
+    "clause_id": "5.5",
+    "heading": "Data volume calculation",
+    "source_file": "existing_application/data/ts_38_322_rel17.txt",
+    "line_number": 533
+  },
+  "38.322|Rel-17|6.2.3.3": {
+    "ts_number": "38.322",
+    "release_version": "Rel-17",
+    "clause_id": "6.2.3.3",
+    "heading": "Sequence Number (SN) field",
+    "source_file": "existing_application/data/ts_38_322_rel17.txt",
+    "line_number": 605
+  },
+  "38.322|Rel-17|7.1": {
+    "ts_number": "38.322",
+    "release_version": "Rel-17",
+    "clause_id": "7.1",
+    "heading": "State variables",
+    "source_file": "existing_application/data/ts_38_322_rel17.txt",
+    "line_number": 659
+  },
+  "38.322|Rel-17|7.2": {
+    "ts_number": "38.322",
+    "release_version": "Rel-17",
+    "clause_id": "7.2",
+    "heading": "Constants",
+    "source_file": "existing_application/data/ts_38_322_rel17.txt",
+    "line_number": 700
+  },
+  "38.322|Rel-18|5.5": {
+    "ts_number": "38.322",
+    "release_version": "Rel-18",
+    "clause_id": "5.5",
+    "heading": "Data volume calculation",
+    "source_file": "existing_application/data/ts_38_322_rel18.txt",
+    "line_number": 535
+  },
+  "38.323|Rel-17|4.3.1": {
+    "ts_number": "38.323",
+    "release_version": "Rel-17",
+    "clause_id": "4.3.1",
+    "heading": "Services provided to upper layers",
+    "source_file": "existing_application/data/ts_38_323_rel17.txt",
+    "line_number": 287
+  },
+  "38.323|Rel-17|5.11.2": {
+    "ts_number": "38.323",
+    "release_version": "Rel-17",
+    "clause_id": "5.11.2",
+    "heading": "Duplicate PDU discard",
+    "source_file": "existing_application/data/ts_38_323_rel17.txt",
+    "line_number": 640
+  },
+  "38.323|Rel-18|5.16.2": {
+    "ts_number": "38.323",
+    "release_version": "Rel-18",
+    "clause_id": "5.16.2",
+    "heading": "Receive operation",
+    "source_file": "existing_application/data/ts_38_323_rel18.txt",
+    "line_number": 822
+  },
+  "38.323|Rel-18|6.3.16": {
+    "ts_number": "38.323",
+    "release_version": "Rel-18",
+    "clause_id": "6.3.16",
+    "heading": "Discard Bitmap",
+    "source_file": "existing_application/data/ts_38_323_rel18.txt",
+    "line_number": 955
+  },
+  "38.331|Rel-17|4.2.2": {
+    "ts_number": "38.331",
+    "release_version": "Rel-17",
+    "clause_id": "4.2.2",
+    "heading": "Signalling radio bearers",
+    "source_file": "existing_application/data/ts_38_331_rel17.txt",
+    "line_number": 1652
+  },
+  "38.331|Rel-17|5.4.3.3": {
+    "ts_number": "38.331",
+    "release_version": "Rel-17",
+    "clause_id": "5.4.3.3",
+    "heading": "Reception of the MobilityFromNRCommand by the UE",
+    "source_file": "existing_application/data/ts_38_331_rel17.txt",
+    "line_number": 5286
+  },
+  "38.331|Rel-17|5.5.2.3": {
+    "ts_number": "38.331",
+    "release_version": "Rel-17",
+    "clause_id": "5.5.2.3",
+    "heading": "Measurement identity addition/modification",
+    "source_file": "existing_application/data/ts_38_331_rel17.txt",
+    "line_number": 5448
+  },
+  "38.331|Rel-17|5.7.6.1": {
+    "ts_number": "38.331",
+    "release_version": "Rel-17",
+    "clause_id": "5.7.6.1",
+    "heading": "General",
+    "source_file": "existing_application/data/ts_38_331_rel17.txt",
+    "line_number": 7596
+  },
+  "38.331|Rel-17|5.7.6.2": {
+    "ts_number": "38.331",
+    "release_version": "Rel-17",
+    "clause_id": "5.7.6.2",
+    "heading": "Initiation",
+    "source_file": "existing_application/data/ts_38_331_rel17.txt",
+    "line_number": 7600
+  },
+  "38.331|Rel-18|4.2.2": {
+    "ts_number": "38.331",
+    "release_version": "Rel-18",
+    "clause_id": "4.2.2",
+    "heading": "Signalling radio bearers",
+    "source_file": "existing_application/data/ts_38_331_rel18.txt",
+    "line_number": 1913
+  },
+  "38.331|Rel-18|5.10.2.2": {
+    "ts_number": "38.331",
+    "release_version": "Rel-18",
+    "clause_id": "5.10.2.2",
+    "heading": "Initiation",
+    "source_file": "existing_application/data/ts_38_331_rel18.txt",
+    "line_number": 12436
+  },
+  "38.331|Rel-18|5.4.3.3": {
+    "ts_number": "38.331",
+    "release_version": "Rel-18",
+    "clause_id": "5.4.3.3",
+    "heading": "Reception of the MobilityFromNRCommand by the UE",
+    "source_file": "existing_application/data/ts_38_331_rel18.txt",
+    "line_number": 6772
+  }
+}

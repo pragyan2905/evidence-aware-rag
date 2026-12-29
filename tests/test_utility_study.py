@@ -290,3 +290,35 @@ def test_dev_smoke_outputs_and_zero_discrepancy_exports():
     ea = json.loads((RESULTS_DIR / "dev_smoke_evidence_ablation.json").read_text(encoding="utf-8"))
     assert ea["n_evaluated_rows"] == 12
     assert set(ea["results"].keys()) == {"DeBERTa-MNLI", "MiniCheck-Flan-T5-Large"}
+
+
+def test_final_locked_benchmark_and_metadata_config():
+    from research.utility_study.configs import DATA_DIR, MANIFESTS_DIR
+    from research.utility_study.verifiers.metadata_prefix import format_metadata_aware_evidence
+
+    lock = json.loads((MANIFESTS_DIR / "final_benchmark_lock_manifest.json").read_text(encoding="utf-8"))
+    assert lock["status"] == "LOCKED_VERIFIED"
+    assert lock["metadata_corrections_applied"]["case_requested_release_set_null"] == 49
+    assert lock["metadata_corrections_applied"]["pair_requested_release_set_null"] == 29
+
+    rows = [json.loads(l) for l in (DATA_DIR / "controlled_stress_canonical_verified.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+    pairs = json.loads((DATA_DIR / "contrastive_pair_mapping_verified.json").read_text(encoding="utf-8"))
+    assert len(rows) == 187 and all(r["annotation_status"] == "verified" for r in rows)
+    assert len(pairs) == 89 and all(p["annotation_status"] == "verified" for p in pairs)
+    assert sum(1 for r in rows if r["requested_release"] is None) == 49
+    assert sum(1 for p in pairs if p["requested_release"] is None) == 29
+
+    mcfg = json.loads((MANIFESTS_DIR / "metadata_aware_config.json").read_text(encoding="utf-8"))
+    assert mcfg["test_split_missing_headings"] == []
+    assert mcfg["q010_heading_check"]["Rel-17"]["heading"] == "Reception of the MobilityFromNRCommand by the UE"
+    assert mcfg["q010_heading_check"]["Rel-18"]["heading"] == "Reception of the MobilityFromNRCommand by the UE"
+
+    txt = format_metadata_aware_evidence([
+        {"ts_number": "38.331", "release_version": "Rel-17", "clause_id": "5.4.3.3", "text": "The UE shall stop T316."}
+    ])
+    assert "[Source: 3GPP TS 38.331 Rel-17 | Clause 5.4.3.3: Reception of the MobilityFromNRCommand by the UE]" in txt
+    # Missing heading must NEVER be invented
+    txt_miss = format_metadata_aware_evidence([
+        {"ts_number": "38.999", "release_version": "Rel-17", "clause_id": "9.9.9", "text": "Example."}
+    ])
+    assert txt_miss.startswith("[Source: 3GPP TS 38.999 Rel-17 | Clause 9.9.9]\n")
