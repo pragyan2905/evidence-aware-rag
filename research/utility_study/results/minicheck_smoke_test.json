@@ -5,7 +5,7 @@
     "machine": "arm64",
     "cwd": "/Users/pragyan2905/research_paper"
   },
-  "deberta_load_latency_ms": 2061.3,
+  "deberta_load_latency_ms": 1871.14,
   "deberta_model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
   "deberta_smoke_results": [
     {
@@ -23,7 +23,7 @@
         ],
         "input_token_count": 31,
         "truncated": false,
-        "latency_ms": 380.61,
+        "latency_ms": 356.541,
         "error": null,
         "native_metadata": {
           "scores": {
@@ -53,7 +53,7 @@
         ],
         "input_token_count": 31,
         "truncated": false,
-        "latency_ms": 115.779,
+        "latency_ms": 115.052,
         "error": null,
         "native_metadata": {
           "scores": {
@@ -83,7 +83,7 @@
         ],
         "input_token_count": 32,
         "truncated": false,
-        "latency_ms": 115.413,
+        "latency_ms": 119.572,
         "error": null,
         "native_metadata": {
           "scores": {
@@ -113,7 +113,7 @@
         ],
         "input_token_count": 31,
         "truncated": false,
-        "latency_ms": 111.68,
+        "latency_ms": 115.777,
         "error": null,
         "native_metadata": {
           "scores": {
@@ -143,7 +143,7 @@
         ],
         "input_token_count": 25,
         "truncated": false,
-        "latency_ms": 104.574,
+        "latency_ms": 107.673,
         "error": null,
         "native_metadata": {
           "scores": {
@@ -173,7 +173,7 @@
         ],
         "input_token_count": 41,
         "truncated": false,
-        "latency_ms": 131.953,
+        "latency_ms": 133.075,
         "error": null,
         "native_metadata": {
           "scores": {
@@ -203,7 +203,7 @@
         ],
         "input_token_count": 82,
         "truncated": false,
-        "latency_ms": 193.442,
+        "latency_ms": 191.358,
         "error": null,
         "native_metadata": {
           "scores": {
@@ -233,7 +233,7 @@
         ],
         "input_token_count": 38,
         "truncated": false,
-        "latency_ms": 126.545,
+        "latency_ms": 129.037,
         "error": null,
         "native_metadata": {
           "scores": {
@@ -251,9 +251,171 @@
   ],
   "minicheck": {
     "model_name": "lytang/MiniCheck-Flan-T5-Large",
-    "cached_locally": false,
-    "error": "OSError: We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.\nCheck your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.",
-    "load_latency_ms": 0.0,
-    "results": []
+    "cached_locally": true,
+    "error": null,
+    "load_latency_ms": 274.92,
+    "results": [
+      {
+        "verifier_name": "MiniCheck-Flan-T5-Large",
+        "model_revision": null,
+        "claim_id": "SMK_SUP",
+        "support_score": 0.744825,
+        "contradiction_score": null,
+        "predicted_support": true,
+        "verdict": "supported",
+        "evidence_ids": [
+          "SMK_SUP"
+        ],
+        "input_token_count": 41,
+        "truncated": false,
+        "latency_ms": 6757.663,
+        "error": null,
+        "native_metadata": {
+          "threshold": 0.5,
+          "device": "cpu"
+        }
+      },
+      {
+        "verifier_name": "MiniCheck-Flan-T5-Large",
+        "model_revision": null,
+        "claim_id": "SMK_UNSUP",
+        "support_score": 0.045497,
+        "contradiction_score": null,
+        "predicted_support": false,
+        "verdict": "unsupported",
+        "evidence_ids": [
+          "SMK_UNSUP"
+        ],
+        "input_token_count": 41,
+        "truncated": false,
+        "latency_ms": 294.557,
+        "error": null,
+        "native_metadata": {
+          "threshold": 0.5,
+          "device": "cpu"
+        }
+      },
+      {
+        "verifier_name": "MiniCheck-Flan-T5-Large",
+        "model_revision": null,
+        "claim_id": "SMK_UNIT_EQ",
+        "support_score": 0.096667,
+        "contradiction_score": null,
+        "predicted_support": false,
+        "verdict": "unsupported",
+        "evidence_ids": [
+          "SMK_UNIT_EQ"
+        ],
+        "input_token_count": 40,
+        "truncated": false,
+        "latency_ms": 132.19,
+        "error": null,
+        "native_metadata": {
+          "threshold": 0.5,
+          "device": "cpu"
+        }
+      },
+      {
+        "verifier_name": "MiniCheck-Flan-T5-Large",
+        "model_revision": null,
+        "claim_id": "SMK_UNIT_BAD",
+        "support_score": 0.450193,
+        "contradiction_score": null,
+        "predicted_support": false,
+        "verdict": "unsupported",
+        "evidence_ids": [
+          "SMK_UNIT_BAD"
+        ],
+        "input_token_count": 40,
+        "truncated": false,
+        "latency_ms": 123.869,
+        "error": null,
+        "native_metadata": {
+          "threshold": 0.5,
+          "device": "cpu"
+        }
+      },
+      {
+        "verifier_name": "MiniCheck-Flan-T5-Large",
+        "model_revision": null,
+        "claim_id": "SMK_MOD_STR",
+        "support_score": 0.754682,
+        "contradiction_score": null,
+        "predicted_support": true,
+        "verdict": "supported",
+        "evidence_ids": [
+          "SMK_MOD_STR"
+        ],
+        "input_token_count": 29,
+        "truncated": false,
+        "latency_ms": 117.172,
+        "error": null,
+        "native_metadata": {
+          "threshold": 0.5,
+          "device": "cpu"
+        }
+      },
+      {
+        "verifier_name": "MiniCheck-Flan-T5-Large",
+        "model_revision": null,
+        "claim_id": "SMK_REL_BAD",
+        "support_score": 0.05505,
+        "contradiction_score": null,
+        "predicted_support": false,
+        "verdict": "unsupported",
+        "evidence_ids": [
+          "SMK_REL_BAD"
+        ],
+        "input_token_count": 51,
+        "truncated": false,
+        "latency_ms": 125.916,
+        "error": null,
+        "native_metadata": {
+          "threshold": 0.5,
+          "device": "cpu"
+        }
+      },
+      {
+        "verifier_name": "MiniCheck-Flan-T5-Large",
+        "model_revision": null,
+        "claim_id": "SMK_ASN_OK",
+        "support_score": 0.336609,
+        "contradiction_score": null,
+        "predicted_support": false,
+        "verdict": "unsupported",
+        "evidence_ids": [
+          "SMK_ASN_OK"
+        ],
+        "input_token_count": 90,
+        "truncated": false,
+        "latency_ms": 157.884,
+        "error": null,
+        "native_metadata": {
+          "threshold": 0.5,
+          "device": "cpu"
+        }
+      },
+      {
+        "verifier_name": "MiniCheck-Flan-T5-Large",
+        "model_revision": null,
+        "claim_id": "SMK_HEADER",
+        "support_score": 0.029593,
+        "contradiction_score": null,
+        "predicted_support": false,
+        "verdict": "unsupported",
+        "evidence_ids": [
+          "SMK_HEADER"
+        ],
+        "input_token_count": 43,
+        "truncated": false,
+        "latency_ms": 132.094,
+        "error": null,
+        "native_metadata": {
+          "threshold": 0.5,
+          "device": "cpu"
+        }
+      }
+    ],
+    "model_revision": null
   }
 }

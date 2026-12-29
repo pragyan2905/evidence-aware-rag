@@ -181,3 +181,28 @@ def test_fail_closed_gate_and_unavailable_minicheck():
     mc = MiniCheckVerifierAdapter(model_name="nonexistent/local-only-model-xyz", local_files_only=True)
     out = mc.verify("C1", "claim", "evidence")
     assert out.verdict == "unavailable" and out.error is not None
+
+
+def test_audit_updates_metadata_dual_labels_and_leak_prevention():
+    from research.utility_study.annotation_validation import (
+        build_leak_free_verifier_input,
+        filter_meaningful_subset,
+        get_dual_evaluation_targets,
+    )
+    from research.utility_study.configs import DATA_DIR
+
+    rows = [json.loads(l) for l in (DATA_DIR / "controlled_stress_canonical_draft.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+    assert len(rows) == 187
+    assert all(r["annotation_status"] == "draft_unverified" for r in rows)
+    assert len({r["dependency_cluster"] for r in rows}) == 21
+    assert len(filter_meaningful_subset(rows)) == 168
+
+    # Ensure zero gold leakage into verifier input
+    sample = build_leak_free_verifier_input(rows[0])
+    for forbidden in ("attributes", "expected_verification", "mutation_type", "notes", "strict_technical_fidelity_label", "ordinary_logical_entailment_label"):
+        assert forbidden not in sample
+
+    # Ensure dual fidelity vs logical entailment separation works
+    c3 = next(r for r in rows if r["stress_id"] == "ST_Q055_Q-055_C3_INEQ")
+    strict_sup, log_sup = get_dual_evaluation_targets(c3)
+    assert strict_sup is False and log_sup is True

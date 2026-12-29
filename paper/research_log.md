@@ -1096,3 +1096,13 @@ Auditing `dev_dry_run_stress.json` revealed that `92.31%` accuracy with `0%` rec
   - Implemented `MiniCheckVerifierAdapter` (`lytang/MiniCheck-Flan-T5-Large`, not cached locally in offline sandbox; smoke test & blocker documented) and verified cached `DeBERTa-MNLI` (`8` fixtures).
   - Equal-cost (`C_e/C_r=1`) break-even prevalence verified: **`E1 p*=8.33%`** vs **`V3_cal_C12 p*=44.23%`**.
 - **Document Extraction Audit, Literature, Protocol & Figures:** Audited `16` `.txt` corpus files (`0` local `.docx`/`.pdf`, `1,326` stripped-math hints), authored related work, BibTeX, gap matrix, post-hoc protocol, paper outline, and `7` publication figures (`PNG` + `PDF` + `SVG`).
+
+
+---
+
+## 47. Controlled Benchmark Audit Proposals Import & MiniCheck Caching (`[LOG-53]`)
+
+- **Archive & Integrity:** Archived pre-audit canonical benchmark (`b0f58089e407ac7d778e6e3b42fcac0df9306ce5e5bc41a1b592bd79d50fa029`, matching `validation_summary.json`) and pair map (`2b1ec725...`) under `research/utility_study/data/archives/`.
+- **Applied Corrections (`16/16`, `draft_unverified`, `0` hard rejections, `2` nuance flags):** See `research/utility_study/reports/stress_audit_disagreement_report.md`. Updated `89` contrastive pairs; strict fidelity distribution is now `{'entailed': 98, 'partially_supported': 39, 'contradicted': 25, 'not_stated': 25}`.
+- **Metadata Split, Dual Labels, Paraphrases, Clusters & `Q-055`:** Resolved `31` single-release metadata discrepancies (`requested_release`, `claim_release`, `evidence_release`), added `build_leak_free_verifier_input()`, added `strict_technical_fidelity_label` vs `ordinary_logical_entailment_label` (`16` `entailed_normative_weakening` + `4` `entailed_narrower_case`), flagged `19` superficial paraphrases (`168` meaningful subset), merged `Q-001`+`Q-008` into `21` independent clusters, and verified `Q-055` against prior human verification (`TS 38.323 V18.5.0 cl.5.16.2 p.36`).
+- **MiniCheck-Flan-T5-Large Cached & Smoke-Tested (`lytang/MiniCheck-Flan-T5-Large`, `3.13 GB`, offline load `274.92 ms`, CPU warm `117–295 ms`):** Early `8`-fixture smoke test (`minicheck_smoke_test.json`) showed MiniCheck catches direct numeric (`0.0455`) & release (`0.0551`) conflicts, but misclassifies equivalent unit conversion (`72000 bits = 9000 bytes`, `0.0967`), modality strengthening (`shall` vs `may`, `0.7547`), and `-r16` ASN.1 identifier (`0.3366`), while `STV` flagged all `8/8` accurately.
