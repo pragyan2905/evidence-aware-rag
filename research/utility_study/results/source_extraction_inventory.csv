@@ -1,0 +1,17 @@
+source_file,specification,release,size_bytes,line_count,clause_heading_count,table_caption_or_ref_count,hierarchical_list_line_count,suspected_stripped_math_patterns,original_docx_present_locally,original_pdf_present_locally
+ts_38_211_rel17.txt,38.211,rel17,175367,1829,497,153,0,126,False,False
+ts_38_211_rel18.txt,38.211,rel18,195213,1993,505,201,0,132,False,False
+ts_38_212_rel17.txt,38.212,rel17,330971,2923,315,399,0,171,False,False
+ts_38_212_rel18.txt,38.212,rel18,480859,3700,318,635,0,204,False,False
+ts_38_213_rel17.txt,38.213,rel17,842502,4074,215,202,0,204,False,False
+ts_38_213_rel18.txt,38.213,rel18,989019,4794,233,223,0,242,False,False
+ts_38_214_rel17.txt,38.214,rel17,722693,3034,307,377,0,107,False,False
+ts_38_214_rel18.txt,38.214,rel18,954579,3828,347,456,0,138,False,False
+ts_38_321_rel17.txt,38.321,rel17,646948,4794,475,142,2314,1,False,False
+ts_38_321_rel18.txt,38.321,rel18,891533,6196,552,197,3152,1,False,False
+ts_38_322_rel17.txt,38.322,rel17,57144,722,203,12,0,0,False,False
+ts_38_322_rel18.txt,38.322,rel18,58019,728,203,12,0,0,False,False
+ts_38_323_rel17.txt,38.323,rel17,85408,911,217,8,0,0,False,False
+ts_38_323_rel18.txt,38.323,rel18,102620,1053,231,9,0,0,False,False
+ts_38_331_rel17.txt,38.331,rel17,2477212,32421,995,15,5827,0,False,False
+ts_38_331_rel18.txt,38.331,rel18,3180856,41555,1153,14,7978,0,False,False

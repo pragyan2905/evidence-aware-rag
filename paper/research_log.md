@@ -1077,3 +1077,22 @@ Auditing `dev_dry_run_stress.json` revealed that `92.31%` accuracy with `0%` rec
   - `V3_cal_C12`: `risk=0/9 (0.0000, CP95_ub=0.2831)`, `useful=0.150`, `strict=0.125`, `rej=1.000`, `balAcc=0.6034`, `fb=18`, `mean=1,660.57 ms` (`median=965.40 ms`, `p95=4,300.05 ms`).
 - **Key Scientific Finding (Honest Disclosure):** `V3_cal_C12` eliminated all selective risk (`0/9`) and achieved `100%` unanswerable rejection (`6/6`), but suffered `25/34 (73.53%)` false abstentions on answerable queries — trailing `E1` (`72.5%` useful coverage at `5.88%` risk, `p < 1e-6`) primarily due to zero-shot DeBERTa neutral collapse (`28/46` FNs in `T11_insufficient_evidence`), false NLI contradictions (`8/46`), and strict `T3/T4/T5` vetoes (`5/46`, e.g. `-r16` false release mismatch on `FTST-040 C2`).
 - **Artifacts & Export:** Saved `fresh_test_40_heldout_results.json`, `fresh_test_40_heldout_raw_traces.json`, `fresh_test_40_heldout_report.md`, `4` PNG figures (`300` DPI), and `/Users/pragyan2905/Downloads/fresh_test_40_heldout_evaluation_bundle.zip`.
+
+
+---
+
+## 46. Revised Research Direction — Verification Reliability & Utility Study (`[LOG-52]`)
+
+- **New Branch:** `research-verification-utility` (branched from frozen `v3-architecture` commit `a9ef957`; zero modifications to frozen V2, V3, historical annotations, cached generations, or historical results).
+- **Freeze Manifest:** Verified `4/4` locked SHA-256 hashes (`V2: 8ab8267d...`, `V3 core: 7798c279...`, `V3 eval: 7f479991...`, `C12: c2ec2ca7...`) in `research/utility_study/manifests/historical_freeze_manifest.json`.
+- **Historical Audit Reconciled (`9/9` exact match to saved results):**
+  - Confirmed `E0 → V3_cal_C12` lost `24/30` originally useful answers (`L(E0, V3_cal_C12) = 0.8000`); `E0 → E1` preserved `29/30` (`L(E0, E1) = 0.0333`) while reducing risk from `9/40` to `2/34`.
+  - Reconstructed `V3_cal_C12` false-rejection taxonomy (`46` FNs: `28` `T11_insufficient_evidence`, `8` `T7_nli_contradiction`, `5` `T3/T4/T5` vetoes, `4` `T11_extraction_uncertainty`, `1` `T8`).
+  - `V3_base` vs `V3_cal_C12` recheck analysis documented (`2` query-level changes, `2` claim-level flips hidden by identical aggregate confusion matrix `12/0/46/4`).
+- **NLI Token/Truncation Audit (`audit_nli_inputs.py`):** `0/70` `legacy_v2` and `0/62` `v3.0` claims truncated at the 8-window cap; `7/70` legacy and `11/62` v3 exceeded 512 tokens (neutral collapse driven by dense procedural premises, not cap truncation).
+- **Controlled Benchmark (`draft_unverified`, zero verifier predictions):** Reconciled `187` canonical items across `22` parent questions / `21` source-clause clusters with `89` contrastive pairs (`0` automated quality flags); exported blind review package & CSV.
+- **Selective Technical Verification (`STV`), MiniCheck Adapter & Cost Analysis:**
+  - Implemented `STV_WARNING_ONLY` (45/45 E1-preservation invariance on dev split) + `STV_CONFIRMED_CONFLICT_FILTER`.
+  - Implemented `MiniCheckVerifierAdapter` (`lytang/MiniCheck-Flan-T5-Large`, not cached locally in offline sandbox; smoke test & blocker documented) and verified cached `DeBERTa-MNLI` (`8` fixtures).
+  - Equal-cost (`C_e/C_r=1`) break-even prevalence verified: **`E1 p*=8.33%`** vs **`V3_cal_C12 p*=44.23%`**.
+- **Document Extraction Audit, Literature, Protocol & Figures:** Audited `16` `.txt` corpus files (`0` local `.docx`/`.pdf`, `1,326` stripped-math hints), authored related work, BibTeX, gap matrix, post-hoc protocol, paper outline, and `7` publication figures (`PNG` + `PDF` + `SVG`).

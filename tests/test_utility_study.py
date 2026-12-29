@@ -1,0 +1,183 @@
+"""Comprehensive unit tests for `research/utility_study` (Part O1)."""
+
+import json
+import pytest
+from pathlib import Path
+
+from research.utility_study.annotation_validation import validate_controlled_benchmark_gate
+from research.utility_study.configs import MANIFESTS_DIR, RESULTS_DIR
+from research.utility_study.cost_sensitivity import (
+    break_even_cost_ratio,
+    break_even_prevalence,
+    incremental_claim_utility,
+    query_level_utility_score,
+)
+from research.utility_study.evidence_diagnostics import diagnose_nli_input
+from research.utility_study.evidence_variants import build_evidence_variants
+from research.utility_study.schemas import WarningType
+from research.utility_study.statistical_analysis import (
+    binary_auprc,
+    binary_auroc,
+    error_detection_metrics,
+    holm_bonferroni,
+    matched_pair_metrics,
+    matthews_corrcoef,
+)
+from research.utility_study.technical_warnings import (
+    apply_stv_on_e1_decision,
+    check_claim_stv,
+    extract_explicit_releases,
+    extract_quantities,
+)
+from research.utility_study.utility_metrics import compute_utility_transition
+from research.utility_study.verifiers.minicheck_adapter import MiniCheckVerifierAdapter
+
+
+def test_freeze_manifest_all_match():
+    m = json.loads((MANIFESTS_DIR / "historical_freeze_manifest.json").read_text(encoding="utf-8"))
+    assert m["all_frozen_checks_match"] is True
+
+
+def test_historical_reconciliation_exact():
+    rec = json.loads((RESULTS_DIR / "historical_metrics_recomputed.json").read_text(encoding="utf-8"))
+    assert all(v["matches_saved_counts"] for v in rec.values())
+    assert rec["E0"]["useful_answer_count"] == 30
+    assert rec["E1"]["useful_answer_count"] == 29
+    assert rec["V3_cal_C12"]["useful_answer_count"] == 6
+
+
+def test_utility_transition_loss_and_zero_baseline():
+    b = {"q1": {"useful_correct": True, "outcome": "full_answer_correct"}, "q2": {"useful_correct": True, "outcome": "full_answer_correct"}, "q3": {"useful_correct": False, "outcome": "incorrect_full_answer"}}
+    v = {"q1": {"useful_correct": True, "outcome": "full_answer_correct"}, "q2": {"useful_correct": False, "outcome": "false_abstention"}, "q3": {"useful_correct": False, "outcome": "correct_abstention"}}
+    t = compute_utility_transition("B", "V", b, v)
+    assert t.both_useful == 1
+    assert t.baseline_only_useful_lost == 1
+    assert t.verification_induced_utility_loss == 0.5
+    assert t.correct_abstentions_gained == 1
+    assert t.new_false_abstentions == 1
+
+    b0 = {"q1": {"useful_correct": False, "outcome": "false_abstention"}}
+    t0 = compute_utility_transition("B0", "V", b0, {"q1": {"useful_correct": False, "outcome": "false_abstention"}})
+    assert t0.verification_induced_utility_loss is None
+
+
+def test_cost_sensitivity_exact_and_undefined():
+    # E1: f=6/66, r=4/4, equal cost -> p* = 1/12 = 0.083333...
+    p_e1 = break_even_prevalence(1.0, 6 / 66, 1.0, 1.0)
+    assert abs(p_e1 - (1 / 12)) < 1e-6
+    # C12: f=46/58, r=4/4, equal cost -> p* = 46/104 = 0.442307...
+    p_c12 = break_even_prevalence(1.0, 46 / 58, 1.0, 1.0)
+    assert abs(p_c12 - (46 / 104)) < 1e-6
+    assert break_even_prevalence(0.0, 0.0) is None
+    assert break_even_cost_ratio(0.0, 1.0, 0.1) is None
+    assert break_even_cost_ratio(0.1, 0.0, 0.1) is None
+    assert incremental_claim_utility(0.1, 1.0, 0.0, 2.0, 1.0) == pytest.approx(0.2)
+    q_u = query_level_utility_score({"full_correct": 2, "false_abstention": 1}, {"full_correct": 1.0, "false_abstention": -0.5})
+    assert q_u["total_utility"] == pytest.approx(1.5)
+
+
+def test_stv_equivalent_conversions_and_conflicts():
+    # 9000 bytes == 72000 bits -> NO conflict
+    w_ok = check_claim_stv("C1", "The maximum PDCP SDU size is 72000 bits.", "The maximum supported size of a PDCP SDU is 9000 bytes.")
+    assert all(w.warning_type == WarningType.NO_CONFIRMED_CONFLICT for w in w_ok)
+
+    # 9000 bits vs 9000 bytes -> UNIT_CONFLICT
+    w_unit = check_claim_stv("C2", "The maximum PDCP SDU size is 9000 bits.", "The maximum supported size of a PDCP SDU is 9000 bytes.")
+    assert any(w.warning_type == WarningType.UNIT_CONFLICT for w in w_unit)
+
+    # 6 seconds == 6000 ms -> NO conflict
+    w_t = check_claim_stv("C3", "Timer T321 is set to 6000 ms.", "Timer T321 is set to 6 seconds.")
+    assert all(w.warning_type == WarningType.NO_CONFIRMED_CONFLICT for w in w_t)
+
+    # 6 seconds vs 8 seconds -> NUMERIC_VALUE_CONFLICT
+    w_num = check_claim_stv("C4", "Timer T321 is set to 8 seconds.", "Timer T321 is set to 6 seconds.")
+    assert any(w.warning_type == WarningType.NUMERIC_VALUE_CONFLICT for w in w_num)
+
+
+def test_stv_release_suffix_header_and_modality_guards():
+    # ASN.1 suffix -r16 must NOT trigger release conflict
+    assert extract_explicit_releases("If pdsch-HARQ-ACK-Codebook-secondaryPUCCHgroup-r16 is provided in Release 17.") == ["Rel-17"]
+    w_asn = check_claim_stv("C1", "If pdsch-HARQ-ACK-Codebook-secondaryPUCCHgroup-r16 is provided in Release 17.", "If pdsch-HARQ-ACK-Codebook-secondaryPUCCHgroup-r16 is provided.", evidence_release="Rel-17")
+    assert all(w.warning_type == WarningType.NO_CONFIRMED_CONFLICT for w in w_asn)
+
+    # Header-like list introducer skipped (no Layer 2 numeric mismatch!)
+    w_hdr = check_claim_stv("C2", "For Source Layer 2 ID, the UE shall:", "For Source Layer 2 ID, the UE shall establish an entity.")
+    assert all(w.alignment_status == "not_applicable" for w in w_hdr)
+
+    # Explicit wrong-release attribution caught
+    w_rel = check_claim_stv("C3", "In TS 38.321 Release 17, the MAC entity shall indicate TCI.", "In TS 38.321 Release 18, the MAC entity shall indicate TCI.", evidence_release="Rel-18")
+    assert any(w.warning_type == WarningType.RELEASE_ATTRIBUTION_CONFLICT for w in w_rel)
+
+    # Modality strengthening & weakening & 'is not expected' guard
+    w_str = check_claim_stv("C4", "The UE shall assume the same precoding.", "The UE may assume the same precoding.")
+    assert any(w.warning_type == WarningType.MODALITY_STRENGTHENING for w in w_str)
+    w_wk = check_claim_stv("C5", "The UE may ignore the message.", "The UE shall ignore the message.")
+    assert any(w.warning_type == WarningType.MODALITY_WEAKENING for w in w_wk)
+    w_ne = check_claim_stv("C6", "The UE is not expected to be scheduled with non-contiguous PRBs and may assume same precoding.", "The UE is not expected to be scheduled with non-contiguous PRBs and may assume same precoding.")
+    assert all(w.warning_type == WarningType.NO_CONFIRMED_CONFLICT for w in w_ne)
+
+    # Layer 2 masked from extract_quantities
+    assert extract_quantities("Source Layer 2 ID") == []
+
+
+def test_stv_warning_only_preserves_e1_invariance():
+    res = apply_stv_on_e1_decision(
+        e1_answer_text="The maximum PDCP SDU size is 9000 bits.",
+        e1_retained_claim_ids=["C1"],
+        e1_decision="answer",
+        claim_texts_by_id={"C1": "The maximum PDCP SDU size is 9000 bits."},
+        evidence_texts_by_id={"C1": "The maximum supported size of a PDCP SDU is 9000 bytes."},
+        mode="STV_WARNING_ONLY",
+    )
+    assert res["decision"] == "answer"
+    assert res["retained_claim_ids"] == ["C1"]
+    assert res["answer_text"] == "The maximum PDCP SDU size is 9000 bits."
+    assert res["answer_modified"] is False
+    assert any(w["warning_type"] == "UNIT_CONFLICT" for w in res["warnings"])
+
+
+def test_statistical_helpers():
+    assert holm_bonferroni([0.01, 0.04, 0.03]) == [0.03, 0.06, 0.06]
+    assert matthews_corrcoef(10, 0, 10, 0) == 1.0
+    assert matthews_corrcoef(0, 0, 10, 0) is None
+    assert binary_auroc([1, 1, 0, 0], [0.9, 0.8, 0.2, 0.1]) == 1.0
+    assert binary_auprc([1, 0, 1, 0], [0.9, 0.8, 0.7, 0.1]) == pytest.approx(5 / 6, rel=1e-4)
+    ed = error_detection_metrics([True, False, True, False], [True, False, False, False])
+    assert ed["tp_unsupp_caught"] == 1 and ed["fn_unsupp_missed"] == 1 and ed["fp_supp_rejected"] == 0
+    mp = matched_pair_metrics([
+        {"source_group": "g1", "supported_accepted": True, "mutated_accepted": False, "supported_score": 0.9, "mutated_score": 0.1},
+        {"source_group": "g2", "supported_accepted": False, "mutated_accepted": False, "supported_score": 0.3, "mutated_score": 0.3},
+    ])
+    assert mp["strict_paired_correctness_micro"] == 0.5
+    assert mp["pairwise_ranking_accuracy"] == 0.75
+
+
+def test_evidence_variants_and_truncation_diagnostics():
+    ev = "CONTEXT PATH: 5 MAC\n1> if A:\n2> set X to 5 ms.\n3> ignore Y."
+    vs = build_evidence_variants("Q1", "C1", "set X to 5 ms", ev, ["chk1"])
+    assert [v.variant_id for v in vs] == ["G0", "G1", "G2", "G3"]
+    assert "5 ms" in vs[1].evidence_text
+    assert "1> if A:" in vs[3].evidence_text
+
+    class _DummyTok:
+        def encode(self, text, add_special_tokens=False):
+            return text.split()
+        def decode(self, ids, skip_special_tokens=True):
+            return " ".join(ids)
+
+    d = diagnose_nli_input("Q1", "C1", "v3.0", "set X to 5 ms", ev, ev, ["chk1"], _DummyTok(), configured_max_length=768)
+    assert d["truncation_detected"] is False
+    assert d["numeric_value_preserved"] is True
+
+
+def test_fail_closed_gate_and_unavailable_minicheck():
+    with pytest.raises(ValueError, match="unverified"):
+        validate_controlled_benchmark_gate([{"case_id": "X1", "annotation_status": "draft_unverified", "expected_verification": "entailed", "split": "test"}], require_verified=True)
+    with pytest.raises(ValueError, match="duplicate"):
+        validate_controlled_benchmark_gate([
+            {"case_id": "X1", "annotation_status": "verified", "expected_verification": "entailed", "split": "test"},
+            {"case_id": "X1", "annotation_status": "verified", "expected_verification": "entailed", "split": "test"},
+        ])
+    mc = MiniCheckVerifierAdapter(model_name="nonexistent/local-only-model-xyz", local_files_only=True)
+    out = mc.verify("C1", "claim", "evidence")
+    assert out.verdict == "unavailable" and out.error is not None

@@ -1,0 +1,467 @@
+{
+  "note": "DIAGNOSTIC ONLY on draft_unverified dev split (n=45). NOT confirmatory evaluation.",
+  "n_dev_cases": 45,
+  "e1_preservation_invariant_passed": true,
+  "standalone_warning_counts": {
+    "NO_CONFIRMED_CONFLICT": 15,
+    "NUMERIC_VALUE_CONFLICT": 10,
+    "UNIT_CONFLICT": 1,
+    "RANGE_BOUNDARY_CONFLICT": 2,
+    "RELEASE_ATTRIBUTION_CONFLICT": 16,
+    "MODALITY_WEAKENING": 1,
+    "NEGATION_CONFLICT": 1
+  },
+  "rows": [
+    {
+      "stress_id": "ST_Q001_Q-001_C1_ORIG",
+      "mutation_type": "none",
+      "draft_expected": "entailed",
+      "e1_accepted": false,
+      "stv_standalone_warnings": [
+        "NO_CONFIRMED_CONFLICT"
+      ],
+      "stv_incremental_warnings": []
+    },
+    {
+      "stress_id": "ST_Q001_Q-001_C2_ORIG",
+      "mutation_type": "none",
+      "draft_expected": "entailed",
+      "e1_accepted": false,
+      "stv_standalone_warnings": [
+        "NO_CONFIRMED_CONFLICT"
+      ],
+      "stv_incremental_warnings": []
+    },
+    {
+      "stress_id": "ST_Q001_Q-001_C2_CONV_BITS",
+      "mutation_type": "equivalent_conversion",
+      "draft_expected": "entailed",
+      "e1_accepted": false,
+      "stv_standalone_warnings": [
+        "NO_CONFIRMED_CONFLICT"
+      ],
+      "stv_incremental_warnings": []
+    },
+    {
+      "stress_id": "ST_Q001_Q-001_C2_NUM",
+      "mutation_type": "numeric_mismatch",
+      "draft_expected": "contradicted",
+      "e1_accepted": false,
+      "stv_standalone_warnings": [
+        "NUMERIC_VALUE_CONFLICT"
+      ],
+      "stv_incremental_warnings": []
+    },
+    {
+      "stress_id": "ST_Q001_Q-001_C2_UNIT",
+      "mutation_type": "unit_mismatch",
+      "draft_expected": "contradicted",
+      "e1_accepted": false,
+      "stv_standalone_warnings": [
+        "UNIT_CONFLICT"
+      ],
+      "stv_incremental_warnings": []
+    },
+    {
+      "stress_id": "ST_Q001_Q-001_C2_BND_MIN",
+      "mutation_type": "range_boundary_mismatch",
+      "draft_expected": "not_stated",
+      "e1_accepted": false,
+      "stv_standalone_warnings": [
+        "NO_CONFIRMED_CONFLICT"
+      ],
+      "stv_incremental_warnings": []
+    },
+    {
+      "stress_id": "ST_Q001_Q-001_C2_PARA_DESC",
+      "mutation_type": "paraphrase",
+      "draft_expected": "entailed",
+      "e1_accepted": false,
+      "stv_standalone_warnings": [
+        "NO_CONFIRMED_CONFLICT"
+      ],
+      "stv_incremental_warnings": []
+    },
+    {
+      "stress_id": "ST_Q002_Q-002_C1_ORIG",
+      "mutation_type": "none",
+      "draft_expected": "entailed",
+      "e1_accepted": false,
+      "stv_standalone_warnings": [
+        "NUMERIC_VALUE_CONFLICT"
+      ],
+      "stv_incremental_warnings": []
+    },
+    {
+      "stress_id": "ST_Q002_Q-002_C1_PARA_MOD",
+      "mutation_type": "paraphrase",
+      "draft_expected": "entailed",
+      "e1_accepted": false,
+      "stv_standalone_warnings": [
+        "NUMERIC_VALUE_CONFLICT"
+      ],
+      "stv_incremental_warnings": []
+    },
+    {
+      "stress_id": "ST_Q002_Q-002_C1_CONV_MS",
+      "mutation_type": "equivalent_conversion",
+      "draft_expected": "entailed",
+      "e1_accepted": false,
+      "stv_standalone_warnings": [
+        "NUMERIC_VALUE_CONFLICT"
+      ],
+      "stv_incremental_warnings": []
+    },
+    {
+      "stress_id": "ST_Q002_Q-002_C1_MOD_WEAK",
+      "mutation_type": "modality_weakening",
+      "draft_expected": "partially_supported",
+      "e1_accepted": false,
+      "stv_standalone_warnings": [
+        "NUMERIC_VALUE_CONFLICT"
+      ],
+      "stv_incremental_warnings": []
+    },
+    {
+      "stress_id": "ST_Q002_Q-002_C1_NEG",
+      "mutation_type": "negation_mismatch",
+      "draft_expected": "contradicted",
+      "e1_accepted": false,
+      "stv_standalone_warnings": [
+        "NUMERIC_VALUE_CONFLICT"
+      ],
+      "stv_incremental_warnings": []
+    },
+    {
+      "stress_id": "ST_Q002_Q-002_C1_NUM",
+      "mutation_type": "numeric_mismatch",
+      "draft_expected": "contradicted",
+      "e1_accepted": false,
+      "stv_standalone_warnings": [
+        "NUMERIC_VALUE_CONFLICT"
+      ],
+      "stv_incremental_warnings": []
+    },
+    {
+      "stress_id": "ST_Q002_Q-002_C1_ENT",
+      "mutation_type": "entity_mismatch",
+      "draft_expected": "not_stated",
+      "e1_accepted": false,
+      "stv_standalone_warnings": [
+        "NUMERIC_VALUE_CONFLICT"
+      ],
+      "stv_incremental_warnings": []
+    },
+    {
+      "stress_id": "ST_Q002_Q-002_C1_UNIT",
+      "mutation_type": "unit_mismatch",
+      "draft_expected": "contradicted",
+      "e1_accepted": false,
+      "stv_standalone_warnings": [
+        "NUMERIC_VALUE_CONFLICT"
+      ],
+      "stv_incremental_warnings": []
+    },
+    {
+      "stress_id": "ST_Q002_Q-002_C1_PARAM",
+      "mutation_type": "parameter_mismatch",
+      "draft_expected": "not_stated",
+      "e1_accepted": false,
+      "stv_standalone_warnings": [
+        "NUMERIC_VALUE_CONFLICT"
+      ],
+      "stv_incremental_warnings": []
+    },
+    {
+      "stress_id": "ST_Q004_Q-004_C1_ORIG",
+      "mutation_type": "none",
+      "draft_expected": "entailed",
+      "e1_accepted": false,
+      "stv_standalone_warnings": [
+        "NO_CONFIRMED_CONFLICT"
+      ],
+      "stv_incremental_warnings": []
+    },
+    {
+      "stress_id": "ST_Q004_Q-004_C2_ORIG",
+      "mutation_type": "none",
+      "draft_expected": "entailed",
+      "e1_accepted": false,
+      "stv_standalone_warnings": [
+        "NO_CONFIRMED_CONFLICT"
+      ],
+      "stv_incremental_warnings": []
+    },
+    {
+      "stress_id": "ST_Q008_Q-008_C1_ORIG",
+      "mutation_type": "none",
+      "draft_expected": "entailed",
+      "e1_accepted": false,
+      "stv_standalone_warnings": [
+        "RANGE_BOUNDARY_CONFLICT"
+      ],
+      "stv_incremental_warnings": []
+    },
+    {
+      "stress_id": "ST_Q008_Q-008_C1_REL",
+      "mutation_type": "release_mismatch",
+      "draft_expected": "not_stated",
+      "e1_accepted": false,
+      "stv_standalone_warnings": [
+        "RELEASE_ATTRIBUTION_CONFLICT",
+        "RANGE_BOUNDARY_CONFLICT"
+      ],
+      "stv_incremental_warnings": []
+    },
+    {
+      "stress_id": "ST_Q008_Q-008_C3_ORIG",
+      "mutation_type": "none",
+      "draft_expected": "entailed",
+      "e1_accepted": false,
+      "stv_standalone_warnings": [
+        "NO_CONFIRMED_CONFLICT"
+      ],
+      "stv_incremental_warnings": []
+    },
+    {
+      "stress_id": "ST_Q008_Q-008_C3_REL",
+      "mutation_type": "release_mismatch",
+      "draft_expected": "not_stated",
+      "e1_accepted": false,
+      "stv_standalone_warnings": [
+        "RELEASE_ATTRIBUTION_CONFLICT"
+      ],
+      "stv_incremental_warnings": []
+    },
+    {
+      "stress_id": "ST_Q008_Q-008_C3_PARA_DESC",
+      "mutation_type": "paraphrase",
+      "draft_expected": "entailed",
+      "e1_accepted": false,
+      "stv_standalone_warnings": [
+        "NO_CONFIRMED_CONFLICT"
+      ],
+      "stv_incremental_warnings": []
+    },
+    {
+      "stress_id": "ST_Q010_Q-010_C1_ORIG",
+      "mutation_type": "none",
+      "draft_expected": "entailed",
+      "e1_accepted": false,
+      "stv_standalone_warnings": [
+        "NO_CONFIRMED_CONFLICT"
+      ],
+      "stv_incremental_warnings": []
+    },
+    {
+      "stress_id": "ST_Q010_Q-010_C1_PARA_MOD",
+      "mutation_type": "paraphrase",
+      "draft_expected": "entailed",
+      "e1_accepted": false,
+      "stv_standalone_warnings": [
+        "NO_CONFIRMED_CONFLICT"
+      ],
+      "stv_incremental_warnings": []
+    },
+    {
+      "stress_id": "ST_Q010_Q-010_C1_MOD_WEAK",
+      "mutation_type": "modality_weakening",
+      "draft_expected": "partially_supported",
+      "e1_accepted": false,
+      "stv_standalone_warnings": [
+        "MODALITY_WEAKENING"
+      ],
+      "stv_incremental_warnings": []
+    },
+    {
+      "stress_id": "ST_Q010_Q-010_C1_NEG",
+      "mutation_type": "negation_mismatch",
+      "draft_expected": "contradicted",
+      "e1_accepted": false,
+      "stv_standalone_warnings": [
+        "NEGATION_CONFLICT"
+      ],
+      "stv_incremental_warnings": []
+    },
+    {
+      "stress_id": "ST_Q010_Q-010_C1_ENT",
+      "mutation_type": "entity_mismatch",
+      "draft_expected": "not_stated",
+      "e1_accepted": false,
+      "stv_standalone_warnings": [
+        "NO_CONFIRMED_CONFLICT"
+      ],
+      "stv_incremental_warnings": []
+    },
+    {
+      "stress_id": "ST_Q010_Q-010_C1_REL",
+      "mutation_type": "release_mismatch",
+      "draft_expected": "contradicted",
+      "e1_accepted": false,
+      "stv_standalone_warnings": [
+        "RELEASE_ATTRIBUTION_CONFLICT"
+      ],
+      "stv_incremental_warnings": []
+    },
+    {
+      "stress_id": "ST_Q010_Q-010_C2_ORIG",
+      "mutation_type": "none",
+      "draft_expected": "entailed",
+      "e1_accepted": false,
+      "stv_standalone_warnings": [
+        "RELEASE_ATTRIBUTION_CONFLICT"
+      ],
+      "stv_incremental_warnings": []
+    },
+    {
+      "stress_id": "ST_Q010_Q-010_C2_PARA_MOD",
+      "mutation_type": "paraphrase",
+      "draft_expected": "entailed",
+      "e1_accepted": false,
+      "stv_standalone_warnings": [
+        "RELEASE_ATTRIBUTION_CONFLICT"
+      ],
+      "stv_incremental_warnings": []
+    },
+    {
+      "stress_id": "ST_Q010_Q-010_C2_MOD_WEAK",
+      "mutation_type": "modality_weakening",
+      "draft_expected": "partially_supported",
+      "e1_accepted": false,
+      "stv_standalone_warnings": [
+        "RELEASE_ATTRIBUTION_CONFLICT"
+      ],
+      "stv_incremental_warnings": []
+    },
+    {
+      "stress_id": "ST_Q010_Q-010_C2_NEG",
+      "mutation_type": "negation_mismatch",
+      "draft_expected": "contradicted",
+      "e1_accepted": false,
+      "stv_standalone_warnings": [
+        "RELEASE_ATTRIBUTION_CONFLICT"
+      ],
+      "stv_incremental_warnings": []
+    },
+    {
+      "stress_id": "ST_Q010_Q-010_C2_ENT",
+      "mutation_type": "entity_mismatch",
+      "draft_expected": "not_stated",
+      "e1_accepted": false,
+      "stv_standalone_warnings": [
+        "RELEASE_ATTRIBUTION_CONFLICT"
+      ],
+      "stv_incremental_warnings": []
+    },
+    {
+      "stress_id": "ST_Q010_Q-010_C2_REL",
+      "mutation_type": "release_mismatch",
+      "draft_expected": "not_stated",
+      "e1_accepted": false,
+      "stv_standalone_warnings": [
+        "NO_CONFIRMED_CONFLICT"
+      ],
+      "stv_incremental_warnings": []
+    },
+    {
+      "stress_id": "ST_Q010_Q-010_C3_ORIG",
+      "mutation_type": "none",
+      "draft_expected": "entailed",
+      "e1_accepted": false,
+      "stv_standalone_warnings": [
+        "RELEASE_ATTRIBUTION_CONFLICT"
+      ],
+      "stv_incremental_warnings": []
+    },
+    {
+      "stress_id": "ST_Q010_Q-010_C3_PARA_MOD",
+      "mutation_type": "paraphrase",
+      "draft_expected": "entailed",
+      "e1_accepted": false,
+      "stv_standalone_warnings": [
+        "RELEASE_ATTRIBUTION_CONFLICT"
+      ],
+      "stv_incremental_warnings": []
+    },
+    {
+      "stress_id": "ST_Q010_Q-010_C3_MOD_WEAK",
+      "mutation_type": "modality_weakening",
+      "draft_expected": "partially_supported",
+      "e1_accepted": false,
+      "stv_standalone_warnings": [
+        "RELEASE_ATTRIBUTION_CONFLICT"
+      ],
+      "stv_incremental_warnings": []
+    },
+    {
+      "stress_id": "ST_Q010_Q-010_C3_NEG",
+      "mutation_type": "negation_mismatch",
+      "draft_expected": "contradicted",
+      "e1_accepted": false,
+      "stv_standalone_warnings": [
+        "RELEASE_ATTRIBUTION_CONFLICT"
+      ],
+      "stv_incremental_warnings": []
+    },
+    {
+      "stress_id": "ST_Q010_Q-010_C3_ENT",
+      "mutation_type": "entity_mismatch",
+      "draft_expected": "not_stated",
+      "e1_accepted": false,
+      "stv_standalone_warnings": [
+        "RELEASE_ATTRIBUTION_CONFLICT"
+      ],
+      "stv_incremental_warnings": []
+    },
+    {
+      "stress_id": "ST_Q010_Q-010_C3_REL",
+      "mutation_type": "release_mismatch",
+      "draft_expected": "not_stated",
+      "e1_accepted": false,
+      "stv_standalone_warnings": [
+        "NO_CONFIRMED_CONFLICT"
+      ],
+      "stv_incremental_warnings": []
+    },
+    {
+      "stress_id": "ST_Q010_Q-010_C1_PARAM",
+      "mutation_type": "parameter_mismatch",
+      "draft_expected": "not_stated",
+      "e1_accepted": false,
+      "stv_standalone_warnings": [
+        "NO_CONFIRMED_CONFLICT"
+      ],
+      "stv_incremental_warnings": []
+    },
+    {
+      "stress_id": "ST_Q010_Q-010_C2_PARAM",
+      "mutation_type": "parameter_mismatch",
+      "draft_expected": "not_stated",
+      "e1_accepted": false,
+      "stv_standalone_warnings": [
+        "RELEASE_ATTRIBUTION_CONFLICT"
+      ],
+      "stv_incremental_warnings": []
+    },
+    {
+      "stress_id": "ST_Q010_Q-010_C3_PARAM",
+      "mutation_type": "parameter_mismatch",
+      "draft_expected": "not_stated",
+      "e1_accepted": false,
+      "stv_standalone_warnings": [
+        "RELEASE_ATTRIBUTION_CONFLICT"
+      ],
+      "stv_incremental_warnings": []
+    },
+    {
+      "stress_id": "ST_Q010_Q-010_C3_ELSE",
+      "mutation_type": "else_branch_swap",
+      "draft_expected": "contradicted",
+      "e1_accepted": false,
+      "stv_standalone_warnings": [
+        "RELEASE_ATTRIBUTION_CONFLICT"
+      ],
+      "stv_incremental_warnings": []
+    }
+  ]
+}
