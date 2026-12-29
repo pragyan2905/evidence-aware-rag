@@ -1,0 +1,44 @@
+{
+  "total_cases": 187,
+  "unique_parent_questions": 22,
+  "unique_source_groups": 21,
+  "contrastive_pairs": 89,
+  "by_split": {
+    "dev": 45,
+    "calibration": 50,
+    "test": 92
+  },
+  "by_expected_verification": {
+    "entailed": 98,
+    "contradicted": 37,
+    "not_stated": 20,
+    "partially_supported": 32
+  },
+  "by_mutation_type": {
+    "none": 56,
+    "equivalent_conversion": 2,
+    "numeric_mismatch": 3,
+    "unit_mismatch": 3,
+    "range_boundary_mismatch": 4,
+    "paraphrase": 40,
+    "modality_weakening": 16,
+    "negation_mismatch": 16,
+    "entity_mismatch": 9,
+    "parameter_mismatch": 4,
+    "release_mismatch": 12,
+    "else_branch_swap": 6,
+    "condition_omission": 9,
+    "modality_mismatch": 4,
+    "inequality_direction_mismatch": 3
+  },
+  "annotation_status": {
+    "draft_unverified": 187
+  },
+  "shortcut_diagnostics": {
+    "positive_mean_jaccard": 0.3119,
+    "negative_mean_jaccard": 0.3346,
+    "positive_mean_char_len": 211.7,
+    "negative_mean_char_len": 240.9
+  },
+  "flagged_count": 0
+}

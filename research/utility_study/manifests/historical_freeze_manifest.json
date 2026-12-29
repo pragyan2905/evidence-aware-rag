@@ -1,0 +1,56 @@
+{
+  "git": {
+    "commit": "a9ef9570f54e295e5c34090925c070783904512d",
+    "branch": "research-verification-utility"
+  },
+  "frozen_code_and_policy_checks": {
+    "v2_verification_dir": {
+      "actual": "8ab8267d4ef6550eac6f6e70a595c51d6e733dff20eb5c6d856a6da9bd594b14",
+      "expected": "8ab8267d4ef6550eac6f6e70a595c51d6e733dff20eb5c6d856a6da9bd594b14",
+      "match": true
+    },
+    "v3_core_10": {
+      "actual": "7798c279b1d40efbe3ee806d379d6f0f74bf7217649eb29ad1fdbf18c27b9208",
+      "expected": "7798c279b1d40efbe3ee806d379d6f0f74bf7217649eb29ad1fdbf18c27b9208",
+      "match": true
+    },
+    "v3_evaluation_py": {
+      "actual": "7f4799911976bacf5ef859fc89e390764ac5629bbd4daf3155809bb7ad1b82ad",
+      "expected": "7f4799911976bacf5ef859fc89e390764ac5629bbd4daf3155809bb7ad1b82ad",
+      "match": true
+    },
+    "c12_policy_sha256": {
+      "actual": "c2ec2ca745ae4efb5e7b2ff6ce8ec92ddcbad3a1c3296460df0cd7a4bed1244b",
+      "expected": "c2ec2ca745ae4efb5e7b2ff6ce8ec92ddcbad3a1c3296460df0cd7a4bed1244b",
+      "match": true
+    }
+  },
+  "all_frozen_checks_match": true,
+  "artifact_sha256": {
+    "research/v3/generation_prompts.py": "ac1aada8d2d15f386ae45188eae9e5dce4d8d76757607fa2943bda3e46708639",
+    "research/results/tables/fresh_calibration_frozen_v3_policy.json": "eb4a6e7da436aa1068d468a10a985f7b9978dd50968fbec85e0a0d4ec86c008a",
+    "research/results/tables/fresh_calibration_c01_c12_results.json": "a47749b93595852e28a27308c244942c37280b5fbf61699200d0ab01282a5eba",
+    "research/results/tables/fresh_calibration_baseline_comparison.json": "0bc6df1e1180058dd48c58b62b3ace31d4414bc2bcbb465c8732b379effd8577",
+    "research/data/questions/fresh_calibration_20_verified.jsonl": "29383900d3cd463185f7d898086e4a698375ea5de83b77177fcf24c71404bc1e",
+    "research/data/gold_labels/fresh_calibration_legacy_claim_audit_verified.jsonl": "b8f432c55a68b0151a1c34429d5a1ae14f617b3c67fdf3086850e4f6a9797043",
+    "research/data/gold_labels/fresh_calibration_legacy_joint_coverage_verified.json": "1daa36635b52be1cd7c373653e489390d1bccf4f6c63bc95b100138e432d56b4",
+    "research/data/gold_labels/fresh_calibration_v3_claim_audit_verified.jsonl": "5bcd45d30df97158d6f14036ab1d62c1163583ba1c5febb9262906aa79a120ae",
+    "research/data/gold_labels/fresh_calibration_v3_joint_coverage_verified.json": "bbf02eca2db928aa9927eca5b4ab1f36ef450e03a488d027fc530d2089e08857",
+    "research/results/raw/fresh_calibration_20_generations.jsonl": "a04df34d842be42048f54788a868b9bb1e40597cadef0cb911e1b06cfeb6cd9b",
+    "research/data/questions/fresh_test_40_verified.jsonl": "47c4854edaa01f3d1c1ac4311e8bc5ef50eabcc06de2f343ebe5caec4b0bdf72",
+    "research/data/gold_labels/fresh_test_40_legacy_claim_audit_verified.jsonl": "e7630b945ea8dc29f14b752cf397aa4f248e5f607fdaefb2f18d1a6da3f4fbcd",
+    "research/data/gold_labels/fresh_test_40_legacy_joint_coverage_verified.json": "439c330ef7cf7aa943fb9eada3f758cd540418e3e4fbdc1079b7dcc550fb90f5",
+    "research/data/gold_labels/fresh_test_40_v3_claim_audit_verified.jsonl": "f7cd3f25e0356ac7c6ef8ffd18da8c494ed3b2037d461850546c493649b66457",
+    "research/data/gold_labels/fresh_test_40_v3_joint_coverage_verified.json": "e47f279833d3986dc318e4692e31dedf6daf17adfad9cddf9231f9dca1695c04",
+    "research/results/raw/fresh_test_40_retrieval_only.jsonl": "92b6c4fb084c7bb34a7649e7e9b263e26f48c423dc0c8b69a499db4209d923da",
+    "research/results/raw/fresh_test_40_generations.jsonl": "c0775f70eb5ff9e072f2e5d32ab73e55fc712e67210ef19dcf9494ead39edb9c",
+    "research/results/tables/fresh_test_40_heldout_results.json": "c1f32f75539b52265a514602c43e111a666b7448cdb608595a91bcf93a1fcdab",
+    "research/results/raw/fresh_test_40_heldout_raw_traces.json": "3f93f688dc43674f19d3c4e813797e2f68813b5bfa6068c02cfd0bc871274e7f",
+    "research/results/tables/held_out_test_e0_e5_results.json": "593203ee9b3381559dad80787b0af31f0d46636ad5f0afd146c91bb8b349de1e",
+    "research/results/tables/held_out_test_summary_metrics.json": "052cd77e4282614bdebb49a8973493cc7faad615c2578eb03932698473d33dcf",
+    "research/data/questions/controlled_stress_tests_draft.jsonl": "3c1c6a522a67a3a6d35a68789f46432994c709b3499c29f030b7b4d19c6c4e17",
+    "research/results/raw/controlled_stress_tests_pre_v3_188_draft.jsonl": "57663b677cb1c1d0e9c46ae3bb97a8cd69a65781edbedd3d092f4f9ae7f6e2ff",
+    "research/data/gold_labels/controlled_stress_tests_dimensions_draft.jsonl": "18424d14fc36903ab0291be05f299a53bf3cf8fb818b771d1427e38349940b0e",
+    "research/data/questions/fresh_benchmark_exclusion_manifest.json": "7a07aad564142d0d67a4dc63377d92c8bd0e9d72aed6cd841c99288e0e09cf35"
+  }
+}
