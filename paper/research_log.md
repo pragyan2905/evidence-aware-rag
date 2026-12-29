@@ -1052,3 +1052,28 @@ Auditing `dev_dry_run_stress.json` revealed that `92.31%` accuracy with `0%` rec
 - **Independent Cross-Check & Pre-Execution Readiness (`fresh_test_40_claim_audit_validation_report.md`):**
   - Audited `FTST-001`, `005`, `012`, `015 C3`, `023 C2`, `031`, and all joint/header dependency sets (`FTST-010`, `018`, `021`, `026`, `027`, `034`, `036`, `037`), confirming `evaluation.py` handles `header` sets identically to `FCAL-019` and flagging `FTST-015 C3` (`if A > 382` under stripped equation in indexed `ts_38_212_rel17.txt`) for Pragyan's final factual sign-off (`unknown` vs `false`).
   - In-memory dry-run of `verify_heldout_pre_execution_integrity(...)` passed (`gate_passed=True`); awaits Pragyan's final sign-off before locking `_verified` files and executing the single held-out evaluation.
+
+
+---
+
+## 45. Final Verification Lock & Single Held-Out Evaluation (`[LOG-51]`)
+
+- **Final Human Approval & Verified Lock (`annotation_status="verified"`, `annotated_by="pragyan"`, single-human-reviewer + AI-assisted provenance):**
+  - Retained `FTST-015 C3` as `factually_correct="unknown"` (indexed corpus `.txt` math stripped), documenting the suspected numerical error (`if A > 382` vs official `3824`). Corrected `FTST-029` wording from `"32-bit"` to `"32 frequencies"`.
+  - Locked `legacy_v2`: `fresh_test_40_legacy_claim_audit_verified.jsonl` (`e7630b94...`, `70` claims) + `fresh_test_40_legacy_joint_coverage_verified.json` (`439c330e...`, `67` entries).
+  - Locked `v3.0`: `fresh_test_40_v3_claim_audit_verified.jsonl` (`f7cd3f25...`, `62` claims) + `fresh_test_40_v3_joint_coverage_verified.json` (`e47f2798...`, `67` entries).
+- **Pre-Execution Integrity Gate & Single Frozen Execution (`research/experiments/run_fresh_test_40_eval.py`):**
+  - Passed fail-closed gate both pre-run and post-run (`FROZEN_V2_SHA256: 8ab8267d...`, `FROZEN_V3_CORE_10_SHA256: 7798c279...`, `FROZEN_V3_EVAL_SHA256: 7f479991...`, `FROZEN_C12_POLICY_SHA256: c2ec2ca7...`). Zero modifications to verifier, thresholds, benchmark, cached generations, or evaluation code.
+  - Local NLI: `MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli` (`rev=6f5cf0a2b59cabb106aca4c287eed12e357e90eb`, CPU, uncached, `load=1,997.68 ms`).
+- **Held-Out Results (`n=40`, `34` answerable / `6` unanswerable):**
+  - `E0` (`always_answer`): `risk=9/40 (0.2250, CP95_ub=0.3598)`, `useful=0.750`, `strict=0.500`, `rej=0.000`, `balAcc=0.500`.
+  - `E1` (`legacy` det. only): `risk=2/34 (0.0588, CP95_ub=0.1738)`, `useful=0.725`, `strict=0.475`, `rej=0.667`, `balAcc=0.9545`, `mean=0.80 ms`.
+  - `E2` (`legacy` NLI only): `risk=2/16 (0.1250, CP95_ub=0.3438)`, `useful=0.175`, `strict=0.150`, `rej=0.833`, `balAcc=0.5492`, `mean=1,605.65 ms`.
+  - `E5_v2`: `risk=2/8 (0.2500, CP95_ub=0.5997)`, `useful=0.150`, `strict=0.100`, `rej=0.667`, `balAcc=0.6439`, `mean=1,377.43 ms`.
+  - `NLI_policy`: `risk=0/6 (0.0000, CP95_ub=0.3930)`, `useful=0.100`, `strict=0.075`, `rej=1.000`, `balAcc=0.5517`, `mean=688.26 ms`.
+  - `NLI_recheck`: `risk=0/11 (0.0000, CP95_ub=0.2384)`, `useful=0.175`, `strict=0.150`, `rej=1.000`, `balAcc=0.5948`, `fb=55`, `mean=2,959.33 ms`.
+  - `V3_base`: `risk=1/9 (0.1111, CP95_ub=0.4291)`, `useful=0.125`, `strict=0.100`, `rej=0.833`, `balAcc=0.6034`, `mean=732.73 ms`.
+  - `V3_full`: `risk=0/9 (0.0000, CP95_ub=0.2831)`, `useful=0.150`, `strict=0.125`, `rej=1.000`, `balAcc=0.6034`, `fb=19`, `mean=1,638.50 ms`.
+  - `V3_cal_C12`: `risk=0/9 (0.0000, CP95_ub=0.2831)`, `useful=0.150`, `strict=0.125`, `rej=1.000`, `balAcc=0.6034`, `fb=18`, `mean=1,660.57 ms` (`median=965.40 ms`, `p95=4,300.05 ms`).
+- **Key Scientific Finding (Honest Disclosure):** `V3_cal_C12` eliminated all selective risk (`0/9`) and achieved `100%` unanswerable rejection (`6/6`), but suffered `25/34 (73.53%)` false abstentions on answerable queries — trailing `E1` (`72.5%` useful coverage at `5.88%` risk, `p < 1e-6`) primarily due to zero-shot DeBERTa neutral collapse (`28/46` FNs in `T11_insufficient_evidence`), false NLI contradictions (`8/46`), and strict `T3/T4/T5` vetoes (`5/46`, e.g. `-r16` false release mismatch on `FTST-040 C2`).
+- **Artifacts & Export:** Saved `fresh_test_40_heldout_results.json`, `fresh_test_40_heldout_raw_traces.json`, `fresh_test_40_heldout_report.md`, `4` PNG figures (`300` DPI), and `/Users/pragyan2905/Downloads/fresh_test_40_heldout_evaluation_bundle.zip`.

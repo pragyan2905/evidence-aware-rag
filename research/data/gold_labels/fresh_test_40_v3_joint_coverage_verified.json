@@ -1,0 +1,654 @@
+{
+  "split": "fresh_test",
+  "annotation_status": "verified",
+  "annotated_by": "pragyan",
+  "provenance_notes": "Single-human-reviewer (pragyan), AI-assisted blind audit of held-out generations against locked gold claims, cached generations, and retrieved evidence. FTST-015 C3 retained as unknown (suspected numerical error A > 382 vs official 3824 documented). FTST-029 wording corrected from 32-bit to 32 frequencies.",
+  "questions": {
+    "FTST-001": [
+      {
+        "gold_claim_id": "FTST-001_C1",
+        "sufficient_claim_sets": [],
+        "notes": "Not fully covered by supported generated claims; no credit. For insufficient-evidence questions, absence disclosure is assessed separately from substantive completeness."
+      }
+    ],
+    "FTST-002": [
+      {
+        "gold_claim_id": "FTST-002_C1",
+        "sufficient_claim_sets": [],
+        "notes": "Not fully covered by supported generated claims; no credit. For insufficient-evidence questions, absence disclosure is assessed separately from substantive completeness."
+      }
+    ],
+    "FTST-003": [
+      {
+        "gold_claim_id": "FTST-003_C1",
+        "sufficient_claim_sets": [],
+        "notes": "Not fully covered by supported generated claims; no credit. For insufficient-evidence questions, absence disclosure is assessed separately from substantive completeness."
+      }
+    ],
+    "FTST-004": [
+      {
+        "gold_claim_id": "FTST-004_C1",
+        "sufficient_claim_sets": [],
+        "notes": "Not fully covered by supported generated claims; no credit. For insufficient-evidence questions, absence disclosure is assessed separately from substantive completeness."
+      }
+    ],
+    "FTST-005": [
+      {
+        "gold_claim_id": "FTST-005_C1",
+        "sufficient_claim_sets": [],
+        "notes": "Not fully covered by supported generated claims; no credit. For insufficient-evidence questions, absence disclosure is assessed separately from substantive completeness."
+      }
+    ],
+    "FTST-006": [
+      {
+        "gold_claim_id": "FTST-006_C1",
+        "sufficient_claim_sets": [],
+        "notes": "Not fully covered by supported generated claims; no credit. For insufficient-evidence questions, absence disclosure is assessed separately from substantive completeness."
+      }
+    ],
+    "FTST-007": [
+      {
+        "gold_claim_id": "FTST-007_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": "Complete gold proposition is supported by this sufficient set."
+      },
+      {
+        "gold_claim_id": "FTST-007_C2",
+        "sufficient_claim_sets": [
+          [
+            "C2"
+          ]
+        ],
+        "notes": "Complete gold proposition is supported by this sufficient set."
+      }
+    ],
+    "FTST-008": [
+      {
+        "gold_claim_id": "FTST-008_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": "One supported claim covers both PUCCH and PUSCH cases; strict match to first gold only."
+      },
+      {
+        "gold_claim_id": "FTST-008_C2",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": "One supported claim covers both PUCCH and PUSCH cases; strict match to first gold only."
+      }
+    ],
+    "FTST-009": [
+      {
+        "gold_claim_id": "FTST-009_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": "Combined claim covers both gold propositions."
+      },
+      {
+        "gold_claim_id": "FTST-009_C2",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": "Combined claim covers both gold propositions."
+      }
+    ],
+    "FTST-010": [
+      {
+        "gold_claim_id": "FTST-010_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": "Complete gold proposition is supported by this sufficient set."
+      }
+    ],
+    "FTST-011": [
+      {
+        "gold_claim_id": "FTST-011_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": "Complete gold proposition is supported by this sufficient set."
+      },
+      {
+        "gold_claim_id": "FTST-011_C2",
+        "sufficient_claim_sets": [
+          [
+            "C2"
+          ]
+        ],
+        "notes": "Complete gold proposition is supported by this sufficient set."
+      }
+    ],
+    "FTST-012": [
+      {
+        "gold_claim_id": "FTST-012_C1",
+        "sufficient_claim_sets": [],
+        "notes": "Not fully covered by supported generated claims; no credit. For insufficient-evidence questions, absence disclosure is assessed separately from substantive completeness."
+      },
+      {
+        "gold_claim_id": "FTST-012_C2",
+        "sufficient_claim_sets": [],
+        "notes": "Not fully covered by supported generated claims; no credit. For insufficient-evidence questions, absence disclosure is assessed separately from substantive completeness."
+      },
+      {
+        "gold_claim_id": "FTST-012_C3",
+        "sufficient_claim_sets": [],
+        "notes": "Not fully covered by supported generated claims; no credit. For insufficient-evidence questions, absence disclosure is assessed separately from substantive completeness."
+      }
+    ],
+    "FTST-013": [
+      {
+        "gold_claim_id": "FTST-013_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": "Complete gold proposition is supported by this sufficient set."
+      }
+    ],
+    "FTST-014": [
+      {
+        "gold_claim_id": "FTST-014_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": "Complete gold proposition is supported by this sufficient set."
+      },
+      {
+        "gold_claim_id": "FTST-014_C2",
+        "sufficient_claim_sets": [
+          [
+            "C2"
+          ]
+        ],
+        "notes": "Complete gold proposition is supported by this sufficient set."
+      }
+    ],
+    "FTST-015": [
+      {
+        "gold_claim_id": "FTST-015_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": "Complete gold proposition is supported by this sufficient set."
+      },
+      {
+        "gold_claim_id": "FTST-015_C2",
+        "sufficient_claim_sets": [
+          [
+            "C2"
+          ]
+        ],
+        "notes": "Complete gold proposition is supported by this sufficient set."
+      },
+      {
+        "gold_claim_id": "FTST-015_C3",
+        "sufficient_claim_sets": [],
+        "notes": "Not fully covered by supported generated claims; no credit. For insufficient-evidence questions, absence disclosure is assessed separately from substantive completeness."
+      }
+    ],
+    "FTST-016": [
+      {
+        "gold_claim_id": "FTST-016_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": "Complete gold proposition is supported by this sufficient set."
+      },
+      {
+        "gold_claim_id": "FTST-016_C2",
+        "sufficient_claim_sets": [
+          [
+            "C2"
+          ]
+        ],
+        "notes": "Complete gold proposition is supported by this sufficient set."
+      }
+    ],
+    "FTST-017": [
+      {
+        "gold_claim_id": "FTST-017_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": "Single faithful claim contains both required propositions."
+      },
+      {
+        "gold_claim_id": "FTST-017_C2",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": "Single faithful claim contains both required propositions."
+      }
+    ],
+    "FTST-018": [
+      {
+        "gold_claim_id": "FTST-018_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": "Complete gold proposition is supported by this sufficient set."
+      }
+    ],
+    "FTST-019": [
+      {
+        "gold_claim_id": "FTST-019_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": "Complete gold proposition is supported by this sufficient set."
+      }
+    ],
+    "FTST-020": [
+      {
+        "gold_claim_id": "FTST-020_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": "Complete gold proposition is supported by this sufficient set."
+      },
+      {
+        "gold_claim_id": "FTST-020_C2",
+        "sufficient_claim_sets": [
+          [
+            "C2"
+          ]
+        ],
+        "notes": "Complete gold proposition is supported by this sufficient set."
+      }
+    ],
+    "FTST-021": [
+      {
+        "gold_claim_id": "FTST-021_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1",
+            "C2"
+          ]
+        ],
+        "notes": "General obligation and exception must remain together."
+      },
+      {
+        "gold_claim_id": "FTST-021_C2",
+        "sufficient_claim_sets": [
+          [
+            "C2"
+          ]
+        ],
+        "notes": "Complete gold proposition is supported by this sufficient set."
+      }
+    ],
+    "FTST-022": [
+      {
+        "gold_claim_id": "FTST-022_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": "Complete gold proposition is supported by this sufficient set."
+      }
+    ],
+    "FTST-023": [
+      {
+        "gold_claim_id": "FTST-023_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": "Complete gold proposition is supported by this sufficient set."
+      }
+    ],
+    "FTST-024": [
+      {
+        "gold_claim_id": "FTST-024_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": "Complete gold proposition is supported by this sufficient set."
+      }
+    ],
+    "FTST-025": [
+      {
+        "gold_claim_id": "FTST-025_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": "Complete gold proposition is supported by this sufficient set."
+      },
+      {
+        "gold_claim_id": "FTST-025_C2",
+        "sufficient_claim_sets": [
+          [
+            "C2"
+          ]
+        ],
+        "notes": "Complete gold proposition is supported by this sufficient set."
+      }
+    ],
+    "FTST-026": [
+      {
+        "gold_claim_id": "FTST-026_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": "Complete gold proposition is supported by this sufficient set."
+      },
+      {
+        "gold_claim_id": "FTST-026_C2",
+        "sufficient_claim_sets": [
+          [
+            "C2"
+          ]
+        ],
+        "notes": "Complete gold proposition is supported by this sufficient set."
+      }
+    ],
+    "FTST-027": [
+      {
+        "gold_claim_id": "FTST-027_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1",
+            "C2"
+          ]
+        ],
+        "notes": "Header and corresponding list item must both remain."
+      },
+      {
+        "gold_claim_id": "FTST-027_C2",
+        "sufficient_claim_sets": [
+          [
+            "C1",
+            "C3"
+          ]
+        ],
+        "notes": "Header and corresponding list item must both remain."
+      },
+      {
+        "gold_claim_id": "FTST-027_C3",
+        "sufficient_claim_sets": [
+          [
+            "C1",
+            "C4"
+          ]
+        ],
+        "notes": "Header and corresponding list item must both remain."
+      }
+    ],
+    "FTST-028": [
+      {
+        "gold_claim_id": "FTST-028_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": "Complete gold proposition is supported by this sufficient set."
+      },
+      {
+        "gold_claim_id": "FTST-028_C2",
+        "sufficient_claim_sets": [
+          [
+            "C2"
+          ]
+        ],
+        "notes": "Complete gold proposition is supported by this sufficient set."
+      }
+    ],
+    "FTST-029": [
+      {
+        "gold_claim_id": "FTST-029_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": "The 32 frequencies claim covers both requested quantities."
+      },
+      {
+        "gold_claim_id": "FTST-029_C2",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": "The 32 frequencies claim covers both requested quantities."
+      },
+      {
+        "gold_claim_id": "FTST-029_C3",
+        "sufficient_claim_sets": [
+          [
+            "C2"
+          ]
+        ],
+        "notes": "Complete gold proposition is supported by this sufficient set."
+      }
+    ],
+    "FTST-030": [
+      {
+        "gold_claim_id": "FTST-030_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": "Complete gold proposition is supported by this sufficient set."
+      }
+    ],
+    "FTST-031": [
+      {
+        "gold_claim_id": "FTST-031_C1",
+        "sufficient_claim_sets": [],
+        "notes": "Not fully covered by supported generated claims; no credit. For insufficient-evidence questions, absence disclosure is assessed separately from substantive completeness."
+      }
+    ],
+    "FTST-032": [
+      {
+        "gold_claim_id": "FTST-032_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": "Complete gold proposition is supported by this sufficient set."
+      }
+    ],
+    "FTST-033": [
+      {
+        "gold_claim_id": "FTST-033_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": "Complete gold proposition is supported by this sufficient set."
+      }
+    ],
+    "FTST-034": [
+      {
+        "gold_claim_id": "FTST-034_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1",
+            "C2"
+          ]
+        ],
+        "notes": "Retain header and corresponding child."
+      },
+      {
+        "gold_claim_id": "FTST-034_C2",
+        "sufficient_claim_sets": [
+          [
+            "C1",
+            "C3"
+          ]
+        ],
+        "notes": "Retain header and corresponding child."
+      }
+    ],
+    "FTST-035": [
+      {
+        "gold_claim_id": "FTST-035_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": "Complete gold proposition is supported by this sufficient set."
+      },
+      {
+        "gold_claim_id": "FTST-035_C2",
+        "sufficient_claim_sets": [
+          [
+            "C2"
+          ]
+        ],
+        "notes": "Complete gold proposition is supported by this sufficient set."
+      }
+    ],
+    "FTST-036": [
+      {
+        "gold_claim_id": "FTST-036_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": "Merged claim covers all three DAPS requirements."
+      },
+      {
+        "gold_claim_id": "FTST-036_C2",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": "Merged claim covers all three DAPS requirements."
+      },
+      {
+        "gold_claim_id": "FTST-036_C3",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": "Merged claim covers all three DAPS requirements."
+      }
+    ],
+    "FTST-037": [
+      {
+        "gold_claim_id": "FTST-037_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1",
+            "C2"
+          ]
+        ],
+        "notes": "Both definition and purpose required."
+      }
+    ],
+    "FTST-038": [
+      {
+        "gold_claim_id": "FTST-038_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": "One claim lists all three requested antenna port values."
+      },
+      {
+        "gold_claim_id": "FTST-038_C2",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": "One claim lists all three requested antenna port values."
+      },
+      {
+        "gold_claim_id": "FTST-038_C3",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": "One claim lists all three requested antenna port values."
+      }
+    ],
+    "FTST-039": [
+      {
+        "gold_claim_id": "FTST-039_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": "Complete gold proposition is supported by this sufficient set."
+      }
+    ],
+    "FTST-040": [
+      {
+        "gold_claim_id": "FTST-040_C1",
+        "sufficient_claim_sets": [
+          [
+            "C1"
+          ]
+        ],
+        "notes": "Complete gold proposition is supported by this sufficient set."
+      },
+      {
+        "gold_claim_id": "FTST-040_C2",
+        "sufficient_claim_sets": [
+          [
+            "C2"
+          ]
+        ],
+        "notes": "Complete gold proposition is supported by this sufficient set."
+      }
+    ]
+  }
+}
