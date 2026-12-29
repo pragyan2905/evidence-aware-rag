@@ -1,6 +1,8 @@
 # Evidence-Aware RAG: Technical Fidelity Verification for Versioned 3GPP Specifications
 
+[![Research CI](https://github.com/pragyan2905/evidence-aware-rag/actions/workflows/research-ci.yml/badge.svg)](https://github.com/pragyan2905/evidence-aware-rag/actions/workflows/research-ci.yml)
 [![Research Release](https://img.shields.io/badge/release-research--v1.0-0072B2)](https://github.com/pragyan2905/evidence-aware-rag/releases/tag/research-v1.0)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Tests](https://img.shields.io/badge/research%20tests-134%20passed-009E73)](research/utility_study/results/test_results.txt)
 [![Inference](https://img.shields.io/badge/inference-100%25%20local%20offline-56B4E9)](#7-computational-efficiency-and-practical-deployment)
 [![Corpus](https://img.shields.io/badge/domain-3GPP%205G%20NR%20Rel--17%2F18-E69F00)](#5-controlled-benchmark-and-annotation-methodology)
@@ -136,14 +138,53 @@ All benchmarks execute locally on consumer Apple Silicon hardware (MacBook Air M
 
 ---
 
-## 8. Installation, Repository Structure, and Reproduction
+## 8. Installation, Quick Start, and Reproduction
+
+### Installation
+
+```bash
+git clone https://github.com/pragyan2905/evidence-aware-rag.git
+cd evidence-aware-rag
+python3 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
+pip install -r requirements.txt
+
+# Required for MiniCheck sentence-aware chunking
+python3 -c "import nltk; nltk.download('punkt'); nltk.download('punkt_tab')"
+```
+
+To run neural verifiers offline without downloading during evaluation, cache `MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli` and `lytang/MiniCheck-Flan-T5-Large` once via Hugging Face Hub (`local_files_only=False`), then set `HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1`.
+
+### Quick Start
+
+```python
+from research.utility_study.technical_warnings import check_claim_stv
+from research.utility_study.verifiers.deberta_adapter import DeBERTaVerifierAdapter
+
+claim = "The UE shall assume the same precoding is applied."
+evidence = "The UE may assume the same precoding is applied."
+
+# 1. Instant structured technical check (zero model download)
+warnings = check_claim_stv("demo_1", claim, evidence, ["EV-1"], evidence_release="Rel-17")
+print([w.warning_type.value for w in warnings])  # ['MODALITY_STRENGTHENING']
+
+# 2. Local DeBERTa-MNLI verification (after caching)
+nli = DeBERTaVerifierAdapter(local_files_only=True)
+print(nli.verify("demo_1", claim, evidence, {"chunk_id": "EV-1"}).model_dump())
+```
 
 ### Repository Structure
 
 ```text
 evidence-aware-rag/
+├── .github/workflows/             # Automated hash-integrity & regression test CI
+├── LICENSE                        # MIT License for original code & harness
+├── THIRD_PARTY_NOTICES.md         # 3GPP/ETSI & upstream model copyright notices
+├── CITATION.cff                   # Machine-readable citation metadata
 ├── existing_application/          # Retained baseline RAG backend & 16 TS 38.x TXT excerpts
 ├── research/
+│   ├── archives/                  # Organized intermediate annotation & review reports
 │   ├── data/                      # Natural benchmarks (dev/cal/test) & verified gold labels
 │   ├── verification/              # Frozen v2 verification modules
 │   ├── v3/                        # Frozen v3 verification modules & C12 policy
@@ -202,8 +243,9 @@ python3 -m research.utility_study.experiments.generate_final_controlled_report
 
 This repository is scoped to reproducible verification evaluation over extracted 3GPP TS 38.x research excerpts (`existing_application/data/`, copyright © ETSI/3GPP; original DOCX/PDF binaries are not redistributed). Detailed failure taxonomies, Holm-Bonferroni statistical analyses, single-reviewer AI-assisted annotation provenance, corpus extraction characteristics, and planned evidence-representation ablations are documented in [`final_controlled_evaluation_report.md`](research/utility_study/reports/final_controlled_evaluation_report.md), [`historical_results_reconciliation.md`](research/utility_study/reports/historical_results_reconciliation.md), [`document_recovery_limitations.md`](research/utility_study/reports/document_recovery_limitations.md), and [`paper/research_log.md`](paper/research_log.md).
 
-## Citation & Provenance
+## 10. License, Citation & Provenance
 
+- **License:** Original code and research harness are licensed under the [MIT License](LICENSE). Third-party 3GPP/ETSI technical specification excerpts and external pretrained models are governed by their respective terms in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+- **Citation:** See [`CITATION.cff`](CITATION.cff) and [`paper/verification_utility_references.bib`](paper/verification_utility_references.bib).
 - **Original application baseline:** [`domain_adapted_rag`](https://github.com/pragyan2905/domain_adapted_rag) @ `25c220405dd8d77ac9ddaadb243042855da40eb2`
 - **Research release tag:** [`research-v1.0`](https://github.com/pragyan2905/evidence-aware-rag/releases/tag/research-v1.0) (`5ae25d5`)
-- **Bibliographic references:** [`paper/verification_utility_references.bib`](paper/verification_utility_references.bib)

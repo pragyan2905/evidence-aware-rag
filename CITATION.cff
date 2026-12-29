@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "Evidence-Aware RAG: Technical Fidelity Verification and Verification-Utility Analysis for Versioned 3GPP Specifications"
+message: "If you use this software, benchmark, or experimental evaluation framework in your research, please cite it using the metadata below."
+type: software
+authors:
+  - name: "Pragyan"
+repository-code: "https://github.com/pragyan2905/evidence-aware-rag"
+url: "https://github.com/pragyan2905/evidence-aware-rag"
+license: MIT
+version: "research-v1.0"
+commit: "5ae25d5fc71f4b9c361508322fbecd7a522da49a"
+date-released: "2026-12-29"
+keywords:
+  - retrieval-augmented-generation
+  - factual-verification
+  - natural-language-inference
+  - 3gpp
+  - 5g-nr
+  - selective-abstention
+  - technical-fidelity

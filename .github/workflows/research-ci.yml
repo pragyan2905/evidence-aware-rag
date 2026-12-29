@@ -1,0 +1,61 @@
+name: Research Regression CI
+
+on:
+  push:
+    branches:
+      - main
+      - research-verification-utility
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  verify-hashes-and-regression-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+
+      - name: Install CPU test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements-ci.txt
+
+      - name: Verify frozen V2/V3/C12 integrity hashes
+        run: python3 -m research.utility_study.historical_audit
+
+      - name: Run research regression test suite
+        env:
+          HF_HUB_OFFLINE: "1"
+          TRANSFORMERS_OFFLINE: "1"
+          MPLCONFIGDIR: /tmp/matplotlib_cache
+        run: |
+          python3 -m pytest \
+            tests/test_abstention.py \
+            tests/test_attribute_extractor.py \
+            tests/test_benchmark_schema.py \
+            tests/test_calibration_and_runner.py \
+            tests/test_claim_extraction.py \
+            tests/test_combined_verifier.py \
+            tests/test_condition_verification.py \
+            tests/test_deterministic_checks.py \
+            tests/test_eval_infrastructure.py \
+            tests/test_evaluation_metrics.py \
+            tests/test_evidence_mapping.py \
+            tests/test_joint_coverage.py \
+            tests/test_modality_verification.py \
+            tests/test_nli_verifier.py \
+            tests/test_numeric_consistency.py \
+            tests/test_release_verification.py \
+            tests/test_utility_study.py \
+            tests/test_utility_export_regressions.py \
+            tests/test_v3_architecture.py \
+            tests/test_v3_calibration_and_eval.py -v
