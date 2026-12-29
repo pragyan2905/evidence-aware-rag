@@ -30,6 +30,7 @@ from research.utility_study.annotation_validation import (
 )
 from research.utility_study.configs import DEFAULT_BOOTSTRAP_REPLICATES, DEFAULT_SEED
 from research.utility_study.statistical_analysis import error_detection_metrics, matched_pair_metrics
+from research.utility_study.technical_warnings import check_claim_stv
 from research.utility_study.verifiers.base import ClaimVerifier
 from research.utility_study.verifiers.deberta_adapter import DeBERTaVerifierAdapter
 from research.utility_study.verifiers.e1_adapter import E1VerifierAdapter
@@ -252,8 +253,23 @@ def run_controlled_evaluation(
         if cand.exists():
             pairs_path = cand
     pairs: List[Dict[str, Any]] = []
-    if pairs_path and pairs_path.exists():
-        pairs = json.loads(pairs_path.read_text(encoding="utf-8"))
+    if pairs_path is None or not pairs_path.is_file():
+        raise ValueError("A contrastive pair map is required.")
+    full_pairs = json.loads(pairs_path.read_text(encoding="utf-8"))
+    case_split = {r["stress_id"]: r["split"] for r in all_rows}
+    pair_ids = set()
+    for pair in full_pairs:
+        sid, mid = pair["supported_case_id"], pair["mutated_case_id"]
+        if split != "all" and pair["split"] != split and split not in (case_split.get(sid), case_split.get(mid)):
+            continue
+        if pair["pair_id"] in pair_ids or pair["split"] != case_split.get(sid) or pair["split"] != case_split.get(mid):
+            raise ValueError(f"Duplicate or split-misaligned pair {pair['pair_id']}")
+        pair_ids.add(pair["pair_id"])
+        if require_verified and pair.get("annotation_status") != "verified":
+            raise ValueError(f"Unverified contrastive pair {pair['pair_id']}")
+        pairs.append(pair)
+    if not pairs and require_verified:
+        raise ValueError("No contrastive pairs for requested split.")
 
     # Resolve output paths cleanly (supports .json file path or directory)
     if output_path.suffix == ".json":
@@ -274,6 +290,8 @@ def run_controlled_evaluation(
 
     for vname in verifier_names:
         verifier = _build_verifier(vname, local_files_only=local_files_only, shared_deberta=shared_deb)
+        if isinstance(verifier, MiniCheckVerifierAdapter):
+            verifier.allow_diagnostic_tokenizer = allow_unverified_dev_only
         t_load = time.perf_counter()
         load_err: Optional[str] = None
         try:
@@ -298,6 +316,8 @@ def run_controlled_evaluation(
                 "release_version": lf.get("evidence_release") or "",
                 "source_clause_id": lf.get("source_clause_id") or "",
             }
+            if load_err and require_verified:
+                raise RuntimeError(f"{vname}: {load_err}")
             if load_err:
                 from research.utility_study.schemas import ClaimVerificationOutput
                 out = ClaimVerificationOutput(
@@ -308,8 +328,10 @@ def run_controlled_evaluation(
                     error=load_err,
                 )
             else:
-                out = verifier.verify(str(lf["stress_id"]), lf["claim_text"], ev_text, meta)
+                out = verifier.verify("claim", lf["claim_text"], ev_text, meta)
 
+            if require_verified and (out.error or out.predicted_support is None):
+                raise RuntimeError(f"{vname} inference failed on {lf['stress_id']}: {out.error or out.verdict}")
             # Evaluation labels attached strictly AFTER inference
             strict_sup, logical_sup = get_dual_evaluation_targets(row)
             tr = {
@@ -334,6 +356,17 @@ def run_controlled_evaluation(
                 "error": out.error,
                 "native_metadata": out.native_metadata,
             }
+            if verifier.name == "E1":
+                start_warnings = time.perf_counter()
+                warnings = (check_claim_stv("claim", lf["claim_text"], ev_text, ev_ids,
+                                            evidence_release=lf["evidence_release"],
+                                            source_clause=lf["source_clause_id"]) if out.predicted_support else [])
+                tr["stv_warning_only"] = {
+                    "checked": out.predicted_support is True,
+                    "warnings": [w.model_dump(mode="json") for w in warnings],
+                    "has_warning": any(w.severity != "none" for w in warnings),
+                    "latency_ms": (time.perf_counter() - start_warnings) * 1000,
+                }
             v_traces.append(tr)
             v_traces_by_id[str(lf["stress_id"])] = tr
             all_traces.append(tr)
@@ -355,6 +388,16 @@ def run_controlled_evaluation(
             "mutation_breakdown": _mutation_breakdown(v_traces),
             "contrastive_pairs": _pair_eval(v_traces_by_id, pairs, bootstrap_replicates, seed + 300),
         }
+
+        if verifier.name == "E1":
+            checked = [t for t in v_traces if t["stv_warning_only"]["checked"]]
+            verifier_summaries["E1"]["stv_warning_only"] = {
+                "n_e1_retained": len(checked),
+                "warning_detection_on_retained": error_detection_metrics(
+                    [not t["strict_technical_fidelity_supported"] for t in checked],
+                    [t["stv_warning_only"]["has_warning"] for t in checked]),
+                "total_warning_latency_ms": sum(t["stv_warning_only"]["latency_ms"] for t in checked),
+            }
 
         if verifier is not shared_deb and vname.strip().lower() in ("minicheck", "minicheck-flan-t5-large"):
             verifier.unload()

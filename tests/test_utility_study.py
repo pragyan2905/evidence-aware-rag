@@ -220,7 +220,7 @@ def test_minicheck_official_protocol_and_chunking():
     assert SUPPORT_TOKEN_ID == 209
     assert format_minicheck_flan_t5_input("Doc text.", "Claim text.", eos_token="</s>") == "predict: Doc text.</s>Claim text."
     long_doc = "\n".join([f"Sentence number {i} contains technical parameters." for i in range(60)])
-    chunks, _backend = chunk_document_words(long_doc, chunk_size=40)
+    chunks, _backend = chunk_document_words(long_doc, chunk_size=40, allow_fallback=True)
     assert len(chunks) > 1
     assert all(len(c.split()) <= 50 for c in chunks)
 
@@ -262,7 +262,8 @@ def test_q055_q010_and_semantic_abstention_classifications():
         for l in (DATA_DIR / "controlled_stress_canonical_draft.jsonl").read_text(encoding="utf-8").splitlines()
         if l.strip()
     }
-    assert rows["ST_Q010_Q-010_C3_ELSE"]["strict_technical_fidelity_label"] == "contradicted"
+    assert rows["ST_Q055_Q-055_C4_INEQ"]["strict_technical_fidelity_label"] == "partially_supported"
+    assert rows["ST_Q010_Q-010_C2_NEG"]["strict_technical_fidelity_label"] == "contradicted"
     assert rows["ST_Q055_Q-055_C2_INEQ"]["strict_technical_fidelity_label"] == "partially_supported"
     assert rows["ST_Q055_Q-055_C4_ELSE_RUN"]["strict_technical_fidelity_label"] == "partially_supported"
 

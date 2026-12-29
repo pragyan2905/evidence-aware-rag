@@ -6,7 +6,7 @@
     "cwd": "/Users/pragyan2905/research_paper"
   },
   "previous_smoke_test_archive": "research/utility_study/results/archives/minicheck_smoke_test_pre_official_fix_archive.json",
-  "deberta_load_latency_ms": 2631.77,
+  "deberta_load_latency_ms": 3845.98,
   "deberta_model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
   "deberta_smoke_results": [
     {
@@ -15,7 +15,7 @@
         "verifier_name": "DeBERTa-MNLI",
         "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
         "claim_id": "SMK_SUP",
-        "support_score": 0.99727,
+        "support_score": 0.997272,
         "contradiction_score": 0.000685,
         "predicted_support": true,
         "verdict": "entailment",
@@ -24,12 +24,12 @@
         ],
         "input_token_count": 31,
         "truncated": false,
-        "latency_ms": 458.735,
+        "latency_ms": 350.619,
         "error": null,
         "native_metadata": {
           "scores": {
-            "entailment": 0.99727,
-            "neutral": 0.002045,
+            "entailment": 0.997272,
+            "neutral": 0.002043,
             "contradiction": 0.000685
           },
           "context_window_count": 1
@@ -54,7 +54,7 @@
         ],
         "input_token_count": 31,
         "truncated": false,
-        "latency_ms": 116.698,
+        "latency_ms": 22.66,
         "error": null,
         "native_metadata": {
           "scores": {
@@ -75,8 +75,8 @@
         "verifier_name": "DeBERTa-MNLI",
         "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
         "claim_id": "SMK_UNIT_EQ",
-        "support_score": 0.968913,
-        "contradiction_score": 0.018079,
+        "support_score": 0.96893,
+        "contradiction_score": 0.018061,
         "predicted_support": true,
         "verdict": "entailment",
         "evidence_ids": [
@@ -84,13 +84,13 @@
         ],
         "input_token_count": 32,
         "truncated": false,
-        "latency_ms": 142.06,
+        "latency_ms": 260.586,
         "error": null,
         "native_metadata": {
           "scores": {
-            "entailment": 0.968913,
+            "entailment": 0.96893,
             "neutral": 0.013009,
-            "contradiction": 0.018079
+            "contradiction": 0.018061
           },
           "context_window_count": 1
         }
@@ -105,8 +105,8 @@
         "verifier_name": "DeBERTa-MNLI",
         "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
         "claim_id": "SMK_UNIT_BAD",
-        "support_score": 0.169379,
-        "contradiction_score": 0.805141,
+        "support_score": 0.169132,
+        "contradiction_score": 0.805477,
         "predicted_support": false,
         "verdict": "contradiction",
         "evidence_ids": [
@@ -114,13 +114,13 @@
         ],
         "input_token_count": 31,
         "truncated": false,
-        "latency_ms": 164.165,
+        "latency_ms": 22.177,
         "error": null,
         "native_metadata": {
           "scores": {
-            "entailment": 0.169379,
-            "neutral": 0.02548,
-            "contradiction": 0.805141
+            "entailment": 0.169132,
+            "neutral": 0.025391,
+            "contradiction": 0.805477
           },
           "context_window_count": 1
         }
@@ -135,8 +135,8 @@
         "verifier_name": "DeBERTa-MNLI",
         "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
         "claim_id": "SMK_MOD_STR",
-        "support_score": 0.072802,
-        "contradiction_score": 0.062944,
+        "support_score": 0.07264,
+        "contradiction_score": 0.062926,
         "predicted_support": false,
         "verdict": "neutral",
         "evidence_ids": [
@@ -144,13 +144,13 @@
         ],
         "input_token_count": 25,
         "truncated": false,
-        "latency_ms": 169.102,
+        "latency_ms": 46.533,
         "error": null,
         "native_metadata": {
           "scores": {
-            "entailment": 0.072802,
-            "neutral": 0.864254,
-            "contradiction": 0.062944
+            "entailment": 0.07264,
+            "neutral": 0.864434,
+            "contradiction": 0.062926
           },
           "context_window_count": 1
         }
@@ -165,8 +165,8 @@
         "verifier_name": "DeBERTa-MNLI",
         "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
         "claim_id": "SMK_REL_BAD",
-        "support_score": 0.004307,
-        "contradiction_score": 0.910239,
+        "support_score": 0.004314,
+        "contradiction_score": 0.909946,
         "predicted_support": false,
         "verdict": "contradiction",
         "evidence_ids": [
@@ -174,13 +174,13 @@
         ],
         "input_token_count": 41,
         "truncated": false,
-        "latency_ms": 131.25,
+        "latency_ms": 58.34,
         "error": null,
         "native_metadata": {
           "scores": {
-            "entailment": 0.004307,
-            "neutral": 0.085455,
-            "contradiction": 0.910239
+            "entailment": 0.004314,
+            "neutral": 0.08574,
+            "contradiction": 0.909946
           },
           "context_window_count": 1
         }
@@ -204,7 +204,7 @@
         ],
         "input_token_count": 82,
         "truncated": false,
-        "latency_ms": 188.97,
+        "latency_ms": 243.807,
         "error": null,
         "native_metadata": {
           "scores": {
@@ -225,8 +225,8 @@
         "verifier_name": "DeBERTa-MNLI",
         "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
         "claim_id": "SMK_HEADER",
-        "support_score": 0.91829,
-        "contradiction_score": 0.0367,
+        "support_score": 0.917884,
+        "contradiction_score": 0.036972,
         "predicted_support": true,
         "verdict": "entailment",
         "evidence_ids": [
@@ -234,13 +234,13 @@
         ],
         "input_token_count": 38,
         "truncated": false,
-        "latency_ms": 124.739,
+        "latency_ms": 67.817,
         "error": null,
         "native_metadata": {
           "scores": {
-            "entailment": 0.91829,
-            "neutral": 0.04501,
-            "contradiction": 0.0367
+            "entailment": 0.917884,
+            "neutral": 0.045144,
+            "contradiction": 0.036972
           },
           "context_window_count": 1
         }
@@ -260,37 +260,29 @@
     ],
     "cached_locally": true,
     "error": null,
-    "load_latency_ms": 527.52,
+    "load_latency_ms": 1698.22,
     "official_example_validation": [
       {
         "case_id": "MC_OFFICIAL_1",
         "expected_support": true,
+        "reference_score": 0.98059237,
         "predicted_support": true,
-        "support_score": 0.980592,
+        "support_score": 0.9805923700332642,
         "passed": true,
-        "latency_ms": 6707.668,
+        "latency_ms": 2618.458,
         "input_token_count": 31,
-        "sentence_tokenizer": "regex_fallback_offline"
+        "sentence_tokenizer": "nltk_sent_tokenize"
       },
       {
         "case_id": "MC_OFFICIAL_2",
         "expected_support": false,
+        "reference_score": 0.00712131,
         "predicted_support": false,
-        "support_score": 0.007121,
+        "support_score": 0.007121328264474869,
         "passed": true,
-        "latency_ms": 520.171,
+        "latency_ms": 488.286,
         "input_token_count": 28,
-        "sentence_tokenizer": "regex_fallback_offline"
-      },
-      {
-        "case_id": "MC_OFFICIAL_3",
-        "expected_support": true,
-        "predicted_support": true,
-        "support_score": 0.9796,
-        "passed": true,
-        "latency_ms": 139.654,
-        "input_token_count": 33,
-        "sentence_tokenizer": "regex_fallback_offline"
+        "sentence_tokenizer": "nltk_sent_tokenize"
       }
     ],
     "official_examples_all_passed": true,
@@ -299,7 +291,7 @@
         "verifier_name": "MiniCheck-Flan-T5-Large",
         "model_revision": "96eafd01cee2d16cf81aaa2fb226b14f422a37b3",
         "claim_id": "SMK_SUP",
-        "support_score": 0.673026,
+        "support_score": 0.673026442527771,
         "contradiction_score": null,
         "predicted_support": true,
         "verdict": "supported",
@@ -308,7 +300,7 @@
         ],
         "input_token_count": 40,
         "truncated": false,
-        "latency_ms": 124.255,
+        "latency_ms": 285.324,
         "error": null,
         "native_metadata": {
           "threshold": 0.5,
@@ -321,16 +313,16 @@
           "chunk_size_words": 500,
           "num_chunks": 1,
           "support_prob_per_chunk": [
-            0.673026
+            0.673026442527771
           ],
-          "sentence_tokenizer": "regex_fallback_offline"
+          "sentence_tokenizer": "nltk_sent_tokenize"
         }
       },
       {
         "verifier_name": "MiniCheck-Flan-T5-Large",
         "model_revision": "96eafd01cee2d16cf81aaa2fb226b14f422a37b3",
         "claim_id": "SMK_UNSUP",
-        "support_score": 0.047511,
+        "support_score": 0.04751121625304222,
         "contradiction_score": null,
         "predicted_support": false,
         "verdict": "unsupported",
@@ -339,7 +331,7 @@
         ],
         "input_token_count": 40,
         "truncated": false,
-        "latency_ms": 120.249,
+        "latency_ms": 232.592,
         "error": null,
         "native_metadata": {
           "threshold": 0.5,
@@ -352,16 +344,16 @@
           "chunk_size_words": 500,
           "num_chunks": 1,
           "support_prob_per_chunk": [
-            0.047511
+            0.04751121625304222
           ],
-          "sentence_tokenizer": "regex_fallback_offline"
+          "sentence_tokenizer": "nltk_sent_tokenize"
         }
       },
       {
         "verifier_name": "MiniCheck-Flan-T5-Large",
         "model_revision": "96eafd01cee2d16cf81aaa2fb226b14f422a37b3",
         "claim_id": "SMK_UNIT_EQ",
-        "support_score": 0.079703,
+        "support_score": 0.07970328629016876,
         "contradiction_score": null,
         "predicted_support": false,
         "verdict": "unsupported",
@@ -370,7 +362,7 @@
         ],
         "input_token_count": 39,
         "truncated": false,
-        "latency_ms": 130.529,
+        "latency_ms": 273.998,
         "error": null,
         "native_metadata": {
           "threshold": 0.5,
@@ -383,16 +375,16 @@
           "chunk_size_words": 500,
           "num_chunks": 1,
           "support_prob_per_chunk": [
-            0.079703
+            0.07970328629016876
           ],
-          "sentence_tokenizer": "regex_fallback_offline"
+          "sentence_tokenizer": "nltk_sent_tokenize"
         }
       },
       {
         "verifier_name": "MiniCheck-Flan-T5-Large",
         "model_revision": "96eafd01cee2d16cf81aaa2fb226b14f422a37b3",
         "claim_id": "SMK_UNIT_BAD",
-        "support_score": 0.420092,
+        "support_score": 0.42009231448173523,
         "contradiction_score": null,
         "predicted_support": false,
         "verdict": "unsupported",
@@ -401,7 +393,7 @@
         ],
         "input_token_count": 39,
         "truncated": false,
-        "latency_ms": 125.683,
+        "latency_ms": 235.577,
         "error": null,
         "native_metadata": {
           "threshold": 0.5,
@@ -414,16 +406,16 @@
           "chunk_size_words": 500,
           "num_chunks": 1,
           "support_prob_per_chunk": [
-            0.420092
+            0.42009231448173523
           ],
-          "sentence_tokenizer": "regex_fallback_offline"
+          "sentence_tokenizer": "nltk_sent_tokenize"
         }
       },
       {
         "verifier_name": "MiniCheck-Flan-T5-Large",
         "model_revision": "96eafd01cee2d16cf81aaa2fb226b14f422a37b3",
         "claim_id": "SMK_MOD_STR",
-        "support_score": 0.079646,
+        "support_score": 0.07964574545621872,
         "contradiction_score": null,
         "predicted_support": false,
         "verdict": "unsupported",
@@ -432,7 +424,7 @@
         ],
         "input_token_count": 28,
         "truncated": false,
-        "latency_ms": 120.562,
+        "latency_ms": 207.019,
         "error": null,
         "native_metadata": {
           "threshold": 0.5,
@@ -445,16 +437,16 @@
           "chunk_size_words": 500,
           "num_chunks": 1,
           "support_prob_per_chunk": [
-            0.079646
+            0.07964574545621872
           ],
-          "sentence_tokenizer": "regex_fallback_offline"
+          "sentence_tokenizer": "nltk_sent_tokenize"
         }
       },
       {
         "verifier_name": "MiniCheck-Flan-T5-Large",
         "model_revision": "96eafd01cee2d16cf81aaa2fb226b14f422a37b3",
         "claim_id": "SMK_REL_BAD",
-        "support_score": 0.061195,
+        "support_score": 0.061194539070129395,
         "contradiction_score": null,
         "predicted_support": false,
         "verdict": "unsupported",
@@ -463,7 +455,7 @@
         ],
         "input_token_count": 50,
         "truncated": false,
-        "latency_ms": 124.114,
+        "latency_ms": 226.698,
         "error": null,
         "native_metadata": {
           "threshold": 0.5,
@@ -476,16 +468,16 @@
           "chunk_size_words": 500,
           "num_chunks": 1,
           "support_prob_per_chunk": [
-            0.061195
+            0.061194539070129395
           ],
-          "sentence_tokenizer": "regex_fallback_offline"
+          "sentence_tokenizer": "nltk_sent_tokenize"
         }
       },
       {
         "verifier_name": "MiniCheck-Flan-T5-Large",
         "model_revision": "96eafd01cee2d16cf81aaa2fb226b14f422a37b3",
         "claim_id": "SMK_ASN_OK",
-        "support_score": 0.041618,
+        "support_score": 0.0416177436709404,
         "contradiction_score": null,
         "predicted_support": false,
         "verdict": "unsupported",
@@ -494,7 +486,7 @@
         ],
         "input_token_count": 89,
         "truncated": false,
-        "latency_ms": 149.744,
+        "latency_ms": 338.357,
         "error": null,
         "native_metadata": {
           "threshold": 0.5,
@@ -507,16 +499,16 @@
           "chunk_size_words": 500,
           "num_chunks": 1,
           "support_prob_per_chunk": [
-            0.041618
+            0.0416177436709404
           ],
-          "sentence_tokenizer": "regex_fallback_offline"
+          "sentence_tokenizer": "nltk_sent_tokenize"
         }
       },
       {
         "verifier_name": "MiniCheck-Flan-T5-Large",
         "model_revision": "96eafd01cee2d16cf81aaa2fb226b14f422a37b3",
         "claim_id": "SMK_HEADER",
-        "support_score": 0.106757,
+        "support_score": 0.10675694048404694,
         "contradiction_score": null,
         "predicted_support": false,
         "verdict": "unsupported",
@@ -525,7 +517,7 @@
         ],
         "input_token_count": 42,
         "truncated": false,
-        "latency_ms": 129.529,
+        "latency_ms": 268.287,
         "error": null,
         "native_metadata": {
           "threshold": 0.5,
@@ -538,9 +530,9 @@
           "chunk_size_words": 500,
           "num_chunks": 1,
           "support_prob_per_chunk": [
-            0.106757
+            0.10675694048404694
           ],
-          "sentence_tokenizer": "regex_fallback_offline"
+          "sentence_tokenizer": "nltk_sent_tokenize"
         }
       }
     ],

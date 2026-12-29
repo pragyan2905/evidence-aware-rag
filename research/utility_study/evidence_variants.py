@@ -52,6 +52,7 @@ def build_evidence_variants(
     evidence_text: str,
     source_chunk_ids: Sequence[str],
     tokenizer: Optional[Any] = None,
+    source_chunks: Optional[Sequence[dict]] = None,
 ) -> List[EvidenceVariantRecord]:
     """Constructs G0 (original), G1 (best local unit), G2 (local +/-1), G3 (local + governing parent lines)."""
     ev = (evidence_text or "").strip()
@@ -122,12 +123,30 @@ def build_evidence_variants(
         ("G2", g2_text, "Best local unit plus +/-1 adjacent unit (gold-free)."),
         ("G3", g3_text, "Best local unit plus governing parent heading/level lines (gold-free)."),
     ]:
+        pieces = []
+        ids = cids
+        if source_chunks:
+            positions = [(index, unit) for index, chunk in enumerate(source_chunks)
+                         for unit in _split_evidence_units(chunk["text"])]
+            if [unit for _, unit in positions] != units:
+                raise ValueError("Evidence and source passages do not align")
+            if vid == "G0":
+                pieces = [dict(chunk) for chunk in source_chunks]
+            else:
+                indices = {"G1": [best_idx], "G2": range(lo, hi), "G3": sorted(keep_idxs)}[vid]
+                selected = {}
+                for idx in indices:
+                    owner, unit = positions[idx]
+                    selected.setdefault(owner, []).append(unit)
+                pieces = [dict(source_chunks[owner], text="\n".join(lines)) for owner, lines in selected.items()]
+            ids = [chunk.get("chunk_id") or chunk["evidence_id"] for chunk in pieces]
         out.append(EvidenceVariantRecord(
+            evidence_chunks=pieces,
             variant_id=vid,
             question_id=question_id,
             claim_id=claim_id,
             evidence_text=txt,
-            source_chunk_ids=cids,
+            source_chunk_ids=ids,
             char_length=len(txt),
             token_count=_tok_len(txt),
             sufficiency_status="draft_unverified_needs_check",

@@ -1106,3 +1106,31 @@ Auditing `dev_dry_run_stress.json` revealed that `92.31%` accuracy with `0%` rec
 - **Applied Corrections (`16/16`, `draft_unverified`, `0` hard rejections, `2` nuance flags):** See `research/utility_study/reports/stress_audit_disagreement_report.md`. Updated `89` contrastive pairs; strict fidelity distribution is now `{'entailed': 98, 'partially_supported': 39, 'contradicted': 25, 'not_stated': 25}`.
 - **Metadata Split, Dual Labels, Paraphrases, Clusters & `Q-055`:** Resolved `31` single-release metadata discrepancies (`requested_release`, `claim_release`, `evidence_release`), added `build_leak_free_verifier_input()`, added `strict_technical_fidelity_label` vs `ordinary_logical_entailment_label` (`16` `entailed_normative_weakening` + `4` `entailed_narrower_case`), flagged `19` superficial paraphrases (`168` meaningful subset), merged `Q-001`+`Q-008` into `21` independent clusters, and verified `Q-055` against prior human verification (`TS 38.323 V18.5.0 cl.5.16.2 p.36`).
 - **MiniCheck-Flan-T5-Large Cached & Smoke-Tested (`lytang/MiniCheck-Flan-T5-Large`, `3.13 GB`, offline load `274.92 ms`, CPU warm `117–295 ms`):** Early `8`-fixture smoke test (`minicheck_smoke_test.json`) showed MiniCheck catches direct numeric (`0.0455`) & release (`0.0551`) conflicts, but misclassifies equivalent unit conversion (`72000 bits = 9000 bytes`, `0.0967`), modality strengthening (`shall` vs `may`, `0.7547`), and `-r16` ASN.1 identifier (`0.3366`), while `STV` flagged all `8/8` accurately.
+
+
+---
+
+## 48. Audited Package Integration, Official MiniCheck Validation & Full Dev Diagnostics (`[LOG-54]`)
+
+- **Audited Patch Integrated:** Applied `09_IMPLEMENTATION/utility_changes.patch` cleanly with zero conflicts (`git apply --check`), adding `tests/test_utility_export_regressions.py` (`6` regression tests), separate contrastive pair sign-off gates, explicit per-chunk `evidence_chunks` tracking in `G0`–`G3` variants, `binary_auprc` tie fix, strict `>` threshold matching official MiniCheck, `STV_WARNING_ONLY` evaluation on E1-retained claims, and `verifier.verify("claim", ...)` ID leak prevention.
+- **Official MiniCheck Validation (Pinned Rev `96eafd01cee2d16cf81aaa2fb226b14f422a37b3`, `nltk_sent_tokenize`):**
+  - Installed `nltk 3.10.4` with `punkt` and `punkt_tab`; archived prior regex-fallback run at `results/archives/minicheck_smoke_test_regex_fallback_archive.json` (and pre-official prompt run at `results/archives/minicheck_smoke_test_pre_official_fix_archive.json`).
+  - Verified both published model-card examples within tolerance `0.001` using `nltk_sent_tokenize` offline:
+    - `MC_OFFICIAL_1` (`True`): **`0.980592`** (PASS)
+    - `MC_OFFICIAL_2` (`False`): **`0.007121`** (PASS)
+- **Full Development Controlled Evaluation (`split=dev`, `n=45` cases, `27` pairs, `4` dependency clusters, `draft_unverified`, `0` load/inference errors, `0` truncations):**
+  - `E1`: `TP=7 FP=0 FN=20 TN=18`, `bal_acc=0.6296` (95% CI `[0.5938, 0.7000]`), `rec=0.2593`, `supp_acc=1.0000`, `pairs=7/27 (0.2593)`, `mean_lat=1.28 ms`.
+  - `STV_WARNING_ONLY` on `38` E1-retained claims: catches `11/20` (`55.0%`) missed errors with `4/18` false warnings (`supp_acc=0.7778`), total overhead `4.54 ms`.
+  - `DeBERTa-MNLI`: `TP=25 FP=12 FN=2 TN=6`, `bal_acc=0.6296` (`[0.4773, 0.7846]`), `rec=0.9259`, `supp_acc=0.3333`, `AUROC=0.6831`, `AUPRC=0.7700`, `pairs=3/27 (0.1111)`, `rank=0.5185`, `mean_lat=1455.33 ms`.
+  - `MiniCheck-Flan-T5-Large`: `TP=27 FP=14 FN=0 TN=4`, `bal_acc=0.6111` (`[0.5000, 0.7222]`), `rec=1.0000`, `supp_acc=0.2222`, `AUROC=0.6996`, `AUPRC=0.7421`, `pairs=3/27 (0.1111)`, `rank=0.6667`, `mean_lat=1032.73 ms`.
+  - `E5_v2`: `TP=27 FP=12 FN=0 TN=6`, `bal_acc=0.6667` (`[0.5476, 0.9000]`), `rec=1.0000`, `supp_acc=0.3333`, `pairs=9/27 (0.3333)`, `mean_lat=370.36 ms`.
+  - `V3_cal_C12`: `TP=27 FP=13 FN=0 TN=5`, `bal_acc=0.6389` (`[0.5000, 0.8333]`), `rec=1.0000`, `supp_acc=0.2778`, `pairs=3/27 (0.1111)`, `mean_lat=730.74 ms`.
+- **Full Development `G0`–`G3` Evidence Ablation (`60` variants, `0` gold-scored pending human review):**
+  - `DeBERTa-MNLI`: `G1`–`G3` cut tokens `463.7 → 69.6–87.1` and latency `3111.6 → 255.0–294.6 ms` with `0` verdict flips (`3/15` supported across all 4 variants).
+  - `MiniCheck-Flan-T5-Large`: `G1`/`G2` drop support `3/15 → 1/15` (`2` flips each); `G3` (parent lines) recovers `2/15` (`1` flip) at `461.1 ms` vs `1749.9 ms`.
+- **Test Count Reconciliation (`127` vs `139`):**
+  - Legacy `existing_application` tests (`5` files): **`16`** (`test_chunking.py`, `test_fetch_3gpp_xml.py`, `test_step05_filtering.py`, `test_step12_guardrails.py`, `test_strict_local.py`).
+  - Research suite before this patch: **`127`** (`123` earlier + `4` added in previous turn; `123 + 16 = 139` explained the prior `139` figure).
+  - Added regression tests (`tests/test_utility_export_regressions.py`): **`6`**.
+  - Current counts: **`133` research tests collected and passing (`133 passed in 13.22s`)**, **`149` total tests in `tests/` (`133 + 16`)**.
+- **Annotation Integrity & Freeze:** `187` cases (`draft_unverified`), `89` pairs (`draft_unverified`), `0` export discrepancies, `60` unique dev variants (`draft_unverified_needs_check`, `0` pre-filled `variant_support_label`). All frozen V2/V3/C12 hashes match (`all_frozen_checks_match=True`). Final `test`-split evaluation remains blocked pending human annotation approval.

@@ -55,10 +55,13 @@ def main() -> None:
             discrepancies.append(f"{p['pair_id']}: supported_label mismatch ({p['supported_label']} vs {sr.get('strict_technical_fidelity_label')})")
         if p["mutated_label"] != mr.get("strict_technical_fidelity_label", mr.get("expected_verification")):
             discrepancies.append(f"{p['pair_id']}: mutated_label mismatch ({p['mutated_label']} vs {mr.get('strict_technical_fidelity_label')})")
-        if p.get("release_version") != mr.get("release_version") and p.get("evidence_release") != mr.get("evidence_release"):
-            # Sync check only if both fields present
-            if p.get("release_version") != mr.get("evidence_release"):
-                discrepancies.append(f"{p['pair_id']}: release mismatch ({p.get('release_version')} vs {mr.get('evidence_release')})")
+        for field in ("requested_release", "claim_release", "evidence_release", "split", "dependency_cluster"):
+            if p.get(field) != mr.get(field):
+                discrepancies.append(f"{p['pair_id']}: {field} mismatch")
+        if p.get("mutated_logical_label") != mr.get("ordinary_logical_entailment_label"):
+            discrepancies.append(f"{p['pair_id']}: mutated logical label mismatch")
+        if sr["evidence"] != mr["evidence"] or sr["split"] != mr["split"]:
+            discrepancies.append(f"{p['pair_id']}: reference and mutation evidence or split differs")
     if discrepancies:
         raise ValueError(f"Canonical vs pair discrepancies found ({len(discrepancies)}): {discrepancies[:10]}")
 

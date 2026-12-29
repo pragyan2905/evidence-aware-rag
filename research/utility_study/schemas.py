@@ -65,6 +65,7 @@ class EvidenceVariantRecord(BaseModel):
     claim_id: str
     evidence_text: str
     source_chunk_ids: List[str] = Field(default_factory=list)
+    evidence_chunks: List[Dict[str, Any]] = Field(default_factory=list)
     char_length: int = 0
     token_count: Optional[int] = None
     sufficiency_status: str = "draft_unverified_needs_check"

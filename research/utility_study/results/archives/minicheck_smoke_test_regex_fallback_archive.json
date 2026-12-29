@@ -1,0 +1,549 @@
+{
+  "environment": {
+    "python": "3.13.5",
+    "platform": "macOS-15.5-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "cwd": "/Users/pragyan2905/research_paper"
+  },
+  "previous_smoke_test_archive": "research/utility_study/results/archives/minicheck_smoke_test_pre_official_fix_archive.json",
+  "deberta_load_latency_ms": 2631.77,
+  "deberta_model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+  "deberta_smoke_results": [
+    {
+      "case_id": "SMK_SUP",
+      "deberta": {
+        "verifier_name": "DeBERTa-MNLI",
+        "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+        "claim_id": "SMK_SUP",
+        "support_score": 0.99727,
+        "contradiction_score": 0.000685,
+        "predicted_support": true,
+        "verdict": "entailment",
+        "evidence_ids": [
+          "SMK_SUP"
+        ],
+        "input_token_count": 31,
+        "truncated": false,
+        "latency_ms": 458.735,
+        "error": null,
+        "native_metadata": {
+          "scores": {
+            "entailment": 0.99727,
+            "neutral": 0.002045,
+            "contradiction": 0.000685
+          },
+          "context_window_count": 1
+        }
+      },
+      "stv_warnings": [
+        "NO_CONFIRMED_CONFLICT"
+      ]
+    },
+    {
+      "case_id": "SMK_UNSUP",
+      "deberta": {
+        "verifier_name": "DeBERTa-MNLI",
+        "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+        "claim_id": "SMK_UNSUP",
+        "support_score": 0.000862,
+        "contradiction_score": 0.998148,
+        "predicted_support": false,
+        "verdict": "contradiction",
+        "evidence_ids": [
+          "SMK_UNSUP"
+        ],
+        "input_token_count": 31,
+        "truncated": false,
+        "latency_ms": 116.698,
+        "error": null,
+        "native_metadata": {
+          "scores": {
+            "entailment": 0.000862,
+            "neutral": 0.00099,
+            "contradiction": 0.998148
+          },
+          "context_window_count": 1
+        }
+      },
+      "stv_warnings": [
+        "NUMERIC_VALUE_CONFLICT"
+      ]
+    },
+    {
+      "case_id": "SMK_UNIT_EQ",
+      "deberta": {
+        "verifier_name": "DeBERTa-MNLI",
+        "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+        "claim_id": "SMK_UNIT_EQ",
+        "support_score": 0.968913,
+        "contradiction_score": 0.018079,
+        "predicted_support": true,
+        "verdict": "entailment",
+        "evidence_ids": [
+          "SMK_UNIT_EQ"
+        ],
+        "input_token_count": 32,
+        "truncated": false,
+        "latency_ms": 142.06,
+        "error": null,
+        "native_metadata": {
+          "scores": {
+            "entailment": 0.968913,
+            "neutral": 0.013009,
+            "contradiction": 0.018079
+          },
+          "context_window_count": 1
+        }
+      },
+      "stv_warnings": [
+        "NO_CONFIRMED_CONFLICT"
+      ]
+    },
+    {
+      "case_id": "SMK_UNIT_BAD",
+      "deberta": {
+        "verifier_name": "DeBERTa-MNLI",
+        "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+        "claim_id": "SMK_UNIT_BAD",
+        "support_score": 0.169379,
+        "contradiction_score": 0.805141,
+        "predicted_support": false,
+        "verdict": "contradiction",
+        "evidence_ids": [
+          "SMK_UNIT_BAD"
+        ],
+        "input_token_count": 31,
+        "truncated": false,
+        "latency_ms": 164.165,
+        "error": null,
+        "native_metadata": {
+          "scores": {
+            "entailment": 0.169379,
+            "neutral": 0.02548,
+            "contradiction": 0.805141
+          },
+          "context_window_count": 1
+        }
+      },
+      "stv_warnings": [
+        "UNIT_CONFLICT"
+      ]
+    },
+    {
+      "case_id": "SMK_MOD_STR",
+      "deberta": {
+        "verifier_name": "DeBERTa-MNLI",
+        "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+        "claim_id": "SMK_MOD_STR",
+        "support_score": 0.072802,
+        "contradiction_score": 0.062944,
+        "predicted_support": false,
+        "verdict": "neutral",
+        "evidence_ids": [
+          "SMK_MOD_STR"
+        ],
+        "input_token_count": 25,
+        "truncated": false,
+        "latency_ms": 169.102,
+        "error": null,
+        "native_metadata": {
+          "scores": {
+            "entailment": 0.072802,
+            "neutral": 0.864254,
+            "contradiction": 0.062944
+          },
+          "context_window_count": 1
+        }
+      },
+      "stv_warnings": [
+        "MODALITY_STRENGTHENING"
+      ]
+    },
+    {
+      "case_id": "SMK_REL_BAD",
+      "deberta": {
+        "verifier_name": "DeBERTa-MNLI",
+        "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+        "claim_id": "SMK_REL_BAD",
+        "support_score": 0.004307,
+        "contradiction_score": 0.910239,
+        "predicted_support": false,
+        "verdict": "contradiction",
+        "evidence_ids": [
+          "SMK_REL_BAD"
+        ],
+        "input_token_count": 41,
+        "truncated": false,
+        "latency_ms": 131.25,
+        "error": null,
+        "native_metadata": {
+          "scores": {
+            "entailment": 0.004307,
+            "neutral": 0.085455,
+            "contradiction": 0.910239
+          },
+          "context_window_count": 1
+        }
+      },
+      "stv_warnings": [
+        "RELEASE_ATTRIBUTION_CONFLICT"
+      ]
+    },
+    {
+      "case_id": "SMK_ASN_OK",
+      "deberta": {
+        "verifier_name": "DeBERTa-MNLI",
+        "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+        "claim_id": "SMK_ASN_OK",
+        "support_score": 0.000947,
+        "contradiction_score": 0.000239,
+        "predicted_support": false,
+        "verdict": "neutral",
+        "evidence_ids": [
+          "SMK_ASN_OK"
+        ],
+        "input_token_count": 82,
+        "truncated": false,
+        "latency_ms": 188.97,
+        "error": null,
+        "native_metadata": {
+          "scores": {
+            "entailment": 0.000947,
+            "neutral": 0.998813,
+            "contradiction": 0.000239
+          },
+          "context_window_count": 1
+        }
+      },
+      "stv_warnings": [
+        "NO_CONFIRMED_CONFLICT"
+      ]
+    },
+    {
+      "case_id": "SMK_HEADER",
+      "deberta": {
+        "verifier_name": "DeBERTa-MNLI",
+        "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+        "claim_id": "SMK_HEADER",
+        "support_score": 0.91829,
+        "contradiction_score": 0.0367,
+        "predicted_support": true,
+        "verdict": "entailment",
+        "evidence_ids": [
+          "SMK_HEADER"
+        ],
+        "input_token_count": 38,
+        "truncated": false,
+        "latency_ms": 124.739,
+        "error": null,
+        "native_metadata": {
+          "scores": {
+            "entailment": 0.91829,
+            "neutral": 0.04501,
+            "contradiction": 0.0367
+          },
+          "context_window_count": 1
+        }
+      },
+      "stv_warnings": [
+        "NO_CONFIRMED_CONFLICT"
+      ]
+    }
+  ],
+  "minicheck": {
+    "model_name": "lytang/MiniCheck-Flan-T5-Large",
+    "pinned_revision": "96eafd01cee2d16cf81aaa2fb226b14f422a37b3",
+    "input_format": "predict: {doc}</s>{claim}",
+    "label_token_ids": [
+      3,
+      209
+    ],
+    "cached_locally": true,
+    "error": null,
+    "load_latency_ms": 527.52,
+    "official_example_validation": [
+      {
+        "case_id": "MC_OFFICIAL_1",
+        "expected_support": true,
+        "predicted_support": true,
+        "support_score": 0.980592,
+        "passed": true,
+        "latency_ms": 6707.668,
+        "input_token_count": 31,
+        "sentence_tokenizer": "regex_fallback_offline"
+      },
+      {
+        "case_id": "MC_OFFICIAL_2",
+        "expected_support": false,
+        "predicted_support": false,
+        "support_score": 0.007121,
+        "passed": true,
+        "latency_ms": 520.171,
+        "input_token_count": 28,
+        "sentence_tokenizer": "regex_fallback_offline"
+      },
+      {
+        "case_id": "MC_OFFICIAL_3",
+        "expected_support": true,
+        "predicted_support": true,
+        "support_score": 0.9796,
+        "passed": true,
+        "latency_ms": 139.654,
+        "input_token_count": 33,
+        "sentence_tokenizer": "regex_fallback_offline"
+      }
+    ],
+    "official_examples_all_passed": true,
+    "results": [
+      {
+        "verifier_name": "MiniCheck-Flan-T5-Large",
+        "model_revision": "96eafd01cee2d16cf81aaa2fb226b14f422a37b3",
+        "claim_id": "SMK_SUP",
+        "support_score": 0.673026,
+        "contradiction_score": null,
+        "predicted_support": true,
+        "verdict": "supported",
+        "evidence_ids": [
+          "SMK_SUP"
+        ],
+        "input_token_count": 40,
+        "truncated": false,
+        "latency_ms": 124.255,
+        "error": null,
+        "native_metadata": {
+          "threshold": 0.5,
+          "device": "cpu",
+          "input_format": "predict: {doc}</s>{claim}",
+          "label_token_ids": [
+            3,
+            209
+          ],
+          "chunk_size_words": 500,
+          "num_chunks": 1,
+          "support_prob_per_chunk": [
+            0.673026
+          ],
+          "sentence_tokenizer": "regex_fallback_offline"
+        }
+      },
+      {
+        "verifier_name": "MiniCheck-Flan-T5-Large",
+        "model_revision": "96eafd01cee2d16cf81aaa2fb226b14f422a37b3",
+        "claim_id": "SMK_UNSUP",
+        "support_score": 0.047511,
+        "contradiction_score": null,
+        "predicted_support": false,
+        "verdict": "unsupported",
+        "evidence_ids": [
+          "SMK_UNSUP"
+        ],
+        "input_token_count": 40,
+        "truncated": false,
+        "latency_ms": 120.249,
+        "error": null,
+        "native_metadata": {
+          "threshold": 0.5,
+          "device": "cpu",
+          "input_format": "predict: {doc}</s>{claim}",
+          "label_token_ids": [
+            3,
+            209
+          ],
+          "chunk_size_words": 500,
+          "num_chunks": 1,
+          "support_prob_per_chunk": [
+            0.047511
+          ],
+          "sentence_tokenizer": "regex_fallback_offline"
+        }
+      },
+      {
+        "verifier_name": "MiniCheck-Flan-T5-Large",
+        "model_revision": "96eafd01cee2d16cf81aaa2fb226b14f422a37b3",
+        "claim_id": "SMK_UNIT_EQ",
+        "support_score": 0.079703,
+        "contradiction_score": null,
+        "predicted_support": false,
+        "verdict": "unsupported",
+        "evidence_ids": [
+          "SMK_UNIT_EQ"
+        ],
+        "input_token_count": 39,
+        "truncated": false,
+        "latency_ms": 130.529,
+        "error": null,
+        "native_metadata": {
+          "threshold": 0.5,
+          "device": "cpu",
+          "input_format": "predict: {doc}</s>{claim}",
+          "label_token_ids": [
+            3,
+            209
+          ],
+          "chunk_size_words": 500,
+          "num_chunks": 1,
+          "support_prob_per_chunk": [
+            0.079703
+          ],
+          "sentence_tokenizer": "regex_fallback_offline"
+        }
+      },
+      {
+        "verifier_name": "MiniCheck-Flan-T5-Large",
+        "model_revision": "96eafd01cee2d16cf81aaa2fb226b14f422a37b3",
+        "claim_id": "SMK_UNIT_BAD",
+        "support_score": 0.420092,
+        "contradiction_score": null,
+        "predicted_support": false,
+        "verdict": "unsupported",
+        "evidence_ids": [
+          "SMK_UNIT_BAD"
+        ],
+        "input_token_count": 39,
+        "truncated": false,
+        "latency_ms": 125.683,
+        "error": null,
+        "native_metadata": {
+          "threshold": 0.5,
+          "device": "cpu",
+          "input_format": "predict: {doc}</s>{claim}",
+          "label_token_ids": [
+            3,
+            209
+          ],
+          "chunk_size_words": 500,
+          "num_chunks": 1,
+          "support_prob_per_chunk": [
+            0.420092
+          ],
+          "sentence_tokenizer": "regex_fallback_offline"
+        }
+      },
+      {
+        "verifier_name": "MiniCheck-Flan-T5-Large",
+        "model_revision": "96eafd01cee2d16cf81aaa2fb226b14f422a37b3",
+        "claim_id": "SMK_MOD_STR",
+        "support_score": 0.079646,
+        "contradiction_score": null,
+        "predicted_support": false,
+        "verdict": "unsupported",
+        "evidence_ids": [
+          "SMK_MOD_STR"
+        ],
+        "input_token_count": 28,
+        "truncated": false,
+        "latency_ms": 120.562,
+        "error": null,
+        "native_metadata": {
+          "threshold": 0.5,
+          "device": "cpu",
+          "input_format": "predict: {doc}</s>{claim}",
+          "label_token_ids": [
+            3,
+            209
+          ],
+          "chunk_size_words": 500,
+          "num_chunks": 1,
+          "support_prob_per_chunk": [
+            0.079646
+          ],
+          "sentence_tokenizer": "regex_fallback_offline"
+        }
+      },
+      {
+        "verifier_name": "MiniCheck-Flan-T5-Large",
+        "model_revision": "96eafd01cee2d16cf81aaa2fb226b14f422a37b3",
+        "claim_id": "SMK_REL_BAD",
+        "support_score": 0.061195,
+        "contradiction_score": null,
+        "predicted_support": false,
+        "verdict": "unsupported",
+        "evidence_ids": [
+          "SMK_REL_BAD"
+        ],
+        "input_token_count": 50,
+        "truncated": false,
+        "latency_ms": 124.114,
+        "error": null,
+        "native_metadata": {
+          "threshold": 0.5,
+          "device": "cpu",
+          "input_format": "predict: {doc}</s>{claim}",
+          "label_token_ids": [
+            3,
+            209
+          ],
+          "chunk_size_words": 500,
+          "num_chunks": 1,
+          "support_prob_per_chunk": [
+            0.061195
+          ],
+          "sentence_tokenizer": "regex_fallback_offline"
+        }
+      },
+      {
+        "verifier_name": "MiniCheck-Flan-T5-Large",
+        "model_revision": "96eafd01cee2d16cf81aaa2fb226b14f422a37b3",
+        "claim_id": "SMK_ASN_OK",
+        "support_score": 0.041618,
+        "contradiction_score": null,
+        "predicted_support": false,
+        "verdict": "unsupported",
+        "evidence_ids": [
+          "SMK_ASN_OK"
+        ],
+        "input_token_count": 89,
+        "truncated": false,
+        "latency_ms": 149.744,
+        "error": null,
+        "native_metadata": {
+          "threshold": 0.5,
+          "device": "cpu",
+          "input_format": "predict: {doc}</s>{claim}",
+          "label_token_ids": [
+            3,
+            209
+          ],
+          "chunk_size_words": 500,
+          "num_chunks": 1,
+          "support_prob_per_chunk": [
+            0.041618
+          ],
+          "sentence_tokenizer": "regex_fallback_offline"
+        }
+      },
+      {
+        "verifier_name": "MiniCheck-Flan-T5-Large",
+        "model_revision": "96eafd01cee2d16cf81aaa2fb226b14f422a37b3",
+        "claim_id": "SMK_HEADER",
+        "support_score": 0.106757,
+        "contradiction_score": null,
+        "predicted_support": false,
+        "verdict": "unsupported",
+        "evidence_ids": [
+          "SMK_HEADER"
+        ],
+        "input_token_count": 42,
+        "truncated": false,
+        "latency_ms": 129.529,
+        "error": null,
+        "native_metadata": {
+          "threshold": 0.5,
+          "device": "cpu",
+          "input_format": "predict: {doc}</s>{claim}",
+          "label_token_ids": [
+            3,
+            209
+          ],
+          "chunk_size_words": 500,
+          "num_chunks": 1,
+          "support_prob_per_chunk": [
+            0.106757
+          ],
+          "sentence_tokenizer": "regex_fallback_offline"
+        }
+      }
+    ],
+    "model_revision": "96eafd01cee2d16cf81aaa2fb226b14f422a37b3"
+  }
+}

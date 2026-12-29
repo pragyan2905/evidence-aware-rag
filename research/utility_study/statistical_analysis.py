@@ -7,10 +7,18 @@ strict paired correctness, and pairwise ranking accuracy.
 """
 
 import math
+from itertools import groupby
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-from research.evaluation.statistical_tests import grouped_paired_bootstrap_ci, mcnemar_test
-from research.v3.evaluation import clopper_pearson_one_sided_upper
+def __getattr__(name: str):
+    # Keep historical re-exports available without loading unrelated runners.
+    if name in ("grouped_paired_bootstrap_ci", "mcnemar_test"):
+        from research.evaluation import statistical_tests
+        return getattr(statistical_tests, name)
+    if name == "clopper_pearson_one_sided_upper":
+        from research.v3.evaluation import clopper_pearson_one_sided_upper
+        return clopper_pearson_one_sided_upper
+    raise AttributeError(name)
 
 
 def holm_bonferroni(p_values: Sequence[float]) -> List[float]:
@@ -63,10 +71,13 @@ def binary_auprc(labels: Sequence[int], scores: Sequence[float]) -> Optional[flo
     paired = sorted(zip(scores, labels), key=lambda x: x[0], reverse=True)
     tp = 0
     ap = 0.0
-    for idx, (_s, y) in enumerate(paired, start=1):
-        if y == 1:
-            tp += 1
-            ap += tp / idx
+    retrieved = 0
+    for _, group in groupby(paired, key=lambda item: item[0]):
+        block = list(group)
+        new_tp = sum(y for _, y in block)
+        tp += new_tp
+        retrieved += len(block)
+        ap += new_tp * tp / retrieved
     return round(ap / total_pos, 6)
 
 

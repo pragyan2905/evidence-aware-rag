@@ -64,7 +64,7 @@ def _validate_variant_rows(
             raise ValueError(f"Evidence ablation gate failed: duplicate (claim_id, variant_id)={cv}.")
         seen_claim_variant.add(cv)
         st = r.get("sufficiency_status") or r.get("annotation_status")
-        if require_verified and st not in ("verified_sufficient", "verified_insufficient", "verified"):
+        if require_verified and st not in ("verified_sufficient", "verified_insufficient"):
             unverified.append(rec_id)
     if unverified:
         raise ValueError(
@@ -121,8 +121,11 @@ def run_evidence_ablation(
     allow_unverified_dev_only: bool = False,
     limit_claims: Optional[int] = None,
     local_files_only: bool = True,
+    split: Optional[str] = None,
 ) -> Dict[str, Any]:
     rows = [json.loads(l) for l in variants_path.read_text(encoding="utf-8").splitlines() if l.strip()]
+    if split:
+        rows = [row for row in rows if row.get("split") == split]
     if variant_ids_filter:
         allowed = set(variant_ids_filter)
         rows = [r for r in rows if r.get("variant_id") in allowed]
@@ -170,6 +173,8 @@ def run_evidence_ablation(
 
     for vname in verifier_names:
         verifier = _build_verifier(vname, local_files_only=local_files_only, shared_deb=shared_deb)
+        if isinstance(verifier, MiniCheckVerifierAdapter):
+            verifier.allow_diagnostic_tokenizer = allow_unverified_dev_only
         t0 = time.perf_counter()
         load_err: Optional[str] = None
         try:
@@ -190,10 +195,13 @@ def run_evidence_ablation(
             meta = {
                 "chunk_id": ev_ids[0],
                 "evidence_ids": ev_ids,
+                "evidence_chunks": r.get("evidence_chunks", []),
                 "ts_number": r.get("ts_number", ""),
                 "release_version": r.get("evidence_release", ""),
                 "source_clause_id": r.get("source_clause_id", ""),
             }
+            if load_err and not allow_unverified_dev_only:
+                raise RuntimeError(f"{vname}: {load_err}")
             if load_err:
                 from research.utility_study.schemas import ClaimVerificationOutput
                 out = ClaimVerificationOutput(
@@ -204,8 +212,10 @@ def run_evidence_ablation(
                     error=load_err,
                 )
             else:
-                out = verifier.verify(rec_id, ctext, r["evidence_text"], meta)
+                out = verifier.verify("claim", ctext, r["evidence_text"], meta)
 
+            if not allow_unverified_dev_only and (out.error or out.predicted_support is None):
+                raise RuntimeError(f"{vname} inference failed on {rec_id}: {out.error or out.verdict}")
             parent_gold = gold_by_claim.get(cid, {})
             parent_lbl = parent_gold.get("strict_technical_fidelity_label") or parent_gold.get("expected_verification")
             tr = {
@@ -216,6 +226,8 @@ def run_evidence_ablation(
                 "variant_id": vid,
                 "sufficiency_status": r.get("sufficiency_status"),
                 "char_length": r.get("char_length", len(r["evidence_text"])),
+                "variant_support_label": r.get("variant_support_label"),
+                "dependency_cluster": r.get("dependency_cluster"),
                 "predicted_support": out.predicted_support,
                 "support_score": out.support_score,
                 "contradiction_score": out.contradiction_score,
@@ -226,7 +238,7 @@ def run_evidence_ablation(
                 "latency_ms": out.latency_ms,
                 "error": out.error,
                 "parent_gold_label_reference_only": parent_lbl,
-                "parent_label_preserved_verified": (r.get("sufficiency_status") == "verified_sufficient"),
+                "parent_label_preserved_verified": r.get("parent_label_preserved_verified"),
             }
             v_traces.append(tr)
             all_traces.append(tr)
@@ -238,7 +250,12 @@ def run_evidence_ablation(
         for vid, grp in sorted(by_vid.items()):
             ev = [x for x in grp if x["predicted_support"] is not None]
             scores = [x["support_score"] for x in ev if x["support_score"] is not None]
+            labelled = [x for x in ev if x["sufficiency_status"] in ("verified_sufficient", "verified_insufficient")
+                        and x["variant_support_label"] in ("entailed", "partially_supported", "contradicted", "not_stated", "ambiguous")]
             per_variant[vid] = {
+                "n_variant_gold_scored": len(labelled),
+                "variant_gold_accuracy": (sum(x["predicted_support"] == (x["variant_support_label"] == "entailed")
+                                              for x in labelled) / len(labelled)) if labelled else None,
                 "n_rows": len(grp),
                 "n_evaluable": len(ev),
                 "predicted_support_rate": round(sum(1 for x in ev if x["predicted_support"]) / len(ev), 4) if ev else None,
@@ -284,6 +301,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Fail-closed evidence-representation ablation runner.")
     parser.add_argument("--variants", type=Path, required=True)
     parser.add_argument("--verifiers", type=str, default="DeBERTa,MiniCheck")
+    parser.add_argument("--split", choices=["dev", "calibration", "test"])
     parser.add_argument("--variant-ids", type=str, default=None)
     parser.add_argument("--gold-dataset", type=Path, default=None)
     parser.add_argument("--output", type=Path, required=True)
@@ -298,6 +316,7 @@ def main() -> None:
         output_path=args.output,
         verifier_names=vlist,
         variant_ids_filter=vf,
+        split=args.split,
         gold_dataset_path=args.gold_dataset,
         allow_unverified_dev_only=args.allow_unverified_dev_only,
         limit_claims=args.limit_claims,

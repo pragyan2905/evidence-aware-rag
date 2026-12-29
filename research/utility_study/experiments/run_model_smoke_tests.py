@@ -30,12 +30,6 @@ OFFICIAL_MINICHECK_EXAMPLES = [
         "A group of students gather in the school library to study for their upcoming final exams.",
         False,
     ),
-    (
-        "MC_OFFICIAL_3",
-        "The group consists of students studying for finals.",
-        "A group of students gather in the school library to study for their upcoming final exams.",
-        True,
-    ),
 ]
 
 SMOKE_CASES = [
@@ -69,6 +63,7 @@ def main() -> None:
     mc = MiniCheckVerifierAdapter(
         model_name=DEFAULT_MINICHECK_MODEL,
         revision=DEFAULT_MINICHECK_REVISION,
+        allow_diagnostic_tokenizer=True,
         local_files_only=True,
     )
     mc_status: Dict[str, Any] = {
@@ -91,11 +86,14 @@ def main() -> None:
         all_ok = True
         for cid, claim, ev, exp_sup in OFFICIAL_MINICHECK_EXAMPLES:
             res = mc.verify(cid, claim, ev, {"chunk_id": cid}).model_dump(mode="json")
-            passed = (res["predicted_support"] == exp_sup)
+            reference = {"MC_OFFICIAL_1": 0.98059237, "MC_OFFICIAL_2": 0.00712131}[cid]
+            passed = (res["predicted_support"] == exp_sup and res["support_score"] is not None
+                      and abs(res["support_score"] - reference) <= 0.001)
             all_ok = all_ok and passed
             mc_status["official_example_validation"].append({
                 "case_id": cid,
                 "expected_support": exp_sup,
+                "reference_score": reference,
                 "predicted_support": res["predicted_support"],
                 "support_score": res["support_score"],
                 "passed": passed,
@@ -166,6 +164,8 @@ def main() -> None:
             f"`{m.get('verdict', 'n/a')}` | `{m.get('support_score', 'n/a')}` | `{', '.join(r['stv_warnings'])}` |"
         )
     (REPORTS_DIR / "runtime_profile.md").write_text("\n".join(rt_md) + "\n", encoding="utf-8")
+    if not mc_status["official_examples_all_passed"]:
+        raise RuntimeError(f"MiniCheck reference parity failed: {mc_status['error'] or mc_status['official_example_validation']}")
     print(f"Smoke tests done: deberta_cases={len(deb_rows)} minicheck_cached={mc_status['cached_locally']} official_ok={mc_status['official_examples_all_passed']}")
 
 

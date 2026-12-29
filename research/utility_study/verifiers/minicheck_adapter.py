@@ -10,8 +10,8 @@ Matches the official Liyan06/MiniCheck `minicheck/inference.py` implementation f
   - Document chunking: split document on newlines, sentence-tokenize each block while
     preserving newlines, group sentences into chunks of up to `chunk_size` whitespace words
     (default 500), evaluate each `(chunk, claim)` pair, and aggregate with `max` support prob.
-  - Offline safety: uses NLTK `sent_tokenize` when local `punkt` data is available and falls
-    back cleanly to a deterministic regex sentence splitter without attempting downloads.
+  - Offline safety: uses NLTK `sent_tokenize` when local `punkt` data is available and requires
+    those resources in standard evaluation. Dev diagnostics can explicitly allow a regex fallback.
   - Low support probability is NEVER conflated with explicit logical contradiction.
   - Revision is pinned by default to `DEFAULT_MINICHECK_REVISION` for reproducibility.
 """
@@ -42,7 +42,7 @@ def _fallback_sent_tokenize(block: str) -> List[str]:
     return parts or [text]
 
 
-def sent_tokenize_with_newlines(text: str) -> Tuple[List[str], str]:
+def sent_tokenize_with_newlines(text: str, allow_fallback: bool = False) -> Tuple[List[str], str]:
     """
     Mirrors `sent_tokenize_with_newlines` in official `minicheck/inference.py`.
     Returns `(tokenized_text, tokenizer_backend)`.
@@ -53,10 +53,9 @@ def sent_tokenize_with_newlines(text: str) -> Tuple[List[str], str]:
 
         tokenized_blocks = [nltk_sent_tokenize(block) for block in blocks]
         backend = "nltk_sent_tokenize"
-    except LookupError:
-        tokenized_blocks = [_fallback_sent_tokenize(block) for block in blocks]
-        backend = "regex_fallback_offline"
-    except Exception:
+    except (ImportError, LookupError) as exc:
+        if not allow_fallback:
+            raise RuntimeError("Official MiniCheck chunking requires the local NLTK English Punkt resources.") from exc
         tokenized_blocks = [_fallback_sent_tokenize(block) for block in blocks]
         backend = "regex_fallback_offline"
 
@@ -67,11 +66,11 @@ def sent_tokenize_with_newlines(text: str) -> Tuple[List[str], str]:
     return tokenized_text[:-1], backend
 
 
-def chunk_document_words(doc: str, chunk_size: int = DEFAULT_CHUNK_SIZE_WORDS) -> Tuple[List[str], str]:
+def chunk_document_words(doc: str, chunk_size: int = DEFAULT_CHUNK_SIZE_WORDS, *, allow_fallback: bool = False) -> Tuple[List[str], str]:
     """
     Mirrors the `flan-t5-large` whitespace word-count chunking in official `minicheck/inference.py`.
     """
-    doc_sents, backend = sent_tokenize_with_newlines(doc)
+    doc_sents, backend = sent_tokenize_with_newlines(doc, allow_fallback=allow_fallback)
     doc_sents = doc_sents or [""]
 
     chunks_out: List[str] = []
@@ -91,7 +90,9 @@ def chunk_document_words(doc: str, chunk_size: int = DEFAULT_CHUNK_SIZE_WORDS) -
 
     doc_chunks = [c.replace(" \n ", "\n").strip() for c in chunks_out]
     doc_chunks = [c for c in doc_chunks if c != ""]
-    return (doc_chunks or [""]), backend
+    if not doc_chunks:
+        raise ValueError("MiniCheck requires nonempty document evidence")
+    return doc_chunks, backend
 
 
 def format_minicheck_flan_t5_input(doc_chunk: str, claim_text: str, eos_token: str = "</s>") -> str:
@@ -112,7 +113,9 @@ class MiniCheckVerifierAdapter(ClaimVerifier):
         batch_size: int = DEFAULT_BATCH_SIZE,
         default_threshold: float = 0.5,
         local_files_only: bool = True,
+        allow_diagnostic_tokenizer: bool = False,
     ):
+        self.allow_diagnostic_tokenizer = allow_diagnostic_tokenizer
         self.model_name = model_name
         self.revision = revision
         self.device = device
@@ -140,6 +143,7 @@ class MiniCheckVerifierAdapter(ClaimVerifier):
             if self.revision:
                 kwargs["revision"] = self.revision
 
+            sent_tokenize_with_newlines("Resource check.", self.allow_diagnostic_tokenizer)
             self._tokenizer = AutoTokenizer.from_pretrained(self.model_name, **kwargs)
             self._model = AutoModelForSeq2SeqLM.from_pretrained(self.model_name, **kwargs)
             self._model.to(self.device)
@@ -194,7 +198,7 @@ class MiniCheckVerifierAdapter(ClaimVerifier):
                 label_logits = logits[:, label_ids.to(self.device)].cpu()
                 label_probs = self._torch.nn.functional.softmax(label_logits, dim=-1)
                 for p in label_probs[:, 1].tolist():
-                    probs_per_chunk.append(round(float(p), 6))
+                    probs_per_chunk.append(float(p))
 
         max_prob = max(probs_per_chunk) if probs_per_chunk else 0.0
         return max_prob, probs_per_chunk, max_full_len, any_truncated
@@ -228,9 +232,9 @@ class MiniCheckVerifierAdapter(ClaimVerifier):
 
         t0 = time.perf_counter()
         try:
-            doc_chunks, sent_backend = chunk_document_words(evidence_text, chunk_size=self.chunk_size)
+            doc_chunks, sent_backend = chunk_document_words(evidence_text, chunk_size=self.chunk_size, allow_fallback=self.allow_diagnostic_tokenizer)
             max_prob, probs_per_chunk, max_full_len, any_truncated = self._score_chunks(doc_chunks, claim_text)
-            pred = max_prob >= self.default_threshold
+            pred = max_prob > self.default_threshold
             lat = round((time.perf_counter() - t0) * 1000.0, 3)
             return ClaimVerificationOutput(
                 verifier_name=self.name,

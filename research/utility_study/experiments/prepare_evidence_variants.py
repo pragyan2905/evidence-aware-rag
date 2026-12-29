@@ -2,6 +2,7 @@
 
 import json
 from research.utility_study.configs import DATA_DIR, REPORTS_DIR
+from research.utility_study.annotation_validation import build_leak_free_verifier_input
 from research.utility_study.evidence_variants import build_evidence_variants
 
 
@@ -28,6 +29,7 @@ def main() -> None:
             claim_text=c["claim_text"],
             evidence_text=ev_text,
             source_chunk_ids=cids,
+            source_chunks=build_leak_free_verifier_input(c)["evidence"],
         )
         for v in vs:
             d = v.model_dump(mode="json")
@@ -36,6 +38,9 @@ def main() -> None:
             seen_ids.add(rec_id)
             d["variant_record_id"] = rec_id
             d["split"] = "dev"
+            d["variant_support_label"] = None
+            d["parent_label_preserved_verified"] = None
+            d["dependency_cluster"] = c["dependency_cluster"]
             d["claim_text"] = c["claim_text"]
             d["ts_number"] = c.get("ts_number", "")
             d["evidence_release"] = c.get("evidence_release", "")
@@ -58,7 +63,7 @@ def main() -> None:
             f"### `{r['variant_record_id']}` (`{r['char_length']}` chars | `status={r['sufficiency_status']}`)",
             f"- **Claim:** {r['claim_text']}",
             "```text",
-            r["evidence_text"][:700],
+            r["evidence_text"],
             "```",
             "",
         ])
