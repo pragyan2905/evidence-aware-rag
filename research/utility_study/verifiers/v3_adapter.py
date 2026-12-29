@@ -2,11 +2,11 @@
 
 import time
 from pathlib import Path
-from types import SimpleNamespace
 from typing import Any, Dict, Optional
 from research.utility_study.configs import REPO_ROOT
 from research.utility_study.schemas import ClaimVerificationOutput
 from research.utility_study.verifiers.base import ClaimVerifier
+from research.utility_study.verifiers.chunk_utils import build_pipeline_chunks
 from research.v3.pipeline import run_v3_pipeline
 from research.v3.schemas import V3ConfigPolicy
 from research.verification.nli_verifier import LocalNLIVerifier
@@ -31,21 +31,13 @@ class V3VerifierAdapter(ClaimVerifier):
         metadata: Optional[Dict[str, Any]] = None,
     ) -> ClaimVerificationOutput:
         meta = metadata or {}
-        cid = meta.get("chunk_id", f"chunk_{claim_id}")
-        ch = SimpleNamespace(
-            text=evidence_text,
-            metadata=SimpleNamespace(
-                chunk_id=cid,
-                ts_number=meta.get("ts_number", ""),
-                release_version=meta.get("release_version", ""),
-                clause_id=meta.get("source_clause_id", ""),
-            ),
-        )
+        chunks, ev_ids = build_pipeline_chunks(claim_id, evidence_text, meta)
+        cite_str = " ".join(f"[{c}]" for c in ev_ids)
         t0 = time.perf_counter()
         rep = run_v3_pipeline(
             question=meta.get("question", claim_text),
-            answer=f"{claim_text} [{cid}]",
-            evidence_chunks=[ch],
+            answer=f"{claim_text} {cite_str}",
+            evidence_chunks=chunks,
             policy=self.policy,
             nli_verifier=self.nli,
         )
@@ -60,7 +52,7 @@ class V3VerifierAdapter(ClaimVerifier):
             contradiction_score=None,
             predicted_support=accepted,
             verdict=rep.selective_answer.decision.value,
-            evidence_ids=[cid],
+            evidence_ids=ev_ids,
             latency_ms=lat,
             native_metadata={"fusion_rules": fusion_rules},
         )

@@ -206,3 +206,86 @@ def test_audit_updates_metadata_dual_labels_and_leak_prevention():
     c3 = next(r for r in rows if r["stress_id"] == "ST_Q055_Q-055_C3_INEQ")
     strict_sup, log_sup = get_dual_evaluation_targets(c3)
     assert strict_sup is False and log_sup is True
+
+
+def test_minicheck_official_protocol_and_chunking():
+    from research.utility_study.verifiers.minicheck_adapter import (
+        NO_SUPPORT_TOKEN_ID,
+        SUPPORT_TOKEN_ID,
+        chunk_document_words,
+        format_minicheck_flan_t5_input,
+    )
+
+    assert NO_SUPPORT_TOKEN_ID == 3
+    assert SUPPORT_TOKEN_ID == 209
+    assert format_minicheck_flan_t5_input("Doc text.", "Claim text.", eos_token="</s>") == "predict: Doc text.</s>Claim text."
+    long_doc = "\n".join([f"Sentence number {i} contains technical parameters." for i in range(60)])
+    chunks, _backend = chunk_document_words(long_doc, chunk_size=40)
+    assert len(chunks) > 1
+    assert all(len(c.split()) <= 50 for c in chunks)
+
+
+def test_runners_fail_closed_on_test_and_unverified_variants(tmp_path):
+    from research.utility_study.configs import DATA_DIR
+    from research.utility_study.experiments.run_controlled_evaluation import run_controlled_evaluation
+    from research.utility_study.experiments.run_evidence_ablation import _validate_variant_rows
+
+    # Must NEVER allow unverified override on split='test'
+    with pytest.raises(ValueError, match="strictly prohibited outside split='dev'"):
+        run_controlled_evaluation(
+            dataset_path=DATA_DIR / "controlled_stress_canonical_draft.jsonl",
+            output_path=tmp_path / "should_fail.json",
+            split="test",
+            verifier_names=("E1",),
+            allow_unverified_dev_only=True,
+        )
+
+    # Must reject unverified evidence variants by default
+    with pytest.raises(ValueError, match="unverified evidence variants"):
+        _validate_variant_rows([
+            {"claim_id": "C1", "variant_id": "G1", "sufficiency_status": "draft_unverified_needs_check"}
+        ], require_verified=True)
+
+    # Must reject duplicate variant IDs
+    with pytest.raises(ValueError, match="duplicate"):
+        _validate_variant_rows([
+            {"claim_id": "C1", "variant_id": "G0", "variant_record_id": "C1__G0", "sufficiency_status": "verified_sufficient"},
+            {"claim_id": "C1", "variant_id": "G0", "variant_record_id": "C1__G0", "sufficiency_status": "verified_sufficient"},
+        ], require_verified=True)
+
+
+def test_q055_q010_and_semantic_abstention_classifications():
+    from research.utility_study.configs import DATA_DIR, REPORTS_DIR
+
+    rows = {
+        json.loads(l)["stress_id"]: json.loads(l)
+        for l in (DATA_DIR / "controlled_stress_canonical_draft.jsonl").read_text(encoding="utf-8").splitlines()
+        if l.strip()
+    }
+    assert rows["ST_Q010_Q-010_C3_ELSE"]["strict_technical_fidelity_label"] == "contradicted"
+    assert rows["ST_Q055_Q-055_C2_INEQ"]["strict_technical_fidelity_label"] == "partially_supported"
+    assert rows["ST_Q055_Q-055_C4_ELSE_RUN"]["strict_technical_fidelity_label"] == "partially_supported"
+
+    sem_md = (REPORTS_DIR / "semantic_abstention_review.md").read_text(encoding="utf-8")
+    assert "`FTST-001` | `UNQUALIFIED_WRONG_RELEASE_ANSWER`" in sem_md
+    assert "`FTST-005` | `EXPLICIT_INSUFFICIENCY_DISCLOSURE`" in sem_md
+    for q in ("FTST-002", "FTST-003", "FTST-004", "FTST-006"):
+        assert f"`{q}` | `QUALIFIED_OTHER_RELEASE_INFORMATION`" in sem_md
+
+
+def test_dev_smoke_outputs_and_zero_discrepancy_exports():
+    from research.utility_study.configs import DATA_DIR, RESULTS_DIR
+
+    dist = json.loads((DATA_DIR / "stress_benchmark_distribution.json").read_text(encoding="utf-8"))
+    assert dist["total_cases"] == 187
+    assert dist["contrastive_pairs"] == 89
+    assert dist["zero_export_discrepancies"] is True
+
+    ce = json.loads((RESULTS_DIR / "dev_smoke_controlled_eval.json").read_text(encoding="utf-8"))
+    assert ce["split"] == "dev"
+    assert ce["unverified_dev_diagnostic_mode"] is True
+    assert set(ce["results"].keys()) == {"E1", "DeBERTa-MNLI", "MiniCheck-Flan-T5-Large", "E5_v2", "V3_cal_C12"}
+
+    ea = json.loads((RESULTS_DIR / "dev_smoke_evidence_ablation.json").read_text(encoding="utf-8"))
+    assert ea["n_evaluated_rows"] == 12
+    assert set(ea["results"].keys()) == {"DeBERTa-MNLI", "MiniCheck-Flan-T5-Large"}

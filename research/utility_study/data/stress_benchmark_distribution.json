@@ -1,12 +1,9 @@
 {
   "total_cases": 187,
   "unique_parent_questions": 22,
-  "raw_source_groups": 22,
-  "independent_dependency_clusters": 21,
+  "unique_source_groups": 21,
   "contrastive_pairs": 89,
-  "superficial_paraphrases_flagged": 19,
-  "meaningful_subset_count": 168,
-  "release_metadata_discrepancies_resolved": 31,
+  "superficial_paraphrases_excluded_from_meaningful": 19,
   "by_split": {
     "dev": 45,
     "calibration": 50,
@@ -45,5 +42,13 @@
   },
   "annotation_status": {
     "draft_unverified": 187
-  }
+  },
+  "shortcut_diagnostics": {
+    "positive_mean_jaccard": 0.3119,
+    "negative_mean_jaccard": 0.3337,
+    "positive_mean_char_len": 211.7,
+    "negative_mean_char_len": 238.5
+  },
+  "flagged_count": 0,
+  "zero_export_discrepancies": true
 }

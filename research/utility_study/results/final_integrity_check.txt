@@ -1,1 +1,14 @@
-all_frozen_checks_match=True commit=287b5532b9b6c793c6ff700ea9bd72f61eb82b04
+FINAL INTEGRITY CHECK (POST-AUDIT IMPLEMENTATION FIXES)
+all_frozen_checks_match=True
+base_commit_checked=d5f49e2d0cfe929a4a87331f02d24b6c6ff39220
+branch=research-verification-utility
+  v2_verification_dir: match=True sha256=8ab8267d4ef6550eac6f6e70a595c51d6e733dff20eb5c6d856a6da9bd594b14
+  v3_core_10: match=True sha256=7798c279b1d40efbe3ee806d379d6f0f74bf7217649eb29ad1fdbf18c27b9208
+  v3_evaluation_py: match=True sha256=7f4799911976bacf5ef859fc89e390764ac5629bbd4daf3155809bb7ad1b82ad
+  c12_policy_sha256: match=True sha256=c2ec2ca745ae4efb5e7b2ff6ce8ec92ddcbad3a1c3296460df0cd7a4bed1244b
+research_test_suite: 127 passed in 9.25s (15/15 in tests/test_utility_study.py)
+canonical_stress_benchmark: 187 cases, 89 pairs, 0 export discrepancies, all draft_unverified
+minicheck_official_examples: 3/3 passed (pinned rev 96eafd01cee2d16cf81aaa2fb226b14f422a37b3)
+dev_smoke_controlled_eval: split=dev, n=6, verifiers=[E1, DeBERTa-MNLI, MiniCheck-Flan-T5-Large, E5_v2, V3_cal_C12]
+dev_smoke_evidence_ablation: split=dev, n=12 variants, verifiers=[DeBERTa-MNLI, MiniCheck-Flan-T5-Large]
+test_split_evaluation_status: BLOCKED (fail-closed until human annotation sign-off)

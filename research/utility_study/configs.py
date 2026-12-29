@@ -49,4 +49,5 @@ DEFAULT_TRANSITION_PAIRS = [
 
 # Official MiniCheck candidate & fallback
 DEFAULT_MINICHECK_MODEL = "lytang/MiniCheck-Flan-T5-Large"
+DEFAULT_MINICHECK_REVISION = "96eafd01cee2d16cf81aaa2fb226b14f422a37b3"
 FALLBACK_HHEM_MODEL = "vectara/hallucination_evaluation_model"

@@ -1,0 +1,171 @@
+{
+  "gate": {
+    "gate_passed": true,
+    "n_rows": 60,
+    "unique_claims": 15,
+    "unique_variant_types": [
+      "G0",
+      "G1",
+      "G2",
+      "G3"
+    ],
+    "require_verified": false
+  },
+  "variants_path": "research/utility_study/data/dev_evidence_variants_g0_g3_draft.jsonl",
+  "n_evaluated_rows": 12,
+  "verifiers_requested": [
+    "DeBERTa",
+    "MiniCheck"
+  ],
+  "unverified_dev_diagnostic_mode": true,
+  "sufficiency_caveat": "Shortened or reconstructed evidence variants (G1-G3) are NOT assumed to preserve parent gold support labels unless human-verified as `verified_sufficient`.",
+  "results": {
+    "DeBERTa-MNLI": {
+      "load_error": null,
+      "load_ms": 2085.76,
+      "per_variant": {
+        "G0": {
+          "n_rows": 3,
+          "n_evaluable": 3,
+          "predicted_support_rate": 0.3333,
+          "mean_support_score": 0.3338,
+          "mean_char_length": 395,
+          "mean_token_count": 103.7,
+          "truncated_count": 0,
+          "mean_latency_ms": 289.017,
+          "n_verified_sufficient": 0
+        },
+        "G1": {
+          "n_rows": 3,
+          "n_evaluable": 3,
+          "predicted_support_rate": 0.3333,
+          "mean_support_score": 0.3662,
+          "mean_char_length": 120.7,
+          "mean_token_count": 45.3,
+          "truncated_count": 0,
+          "mean_latency_ms": 127.724,
+          "n_verified_sufficient": 0
+        },
+        "G2": {
+          "n_rows": 3,
+          "n_evaluable": 3,
+          "predicted_support_rate": 0.3333,
+          "mean_support_score": 0.3496,
+          "mean_char_length": 147,
+          "mean_token_count": 50.3,
+          "truncated_count": 0,
+          "mean_latency_ms": 134.114,
+          "n_verified_sufficient": 0
+        },
+        "G3": {
+          "n_rows": 3,
+          "n_evaluable": 3,
+          "predicted_support_rate": 0.3333,
+          "mean_support_score": 0.345,
+          "mean_char_length": 204,
+          "mean_token_count": 63.3,
+          "truncated_count": 0,
+          "mean_latency_ms": 150.379,
+          "n_verified_sufficient": 0
+        }
+      },
+      "flip_matrix_vs_G0": {
+        "G0_to_G1": {
+          "stay_supported": 1,
+          "stay_unsupported": 2,
+          "supported_to_unsupported": 0,
+          "unsupported_to_supported": 0,
+          "total_paired": 3
+        },
+        "G0_to_G2": {
+          "stay_supported": 1,
+          "stay_unsupported": 2,
+          "supported_to_unsupported": 0,
+          "unsupported_to_supported": 0,
+          "total_paired": 3
+        },
+        "G0_to_G3": {
+          "stay_supported": 1,
+          "stay_unsupported": 2,
+          "supported_to_unsupported": 0,
+          "unsupported_to_supported": 0,
+          "total_paired": 3
+        }
+      }
+    },
+    "MiniCheck-Flan-T5-Large": {
+      "load_error": null,
+      "load_ms": 464.6,
+      "per_variant": {
+        "G0": {
+          "n_rows": 3,
+          "n_evaluable": 3,
+          "predicted_support_rate": 0.3333,
+          "mean_support_score": 0.3542,
+          "mean_char_length": 395,
+          "mean_token_count": 128.3,
+          "truncated_count": 0,
+          "mean_latency_ms": 2323.872,
+          "n_verified_sufficient": 0
+        },
+        "G1": {
+          "n_rows": 3,
+          "n_evaluable": 3,
+          "predicted_support_rate": 0.3333,
+          "mean_support_score": 0.3131,
+          "mean_char_length": 120.7,
+          "mean_token_count": 56,
+          "truncated_count": 0,
+          "mean_latency_ms": 189.044,
+          "n_verified_sufficient": 0
+        },
+        "G2": {
+          "n_rows": 3,
+          "n_evaluable": 3,
+          "predicted_support_rate": 0.3333,
+          "mean_support_score": 0.3407,
+          "mean_char_length": 147,
+          "mean_token_count": 62,
+          "truncated_count": 0,
+          "mean_latency_ms": 137.173,
+          "n_verified_sufficient": 0
+        },
+        "G3": {
+          "n_rows": 3,
+          "n_evaluable": 3,
+          "predicted_support_rate": 0.3333,
+          "mean_support_score": 0.3205,
+          "mean_char_length": 204,
+          "mean_token_count": 76,
+          "truncated_count": 0,
+          "mean_latency_ms": 142.572,
+          "n_verified_sufficient": 0
+        }
+      },
+      "flip_matrix_vs_G0": {
+        "G0_to_G1": {
+          "stay_supported": 1,
+          "stay_unsupported": 2,
+          "supported_to_unsupported": 0,
+          "unsupported_to_supported": 0,
+          "total_paired": 3
+        },
+        "G0_to_G2": {
+          "stay_supported": 1,
+          "stay_unsupported": 2,
+          "supported_to_unsupported": 0,
+          "unsupported_to_supported": 0,
+          "total_paired": 3
+        },
+        "G0_to_G3": {
+          "stay_supported": 1,
+          "stay_unsupported": 2,
+          "supported_to_unsupported": 0,
+          "unsupported_to_supported": 0,
+          "total_paired": 3
+        }
+      }
+    }
+  },
+  "traces_path": "research/utility_study/results/dev_smoke_evidence_ablation_traces.jsonl"
+}

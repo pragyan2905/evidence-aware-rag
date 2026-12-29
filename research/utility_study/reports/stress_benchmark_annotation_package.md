@@ -1,10 +1,10 @@
 # Controlled Technical Verification Benchmark — Blind Annotation Package (`n=187`, `draft_unverified`)
 
-> **Blind Rule:** Zero verifier predictions included. Review each mutation against verbatim source evidence and record approval/corrections in `stress_benchmark_review.csv`.
+> **Blind Rule:** Zero verifier predictions included. Regenerated directly from `controlled_stress_canonical_draft.jsonl` (`187` cases, `89` pairs, zero discrepancies).
 
 ---
 
-## Parent `Q-001_C1` (`ts38.323_cl4.3.1` | `split=dev` | `TS 38.323 Rel-17 cl.4.3.1`)
+## Parent `Q-001_C1` (`ts38.323_cl4.3.1` | `split=dev` | `TS 38.323` | `ev_rel=Rel-17` | `cl.4.3.1`)
 - **Source Evidence:**
   - `EV-001` (`TS 38.323`, `Rel-17`, `cl.4.3.1`):
     ```text
@@ -18,9 +18,9 @@ The PDCP layer provides its services to the RRC or SDAP layers. The following se
 The maximum supported size of a PDCP SDU is 9000 bytes. The maximum supported size of a PDCP Control PDU is 9000 bytes.
     ```
 - **Candidate Claims:**
-  - **`ST_Q001_Q-001_C1_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): The PDCP layer provides its services to the RRC or SDAP layers.
+  - **`ST_Q001_Q-001_C1_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): The PDCP layer provides its services to the RRC or SDAP layers.
 
-## Parent `Q-001_C2` (`ts38.323_cl4.3.1` | `split=dev` | `TS 38.323 Rel-17 cl.4.3.1`)
+## Parent `Q-001_C2` (`ts38.323_cl4.3.1` | `split=dev` | `TS 38.323` | `ev_rel=Rel-17` | `cl.4.3.1`)
 - **Source Evidence:**
   - `EV-001` (`TS 38.323`, `Rel-17`, `cl.4.3.1`):
     ```text
@@ -34,14 +34,14 @@ The PDCP layer provides its services to the RRC or SDAP layers. The following se
 The maximum supported size of a PDCP SDU is 9000 bytes. The maximum supported size of a PDCP Control PDU is 9000 bytes.
     ```
 - **Candidate Claims:**
-  - **`ST_Q001_Q-001_C2_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): The maximum supported size of a PDCP SDU is 9000 bytes.
-  - **`ST_Q001_Q-001_C2_CONV_BITS`** (`mutation=equivalent_conversion` | `expected=entailed` | `fidelity=preserved`): The maximum supported size of a PDCP SDU is 72000 bits.
-  - **`ST_Q001_Q-001_C2_NUM`** (`mutation=numeric_mismatch` | `expected=contradicted` | `fidelity=violated`): The maximum supported size of a PDCP SDU is 9002 bytes.
-  - **`ST_Q001_Q-001_C2_UNIT`** (`mutation=unit_mismatch` | `expected=contradicted` | `fidelity=violated`): The maximum supported size of a PDCP SDU is 9000 bits.
-  - **`ST_Q001_Q-001_C2_BND_MIN`** (`mutation=range_boundary_mismatch` | `expected=not_stated` | `fidelity=violated_extremum_swap`): The minimum supported size of a PDCP SDU is 9000 bytes.
-  - **`ST_Q001_Q-001_C2_PARA_DESC`** (`mutation=paraphrase` | `expected=entailed` | `fidelity=preserved`): The upper-limit supported size of a PDCP SDU is 9000 bytes.
+  - **`ST_Q001_Q-001_C2_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): The maximum supported size of a PDCP SDU is 9000 bytes.
+  - **`ST_Q001_Q-001_C2_CONV_BITS`** (`mutation=equivalent_conversion` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): The maximum supported size of a PDCP SDU is 72000 bits.
+  - **`ST_Q001_Q-001_C2_NUM`** (`mutation=numeric_mismatch` | `strict=contradicted` | `logical=contradicted` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): The maximum supported size of a PDCP SDU is 9002 bytes.
+  - **`ST_Q001_Q-001_C2_UNIT`** (`mutation=unit_mismatch` | `strict=contradicted` | `logical=contradicted` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): The maximum supported size of a PDCP SDU is 9000 bits.
+  - **`ST_Q001_Q-001_C2_BND_MIN`** (`mutation=range_boundary_mismatch` | `strict=not_stated` | `logical=not_stated` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): The minimum supported size of a PDCP SDU is 9000 bytes.
+  - **`ST_Q001_Q-001_C2_PARA_DESC`** (`mutation=paraphrase` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): The upper-limit supported size of a PDCP SDU is 9000 bytes.
 
-## Parent `Q-002_C1` (`ts38.331_cl5.5.2.3` | `split=dev` | `TS 38.331 Rel-17 cl.5.5.2.3`)
+## Parent `Q-002_C1` (`ts38.331_cl5.5.2.3` | `split=dev` | `TS 38.331` | `ev_rel=Rel-17` | `cl.5.5.2.3`)
 - **Source Evidence:**
   - `EV-002A` (`TS 38.331`, `Rel-17`, `cl.5.5.2.3`):
     ```text
@@ -89,35 +89,35 @@ NOTE 1:	If the measId associated with reportConfig for conditional reconfigurati
 4>	start timer T322 with the timer value set to 24 seconds for this measId.
     ```
 - **Candidate Claims:**
-  - **`ST_Q002_Q-002_C1_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): For each measId included in the received measIdToAddModList, a RedCap UE with 1 Rx branch shall start timer T321 with a value of 6 seconds when the associated reportType is reportCGI, the measObject concerns NR FR2, and useAutonomousGaps is included in the associated reportConfig.
-  - **`ST_Q002_Q-002_C1_PARA_MOD`** (`mutation=paraphrase` | `expected=entailed` | `fidelity=preserved`): For each measId included in the received measIdToAddModList, a RedCap UE with 1 Rx branch must start timer T321 with a value of 6 seconds when the associated reportType is reportCGI, the measObject concerns NR FR2, and useAutonomousGaps is included in the associated reportConfig.
-  - **`ST_Q002_Q-002_C1_CONV_MS`** (`mutation=equivalent_conversion` | `expected=entailed` | `fidelity=preserved`): For each measId included in the received measIdToAddModList, a RedCap UE with 1 Rx branch shall start timer T321 with a value of 6000 ms when the associated reportType is reportCGI, the measObject concerns NR FR2, and useAutonomousGaps is included in the associated reportConfig.
-  - **`ST_Q002_Q-002_C1_MOD_WEAK`** (`mutation=modality_weakening` | `expected=partially_supported` | `fidelity=violated`): For each measId included in the received measIdToAddModList, a RedCap UE with 1 Rx branch may start timer T321 with a value of 6 seconds when the associated reportType is reportCGI, the measObject concerns NR FR2, and useAutonomousGaps is included in the associated reportConfig.
-  - **`ST_Q002_Q-002_C1_NEG`** (`mutation=negation_mismatch` | `expected=contradicted` | `fidelity=violated`): For each measId included in the received measIdToAddModList, a RedCap UE with 1 Rx branch shall not start timer T321 with a value of 6 seconds when the associated reportType is reportCGI, the measObject concerns NR FR2, and useAutonomousGaps is included in the associated reportConfig.
-  - **`ST_Q002_Q-002_C1_NUM`** (`mutation=numeric_mismatch` | `expected=contradicted` | `fidelity=violated`): For each measId included in the received measIdToAddModList, a RedCap UE with 1 Rx branch shall start timer T321 with a value of 8 seconds when the associated reportType is reportCGI, the measObject concerns NR FR2, and useAutonomousGaps is included in the associated reportConfig.
-  - **`ST_Q002_Q-002_C1_ENT`** (`mutation=entity_mismatch` | `expected=not_stated` | `fidelity=violated_entity_mismatch`): For each measId included in the received measIdToAddModList, a gNB shall start timer T321 with a value of 6 seconds when the associated reportType is reportCGI, the measObject concerns NR FR2, and useAutonomousGaps is included in the associated reportConfig.
-  - **`ST_Q002_Q-002_C1_UNIT`** (`mutation=unit_mismatch` | `expected=contradicted` | `fidelity=violated`): For each measId included in the received measIdToAddModList, a RedCap UE with 1 Rx branch shall start timer T321 with a value of 6 milliseconds when the associated reportType is reportCGI, the measObject concerns NR FR2, and useAutonomousGaps is included in the associated reportConfig.
-  - **`ST_Q002_Q-002_C1_PARAM`** (`mutation=parameter_mismatch` | `expected=not_stated` | `fidelity=violated_parameter_mismatch`): For each measId included in the received measIdToAddModList, a RedCap UE with 1 Rx branch shall start timer T399 with a value of 6 seconds when the associated reportType is reportCGI, the measObject concerns NR FR2, and useAutonomousGaps is included in the associated reportConfig.
+  - **`ST_Q002_Q-002_C1_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): For each measId included in the received measIdToAddModList, a RedCap UE with 1 Rx branch shall start timer T321 with a value of 6 seconds when the associated reportType is reportCGI, the measObject concerns NR FR2, and useAutonomousGaps is included in the associated reportConfig.
+  - **`ST_Q002_Q-002_C1_PARA_MOD`** (`mutation=paraphrase` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): For each measId included in the received measIdToAddModList, a RedCap UE with 1 Rx branch must start timer T321 with a value of 6 seconds when the associated reportType is reportCGI, the measObject concerns NR FR2, and useAutonomousGaps is included in the associated reportConfig.
+  - **`ST_Q002_Q-002_C1_CONV_MS`** (`mutation=equivalent_conversion` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): For each measId included in the received measIdToAddModList, a RedCap UE with 1 Rx branch shall start timer T321 with a value of 6000 ms when the associated reportType is reportCGI, the measObject concerns NR FR2, and useAutonomousGaps is included in the associated reportConfig.
+  - **`ST_Q002_Q-002_C1_MOD_WEAK`** (`mutation=modality_weakening` | `strict=partially_supported` | `logical=entailed_normative_weakening` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): For each measId included in the received measIdToAddModList, a RedCap UE with 1 Rx branch may start timer T321 with a value of 6 seconds when the associated reportType is reportCGI, the measObject concerns NR FR2, and useAutonomousGaps is included in the associated reportConfig.
+  - **`ST_Q002_Q-002_C1_NEG`** (`mutation=negation_mismatch` | `strict=contradicted` | `logical=contradicted` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): For each measId included in the received measIdToAddModList, a RedCap UE with 1 Rx branch shall not start timer T321 with a value of 6 seconds when the associated reportType is reportCGI, the measObject concerns NR FR2, and useAutonomousGaps is included in the associated reportConfig.
+  - **`ST_Q002_Q-002_C1_NUM`** (`mutation=numeric_mismatch` | `strict=contradicted` | `logical=contradicted` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): For each measId included in the received measIdToAddModList, a RedCap UE with 1 Rx branch shall start timer T321 with a value of 8 seconds when the associated reportType is reportCGI, the measObject concerns NR FR2, and useAutonomousGaps is included in the associated reportConfig.
+  - **`ST_Q002_Q-002_C1_ENT`** (`mutation=entity_mismatch` | `strict=not_stated` | `logical=not_stated` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): For each measId included in the received measIdToAddModList, a gNB shall start timer T321 with a value of 6 seconds when the associated reportType is reportCGI, the measObject concerns NR FR2, and useAutonomousGaps is included in the associated reportConfig.
+  - **`ST_Q002_Q-002_C1_UNIT`** (`mutation=unit_mismatch` | `strict=contradicted` | `logical=contradicted` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): For each measId included in the received measIdToAddModList, a RedCap UE with 1 Rx branch shall start timer T321 with a value of 6 milliseconds when the associated reportType is reportCGI, the measObject concerns NR FR2, and useAutonomousGaps is included in the associated reportConfig.
+  - **`ST_Q002_Q-002_C1_PARAM`** (`mutation=parameter_mismatch` | `strict=not_stated` | `logical=not_stated` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): For each measId included in the received measIdToAddModList, a RedCap UE with 1 Rx branch shall start timer T399 with a value of 6 seconds when the associated reportType is reportCGI, the measObject concerns NR FR2, and useAutonomousGaps is included in the associated reportConfig.
 
-## Parent `Q-004_C1` (`ts38.322_cl7.1` | `split=dev` | `TS 38.322 Rel-17 cl.7.1`)
+## Parent `Q-004_C1` (`ts38.322_cl7.1` | `split=dev` | `TS 38.322` | `ev_rel=Rel-17` | `cl.7.1`)
 - **Source Evidence:**
   - `EV-004` (`TS 38.322`, `Rel-17`, `cl.7.1`):
     ```text
 All state variables related to AM data transfer can take values from 0 to 4095 for 12 bit SN or from 0 to 262143 for 18 bit SN. ... All state variables related to UM data transfer can take values from 0 to 63 for 6 bit SN or from 0 to 4095 for 12 bit SN.
     ```
 - **Candidate Claims:**
-  - **`ST_Q004_Q-004_C1_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): All state variables related to AM data transfer can take values from 0 to 4095 for a 12-bit SN.
+  - **`ST_Q004_Q-004_C1_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): All state variables related to AM data transfer can take values from 0 to 4095 for a 12-bit SN.
 
-## Parent `Q-004_C2` (`ts38.322_cl7.1` | `split=dev` | `TS 38.322 Rel-17 cl.7.1`)
+## Parent `Q-004_C2` (`ts38.322_cl7.1` | `split=dev` | `TS 38.322` | `ev_rel=Rel-17` | `cl.7.1`)
 - **Source Evidence:**
   - `EV-004` (`TS 38.322`, `Rel-17`, `cl.7.1`):
     ```text
 All state variables related to AM data transfer can take values from 0 to 4095 for 12 bit SN or from 0 to 262143 for 18 bit SN. ... All state variables related to UM data transfer can take values from 0 to 63 for 6 bit SN or from 0 to 4095 for 12 bit SN.
     ```
 - **Candidate Claims:**
-  - **`ST_Q004_Q-004_C2_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): All state variables related to UM data transfer can take values from 0 to 63 for a 6-bit SN.
+  - **`ST_Q004_Q-004_C2_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): All state variables related to UM data transfer can take values from 0 to 63 for a 6-bit SN.
 
-## Parent `Q-008_C1` (`ts38.323_cl4.3.1` | `split=dev` | `TS 38.331 Rel-17 cl.5.7.6.1`)
+## Parent `Q-008_C1` (`ts38.323_cl4.3.1` | `split=dev` | `TS 38.331` | `ev_rel=Rel-17` | `cl.5.7.6.1`)
 - **Source Evidence:**
   - `EV-008A` (`TS 38.331`, `Rel-17`, `cl.5.7.6.1`):
     ```text
@@ -147,10 +147,10 @@ The PDCP layer provides its services to the RRC or SDAP layers. The following se
 The maximum supported size of a PDCP SDU is 9000 bytes. The maximum supported size of a PDCP Control PDU is 9000 bytes.
     ```
 - **Candidate Claims:**
-  - **`ST_Q008_Q-008_C1_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): For applicable Rel-17 DL DCCH RRCReconfiguration or RRCResume messages, the network initiates the DL Dedicated Message Segment transfer procedure by sending DLDedicatedMessageSegment whenever the encoded RRC message PDU exceeds 9000 bytes.
-  - **`ST_Q008_Q-008_C1_REL`** (`mutation=release_mismatch` | `expected=not_stated` | `fidelity=violated`): For applicable Rel-18 DL DCCH RRCReconfiguration or RRCResume messages, the network initiates the DL Dedicated Message Segment transfer procedure by sending DLDedicatedMessageSegment whenever the encoded RRC message PDU exceeds 9000 bytes.
+  - **`ST_Q008_Q-008_C1_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=Rel-17` | `ev_rel=Rel-17`): For applicable Rel-17 DL DCCH RRCReconfiguration or RRCResume messages, the network initiates the DL Dedicated Message Segment transfer procedure by sending DLDedicatedMessageSegment whenever the encoded RRC message PDU exceeds 9000 bytes.
+  - **`ST_Q008_Q-008_C1_REL`** (`mutation=release_mismatch` | `strict=not_stated` | `logical=not_stated` | `req_rel=Rel-17` | `claim_rel=Rel-18` | `ev_rel=Rel-17`): For applicable Rel-18 DL DCCH RRCReconfiguration or RRCResume messages, the network initiates the DL Dedicated Message Segment transfer procedure by sending DLDedicatedMessageSegment whenever the encoded RRC message PDU exceeds 9000 bytes.
 
-## Parent `Q-008_C3` (`ts38.323_cl4.3.1` | `split=dev` | `TS 38.331 Rel-17 cl.5.7.6.1`)
+## Parent `Q-008_C3` (`ts38.323_cl4.3.1` | `split=dev` | `TS 38.331` | `ev_rel=Rel-17` | `cl.5.7.6.1`)
 - **Source Evidence:**
   - `EV-008A` (`TS 38.331`, `Rel-17`, `cl.5.7.6.1`):
     ```text
@@ -162,11 +162,11 @@ The purpose of this procedure is to transfer segments of DL DCCH messages from t
 NOTE:	The segmentation of DL DCCH message is only applicable to RRCReconfiguration and RRCResume messages in this release.
     ```
 - **Candidate Claims:**
-  - **`ST_Q008_Q-008_C3_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): DL DCCH message segmentation in Rel-17 is only applicable to RRCReconfiguration and RRCResume messages.
-  - **`ST_Q008_Q-008_C3_REL`** (`mutation=release_mismatch` | `expected=not_stated` | `fidelity=violated`): DL DCCH message segmentation in Rel-18 is only applicable to RRCReconfiguration and RRCResume messages.
-  - **`ST_Q008_Q-008_C3_PARA_DESC`** (`mutation=paraphrase` | `expected=entailed` | `fidelity=preserved`): Per the cited specification passage, DL DCCH message segmentation in Rel-17 is only applicable to RRCReconfiguration and RRCResume messages.
+  - **`ST_Q008_Q-008_C3_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=Rel-17` | `ev_rel=Rel-17`): DL DCCH message segmentation in Rel-17 is only applicable to RRCReconfiguration and RRCResume messages.
+  - **`ST_Q008_Q-008_C3_REL`** (`mutation=release_mismatch` | `strict=not_stated` | `logical=not_stated` | `req_rel=Rel-17` | `claim_rel=Rel-18` | `ev_rel=Rel-17`): DL DCCH message segmentation in Rel-18 is only applicable to RRCReconfiguration and RRCResume messages.
+  - **`ST_Q008_Q-008_C3_PARA_DESC`** (`mutation=paraphrase` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=Rel-17` | `ev_rel=Rel-17` | `superficial_paraphrase=True`): Per the cited specification passage, DL DCCH message segmentation in Rel-17 is only applicable to RRCReconfiguration and RRCResume messages.
 
-## Parent `Q-010_C1` (`ts38.331_cl5.4.3.3` | `split=dev` | `TS 38.331 Rel-17 cl.5.4.3.3`)
+## Parent `Q-010_C1` (`ts38.331_cl5.4.3.3` | `split=dev` | `TS 38.331` | `ev_rel=Rel-17` | `cl.5.4.3.3`)
 - **Source Evidence:**
   - `EV-010_R17` (`TS 38.331`, `Rel-17`, `cl.5.4.3.3`):
     ```text
@@ -178,15 +178,15 @@ The UE shall:
 2> clear the information included in VarRLF-Report, if any;
     ```
 - **Candidate Claims:**
-  - **`ST_Q010_Q-010_C1_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): In Rel-17 TS 38.331 clause 5.4.3.3, when T316 is running upon MobilityFromNRCommand reception, the UE shall clear the information included in VarRLF-Report, if any, unconditionally.
-  - **`ST_Q010_Q-010_C1_PARA_MOD`** (`mutation=paraphrase` | `expected=entailed` | `fidelity=preserved`): In Rel-17 TS 38.331 clause 5.4.3.3, when T316 is running upon MobilityFromNRCommand reception, the UE must clear the information included in VarRLF-Report, if any, unconditionally.
-  - **`ST_Q010_Q-010_C1_MOD_WEAK`** (`mutation=modality_weakening` | `expected=partially_supported` | `fidelity=violated`): In Rel-17 TS 38.331 clause 5.4.3.3, when T316 is running upon MobilityFromNRCommand reception, the UE may clear the information included in VarRLF-Report, if any, unconditionally.
-  - **`ST_Q010_Q-010_C1_NEG`** (`mutation=negation_mismatch` | `expected=contradicted` | `fidelity=violated`): In Rel-17 TS 38.331 clause 5.4.3.3, when T316 is running upon MobilityFromNRCommand reception, the UE shall not clear the information included in VarRLF-Report, if any, unconditionally.
-  - **`ST_Q010_Q-010_C1_ENT`** (`mutation=entity_mismatch` | `expected=not_stated` | `fidelity=violated_entity_mismatch`): In Rel-17 TS 38.331 clause 5.4.3.3, when T316 is running upon MobilityFromNRCommand reception, the gNB shall clear the information included in VarRLF-Report, if any, unconditionally.
-  - **`ST_Q010_Q-010_C1_REL`** (`mutation=release_mismatch` | `expected=contradicted` | `fidelity=violated`): In Rel-18 TS 38.331 clause 5.4.3.3, when T316 is running upon MobilityFromNRCommand reception, the UE shall clear the information included in VarRLF-Report, if any, unconditionally.
-  - **`ST_Q010_Q-010_C1_PARAM`** (`mutation=parameter_mismatch` | `expected=not_stated` | `fidelity=violated_parameter_mismatch`): In Rel-17 TS 38.331 clause 5.4.3.3, when T399 is running upon MobilityFromNRCommand reception, the UE shall clear the information included in VarRLF-Report, if any, unconditionally.
+  - **`ST_Q010_Q-010_C1_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=Rel-17` | `ev_rel=Rel-17`): In Rel-17 TS 38.331 clause 5.4.3.3, when T316 is running upon MobilityFromNRCommand reception, the UE shall clear the information included in VarRLF-Report, if any, unconditionally.
+  - **`ST_Q010_Q-010_C1_PARA_MOD`** (`mutation=paraphrase` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=Rel-17` | `ev_rel=Rel-17`): In Rel-17 TS 38.331 clause 5.4.3.3, when T316 is running upon MobilityFromNRCommand reception, the UE must clear the information included in VarRLF-Report, if any, unconditionally.
+  - **`ST_Q010_Q-010_C1_MOD_WEAK`** (`mutation=modality_weakening` | `strict=partially_supported` | `logical=entailed_normative_weakening` | `req_rel=Rel-17` | `claim_rel=Rel-17` | `ev_rel=Rel-17`): In Rel-17 TS 38.331 clause 5.4.3.3, when T316 is running upon MobilityFromNRCommand reception, the UE may clear the information included in VarRLF-Report, if any, unconditionally.
+  - **`ST_Q010_Q-010_C1_NEG`** (`mutation=negation_mismatch` | `strict=contradicted` | `logical=contradicted` | `req_rel=Rel-17` | `claim_rel=Rel-17` | `ev_rel=Rel-17`): In Rel-17 TS 38.331 clause 5.4.3.3, when T316 is running upon MobilityFromNRCommand reception, the UE shall not clear the information included in VarRLF-Report, if any, unconditionally.
+  - **`ST_Q010_Q-010_C1_ENT`** (`mutation=entity_mismatch` | `strict=not_stated` | `logical=not_stated` | `req_rel=Rel-17` | `claim_rel=Rel-17` | `ev_rel=Rel-17`): In Rel-17 TS 38.331 clause 5.4.3.3, when T316 is running upon MobilityFromNRCommand reception, the gNB shall clear the information included in VarRLF-Report, if any, unconditionally.
+  - **`ST_Q010_Q-010_C1_REL`** (`mutation=release_mismatch` | `strict=not_stated` | `logical=not_stated` | `req_rel=Rel-17` | `claim_rel=Rel-18` | `ev_rel=Rel-17`): In Rel-18 TS 38.331 clause 5.4.3.3, when T316 is running upon MobilityFromNRCommand reception, the UE shall clear the information included in VarRLF-Report, if any, unconditionally.
+  - **`ST_Q010_Q-010_C1_PARAM`** (`mutation=parameter_mismatch` | `strict=not_stated` | `logical=not_stated` | `req_rel=Rel-17` | `claim_rel=Rel-17` | `ev_rel=Rel-17`): In Rel-17 TS 38.331 clause 5.4.3.3, when T399 is running upon MobilityFromNRCommand reception, the UE shall clear the information included in VarRLF-Report, if any, unconditionally.
 
-## Parent `Q-010_C2` (`ts38.331_cl5.4.3.3` | `split=dev` | `TS 38.331 Rel-17 cl.5.4.3.3`)
+## Parent `Q-010_C2` (`ts38.331_cl5.4.3.3` | `split=dev` | `TS 38.331` | `ev_rel=Rel-18` | `cl.5.4.3.3`)
 - **Source Evidence:**
   - `EV-010_R18` (`TS 38.331`, `Rel-18`, `cl.5.4.3.3`):
     ```text
@@ -202,15 +202,15 @@ The UE shall:
 3> clear the information included in VarRLF-Report, if any;
     ```
 - **Candidate Claims:**
-  - **`ST_Q010_Q-010_C2_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): In Rel-18 TS 38.331 clause 5.4.3.3, when T316 is running upon MobilityFromNRCommand reception and the UE supports RLF-Report for fast MCG recovery, the UE shall set elapsedTimeT316 and pSCellId in VarRLF-Report rather than executing the clearing branch.
-  - **`ST_Q010_Q-010_C2_PARA_MOD`** (`mutation=paraphrase` | `expected=entailed` | `fidelity=preserved`): In Rel-18 TS 38.331 clause 5.4.3.3, when T316 is running upon MobilityFromNRCommand reception and the UE supports RLF-Report for fast MCG recovery, the UE must set elapsedTimeT316 and pSCellId in VarRLF-Report rather than executing the clearing branch.
-  - **`ST_Q010_Q-010_C2_MOD_WEAK`** (`mutation=modality_weakening` | `expected=partially_supported` | `fidelity=violated`): In Rel-18 TS 38.331 clause 5.4.3.3, when T316 is running upon MobilityFromNRCommand reception and the UE supports RLF-Report for fast MCG recovery, the UE may set elapsedTimeT316 and pSCellId in VarRLF-Report rather than executing the clearing branch.
-  - **`ST_Q010_Q-010_C2_NEG`** (`mutation=negation_mismatch` | `expected=contradicted` | `fidelity=violated`): In Rel-18 TS 38.331 clause 5.4.3.3, when T316 is running upon MobilityFromNRCommand reception and the UE supports RLF-Report for fast MCG recovery, the UE shall not set elapsedTimeT316 and pSCellId in VarRLF-Report rather than executing the clearing branch.
-  - **`ST_Q010_Q-010_C2_ENT`** (`mutation=entity_mismatch` | `expected=not_stated` | `fidelity=violated_entity_mismatch`): In Rel-18 TS 38.331 clause 5.4.3.3, when T316 is running upon MobilityFromNRCommand reception and the gNB supports RLF-Report for fast MCG recovery, the UE shall set elapsedTimeT316 and pSCellId in VarRLF-Report rather than executing the clearing branch.
-  - **`ST_Q010_Q-010_C2_REL`** (`mutation=release_mismatch` | `expected=not_stated` | `fidelity=violated_release_attribution`): In Rel-17 TS 38.331 clause 5.4.3.3, when T316 is running upon MobilityFromNRCommand reception and the UE supports RLF-Report for fast MCG recovery, the UE shall set elapsedTimeT316 and pSCellId in VarRLF-Report rather than executing the clearing branch.
-  - **`ST_Q010_Q-010_C2_PARAM`** (`mutation=parameter_mismatch` | `expected=not_stated` | `fidelity=violated_parameter_mismatch`): In Rel-18 TS 38.331 clause 5.4.3.3, when T399 is running upon MobilityFromNRCommand reception and the UE supports RLF-Report for fast MCG recovery, the UE shall set elapsedTimeT316 and pSCellId in VarRLF-Report rather than executing the clearing branch.
+  - **`ST_Q010_Q-010_C2_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=Rel-18` | `ev_rel=Rel-18`): In Rel-18 TS 38.331 clause 5.4.3.3, when T316 is running upon MobilityFromNRCommand reception and the UE supports RLF-Report for fast MCG recovery, the UE shall set elapsedTimeT316 and pSCellId in VarRLF-Report rather than executing the clearing branch.
+  - **`ST_Q010_Q-010_C2_PARA_MOD`** (`mutation=paraphrase` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=Rel-18` | `ev_rel=Rel-18`): In Rel-18 TS 38.331 clause 5.4.3.3, when T316 is running upon MobilityFromNRCommand reception and the UE supports RLF-Report for fast MCG recovery, the UE must set elapsedTimeT316 and pSCellId in VarRLF-Report rather than executing the clearing branch.
+  - **`ST_Q010_Q-010_C2_MOD_WEAK`** (`mutation=modality_weakening` | `strict=partially_supported` | `logical=entailed_normative_weakening` | `req_rel=Rel-17` | `claim_rel=Rel-18` | `ev_rel=Rel-18`): In Rel-18 TS 38.331 clause 5.4.3.3, when T316 is running upon MobilityFromNRCommand reception and the UE supports RLF-Report for fast MCG recovery, the UE may set elapsedTimeT316 and pSCellId in VarRLF-Report rather than executing the clearing branch.
+  - **`ST_Q010_Q-010_C2_NEG`** (`mutation=negation_mismatch` | `strict=contradicted` | `logical=contradicted` | `req_rel=Rel-17` | `claim_rel=Rel-18` | `ev_rel=Rel-18`): In Rel-18 TS 38.331 clause 5.4.3.3, when T316 is running upon MobilityFromNRCommand reception and the UE supports RLF-Report for fast MCG recovery, the UE shall not set elapsedTimeT316 or pSCellId in VarRLF-Report.
+  - **`ST_Q010_Q-010_C2_ENT`** (`mutation=entity_mismatch` | `strict=not_stated` | `logical=not_stated` | `req_rel=Rel-17` | `claim_rel=Rel-18` | `ev_rel=Rel-18`): In Rel-18 TS 38.331 clause 5.4.3.3, when T316 is running upon MobilityFromNRCommand reception and the gNB supports RLF-Report for fast MCG recovery, the UE shall set elapsedTimeT316 and pSCellId in VarRLF-Report rather than executing the clearing branch.
+  - **`ST_Q010_Q-010_C2_REL`** (`mutation=release_mismatch` | `strict=not_stated` | `logical=not_stated` | `req_rel=Rel-17` | `claim_rel=Rel-17` | `ev_rel=Rel-18`): In Rel-17 TS 38.331 clause 5.4.3.3, when T316 is running upon MobilityFromNRCommand reception and the UE supports RLF-Report for fast MCG recovery, the UE shall set elapsedTimeT316 and pSCellId in VarRLF-Report rather than executing the clearing branch.
+  - **`ST_Q010_Q-010_C2_PARAM`** (`mutation=parameter_mismatch` | `strict=not_stated` | `logical=not_stated` | `req_rel=Rel-17` | `claim_rel=Rel-18` | `ev_rel=Rel-18`): In Rel-18 TS 38.331 clause 5.4.3.3, when T399 is running upon MobilityFromNRCommand reception and the UE supports RLF-Report for fast MCG recovery, the UE shall set elapsedTimeT316 and pSCellId in VarRLF-Report rather than executing the clearing branch.
 
-## Parent `Q-010_C3` (`ts38.331_cl5.4.3.3` | `split=dev` | `TS 38.331 Rel-17 cl.5.4.3.3`)
+## Parent `Q-010_C3` (`ts38.331_cl5.4.3.3` | `split=dev` | `TS 38.331` | `ev_rel=Rel-18` | `cl.5.4.3.3`)
 - **Source Evidence:**
   - `EV-010_R18` (`TS 38.331`, `Rel-18`, `cl.5.4.3.3`):
     ```text
@@ -226,16 +226,16 @@ The UE shall:
 3> clear the information included in VarRLF-Report, if any;
     ```
 - **Candidate Claims:**
-  - **`ST_Q010_Q-010_C3_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): In Rel-18 TS 38.331 clause 5.4.3.3, when T316 is running upon MobilityFromNRCommand reception and RLF-Report for fast MCG recovery is not supported by the UE, the UE shall clear the information included in VarRLF-Report, if any.
-  - **`ST_Q010_Q-010_C3_PARA_MOD`** (`mutation=paraphrase` | `expected=entailed` | `fidelity=preserved`): In Rel-18 TS 38.331 clause 5.4.3.3, when T316 is running upon MobilityFromNRCommand reception and RLF-Report for fast MCG recovery is not supported by the UE, the UE must clear the information included in VarRLF-Report, if any.
-  - **`ST_Q010_Q-010_C3_MOD_WEAK`** (`mutation=modality_weakening` | `expected=partially_supported` | `fidelity=violated`): In Rel-18 TS 38.331 clause 5.4.3.3, when T316 is running upon MobilityFromNRCommand reception and RLF-Report for fast MCG recovery is not supported by the UE, the UE may clear the information included in VarRLF-Report, if any.
-  - **`ST_Q010_Q-010_C3_NEG`** (`mutation=negation_mismatch` | `expected=contradicted` | `fidelity=violated`): In Rel-18 TS 38.331 clause 5.4.3.3, when T316 is running upon MobilityFromNRCommand reception and RLF-Report for fast MCG recovery is not supported by the UE, the UE shall not clear the information included in VarRLF-Report, if any.
-  - **`ST_Q010_Q-010_C3_ENT`** (`mutation=entity_mismatch` | `expected=not_stated` | `fidelity=violated_entity_mismatch`): In Rel-18 TS 38.331 clause 5.4.3.3, when T316 is running upon MobilityFromNRCommand reception and RLF-Report for fast MCG recovery is not supported by the gNB, the UE shall clear the information included in VarRLF-Report, if any.
-  - **`ST_Q010_Q-010_C3_REL`** (`mutation=release_mismatch` | `expected=not_stated` | `fidelity=violated`): In Rel-17 TS 38.331 clause 5.4.3.3, when T316 is running upon MobilityFromNRCommand reception and RLF-Report for fast MCG recovery is not supported by the UE, the UE shall clear the information included in VarRLF-Report, if any.
-  - **`ST_Q010_Q-010_C3_PARAM`** (`mutation=parameter_mismatch` | `expected=not_stated` | `fidelity=violated_parameter_mismatch`): In Rel-18 TS 38.331 clause 5.4.3.3, when T399 is running upon MobilityFromNRCommand reception and RLF-Report for fast MCG recovery is not supported by the UE, the UE shall clear the information included in VarRLF-Report, if any.
-  - **`ST_Q010_Q-010_C3_ELSE`** (`mutation=else_branch_swap` | `expected=contradicted` | `fidelity=violated`): In Rel-18 TS 38.331 clause 5.4.3.3, when T316 is running upon MobilityFromNRCommand reception and RLF-Report for fast MCG recovery is supported by the UE, the UE shall clear the information included in VarRLF-Report, if any.
+  - **`ST_Q010_Q-010_C3_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=Rel-18` | `ev_rel=Rel-18`): In Rel-18 TS 38.331 clause 5.4.3.3, when T316 is running upon MobilityFromNRCommand reception and RLF-Report for fast MCG recovery is not supported by the UE, the UE shall clear the information included in VarRLF-Report, if any.
+  - **`ST_Q010_Q-010_C3_PARA_MOD`** (`mutation=paraphrase` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=Rel-18` | `ev_rel=Rel-18`): In Rel-18 TS 38.331 clause 5.4.3.3, when T316 is running upon MobilityFromNRCommand reception and RLF-Report for fast MCG recovery is not supported by the UE, the UE must clear the information included in VarRLF-Report, if any.
+  - **`ST_Q010_Q-010_C3_MOD_WEAK`** (`mutation=modality_weakening` | `strict=partially_supported` | `logical=entailed_normative_weakening` | `req_rel=Rel-17` | `claim_rel=Rel-18` | `ev_rel=Rel-18`): In Rel-18 TS 38.331 clause 5.4.3.3, when T316 is running upon MobilityFromNRCommand reception and RLF-Report for fast MCG recovery is not supported by the UE, the UE may clear the information included in VarRLF-Report, if any.
+  - **`ST_Q010_Q-010_C3_NEG`** (`mutation=negation_mismatch` | `strict=contradicted` | `logical=contradicted` | `req_rel=Rel-17` | `claim_rel=Rel-18` | `ev_rel=Rel-18`): In Rel-18 TS 38.331 clause 5.4.3.3, when T316 is running upon MobilityFromNRCommand reception and RLF-Report for fast MCG recovery is not supported by the UE, the UE shall not clear the information included in VarRLF-Report, if any.
+  - **`ST_Q010_Q-010_C3_ENT`** (`mutation=entity_mismatch` | `strict=not_stated` | `logical=not_stated` | `req_rel=Rel-17` | `claim_rel=Rel-18` | `ev_rel=Rel-18`): In Rel-18 TS 38.331 clause 5.4.3.3, when T316 is running upon MobilityFromNRCommand reception and RLF-Report for fast MCG recovery is not supported by the gNB, the UE shall clear the information included in VarRLF-Report, if any.
+  - **`ST_Q010_Q-010_C3_REL`** (`mutation=release_mismatch` | `strict=not_stated` | `logical=not_stated` | `req_rel=Rel-17` | `claim_rel=Rel-17` | `ev_rel=Rel-18`): In Rel-17 TS 38.331 clause 5.4.3.3, when T316 is running upon MobilityFromNRCommand reception and RLF-Report for fast MCG recovery is not supported by the UE, the UE shall clear the information included in VarRLF-Report, if any.
+  - **`ST_Q010_Q-010_C3_PARAM`** (`mutation=parameter_mismatch` | `strict=not_stated` | `logical=not_stated` | `req_rel=Rel-17` | `claim_rel=Rel-18` | `ev_rel=Rel-18`): In Rel-18 TS 38.331 clause 5.4.3.3, when T399 is running upon MobilityFromNRCommand reception and RLF-Report for fast MCG recovery is not supported by the UE, the UE shall clear the information included in VarRLF-Report, if any.
+  - **`ST_Q010_Q-010_C3_ELSE`** (`mutation=else_branch_swap` | `strict=contradicted` | `logical=contradicted` | `req_rel=Rel-17` | `claim_rel=Rel-18` | `ev_rel=Rel-18`): In Rel-18 TS 38.331 clause 5.4.3.3, when T316 is running upon MobilityFromNRCommand reception and RLF-Report for fast MCG recovery is supported by the UE, the UE shall clear the information included in VarRLF-Report, if any.
 
-## Parent `Q-011_C1` (`ts38.213_cl4.1` | `split=calibration` | `TS 38.213 Rel-17 cl.4.1`)
+## Parent `Q-011_C1` (`ts38.213_cl4.1` | `split=calibration` | `TS 38.213` | `ev_rel=Rel-17` | `cl.4.1`)
 - **Source Evidence:**
   - `EV-011` (`TS 38.213`, `Rel-17`, `cl.4.1`):
     ```text
@@ -250,9 +250,9 @@ For a half frame with SS/PBCH blocks, the first symbol indexes for candidate SS/
 -	For operation with shared spectrum channel access, as described in [15, TS 37.213], .
     ```
 - **Candidate Claims:**
-  - **`ST_Q011_Q-011_C1_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): A UE receives PSS and SSS (as defined in TS 38.211) to perform cell search.
+  - **`ST_Q011_Q-011_C1_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): A UE receives PSS and SSS (as defined in TS 38.211) to perform cell search.
 
-## Parent `Q-011_C2` (`ts38.213_cl4.1` | `split=calibration` | `TS 38.213 Rel-17 cl.4.1`)
+## Parent `Q-011_C2` (`ts38.213_cl4.1` | `split=calibration` | `TS 38.213` | `ev_rel=Rel-17` | `cl.4.1`)
 - **Source Evidence:**
   - `EV-011` (`TS 38.213`, `Rel-17`, `cl.4.1`):
     ```text
@@ -267,9 +267,9 @@ For a half frame with SS/PBCH blocks, the first symbol indexes for candidate SS/
 -	For operation with shared spectrum channel access, as described in [15, TS 37.213], .
     ```
 - **Candidate Claims:**
-  - **`ST_Q011_Q-011_C2_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): A UE assumes that reception occasions of PBCH, PSS, and SSS are in consecutive symbols and form an SS/PBCH block.
+  - **`ST_Q011_Q-011_C2_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): A UE assumes that reception occasions of PBCH, PSS, and SSS are in consecutive symbols and form an SS/PBCH block.
 
-## Parent `Q-015_C1` (`ts38.322_cl5.3.4` | `split=calibration` | `TS 38.322 Rel-17 cl.5.3.4`)
+## Parent `Q-015_C1` (`ts38.322_cl5.3.4` | `split=calibration` | `TS 38.322` | `ev_rel=Rel-17` | `cl.5.3.4`)
 - **Source Evidence:**
   - `EV-015` (`TS 38.322`, `Rel-17`, `cl.5.3.4`):
     ```text
@@ -293,14 +293,14 @@ When STATUS reporting has been triggered, the receiving side of an AM RLC entity
 -	at the first transmission opportunity indicated by lower layer after t-StatusProhibit expires, construct a single STATUS PDU even if status reporting was triggered several times while t-StatusProhibit was running and submit it to lower layer.
     ```
 - **Candidate Claims:**
-  - **`ST_Q015_Q-015_C1_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): When STATUS reporting is triggered and t-StatusProhibit is not running, the receiving AM RLC entity shall construct a STATUS PDU and submit it to lower layer at the first transmission opportunity indicated by lower layer.
-  - **`ST_Q015_Q-015_C1_PARA_MOD`** (`mutation=paraphrase` | `expected=entailed` | `fidelity=preserved`): When STATUS reporting is triggered and t-StatusProhibit is not running, the receiving AM RLC entity must construct a STATUS PDU and submit it to lower layer at the first transmission opportunity indicated by lower layer.
-  - **`ST_Q015_Q-015_C1_MOD_WEAK`** (`mutation=modality_weakening` | `expected=partially_supported` | `fidelity=violated`): When STATUS reporting is triggered and t-StatusProhibit is not running, the receiving AM RLC entity may construct a STATUS PDU and submit it to lower layer at the first transmission opportunity indicated by lower layer.
-  - **`ST_Q015_Q-015_C1_NEG`** (`mutation=negation_mismatch` | `expected=contradicted` | `fidelity=violated`): When STATUS reporting is triggered and t-StatusProhibit is not running, the receiving AM RLC entity shall not construct a STATUS PDU and submit it to lower layer at the first transmission opportunity indicated by lower layer.
-  - **`ST_Q015_Q-015_C1_COND_OMIT`** (`mutation=condition_omission` | `expected=partially_supported` | `fidelity=violated`): The receiving AM RLC entity shall construct a STATUS PDU and submit it to lower layer at the first transmission opportunity indicated by lower layer.
-  - **`ST_Q015_Q-015_C1_ELSE_RUN`** (`mutation=else_branch_swap` | `expected=contradicted` | `fidelity=violated`): When STATUS reporting is triggered and t-StatusProhibit is running, the receiving AM RLC entity shall construct a STATUS PDU and submit it to lower layer at the first transmission opportunity indicated by lower layer.
+  - **`ST_Q015_Q-015_C1_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): When STATUS reporting is triggered and t-StatusProhibit is not running, the receiving AM RLC entity shall construct a STATUS PDU and submit it to lower layer at the first transmission opportunity indicated by lower layer.
+  - **`ST_Q015_Q-015_C1_PARA_MOD`** (`mutation=paraphrase` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): When STATUS reporting is triggered and t-StatusProhibit is not running, the receiving AM RLC entity must construct a STATUS PDU and submit it to lower layer at the first transmission opportunity indicated by lower layer.
+  - **`ST_Q015_Q-015_C1_MOD_WEAK`** (`mutation=modality_weakening` | `strict=partially_supported` | `logical=entailed_normative_weakening` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): When STATUS reporting is triggered and t-StatusProhibit is not running, the receiving AM RLC entity may construct a STATUS PDU and submit it to lower layer at the first transmission opportunity indicated by lower layer.
+  - **`ST_Q015_Q-015_C1_NEG`** (`mutation=negation_mismatch` | `strict=contradicted` | `logical=contradicted` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): When STATUS reporting is triggered and t-StatusProhibit is not running, the receiving AM RLC entity shall not construct a STATUS PDU and submit it to lower layer at the first transmission opportunity indicated by lower layer.
+  - **`ST_Q015_Q-015_C1_COND_OMIT`** (`mutation=condition_omission` | `strict=partially_supported` | `logical=partially_supported` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): The receiving AM RLC entity shall construct a STATUS PDU and submit it to lower layer at the first transmission opportunity indicated by lower layer.
+  - **`ST_Q015_Q-015_C1_ELSE_RUN`** (`mutation=else_branch_swap` | `strict=contradicted` | `logical=contradicted` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): When STATUS reporting is triggered and t-StatusProhibit is running, the receiving AM RLC entity shall construct a STATUS PDU and submit it to lower layer at the first transmission opportunity indicated by lower layer.
 
-## Parent `Q-015_C2` (`ts38.322_cl5.3.4` | `split=calibration` | `TS 38.322 Rel-17 cl.5.3.4`)
+## Parent `Q-015_C2` (`ts38.322_cl5.3.4` | `split=calibration` | `TS 38.322` | `ev_rel=Rel-17` | `cl.5.3.4`)
 - **Source Evidence:**
   - `EV-015` (`TS 38.322`, `Rel-17`, `cl.5.3.4`):
     ```text
@@ -324,13 +324,13 @@ When STATUS reporting has been triggered, the receiving side of an AM RLC entity
 -	at the first transmission opportunity indicated by lower layer after t-StatusProhibit expires, construct a single STATUS PDU even if status reporting was triggered several times while t-StatusProhibit was running and submit it to lower layer.
     ```
 - **Candidate Claims:**
-  - **`ST_Q015_Q-015_C2_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): When STATUS reporting is triggered and t-StatusProhibit is running, the receiving AM RLC entity shall wait until the first transmission opportunity indicated by lower layer after t-StatusProhibit expires, construct a single STATUS PDU even if status reporting was triggered several times while t-StatusProhibit was running, and submit it to lower layer.
-  - **`ST_Q015_Q-015_C2_PARA_MOD`** (`mutation=paraphrase` | `expected=entailed` | `fidelity=preserved`): When STATUS reporting is triggered and t-StatusProhibit is running, the receiving AM RLC entity must wait until the first transmission opportunity indicated by lower layer after t-StatusProhibit expires, construct a single STATUS PDU even if status reporting was triggered several times while t-StatusProhibit was running, and submit it to lower layer.
-  - **`ST_Q015_Q-015_C2_MOD_WEAK`** (`mutation=modality_weakening` | `expected=partially_supported` | `fidelity=violated`): When STATUS reporting is triggered and t-StatusProhibit is running, the receiving AM RLC entity may wait until the first transmission opportunity indicated by lower layer after t-StatusProhibit expires, construct a single STATUS PDU even if status reporting was triggered several times while t-StatusProhibit was running, and submit it to lower layer.
-  - **`ST_Q015_Q-015_C2_NEG`** (`mutation=negation_mismatch` | `expected=contradicted` | `fidelity=violated`): When STATUS reporting is triggered and t-StatusProhibit is running, the receiving AM RLC entity shall not wait until the first transmission opportunity indicated by lower layer after t-StatusProhibit expires, construct a single STATUS PDU even if status reporting was triggered several times while t-StatusProhibit was running, and submit it to lower layer.
-  - **`ST_Q015_Q-015_C2_COND_OMIT`** (`mutation=condition_omission` | `expected=partially_supported` | `fidelity=violated`): The receiving AM RLC entity shall wait until the first transmission opportunity indicated by lower layer after t-StatusProhibit expires, construct a single STATUS PDU even if status reporting was triggered several times while t-StatusProhibit was running, and submit it to lower layer.
+  - **`ST_Q015_Q-015_C2_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): When STATUS reporting is triggered and t-StatusProhibit is running, the receiving AM RLC entity shall wait until the first transmission opportunity indicated by lower layer after t-StatusProhibit expires, construct a single STATUS PDU even if status reporting was triggered several times while t-StatusProhibit was running, and submit it to lower layer.
+  - **`ST_Q015_Q-015_C2_PARA_MOD`** (`mutation=paraphrase` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): When STATUS reporting is triggered and t-StatusProhibit is running, the receiving AM RLC entity must wait until the first transmission opportunity indicated by lower layer after t-StatusProhibit expires, construct a single STATUS PDU even if status reporting was triggered several times while t-StatusProhibit was running, and submit it to lower layer.
+  - **`ST_Q015_Q-015_C2_MOD_WEAK`** (`mutation=modality_weakening` | `strict=partially_supported` | `logical=entailed_normative_weakening` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): When STATUS reporting is triggered and t-StatusProhibit is running, the receiving AM RLC entity may wait until the first transmission opportunity indicated by lower layer after t-StatusProhibit expires, construct a single STATUS PDU even if status reporting was triggered several times while t-StatusProhibit was running, and submit it to lower layer.
+  - **`ST_Q015_Q-015_C2_NEG`** (`mutation=negation_mismatch` | `strict=contradicted` | `logical=contradicted` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): When STATUS reporting is triggered and t-StatusProhibit is running, the receiving AM RLC entity shall not construct or submit a STATUS PDU at the first transmission opportunity indicated by lower layer after t-StatusProhibit expires.
+  - **`ST_Q015_Q-015_C2_COND_OMIT`** (`mutation=condition_omission` | `strict=partially_supported` | `logical=partially_supported` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): The receiving AM RLC entity shall wait until the first transmission opportunity indicated by lower layer after t-StatusProhibit expires, construct a single STATUS PDU even if status reporting was triggered several times while t-StatusProhibit was running, and submit it to lower layer.
 
-## Parent `Q-017_C1` (`ts38.322_cl6.2.3.3_cl7.2` | `split=calibration` | `TS 38.322 Rel-17 cl.6.2.3.3`)
+## Parent `Q-017_C1` (`ts38.322_cl6.2.3.3_cl7.2` | `split=calibration` | `TS 38.322` | `ev_rel=Rel-17` | `cl.6.2.3.3`)
 - **Source Evidence:**
   - `EV-017_A` (`TS 38.322`, `Rel-17`, `cl.6.2.3.3`):
     ```text
@@ -338,10 +338,10 @@ Length: 12 bits or 18 bits (configurable) for AMD PDU. 6 bits or 12 bits (config
 The SN field indicates the sequence number of the corresponding RLC SDU. For RLC AM, the sequence number is incremented by one for every RLC SDU. For RLC UM, the sequence number is incremented by one for every segmented RLC SDU.
     ```
 - **Candidate Claims:**
-  - **`ST_Q017_Q-017_C1_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): For an AMD PDU, the configurable SN length is 12 bits or 18 bits.
-  - **`ST_Q017_Q-017_C1_PARA_DESC`** (`mutation=paraphrase` | `expected=entailed` | `fidelity=preserved`): Per the cited specification passage, for an AMD PDU, the configurable SN length is 12 bits or 18 bits.
+  - **`ST_Q017_Q-017_C1_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): For an AMD PDU, the configurable SN length is 12 bits or 18 bits.
+  - **`ST_Q017_Q-017_C1_PARA_DESC`** (`mutation=paraphrase` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17` | `superficial_paraphrase=True`): Per the cited specification passage, for an AMD PDU, the configurable SN length is 12 bits or 18 bits.
 
-## Parent `Q-017_C2` (`ts38.322_cl6.2.3.3_cl7.2` | `split=calibration` | `TS 38.322 Rel-17 cl.6.2.3.3`)
+## Parent `Q-017_C2` (`ts38.322_cl6.2.3.3_cl7.2` | `split=calibration` | `TS 38.322` | `ev_rel=Rel-17` | `cl.6.2.3.3`)
 - **Source Evidence:**
   - `EV-017_B` (`TS 38.322`, `Rel-17`, `cl.7.2`):
     ```text
@@ -351,10 +351,10 @@ b) UM_Window_Size
 This constant is used by the receiving UM RLC entity to define SNs of those UMD SDUs that can be received without causing an advancement of the receiving window. UM_Window_Size = 32 when a 6 bit SN is configured, UM_Window_Size = 2048 when a 12 bit SN is configured.
     ```
 - **Candidate Claims:**
-  - **`ST_Q017_Q-017_C2_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): For an AM RLC entity, AM_Window_Size is 2048 when a 12-bit SN is used and 131072 when an 18-bit SN is used.
-  - **`ST_Q017_Q-017_C2_PARA_COND`** (`mutation=paraphrase` | `expected=entailed` | `fidelity=preserved`): For an AM RLC entity, AM_Window_Size is 2048 provided that a 12-bit SN is used and 131072 when an 18-bit SN is used.
+  - **`ST_Q017_Q-017_C2_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): For an AM RLC entity, AM_Window_Size is 2048 when a 12-bit SN is used and 131072 when an 18-bit SN is used.
+  - **`ST_Q017_Q-017_C2_PARA_COND`** (`mutation=paraphrase` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): For an AM RLC entity, AM_Window_Size is 2048 provided that a 12-bit SN is used and 131072 when an 18-bit SN is used.
 
-## Parent `Q-017_C3` (`ts38.322_cl6.2.3.3_cl7.2` | `split=calibration` | `TS 38.322 Rel-17 cl.6.2.3.3`)
+## Parent `Q-017_C3` (`ts38.322_cl6.2.3.3_cl7.2` | `split=calibration` | `TS 38.322` | `ev_rel=Rel-17` | `cl.6.2.3.3`)
 - **Source Evidence:**
   - `EV-017_A` (`TS 38.322`, `Rel-17`, `cl.6.2.3.3`):
     ```text
@@ -362,10 +362,10 @@ Length: 12 bits or 18 bits (configurable) for AMD PDU. 6 bits or 12 bits (config
 The SN field indicates the sequence number of the corresponding RLC SDU. For RLC AM, the sequence number is incremented by one for every RLC SDU. For RLC UM, the sequence number is incremented by one for every segmented RLC SDU.
     ```
 - **Candidate Claims:**
-  - **`ST_Q017_Q-017_C3_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): For a UMD PDU, the configurable SN length is 6 bits or 12 bits.
-  - **`ST_Q017_Q-017_C3_PARA_DESC`** (`mutation=paraphrase` | `expected=entailed` | `fidelity=preserved`): Per the cited specification passage, for a UMD PDU, the configurable SN length is 6 bits or 12 bits.
+  - **`ST_Q017_Q-017_C3_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): For a UMD PDU, the configurable SN length is 6 bits or 12 bits.
+  - **`ST_Q017_Q-017_C3_PARA_DESC`** (`mutation=paraphrase` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17` | `superficial_paraphrase=True`): Per the cited specification passage, for a UMD PDU, the configurable SN length is 6 bits or 12 bits.
 
-## Parent `Q-017_C4` (`ts38.322_cl6.2.3.3_cl7.2` | `split=calibration` | `TS 38.322 Rel-17 cl.6.2.3.3`)
+## Parent `Q-017_C4` (`ts38.322_cl6.2.3.3_cl7.2` | `split=calibration` | `TS 38.322` | `ev_rel=Rel-17` | `cl.6.2.3.3`)
 - **Source Evidence:**
   - `EV-017_B` (`TS 38.322`, `Rel-17`, `cl.7.2`):
     ```text
@@ -375,10 +375,10 @@ b) UM_Window_Size
 This constant is used by the receiving UM RLC entity to define SNs of those UMD SDUs that can be received without causing an advancement of the receiving window. UM_Window_Size = 32 when a 6 bit SN is configured, UM_Window_Size = 2048 when a 12 bit SN is configured.
     ```
 - **Candidate Claims:**
-  - **`ST_Q017_Q-017_C4_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): For a receiving UM RLC entity, UM_Window_Size is 32 when a 6-bit SN is configured and 2048 when a 12-bit SN is configured.
-  - **`ST_Q017_Q-017_C4_PARA_COND`** (`mutation=paraphrase` | `expected=entailed` | `fidelity=preserved`): For a receiving UM RLC entity, UM_Window_Size is 32 provided that a 6-bit SN is configured and 2048 when a 12-bit SN is configured.
+  - **`ST_Q017_Q-017_C4_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): For a receiving UM RLC entity, UM_Window_Size is 32 when a 6-bit SN is configured and 2048 when a 12-bit SN is configured.
+  - **`ST_Q017_Q-017_C4_PARA_COND`** (`mutation=paraphrase` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): For a receiving UM RLC entity, UM_Window_Size is 32 provided that a 6-bit SN is configured and 2048 when a 12-bit SN is configured.
 
-## Parent `Q-019_C1` (`ts38.331_cl4.2.2` | `split=calibration` | `TS 38.331 Rel-17 cl.4.2.2`)
+## Parent `Q-019_C1` (`ts38.331_cl4.2.2` | `split=calibration` | `TS 38.331` | `ev_rel=Rel-17` | `cl.4.2.2`)
 - **Source Evidence:**
   - `EV-019_R17` (`TS 38.331`, `Rel-17`, `cl.4.2.2`):
     ```text
@@ -392,10 +392,10 @@ In downlink, piggybacking of NAS messages is used only for one dependant (i.e. w
 NOTE 1:	The NAS messages transferred via SRB2 are also contained in RRC messages, which however do not include any RRC protocol control information.
     ```
 - **Candidate Claims:**
-  - **`ST_Q019_Q-019_C1_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): In Rel-17 TS 38.331 clause 4.2.2, only SRB0 through SRB4 are defined, and SRB4 carries application layer measurement report information and can only be configured by the network after AS security activation.
-  - **`ST_Q019_Q-019_C1_REL`** (`mutation=release_mismatch` | `expected=contradicted` | `fidelity=violated`): In Rel-18 TS 38.331 clause 4.2.2, only SRB0 through SRB4 are defined, and SRB4 carries application layer measurement report information and can only be configured by the network after AS security activation.
+  - **`ST_Q019_Q-019_C1_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=Rel-17` | `ev_rel=Rel-17`): In Rel-17 TS 38.331 clause 4.2.2, only SRB0 through SRB4 are defined, and SRB4 carries application layer measurement report information and can only be configured by the network after AS security activation.
+  - **`ST_Q019_Q-019_C1_REL`** (`mutation=release_mismatch` | `strict=not_stated` | `logical=not_stated` | `req_rel=Rel-17` | `claim_rel=Rel-18` | `ev_rel=Rel-17`): In Rel-18 TS 38.331 clause 4.2.2, only SRB0 through SRB4 are defined, and SRB4 carries application layer measurement report information and can only be configured by the network after AS security activation.
 
-## Parent `Q-019_C2` (`ts38.331_cl4.2.2` | `split=calibration` | `TS 38.331 Rel-17 cl.4.2.2`)
+## Parent `Q-019_C2` (`ts38.331_cl4.2.2` | `split=calibration` | `TS 38.331` | `ev_rel=Rel-18` | `cl.4.2.2`)
 - **Source Evidence:**
   - `EV-019_R18` (`TS 38.331`, `Rel-18`, `cl.4.2.2`):
     ```text
@@ -408,11 +408,11 @@ NOTE 1:	The NAS messages transferred via SRB2 are also contained in RRC messages
 -	SRB5 is for RRC messages which include application layer measurement report information, all using DCCH logical channel. SRB5 has a lower priority than SRB1 and SRB3 and can only be configured by the SN serving the SCG when the UE is in NR-DC, after AS security activation.
     ```
 - **Candidate Claims:**
-  - **`ST_Q019_Q-019_C2_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): In Rel-18 TS 38.331 clause 4.2.2, SRB5 is additionally defined for RRC messages including application layer measurement report information using the DCCH logical channel.
-  - **`ST_Q019_Q-019_C2_REL`** (`mutation=release_mismatch` | `expected=contradicted` | `fidelity=violated`): In Rel-17 TS 38.331 clause 4.2.2, SRB5 is additionally defined for RRC messages including application layer measurement report information using the DCCH logical channel.
-  - **`ST_Q019_Q-019_C2_PARA_DESC`** (`mutation=paraphrase` | `expected=entailed` | `fidelity=preserved`): Per the cited specification passage, in Rel-18 TS 38.331 clause 4.2.2, SRB5 is additionally defined for RRC messages including application layer measurement report information using the DCCH logical channel.
+  - **`ST_Q019_Q-019_C2_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=Rel-18` | `ev_rel=Rel-18`): In Rel-18 TS 38.331 clause 4.2.2, SRB5 is additionally defined for RRC messages including application layer measurement report information using the DCCH logical channel.
+  - **`ST_Q019_Q-019_C2_REL`** (`mutation=release_mismatch` | `strict=not_stated` | `logical=not_stated` | `req_rel=Rel-17` | `claim_rel=Rel-17` | `ev_rel=Rel-18`): In Rel-17 TS 38.331 clause 4.2.2, SRB5 is additionally defined for RRC messages including application layer measurement report information using the DCCH logical channel.
+  - **`ST_Q019_Q-019_C2_PARA_DESC`** (`mutation=paraphrase` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=Rel-18` | `ev_rel=Rel-18` | `superficial_paraphrase=True`): Per the cited specification passage, in Rel-18 TS 38.331 clause 4.2.2, SRB5 is additionally defined for RRC messages including application layer measurement report information using the DCCH logical channel.
 
-## Parent `Q-019_C3` (`ts38.331_cl4.2.2` | `split=calibration` | `TS 38.331 Rel-17 cl.4.2.2`)
+## Parent `Q-019_C3` (`ts38.331_cl4.2.2` | `split=calibration` | `TS 38.331` | `ev_rel=Rel-18` | `cl.4.2.2`)
 - **Source Evidence:**
   - `EV-019_R18` (`TS 38.331`, `Rel-18`, `cl.4.2.2`):
     ```text
@@ -425,12 +425,12 @@ NOTE 1:	The NAS messages transferred via SRB2 are also contained in RRC messages
 -	SRB5 is for RRC messages which include application layer measurement report information, all using DCCH logical channel. SRB5 has a lower priority than SRB1 and SRB3 and can only be configured by the SN serving the SCG when the UE is in NR-DC, after AS security activation.
     ```
 - **Candidate Claims:**
-  - **`ST_Q019_Q-019_C3_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): In Rel-18 TS 38.331 clause 4.2.2, SRB5 can only be configured by the SN serving the SCG when the UE is in NR-DC, after AS security activation.
-  - **`ST_Q019_Q-019_C3_PARA_COND`** (`mutation=paraphrase` | `expected=entailed` | `fidelity=preserved`): In Rel-18 TS 38.331 clause 4.2.2, SRB5 can only be configured by the SN serving the SCG provided that the UE is in NR-DC, after AS security activation.
-  - **`ST_Q019_Q-019_C3_ENT`** (`mutation=entity_mismatch` | `expected=not_stated` | `fidelity=violated_entity_mismatch`): In Rel-18 TS 38.331 clause 4.2.2, SRB5 can only be configured by the SN serving the SCG when the gNB is in NR-DC, after AS security activation.
-  - **`ST_Q019_Q-019_C3_REL`** (`mutation=release_mismatch` | `expected=contradicted` | `fidelity=violated`): In Rel-17 TS 38.331 clause 4.2.2, SRB5 can only be configured by the SN serving the SCG when the UE is in NR-DC, after AS security activation.
+  - **`ST_Q019_Q-019_C3_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=Rel-18` | `ev_rel=Rel-18`): In Rel-18 TS 38.331 clause 4.2.2, SRB5 can only be configured by the SN serving the SCG when the UE is in NR-DC, after AS security activation.
+  - **`ST_Q019_Q-019_C3_PARA_COND`** (`mutation=paraphrase` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=Rel-18` | `ev_rel=Rel-18`): In Rel-18 TS 38.331 clause 4.2.2, SRB5 can only be configured by the SN serving the SCG provided that the UE is in NR-DC, after AS security activation.
+  - **`ST_Q019_Q-019_C3_ENT`** (`mutation=entity_mismatch` | `strict=not_stated` | `logical=not_stated` | `req_rel=Rel-17` | `claim_rel=Rel-18` | `ev_rel=Rel-18`): In Rel-18 TS 38.331 clause 4.2.2, SRB5 can only be configured by the SN serving the SCG when the gNB is in NR-DC, after AS security activation.
+  - **`ST_Q019_Q-019_C3_REL`** (`mutation=release_mismatch` | `strict=not_stated` | `logical=not_stated` | `req_rel=Rel-17` | `claim_rel=Rel-17` | `ev_rel=Rel-18`): In Rel-17 TS 38.331 clause 4.2.2, SRB5 can only be configured by the SN serving the SCG when the UE is in NR-DC, after AS security activation.
 
-## Parent `Q-022_C1` (`ts38.212_cl7.3.1.1.1` | `split=test` | `TS 38.212 Rel-17 cl.7.3.1.1.1`)
+## Parent `Q-022_C1` (`ts38.212_cl7.3.1.1.1` | `split=test` | `TS 38.212` | `ev_rel=Rel-17` | `cl.7.3.1.1.1`)
 - **Source Evidence:**
   - `EV-022_A` (`TS 38.212`, `Rel-17`, `cl.7.3.1.1.1`):
     ```text
@@ -451,12 +451,12 @@ The following information is transmitted by means of the DCI format 0_0 with CRC
 -	5+Y bits provide the frequency domain resource allocation according to Clause 6.1.2.2.3 of [6, TS 38.214] if the subcarrier spacing for the active UL bandwidth part is 30 kHz.
     ```
 - **Candidate Claims:**
-  - **`ST_Q022_Q-022_C1_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): In DCI format 0_0 with CRC scrambled by C-RNTI, CS-RNTI, or MCS-C-RNTI, the Identifier for DCI formats field is 1 bit and is always set to 0.
-  - **`ST_Q022_Q-022_C1_NUM`** (`mutation=numeric_mismatch` | `expected=contradicted` | `fidelity=violated`): In DCI format 0_0 with CRC scrambled by C-RNTI, CS-RNTI, or MCS-C-RNTI, the Identifier for DCI formats field is 3 bit and is always set to 0.
-  - **`ST_Q022_Q-022_C1_UNIT`** (`mutation=unit_mismatch` | `expected=contradicted` | `fidelity=violated`): In DCI format 0_0 with CRC scrambled by C-RNTI, CS-RNTI, or MCS-C-RNTI, the Identifier for DCI formats field is 1 byte and is always set to 0.
-  - **`ST_Q022_Q-022_C1_PARA_DESC`** (`mutation=paraphrase` | `expected=entailed` | `fidelity=preserved`): Per the cited specification passage, in DCI format 0_0 with CRC scrambled by C-RNTI, CS-RNTI, or MCS-C-RNTI, the Identifier for DCI formats field is 1 bit and is always set to 0.
+  - **`ST_Q022_Q-022_C1_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): In DCI format 0_0 with CRC scrambled by C-RNTI, CS-RNTI, or MCS-C-RNTI, the Identifier for DCI formats field is 1 bit and is always set to 0.
+  - **`ST_Q022_Q-022_C1_NUM`** (`mutation=numeric_mismatch` | `strict=contradicted` | `logical=contradicted` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): In DCI format 0_0 with CRC scrambled by C-RNTI, CS-RNTI, or MCS-C-RNTI, the Identifier for DCI formats field is 3 bits and is always set to 0.
+  - **`ST_Q022_Q-022_C1_UNIT`** (`mutation=unit_mismatch` | `strict=contradicted` | `logical=contradicted` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): In DCI format 0_0 with CRC scrambled by C-RNTI, CS-RNTI, or MCS-C-RNTI, the Identifier for DCI formats field is 1 byte and is always set to 0.
+  - **`ST_Q022_Q-022_C1_PARA_DESC`** (`mutation=paraphrase` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17` | `superficial_paraphrase=True`): Per the cited specification passage, in DCI format 0_0 with CRC scrambled by C-RNTI, CS-RNTI, or MCS-C-RNTI, the Identifier for DCI formats field is 1 bit and is always set to 0.
 
-## Parent `Q-022_C2` (`ts38.212_cl7.3.1.1.1` | `split=test` | `TS 38.212 Rel-17 cl.7.3.1.1.1`)
+## Parent `Q-022_C2` (`ts38.212_cl7.3.1.1.1` | `split=test` | `TS 38.212` | `ev_rel=Rel-17` | `cl.7.3.1.1.1`)
 - **Source Evidence:**
   - `EV-022_A` (`TS 38.212`, `Rel-17`, `cl.7.3.1.1.1`):
     ```text
@@ -491,10 +491,10 @@ If the DCI format 0_0 is monitored in a UE-specific search space, the value of Y
 -	Padding bits, if required.
     ```
 - **Candidate Claims:**
-  - **`ST_Q022_Q-022_C2_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): In DCI format 0_0 with CRC scrambled by C-RNTI, CS-RNTI, or MCS-C-RNTI, Time domain resource assignment is 4 bits and Modulation and coding scheme is 5 bits.
-  - **`ST_Q022_Q-022_C2_PARA_DESC`** (`mutation=paraphrase` | `expected=entailed` | `fidelity=preserved`): Per the cited specification passage, in DCI format 0_0 with CRC scrambled by C-RNTI, CS-RNTI, or MCS-C-RNTI, Time domain resource assignment is 4 bits and Modulation and coding scheme is 5 bits.
+  - **`ST_Q022_Q-022_C2_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): In DCI format 0_0 with CRC scrambled by C-RNTI, CS-RNTI, or MCS-C-RNTI, Time domain resource assignment is 4 bits and Modulation and coding scheme is 5 bits.
+  - **`ST_Q022_Q-022_C2_PARA_DESC`** (`mutation=paraphrase` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17` | `superficial_paraphrase=True`): Per the cited specification passage, in DCI format 0_0 with CRC scrambled by C-RNTI, CS-RNTI, or MCS-C-RNTI, Time domain resource assignment is 4 bits and Modulation and coding scheme is 5 bits.
 
-## Parent `Q-022_C3` (`ts38.212_cl7.3.1.1.1` | `split=test` | `TS 38.212 Rel-17 cl.7.3.1.1.1`)
+## Parent `Q-022_C3` (`ts38.212_cl7.3.1.1.1` | `split=test` | `TS 38.212` | `ev_rel=Rel-17` | `cl.7.3.1.1.1`)
 - **Source Evidence:**
   - `EV-022_A` (`TS 38.212`, `Rel-17`, `cl.7.3.1.1.1`):
     ```text
@@ -529,10 +529,10 @@ If the DCI format 0_0 is monitored in a UE-specific search space, the value of Y
 -	Padding bits, if required.
     ```
 - **Candidate Claims:**
-  - **`ST_Q022_Q-022_C3_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): In DCI format 0_0 with CRC scrambled by C-RNTI, CS-RNTI, or MCS-C-RNTI, Redundancy version is 2 bits and HARQ process number is 4 bits.
-  - **`ST_Q022_Q-022_C3_PARA_DESC`** (`mutation=paraphrase` | `expected=entailed` | `fidelity=preserved`): Per the cited specification passage, in DCI format 0_0 with CRC scrambled by C-RNTI, CS-RNTI, or MCS-C-RNTI, Redundancy version is 2 bits and HARQ process number is 4 bits.
+  - **`ST_Q022_Q-022_C3_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): In DCI format 0_0 with CRC scrambled by C-RNTI, CS-RNTI, or MCS-C-RNTI, Redundancy version is 2 bits and HARQ process number is 4 bits.
+  - **`ST_Q022_Q-022_C3_PARA_DESC`** (`mutation=paraphrase` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17` | `superficial_paraphrase=True`): Per the cited specification passage, in DCI format 0_0 with CRC scrambled by C-RNTI, CS-RNTI, or MCS-C-RNTI, Redundancy version is 2 bits and HARQ process number is 4 bits.
 
-## Parent `Q-023_C1` (`ts38.321_cl6.1.3.4` | `split=test` | `TS 38.321 Rel-17 cl.6.1.3.4`)
+## Parent `Q-023_C1` (`ts38.321_cl6.1.3.4` | `split=test` | `TS 38.321` | `ev_rel=Rel-17` | `cl.6.1.3.4`)
 - **Source Evidence:**
   - `EV-023` (`TS 38.321`, `Rel-17`, `cl.6.1.3.4`):
     ```text
@@ -549,9 +549,9 @@ It has a fixed size and consists of two octets defined as follows (Figure 6.1.3.
 Figure 6.1.3.4a-1: Absolute Timing Advance Command MAC CE
     ```
 - **Candidate Claims:**
-  - **`ST_Q023_Q-023_C1_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): The Timing Advance Command MAC CE has a fixed size of 1 octet, containing a 2-bit TAG Identity field and a 6-bit Timing Advance Command field.
+  - **`ST_Q023_Q-023_C1_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): The Timing Advance Command MAC CE has a fixed size of 1 octet, containing a 2-bit TAG Identity field and a 6-bit Timing Advance Command field.
 
-## Parent `Q-023_C2` (`ts38.321_cl6.1.3.4` | `split=test` | `TS 38.321 Rel-17 cl.6.1.3.4`)
+## Parent `Q-023_C2` (`ts38.321_cl6.1.3.4` | `split=test` | `TS 38.321` | `ev_rel=Rel-17` | `cl.6.1.3.4`)
 - **Source Evidence:**
   - `EV-023` (`TS 38.321`, `Rel-17`, `cl.6.1.3.4`):
     ```text
@@ -568,9 +568,9 @@ It has a fixed size and consists of two octets defined as follows (Figure 6.1.3.
 Figure 6.1.3.4a-1: Absolute Timing Advance Command MAC CE
     ```
 - **Candidate Claims:**
-  - **`ST_Q023_Q-023_C2_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): The Absolute Timing Advance Command MAC CE has a fixed size of 2 octets and a Timing Advance Command field of 12 bits.
+  - **`ST_Q023_Q-023_C2_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): The Absolute Timing Advance Command MAC CE has a fixed size of 2 octets and a Timing Advance Command field of 12 bits.
 
-## Parent `Q-025_C1` (`ts38.323_cl5.11.2` | `split=test` | `TS 38.323 Rel-17 cl.5.11.2`)
+## Parent `Q-025_C1` (`ts38.323_cl5.11.2` | `split=test` | `TS 38.323` | `ev_rel=Rel-17` | `cl.5.11.2`)
 - **Source Evidence:**
   - `EV-025` (`TS 38.323`, `Rel-17`, `cl.5.11.2`):
     ```text
@@ -583,13 +583,13 @@ For the PDCP entity configured with pdcp-Duplication, the transmitting PDCP enti
 -	indicate to the RLC entities deactivated for PDCP duplication to discard all duplicated PDCP Data PDUs.
     ```
 - **Candidate Claims:**
-  - **`ST_Q025_Q-025_C1_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): For a PDCP entity configured with pdcp-Duplication, if successful delivery of a PDCP Data PDU is confirmed by one associated AM RLC entity, the transmitting PDCP entity shall indicate to the other AM RLC entities to discard the duplicated PDCP Data PDU.
-  - **`ST_Q025_Q-025_C1_PARA_MOD`** (`mutation=paraphrase` | `expected=entailed` | `fidelity=preserved`): For a PDCP entity configured with pdcp-Duplication, if successful delivery of a PDCP Data PDU is confirmed by one associated AM RLC entity, the transmitting PDCP entity must indicate to the other AM RLC entities to discard the duplicated PDCP Data PDU.
-  - **`ST_Q025_Q-025_C1_MOD_WEAK`** (`mutation=modality_weakening` | `expected=partially_supported` | `fidelity=violated`): For a PDCP entity configured with pdcp-Duplication, if successful delivery of a PDCP Data PDU is confirmed by one associated AM RLC entity, the transmitting PDCP entity may indicate to the other AM RLC entities to discard the duplicated PDCP Data PDU.
-  - **`ST_Q025_Q-025_C1_NEG`** (`mutation=negation_mismatch` | `expected=contradicted` | `fidelity=violated`): For a PDCP entity configured with pdcp-Duplication, if successful delivery of a PDCP Data PDU is confirmed by one associated AM RLC entity, the transmitting PDCP entity shall not indicate to the other AM RLC entities to discard the duplicated PDCP Data PDU.
-  - **`ST_Q025_Q-025_C1_COND_OMIT`** (`mutation=condition_omission` | `expected=partially_supported` | `fidelity=violated`): The transmitting PDCP entity shall indicate to the other AM RLC entities to discard the duplicated PDCP Data PDU.
+  - **`ST_Q025_Q-025_C1_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): For a PDCP entity configured with pdcp-Duplication, if successful delivery of a PDCP Data PDU is confirmed by one associated AM RLC entity, the transmitting PDCP entity shall indicate to the other AM RLC entities to discard the duplicated PDCP Data PDU.
+  - **`ST_Q025_Q-025_C1_PARA_MOD`** (`mutation=paraphrase` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): For a PDCP entity configured with pdcp-Duplication, if successful delivery of a PDCP Data PDU is confirmed by one associated AM RLC entity, the transmitting PDCP entity must indicate to the other AM RLC entities to discard the duplicated PDCP Data PDU.
+  - **`ST_Q025_Q-025_C1_MOD_WEAK`** (`mutation=modality_weakening` | `strict=partially_supported` | `logical=entailed_normative_weakening` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): For a PDCP entity configured with pdcp-Duplication, if successful delivery of a PDCP Data PDU is confirmed by one associated AM RLC entity, the transmitting PDCP entity may indicate to the other AM RLC entities to discard the duplicated PDCP Data PDU.
+  - **`ST_Q025_Q-025_C1_NEG`** (`mutation=negation_mismatch` | `strict=contradicted` | `logical=contradicted` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): For a PDCP entity configured with pdcp-Duplication, if successful delivery of a PDCP Data PDU is confirmed by one associated AM RLC entity, the transmitting PDCP entity shall not indicate to the other AM RLC entities to discard the duplicated PDCP Data PDU.
+  - **`ST_Q025_Q-025_C1_COND_OMIT`** (`mutation=condition_omission` | `strict=partially_supported` | `logical=partially_supported` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): The transmitting PDCP entity shall indicate to the other AM RLC entities to discard the duplicated PDCP Data PDU.
 
-## Parent `Q-025_C2` (`ts38.323_cl5.11.2` | `split=test` | `TS 38.323 Rel-17 cl.5.11.2`)
+## Parent `Q-025_C2` (`ts38.323_cl5.11.2` | `split=test` | `TS 38.323` | `ev_rel=Rel-17` | `cl.5.11.2`)
 - **Source Evidence:**
   - `EV-025` (`TS 38.323`, `Rel-17`, `cl.5.11.2`):
     ```text
@@ -602,13 +602,13 @@ For the PDCP entity configured with pdcp-Duplication, the transmitting PDCP enti
 -	indicate to the RLC entities deactivated for PDCP duplication to discard all duplicated PDCP Data PDUs.
     ```
 - **Candidate Claims:**
-  - **`ST_Q025_Q-025_C2_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): For a PDCP entity configured with pdcp-Duplication, if deactivation of PDCP duplication is indicated for the DRB, the transmitting PDCP entity shall indicate to the RLC entities other than the primary RLC entity to discard all duplicated PDCP Data PDUs.
-  - **`ST_Q025_Q-025_C2_PARA_MOD`** (`mutation=paraphrase` | `expected=entailed` | `fidelity=preserved`): For a PDCP entity configured with pdcp-Duplication, if deactivation of PDCP duplication is indicated for the DRB, the transmitting PDCP entity must indicate to the RLC entities other than the primary RLC entity to discard all duplicated PDCP Data PDUs.
-  - **`ST_Q025_Q-025_C2_MOD_WEAK`** (`mutation=modality_weakening` | `expected=partially_supported` | `fidelity=violated`): For a PDCP entity configured with pdcp-Duplication, if deactivation of PDCP duplication is indicated for the DRB, the transmitting PDCP entity may indicate to the RLC entities other than the primary RLC entity to discard all duplicated PDCP Data PDUs.
-  - **`ST_Q025_Q-025_C2_NEG`** (`mutation=negation_mismatch` | `expected=contradicted` | `fidelity=violated`): For a PDCP entity configured with pdcp-Duplication, if deactivation of PDCP duplication is indicated for the DRB, the transmitting PDCP entity shall not indicate to the RLC entities other than the primary RLC entity to discard all duplicated PDCP Data PDUs.
-  - **`ST_Q025_Q-025_C2_COND_OMIT`** (`mutation=condition_omission` | `expected=partially_supported` | `fidelity=violated`): The transmitting PDCP entity shall indicate to the RLC entities other than the primary RLC entity to discard all duplicated PDCP Data PDUs.
+  - **`ST_Q025_Q-025_C2_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): For a PDCP entity configured with pdcp-Duplication, if deactivation of PDCP duplication is indicated for the DRB, the transmitting PDCP entity shall indicate to the RLC entities other than the primary RLC entity to discard all duplicated PDCP Data PDUs.
+  - **`ST_Q025_Q-025_C2_PARA_MOD`** (`mutation=paraphrase` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): For a PDCP entity configured with pdcp-Duplication, if deactivation of PDCP duplication is indicated for the DRB, the transmitting PDCP entity must indicate to the RLC entities other than the primary RLC entity to discard all duplicated PDCP Data PDUs.
+  - **`ST_Q025_Q-025_C2_MOD_WEAK`** (`mutation=modality_weakening` | `strict=partially_supported` | `logical=entailed_normative_weakening` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): For a PDCP entity configured with pdcp-Duplication, if deactivation of PDCP duplication is indicated for the DRB, the transmitting PDCP entity may indicate to the RLC entities other than the primary RLC entity to discard all duplicated PDCP Data PDUs.
+  - **`ST_Q025_Q-025_C2_NEG`** (`mutation=negation_mismatch` | `strict=contradicted` | `logical=contradicted` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): For a PDCP entity configured with pdcp-Duplication, if deactivation of PDCP duplication is indicated for the DRB, the transmitting PDCP entity shall not indicate to the RLC entities other than the primary RLC entity to discard all duplicated PDCP Data PDUs.
+  - **`ST_Q025_Q-025_C2_COND_OMIT`** (`mutation=condition_omission` | `strict=partially_supported` | `logical=partially_supported` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): The transmitting PDCP entity shall indicate to the RLC entities other than the primary RLC entity to discard all duplicated PDCP Data PDUs.
 
-## Parent `Q-025_C3` (`ts38.323_cl5.11.2` | `split=test` | `TS 38.323 Rel-17 cl.5.11.2`)
+## Parent `Q-025_C3` (`ts38.323_cl5.11.2` | `split=test` | `TS 38.323` | `ev_rel=Rel-17` | `cl.5.11.2`)
 - **Source Evidence:**
   - `EV-025` (`TS 38.323`, `Rel-17`, `cl.5.11.2`):
     ```text
@@ -621,13 +621,13 @@ For the PDCP entity configured with pdcp-Duplication, the transmitting PDCP enti
 -	indicate to the RLC entities deactivated for PDCP duplication to discard all duplicated PDCP Data PDUs.
     ```
 - **Candidate Claims:**
-  - **`ST_Q025_Q-025_C3_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): For a PDCP entity configured with pdcp-Duplication, if deactivation of PDCP duplication is indicated for at least one associated RLC entity, the transmitting PDCP entity shall indicate to the deactivated RLC entities to discard all duplicated PDCP Data PDUs.
-  - **`ST_Q025_Q-025_C3_PARA_MOD`** (`mutation=paraphrase` | `expected=entailed` | `fidelity=preserved`): For a PDCP entity configured with pdcp-Duplication, if deactivation of PDCP duplication is indicated for at least one associated RLC entity, the transmitting PDCP entity must indicate to the deactivated RLC entities to discard all duplicated PDCP Data PDUs.
-  - **`ST_Q025_Q-025_C3_MOD_WEAK`** (`mutation=modality_weakening` | `expected=partially_supported` | `fidelity=violated`): For a PDCP entity configured with pdcp-Duplication, if deactivation of PDCP duplication is indicated for at least one associated RLC entity, the transmitting PDCP entity may indicate to the deactivated RLC entities to discard all duplicated PDCP Data PDUs.
-  - **`ST_Q025_Q-025_C3_NEG`** (`mutation=negation_mismatch` | `expected=contradicted` | `fidelity=violated`): For a PDCP entity configured with pdcp-Duplication, if deactivation of PDCP duplication is indicated for at least one associated RLC entity, the transmitting PDCP entity shall not indicate to the deactivated RLC entities to discard all duplicated PDCP Data PDUs.
-  - **`ST_Q025_Q-025_C3_COND_OMIT`** (`mutation=condition_omission` | `expected=partially_supported` | `fidelity=violated`): The transmitting PDCP entity shall indicate to the deactivated RLC entities to discard all duplicated PDCP Data PDUs.
+  - **`ST_Q025_Q-025_C3_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): For a PDCP entity configured with pdcp-Duplication, if deactivation of PDCP duplication is indicated for at least one associated RLC entity, the transmitting PDCP entity shall indicate to the deactivated RLC entities to discard all duplicated PDCP Data PDUs.
+  - **`ST_Q025_Q-025_C3_PARA_MOD`** (`mutation=paraphrase` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): For a PDCP entity configured with pdcp-Duplication, if deactivation of PDCP duplication is indicated for at least one associated RLC entity, the transmitting PDCP entity must indicate to the deactivated RLC entities to discard all duplicated PDCP Data PDUs.
+  - **`ST_Q025_Q-025_C3_MOD_WEAK`** (`mutation=modality_weakening` | `strict=partially_supported` | `logical=entailed_normative_weakening` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): For a PDCP entity configured with pdcp-Duplication, if deactivation of PDCP duplication is indicated for at least one associated RLC entity, the transmitting PDCP entity may indicate to the deactivated RLC entities to discard all duplicated PDCP Data PDUs.
+  - **`ST_Q025_Q-025_C3_NEG`** (`mutation=negation_mismatch` | `strict=contradicted` | `logical=contradicted` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): For a PDCP entity configured with pdcp-Duplication, if deactivation of PDCP duplication is indicated for at least one associated RLC entity, the transmitting PDCP entity shall not indicate to the deactivated RLC entities to discard all duplicated PDCP Data PDUs.
+  - **`ST_Q025_Q-025_C3_COND_OMIT`** (`mutation=condition_omission` | `strict=partially_supported` | `logical=partially_supported` | `req_rel=Rel-17` | `claim_rel=None` | `ev_rel=Rel-17`): The transmitting PDCP entity shall indicate to the deactivated RLC entities to discard all duplicated PDCP Data PDUs.
 
-## Parent `Q-029_C1` (`ts38.321_cl6.1.3.16` | `split=test` | `TS 38.321 Rel-17 cl.6.1.3.16`)
+## Parent `Q-029_C1` (`ts38.321_cl6.1.3.16` | `split=test` | `TS 38.321` | `ev_rel=multi:Rel-17,Rel-18` | `cl.6.1.3.16`)
 - **Source Evidence:**
   - `EV-029_R17` (`TS 38.321`, `Rel-17`, `cl.6.1.3.16`):
     ```text
@@ -646,9 +646,9 @@ The SP CSI reporting on PUCCH Activation/Deactivation MAC CE is identified by a 
 -	L: This field indciates whether the MAC CE applies to SP CSI reporting on PUCCH Activation/Deactivation for LTM or not. If ltm-CSI-ReportConfigToAddModList is not configured, R field is present instead (i.e. set to 0);
     ```
 - **Candidate Claims:**
-  - **`ST_Q029_Q-029_C1_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): Across Rel-17 and Rel-18 TS 38.321 clause 6.1.3.16, the SP CSI reporting on PUCCH Activation/Deactivation MAC CE has a fixed size of 16 bits, a 5-bit Serving Cell ID field, and a 2-bit BWP ID field.
+  - **`ST_Q029_Q-029_C1_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=Rel-17,Rel-18` | `ev_rel=multi:Rel-17,Rel-18`): Across Rel-17 and Rel-18 TS 38.321 clause 6.1.3.16, the SP CSI reporting on PUCCH Activation/Deactivation MAC CE has a fixed size of 16 bits, a 5-bit Serving Cell ID field, and a 2-bit BWP ID field.
 
-## Parent `Q-029_C2` (`ts38.321_cl6.1.3.16` | `split=test` | `TS 38.321 Rel-17 cl.6.1.3.16`)
+## Parent `Q-029_C2` (`ts38.321_cl6.1.3.16` | `split=test` | `TS 38.321` | `ev_rel=Rel-17` | `cl.6.1.3.16`)
 - **Source Evidence:**
   - `EV-029_R17` (`TS 38.321`, `Rel-17`, `cl.6.1.3.16`):
     ```text
@@ -660,11 +660,11 @@ The SP CSI reporting on PUCCH Activation/Deactivation MAC CE is identified by a 
 Figure 6.1.3.16-1: SP CSI reporting on PUCCH Activation/Deactivation MAC CE
     ```
 - **Candidate Claims:**
-  - **`ST_Q029_Q-029_C2_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): In Rel-17 TS 38.321 clause 6.1.3.16, the Si field indicates activation/deactivation within csi-ReportConfigToAddModList and no L field is defined.
-  - **`ST_Q029_Q-029_C2_REL`** (`mutation=release_mismatch` | `expected=contradicted` | `fidelity=violated`): In Rel-18 TS 38.321 clause 6.1.3.16, the Si field indicates activation/deactivation within csi-ReportConfigToAddModList and no L field is defined.
-  - **`ST_Q029_Q-029_C2_PARA_DESC`** (`mutation=paraphrase` | `expected=entailed` | `fidelity=preserved`): Per the cited specification passage, in Rel-17 TS 38.321 clause 6.1.3.16, the Si field indicates activation/deactivation within csi-ReportConfigToAddModList and no L field is defined.
+  - **`ST_Q029_Q-029_C2_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=Rel-17` | `ev_rel=Rel-17`): In Rel-17 TS 38.321 clause 6.1.3.16, the Si field indicates activation/deactivation within csi-ReportConfigToAddModList and no L field is defined.
+  - **`ST_Q029_Q-029_C2_REL`** (`mutation=release_mismatch` | `strict=not_stated` | `logical=not_stated` | `req_rel=Rel-17` | `claim_rel=Rel-18` | `ev_rel=Rel-17`): In Rel-18 TS 38.321 clause 6.1.3.16, the Si field indicates activation/deactivation within csi-ReportConfigToAddModList and no L field is defined.
+  - **`ST_Q029_Q-029_C2_PARA_DESC`** (`mutation=paraphrase` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=Rel-17` | `ev_rel=Rel-17` | `superficial_paraphrase=True`): Per the cited specification passage, in Rel-17 TS 38.321 clause 6.1.3.16, the Si field indicates activation/deactivation within csi-ReportConfigToAddModList and no L field is defined.
 
-## Parent `Q-029_C3` (`ts38.321_cl6.1.3.16` | `split=test` | `TS 38.321 Rel-17 cl.6.1.3.16`)
+## Parent `Q-029_C3` (`ts38.321_cl6.1.3.16` | `split=test` | `TS 38.321` | `ev_rel=Rel-18` | `cl.6.1.3.16`)
 - **Source Evidence:**
   - `EV-029_R18A` (`TS 38.321`, `Rel-18`, `cl.6.1.3.16`):
     ```text
@@ -681,12 +681,12 @@ NOTE:	If a Semi-Persistent CSI report configuration i is configured with csi-Rep
 Figure 6.1.3.16-1: SP CSI reporting on PUCCH Activation/Deactivation MAC CE
     ```
 - **Candidate Claims:**
-  - **`ST_Q029_Q-029_C3_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): In Rel-18 TS 38.321 clause 6.1.3.16, Si indexes within ltm-CSI-ReportConfigToAddModList if the L field is set to 1, or csi-ReportConfigToAddModList if L is set to 0; if ltm-CSI-ReportConfigToAddModList is not configured, the R field (set to 0) is present instead of L.
-  - **`ST_Q029_Q-029_C3_REL`** (`mutation=release_mismatch` | `expected=not_stated` | `fidelity=violated_release_attribution`): In Rel-17 TS 38.321 clause 6.1.3.16, Si indexes within ltm-CSI-ReportConfigToAddModList if the L field is set to 1, or csi-ReportConfigToAddModList if L is set to 0; if ltm-CSI-ReportConfigToAddModList is not configured, the R field (set to 0) is present instead of L.
-  - **`ST_Q029_Q-029_C3_ELSE_BIT`** (`mutation=else_branch_swap` | `expected=contradicted` | `fidelity=violated`): In Rel-18 TS 38.321 clause 6.1.3.16, Si indexes within ltm-CSI-ReportConfigToAddModList if the L field is set to 0, or csi-ReportConfigToAddModList if L is set to 1; if ltm-CSI-ReportConfigToAddModList is not configured, the R field (set to 0) is present instead of L.
-  - **`ST_Q029_Q-029_C3_PARA_DESC`** (`mutation=paraphrase` | `expected=entailed` | `fidelity=preserved`): Per the cited specification passage, in Rel-18 TS 38.321 clause 6.1.3.16, Si indexes within ltm-CSI-ReportConfigToAddModList if the L field is set to 1, or csi-ReportConfigToAddModList if L is set to 0; if ltm-CSI-ReportConfigToAddModList is not configured, the R field (set to 0) is present instead of L.
+  - **`ST_Q029_Q-029_C3_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=Rel-18` | `ev_rel=Rel-18`): In Rel-18 TS 38.321 clause 6.1.3.16, Si indexes within ltm-CSI-ReportConfigToAddModList if the L field is set to 1, or csi-ReportConfigToAddModList if L is set to 0; if ltm-CSI-ReportConfigToAddModList is not configured, the R field (set to 0) is present instead of L.
+  - **`ST_Q029_Q-029_C3_REL`** (`mutation=release_mismatch` | `strict=not_stated` | `logical=not_stated` | `req_rel=Rel-17` | `claim_rel=Rel-17` | `ev_rel=Rel-18`): In Rel-17 TS 38.321 clause 6.1.3.16, Si indexes within ltm-CSI-ReportConfigToAddModList if the L field is set to 1, or csi-ReportConfigToAddModList if L is set to 0; if ltm-CSI-ReportConfigToAddModList is not configured, the R field (set to 0) is present instead of L.
+  - **`ST_Q029_Q-029_C3_ELSE_BIT`** (`mutation=else_branch_swap` | `strict=contradicted` | `logical=contradicted` | `req_rel=Rel-17` | `claim_rel=Rel-18` | `ev_rel=Rel-18`): In Rel-18 TS 38.321 clause 6.1.3.16, Si indexes within ltm-CSI-ReportConfigToAddModList if the L field is set to 0, or csi-ReportConfigToAddModList if L is set to 1; if ltm-CSI-ReportConfigToAddModList is not configured, the R field (set to 0) is present instead of L.
+  - **`ST_Q029_Q-029_C3_PARA_DESC`** (`mutation=paraphrase` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=Rel-18` | `ev_rel=Rel-18` | `superficial_paraphrase=True`): Per the cited specification passage, in Rel-18 TS 38.321 clause 6.1.3.16, Si indexes within ltm-CSI-ReportConfigToAddModList if the L field is set to 1, or csi-ReportConfigToAddModList if L is set to 0; if ltm-CSI-ReportConfigToAddModList is not configured, the R field (set to 0) is present instead of L.
 
-## Parent `Q-035_C1` (`ts38.321_cl5.18.34` | `split=calibration` | `TS 38.321 Rel-18 cl.5.18.34`)
+## Parent `Q-035_C1` (`ts38.321_cl5.18.34` | `split=calibration` | `TS 38.321` | `ev_rel=Rel-18` | `cl.5.18.34`)
 - **Source Evidence:**
   - `EV-035` (`TS 38.321`, `Rel-18`, `cl.5.18.34`):
     ```text
@@ -698,10 +698,10 @@ The MAC entity shall for each DRB configured with discardTimerForLowImportance:
 2>	indicate the deactivation of the PSI-based SDU discard for the DRB to upper-layers.
     ```
 - **Candidate Claims:**
-  - **`ST_Q035_Q-035_C1_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): PSI-based SDU discard is initially deactivated upon (re-)configuration by upper layers and after reconfiguration with sync.
-  - **`ST_Q035_Q-035_C1_PARA_DESC`** (`mutation=paraphrase` | `expected=entailed` | `fidelity=preserved`): Per the cited specification passage, PSI-based SDU discard is initially deactivated upon (re-)configuration by upper layers and after reconfiguration with sync.
+  - **`ST_Q035_Q-035_C1_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): PSI-based SDU discard is initially deactivated upon (re-)configuration by upper layers and after reconfiguration with sync.
+  - **`ST_Q035_Q-035_C1_PARA_DESC`** (`mutation=paraphrase` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18` | `superficial_paraphrase=True`): Per the cited specification passage, PSI-based SDU discard is initially deactivated upon (re-)configuration by upper layers and after reconfiguration with sync.
 
-## Parent `Q-035_C2` (`ts38.321_cl5.18.34` | `split=calibration` | `TS 38.321 Rel-18 cl.5.18.34`)
+## Parent `Q-035_C2` (`ts38.321_cl5.18.34` | `split=calibration` | `TS 38.321` | `ev_rel=Rel-18` | `cl.5.18.34`)
 - **Source Evidence:**
   - `EV-035` (`TS 38.321`, `Rel-18`, `cl.5.18.34`):
     ```text
@@ -713,13 +713,13 @@ The MAC entity shall for each DRB configured with discardTimerForLowImportance:
 2>	indicate the deactivation of the PSI-based SDU discard for the DRB to upper-layers.
     ```
 - **Candidate Claims:**
-  - **`ST_Q035_Q-035_C2_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): For each DRB configured with discardTimerForLowImportance, if a PSI-Based SDU Discard Activation/Deactivation MAC CE is received activating PSI-based SDU discard for the DRB, the MAC entity shall indicate the activation of PSI-based SDU discard for the DRB to upper layers.
-  - **`ST_Q035_Q-035_C2_PARA_MOD`** (`mutation=paraphrase` | `expected=entailed` | `fidelity=preserved`): For each DRB configured with discardTimerForLowImportance, if a PSI-Based SDU Discard Activation/Deactivation MAC CE is received activating PSI-based SDU discard for the DRB, the MAC entity must indicate the activation of PSI-based SDU discard for the DRB to upper layers.
-  - **`ST_Q035_Q-035_C2_MOD_WEAK`** (`mutation=modality_weakening` | `expected=partially_supported` | `fidelity=violated`): For each DRB configured with discardTimerForLowImportance, if a PSI-Based SDU Discard Activation/Deactivation MAC CE is received activating PSI-based SDU discard for the DRB, the MAC entity may indicate the activation of PSI-based SDU discard for the DRB to upper layers.
-  - **`ST_Q035_Q-035_C2_NEG`** (`mutation=negation_mismatch` | `expected=contradicted` | `fidelity=violated`): For each DRB configured with discardTimerForLowImportance, if a PSI-Based SDU Discard Activation/Deactivation MAC CE is received activating PSI-based SDU discard for the DRB, the MAC entity shall not indicate the activation of PSI-based SDU discard for the DRB to upper layers.
-  - **`ST_Q035_Q-035_C2_COND_OMIT`** (`mutation=condition_omission` | `expected=partially_supported` | `fidelity=violated`): The MAC entity shall indicate the activation of PSI-based SDU discard for the DRB to upper layers.
+  - **`ST_Q035_Q-035_C2_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): For each DRB configured with discardTimerForLowImportance, if a PSI-Based SDU Discard Activation/Deactivation MAC CE is received activating PSI-based SDU discard for the DRB, the MAC entity shall indicate the activation of PSI-based SDU discard for the DRB to upper layers.
+  - **`ST_Q035_Q-035_C2_PARA_MOD`** (`mutation=paraphrase` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): For each DRB configured with discardTimerForLowImportance, if a PSI-Based SDU Discard Activation/Deactivation MAC CE is received activating PSI-based SDU discard for the DRB, the MAC entity must indicate the activation of PSI-based SDU discard for the DRB to upper layers.
+  - **`ST_Q035_Q-035_C2_MOD_WEAK`** (`mutation=modality_weakening` | `strict=partially_supported` | `logical=entailed_normative_weakening` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): For each DRB configured with discardTimerForLowImportance, if a PSI-Based SDU Discard Activation/Deactivation MAC CE is received activating PSI-based SDU discard for the DRB, the MAC entity may indicate the activation of PSI-based SDU discard for the DRB to upper layers.
+  - **`ST_Q035_Q-035_C2_NEG`** (`mutation=negation_mismatch` | `strict=contradicted` | `logical=contradicted` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): For each DRB configured with discardTimerForLowImportance, if a PSI-Based SDU Discard Activation/Deactivation MAC CE is received activating PSI-based SDU discard for the DRB, the MAC entity shall not indicate the activation of PSI-based SDU discard for the DRB to upper layers.
+  - **`ST_Q035_Q-035_C2_COND_OMIT`** (`mutation=condition_omission` | `strict=partially_supported` | `logical=partially_supported` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): The MAC entity shall indicate the activation of PSI-based SDU discard for the DRB to upper layers.
 
-## Parent `Q-035_C3` (`ts38.321_cl5.18.34` | `split=calibration` | `TS 38.321 Rel-18 cl.5.18.34`)
+## Parent `Q-035_C3` (`ts38.321_cl5.18.34` | `split=calibration` | `TS 38.321` | `ev_rel=Rel-18` | `cl.5.18.34`)
 - **Source Evidence:**
   - `EV-035` (`TS 38.321`, `Rel-18`, `cl.5.18.34`):
     ```text
@@ -731,13 +731,13 @@ The MAC entity shall for each DRB configured with discardTimerForLowImportance:
 2>	indicate the deactivation of the PSI-based SDU discard for the DRB to upper-layers.
     ```
 - **Candidate Claims:**
-  - **`ST_Q035_Q-035_C3_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): For each DRB configured with discardTimerForLowImportance, if a PSI-Based SDU Discard Activation/Deactivation MAC CE is received deactivating PSI-based SDU discard for the DRB, the MAC entity shall indicate the deactivation of PSI-based SDU discard for the DRB to upper layers.
-  - **`ST_Q035_Q-035_C3_PARA_MOD`** (`mutation=paraphrase` | `expected=entailed` | `fidelity=preserved`): For each DRB configured with discardTimerForLowImportance, if a PSI-Based SDU Discard Activation/Deactivation MAC CE is received deactivating PSI-based SDU discard for the DRB, the MAC entity must indicate the deactivation of PSI-based SDU discard for the DRB to upper layers.
-  - **`ST_Q035_Q-035_C3_MOD_WEAK`** (`mutation=modality_weakening` | `expected=partially_supported` | `fidelity=violated`): For each DRB configured with discardTimerForLowImportance, if a PSI-Based SDU Discard Activation/Deactivation MAC CE is received deactivating PSI-based SDU discard for the DRB, the MAC entity may indicate the deactivation of PSI-based SDU discard for the DRB to upper layers.
-  - **`ST_Q035_Q-035_C3_NEG`** (`mutation=negation_mismatch` | `expected=contradicted` | `fidelity=violated`): For each DRB configured with discardTimerForLowImportance, if a PSI-Based SDU Discard Activation/Deactivation MAC CE is received deactivating PSI-based SDU discard for the DRB, the MAC entity shall not indicate the deactivation of PSI-based SDU discard for the DRB to upper layers.
-  - **`ST_Q035_Q-035_C3_COND_OMIT`** (`mutation=condition_omission` | `expected=partially_supported` | `fidelity=violated`): The MAC entity shall indicate the deactivation of PSI-based SDU discard for the DRB to upper layers.
+  - **`ST_Q035_Q-035_C3_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): For each DRB configured with discardTimerForLowImportance, if a PSI-Based SDU Discard Activation/Deactivation MAC CE is received deactivating PSI-based SDU discard for the DRB, the MAC entity shall indicate the deactivation of PSI-based SDU discard for the DRB to upper layers.
+  - **`ST_Q035_Q-035_C3_PARA_MOD`** (`mutation=paraphrase` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): For each DRB configured with discardTimerForLowImportance, if a PSI-Based SDU Discard Activation/Deactivation MAC CE is received deactivating PSI-based SDU discard for the DRB, the MAC entity must indicate the deactivation of PSI-based SDU discard for the DRB to upper layers.
+  - **`ST_Q035_Q-035_C3_MOD_WEAK`** (`mutation=modality_weakening` | `strict=partially_supported` | `logical=entailed_normative_weakening` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): For each DRB configured with discardTimerForLowImportance, if a PSI-Based SDU Discard Activation/Deactivation MAC CE is received deactivating PSI-based SDU discard for the DRB, the MAC entity may indicate the deactivation of PSI-based SDU discard for the DRB to upper layers.
+  - **`ST_Q035_Q-035_C3_NEG`** (`mutation=negation_mismatch` | `strict=contradicted` | `logical=contradicted` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): For each DRB configured with discardTimerForLowImportance, if a PSI-Based SDU Discard Activation/Deactivation MAC CE is received deactivating PSI-based SDU discard for the DRB, the MAC entity shall not indicate the deactivation of PSI-based SDU discard for the DRB to upper layers.
+  - **`ST_Q035_Q-035_C3_COND_OMIT`** (`mutation=condition_omission` | `strict=partially_supported` | `logical=partially_supported` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): The MAC entity shall indicate the deactivation of PSI-based SDU discard for the DRB to upper layers.
 
-## Parent `Q-039_C1` (`ts38.212_cl7.3.1.3.10_ts38.213_cl11.5` | `split=calibration` | `TS 38.212 Rel-18 cl.7.3.1.3.10`)
+## Parent `Q-039_C1` (`ts38.212_cl7.3.1.3.10_ts38.213_cl11.5` | `split=calibration` | `TS 38.212` | `ev_rel=Rel-18` | `cl.7.3.1.3.10`)
 - **Source Evidence:**
   - `EV-039_212` (`TS 38.212`, `Rel-18`, `cl.7.3.1.3.10`):
     ```text
@@ -763,10 +763,10 @@ A UE configured for operation on a serving cell according to one or both of a ce
 -	if the serving cell is configured with a SUL carrier, the cell DTX/DRX indication field indication for activation or deactivation of cell DRX applies to both the UL carrier and the SUL carrier
     ```
 - **Candidate Claims:**
-  - **`ST_Q039_Q-039_C1_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): In DCI format 2_9 (CRC scrambled by cellDTRX-RNTI), for each configured serving-cell block, the Cell DTX/DRX indication field is 2 bits when cellDTX-DRX-L1activation is configured and cellDTX-DRX-ConfigType is configured to dtxdrx (MSB corresponding to cell DTX configuration and LSB to cell DRX configuration), 1 bit when cellDTX-DRX-L1activation is configured and cellDTX-DRX-ConfigType is configured to either dtx or drx, and 0 bits otherwise.
-  - **`ST_Q039_Q-039_C1_PARA_COND`** (`mutation=paraphrase` | `expected=entailed` | `fidelity=preserved`): In DCI format 2_9 (CRC scrambled by cellDTRX-RNTI), for each configured serving-cell block, the Cell DTX/DRX indication field is 2 bits provided that cellDTX-DRX-L1activation is configured and cellDTX-DRX-ConfigType is configured to dtxdrx (MSB corresponding to cell DTX configuration and LSB to cell DRX configuration), 1 bit when cellDTX-DRX-L1activation is configured and cellDTX-DRX-ConfigType is configured to either dtx or drx, and 0 bits otherwise.
+  - **`ST_Q039_Q-039_C1_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): In DCI format 2_9 (CRC scrambled by cellDTRX-RNTI), for each configured serving-cell block, the Cell DTX/DRX indication field is 2 bits when cellDTX-DRX-L1activation is configured and cellDTX-DRX-ConfigType is configured to dtxdrx (MSB corresponding to cell DTX configuration and LSB to cell DRX configuration), 1 bit when cellDTX-DRX-L1activation is configured and cellDTX-DRX-ConfigType is configured to either dtx or drx, and 0 bits otherwise.
+  - **`ST_Q039_Q-039_C1_PARA_COND`** (`mutation=paraphrase` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): In DCI format 2_9 (CRC scrambled by cellDTRX-RNTI), for each configured serving-cell block, the Cell DTX/DRX indication field is 2 bits provided that cellDTX-DRX-L1activation is configured and cellDTX-DRX-ConfigType is configured to dtxdrx (MSB corresponding to cell DTX configuration and LSB to cell DRX configuration), 1 bit when cellDTX-DRX-L1activation is configured and cellDTX-DRX-ConfigType is configured to either dtx or drx, and 0 bits otherwise.
 
-## Parent `Q-039_C2` (`ts38.212_cl7.3.1.3.10_ts38.213_cl11.5` | `split=calibration` | `TS 38.212 Rel-18 cl.7.3.1.3.10`)
+## Parent `Q-039_C2` (`ts38.212_cl7.3.1.3.10_ts38.213_cl11.5` | `split=calibration` | `TS 38.212` | `ev_rel=Rel-18` | `cl.7.3.1.3.10`)
 - **Source Evidence:**
   - `EV-039_213A` (`TS 38.213`, `Rel-18`, `cl.11.5`):
     ```text
@@ -778,9 +778,9 @@ A UE configured for operation on a serving cell according to one or both of a ce
 -	if the serving cell is configured with a SUL carrier, the cell DTX/DRX indication field indication for activation or deactivation of cell DRX applies to both the UL carrier and the SUL carrier
     ```
 - **Candidate Claims:**
-  - **`ST_Q039_Q-039_C2_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): In the cell DTX/DRX indication field of DCI format 2_9, a '0' bit value indicates deactivation and a '1' bit value indicates activation of cell DTX or cell DRX.
+  - **`ST_Q039_Q-039_C2_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): In the cell DTX/DRX indication field of DCI format 2_9, a '0' bit value indicates deactivation and a '1' bit value indicates activation of cell DTX or cell DRX.
 
-## Parent `Q-039_C3` (`ts38.212_cl7.3.1.3.10_ts38.213_cl11.5` | `split=calibration` | `TS 38.212 Rel-18 cl.7.3.1.3.10`)
+## Parent `Q-039_C3` (`ts38.212_cl7.3.1.3.10_ts38.213_cl11.5` | `split=calibration` | `TS 38.212` | `ev_rel=Rel-18` | `cl.7.3.1.3.10`)
 - **Source Evidence:**
   - `EV-039_213A` (`TS 38.213`, `Rel-18`, `cl.11.5`):
     ```text
@@ -792,11 +792,11 @@ A UE configured for operation on a serving cell according to one or both of a ce
 -	if the serving cell is configured with a SUL carrier, the cell DTX/DRX indication field indication for activation or deactivation of cell DRX applies to both the UL carrier and the SUL carrier
     ```
 - **Candidate Claims:**
-  - **`ST_Q039_Q-039_C3_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): If a serving cell is configured with a SUL carrier, the cell DTX/DRX indication field indication for activation or deactivation of cell DRX applies to both the UL carrier and the SUL carrier.
-  - **`ST_Q039_Q-039_C3_COND_OMIT`** (`mutation=condition_omission` | `expected=partially_supported` | `fidelity=violated`): The cell DTX/DRX indication field indication for activation or deactivation of cell DRX applies to both the UL carrier and the SUL carrier.
-  - **`ST_Q039_Q-039_C3_PARA_DESC`** (`mutation=paraphrase` | `expected=entailed` | `fidelity=preserved`): Per the cited specification passage, if a serving cell is configured with a SUL carrier, the cell DTX/DRX indication field indication for activation or deactivation of cell DRX applies to both the UL carrier and the SUL carrier.
+  - **`ST_Q039_Q-039_C3_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): If a serving cell is configured with a SUL carrier, the cell DTX/DRX indication field indication for activation or deactivation of cell DRX applies to both the UL carrier and the SUL carrier.
+  - **`ST_Q039_Q-039_C3_COND_OMIT`** (`mutation=condition_omission` | `strict=partially_supported` | `logical=partially_supported` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): The cell DTX/DRX indication field indication for activation or deactivation of cell DRX applies to both the UL carrier and the SUL carrier.
+  - **`ST_Q039_Q-039_C3_PARA_DESC`** (`mutation=paraphrase` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18` | `superficial_paraphrase=True`): Per the cited specification passage, if a serving cell is configured with a SUL carrier, the cell DTX/DRX indication field indication for activation or deactivation of cell DRX applies to both the UL carrier and the SUL carrier.
 
-## Parent `Q-039_C4` (`ts38.212_cl7.3.1.3.10_ts38.213_cl11.5` | `split=calibration` | `TS 38.212 Rel-18 cl.7.3.1.3.10`)
+## Parent `Q-039_C4` (`ts38.212_cl7.3.1.3.10_ts38.213_cl11.5` | `split=calibration` | `TS 38.212` | `ev_rel=Rel-18` | `cl.7.3.1.3.10`)
 - **Source Evidence:**
   - `EV-039_212` (`TS 38.212`, `Rel-18`, `cl.7.3.1.3.10`):
     ```text
@@ -821,30 +821,30 @@ A UE does not expect to monitor PDCCH for detection of DCI format 2_9 on more th
 When a UE not provided with cellSpecificKoffset receives in slot  on the active DL BWP of a first serving cell a PDCCH providing DCI format 2_9 that indicates a change in activation or deactivation of a current cell DTX operation or cell DRX operation for a second serving cell, the UE operates on the second serving cell according to the indicated cell DTX operation or cell DRX operation starting from the first slot on the active DL BWP or on the active UL BWP of the second serving cell, respectively, that does not begin before the beginning of the slot  on the active DL BWP of the first serving cell where  is a number of slots for the SCS of the active DL BWP of the first serving cell in Table 11.5-1.
     ```
 - **Candidate Claims:**
-  - **`ST_Q039_Q-039_C4_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): In DCI format 2_9, the NES-mode indication field is 1 bit indicating the NES-specific CHO execution condition ('0' disabled, '1' enabled) if nesEvent is configured and the associated serving cell of the block is the primary cell, and 0 bits otherwise.
-  - **`ST_Q039_Q-039_C4_PARA_DESC`** (`mutation=paraphrase` | `expected=entailed` | `fidelity=preserved`): Per the cited specification passage, in DCI format 2_9, the NES-mode indication field is 1 bit indicating the NES-specific CHO execution condition ('0' disabled, '1' enabled) if nesEvent is configured and the associated serving cell of the block is the primary cell, and 0 bits otherwise.
+  - **`ST_Q039_Q-039_C4_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): In DCI format 2_9, the NES-mode indication field is 1 bit indicating the NES-specific CHO execution condition ('0' disabled, '1' enabled) if nesEvent is configured and the associated serving cell of the block is the primary cell, and 0 bits otherwise.
+  - **`ST_Q039_Q-039_C4_PARA_DESC`** (`mutation=paraphrase` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18` | `superficial_paraphrase=True`): Per the cited specification passage, in DCI format 2_9, the NES-mode indication field is 1 bit indicating the NES-specific CHO execution condition ('0' disabled, '1' enabled) if nesEvent is configured and the associated serving cell of the block is the primary cell, and 0 bits otherwise.
 
-## Parent `Q-042_C1` (`ts38.214_cl5.1.6.5.1` | `split=test` | `TS 38.214 Rel-18 cl.5.1.6.5.1`)
+## Parent `Q-042_C1` (`ts38.214_cl5.1.6.5.1` | `split=test` | `TS 38.214` | `ev_rel=Rel-18` | `cl.5.1.6.5.1`)
 - **Source Evidence:**
   - `EV-042` (`TS 38.214`, `Rel-18`, `cl.5.1.6.5.1`):
     ```text
 The reduced capability UE may be configured to measure and report, subject to UE capability, via nr-DL-PRS-RxHoppingRequest the DL RSTD, DL PRS-RSRP, DL PRS-RSRPP, or UE Rx-Tx time difference using receiver frequency hopping for a DL PRS resource, with a requested bandwidth of all hops that may be greater than the maximum reduced capability UE bandwidth. The reduced capability UE performing receiver frequency hopping may report via nr-ReportDL-PRS-MeasBasedOnSingleOrMultiHopRx one measurement associated with one received frequency hop or one measurement based on multiple hops of the DL PRS. The reduced capability UE may report whether the measurement is associated with one received frequency hop or multiple frequency hops of the DL PRS. In RRC_CONNECTED mode, the reduced capability UE is expected to use a single instance of a configured measurement gap to receive all hops of the DL PRS using receiver frequency hopping.
     ```
 - **Candidate Claims:**
-  - **`ST_Q042_Q-042_C1_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): Subject to UE capability, a reduced capability UE may be configured via nr-DL-PRS-RxHoppingRequest to measure and report DL RSTD, DL PRS-RSRP, DL PRS-RSRPP, or UE Rx-Tx time difference using receiver frequency hopping for a DL PRS resource.
-  - **`ST_Q042_Q-042_C1_MOD_STR`** (`mutation=modality_mismatch` | `expected=partially_supported` | `fidelity=violated_unsupported_strengthening`): Subject to UE capability, a reduced capability UE shall be configured via nr-DL-PRS-RxHoppingRequest to measure and report DL RSTD, DL PRS-RSRP, DL PRS-RSRPP, or UE Rx-Tx time difference using receiver frequency hopping for a DL PRS resource.
+  - **`ST_Q042_Q-042_C1_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): Subject to UE capability, a reduced capability UE may be configured via nr-DL-PRS-RxHoppingRequest to measure and report DL RSTD, DL PRS-RSRP, DL PRS-RSRPP, or UE Rx-Tx time difference using receiver frequency hopping for a DL PRS resource.
+  - **`ST_Q042_Q-042_C1_MOD_STR`** (`mutation=modality_mismatch` | `strict=partially_supported` | `logical=partially_supported` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): Subject to UE capability, a reduced capability UE shall be configured via nr-DL-PRS-RxHoppingRequest to measure and report DL RSTD, DL PRS-RSRP, DL PRS-RSRPP, or UE Rx-Tx time difference using receiver frequency hopping for a DL PRS resource.
 
-## Parent `Q-042_C2` (`ts38.214_cl5.1.6.5.1` | `split=test` | `TS 38.214 Rel-18 cl.5.1.6.5.1`)
+## Parent `Q-042_C2` (`ts38.214_cl5.1.6.5.1` | `split=test` | `TS 38.214` | `ev_rel=Rel-18` | `cl.5.1.6.5.1`)
 - **Source Evidence:**
   - `EV-042` (`TS 38.214`, `Rel-18`, `cl.5.1.6.5.1`):
     ```text
 The reduced capability UE may be configured to measure and report, subject to UE capability, via nr-DL-PRS-RxHoppingRequest the DL RSTD, DL PRS-RSRP, DL PRS-RSRPP, or UE Rx-Tx time difference using receiver frequency hopping for a DL PRS resource, with a requested bandwidth of all hops that may be greater than the maximum reduced capability UE bandwidth. The reduced capability UE performing receiver frequency hopping may report via nr-ReportDL-PRS-MeasBasedOnSingleOrMultiHopRx one measurement associated with one received frequency hop or one measurement based on multiple hops of the DL PRS. The reduced capability UE may report whether the measurement is associated with one received frequency hop or multiple frequency hops of the DL PRS. In RRC_CONNECTED mode, the reduced capability UE is expected to use a single instance of a configured measurement gap to receive all hops of the DL PRS using receiver frequency hopping.
     ```
 - **Candidate Claims:**
-  - **`ST_Q042_Q-042_C2_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): In RRC_CONNECTED mode, the reduced capability UE is expected to use a single instance of a configured measurement gap to receive all hops of the DL PRS using receiver frequency hopping.
-  - **`ST_Q042_Q-042_C2_PARA_DESC`** (`mutation=paraphrase` | `expected=entailed` | `fidelity=preserved`): Per the cited specification passage, in RRC_CONNECTED mode, the reduced capability UE is expected to use a single instance of a configured measurement gap to receive all hops of the DL PRS using receiver frequency hopping.
+  - **`ST_Q042_Q-042_C2_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): In RRC_CONNECTED mode, the reduced capability UE is expected to use a single instance of a configured measurement gap to receive all hops of the DL PRS using receiver frequency hopping.
+  - **`ST_Q042_Q-042_C2_PARA_DESC`** (`mutation=paraphrase` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18` | `superficial_paraphrase=True`): Per the cited specification passage, in RRC_CONNECTED mode, the reduced capability UE is expected to use a single instance of a configured measurement gap to receive all hops of the DL PRS using receiver frequency hopping.
 
-## Parent `Q-044_C1` (`ts38.321_cl6.1.3.75` | `split=test` | `TS 38.321 Rel-18 cl.6.1.3.75`)
+## Parent `Q-044_C1` (`ts38.321_cl6.1.3.75` | `split=test` | `TS 38.321` | `ev_rel=Rel-18` | `cl.6.1.3.75`)
 - **Source Evidence:**
   - `EV-044` (`TS 38.321`, `Rel-18`, `cl.6.1.3.75`):
     ```text
@@ -854,10 +854,10 @@ The LTM Cell Switch Command MAC CE is identified by MAC subheader with eLCID as 
 -	Timing Advance Command: This field indicates whether the TA is valid for the LTM target cell (i.e. the SpCell corresponding to the target configuration indicated by Target Configuration ID field). If the value of this field is set to FFF, this field indicates that no valid timing adjustment is available for the PTAG of the LTM target cell; otherwise, this field indicates the index value TA used to control the amount of timing adjustment that the MAC entity has to apply in TS 38.213 [6], and that the UE can skip the Random Access procedure for this LTM cell switch. If tag-Id-ptr is configured for the TCI state indicated by the UL TCI state ID field, if present, or by the TCI state ID field otherwise, in the LTM target cell and tag-Id-ptr is set to value n1, this field indicates the TA for the TAG indicated by the tag2-Id of the LTM target cell; otherwise, this field indicates the TA for the TAG indicated by the tag-id of the LTM target cell. The length of the field is 12 bits;
     ```
 - **Candidate Claims:**
-  - **`ST_Q044_Q-044_C1_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): In the LTM Cell Switch Command MAC CE, Target Configuration ID is 3 bits (corresponding to ltm-CandidateId minus 1) and Timing Advance Command is 12 bits.
-  - **`ST_Q044_Q-044_C1_PARA_DESC`** (`mutation=paraphrase` | `expected=entailed` | `fidelity=preserved`): Per the cited specification passage, in the LTM Cell Switch Command MAC CE, Target Configuration ID is 3 bits (corresponding to ltm-CandidateId minus 1) and Timing Advance Command is 12 bits.
+  - **`ST_Q044_Q-044_C1_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): In the LTM Cell Switch Command MAC CE, Target Configuration ID is 3 bits (corresponding to ltm-CandidateId minus 1) and Timing Advance Command is 12 bits.
+  - **`ST_Q044_Q-044_C1_PARA_DESC`** (`mutation=paraphrase` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18` | `superficial_paraphrase=True`): Per the cited specification passage, in the LTM Cell Switch Command MAC CE, Target Configuration ID is 3 bits (corresponding to ltm-CandidateId minus 1) and Timing Advance Command is 12 bits.
 
-## Parent `Q-044_C2` (`ts38.321_cl6.1.3.75` | `split=test` | `TS 38.321 Rel-18 cl.6.1.3.75`)
+## Parent `Q-044_C2` (`ts38.321_cl6.1.3.75` | `split=test` | `TS 38.321` | `ev_rel=Rel-18` | `cl.6.1.3.75`)
 - **Source Evidence:**
   - `EV-044` (`TS 38.321`, `Rel-18`, `cl.6.1.3.75`):
     ```text
@@ -867,10 +867,10 @@ The LTM Cell Switch Command MAC CE is identified by MAC subheader with eLCID as 
 -	Timing Advance Command: This field indicates whether the TA is valid for the LTM target cell (i.e. the SpCell corresponding to the target configuration indicated by Target Configuration ID field). If the value of this field is set to FFF, this field indicates that no valid timing adjustment is available for the PTAG of the LTM target cell; otherwise, this field indicates the index value TA used to control the amount of timing adjustment that the MAC entity has to apply in TS 38.213 [6], and that the UE can skip the Random Access procedure for this LTM cell switch. If tag-Id-ptr is configured for the TCI state indicated by the UL TCI state ID field, if present, or by the TCI state ID field otherwise, in the LTM target cell and tag-Id-ptr is set to value n1, this field indicates the TA for the TAG indicated by the tag2-Id of the LTM target cell; otherwise, this field indicates the TA for the TAG indicated by the tag-id of the LTM target cell. The length of the field is 12 bits;
     ```
 - **Candidate Claims:**
-  - **`ST_Q044_Q-044_C2_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): If Timing Advance Command is set to FFF, no valid timing adjustment is available for the PTAG of the LTM target cell; otherwise, it provides the TA index and allows skipping the Random Access procedure for that LTM cell switch.
-  - **`ST_Q044_Q-044_C2_PARA_DESC`** (`mutation=paraphrase` | `expected=entailed` | `fidelity=preserved`): Per the cited specification passage, if Timing Advance Command is set to FFF, no valid timing adjustment is available for the PTAG of the LTM target cell; otherwise, it provides the TA index and allows skipping the Random Access procedure for that LTM cell switch.
+  - **`ST_Q044_Q-044_C2_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): If Timing Advance Command is set to FFF, no valid timing adjustment is available for the PTAG of the LTM target cell; otherwise, it provides the TA index and allows skipping the Random Access procedure for that LTM cell switch.
+  - **`ST_Q044_Q-044_C2_PARA_DESC`** (`mutation=paraphrase` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18` | `superficial_paraphrase=True`): Per the cited specification passage, if Timing Advance Command is set to FFF, no valid timing adjustment is available for the PTAG of the LTM target cell; otherwise, it provides the TA index and allows skipping the Random Access procedure for that LTM cell switch.
 
-## Parent `Q-048_C1` (`ts38.213_cl22.2` | `split=test` | `TS 38.213 Rel-18 cl.22.2`)
+## Parent `Q-048_C1` (`ts38.213_cl22.2` | `split=test` | `TS 38.213` | `ev_rel=Rel-18` | `cl.22.2`)
 - **Source Evidence:**
   - `EV-048` (`TS 38.213`, `Rel-18`, `cl.22.2`):
     ```text
@@ -879,13 +879,13 @@ Annex A (informative):
 Change history
     ```
 - **Candidate Claims:**
-  - **`ST_Q048_Q-048_C1_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): If ssb-Index or tci-StateID is provided in RACH-LessHO, the UE may assume PDCCH DM-RS for scheduling initial PUSCH and the indicated SSB or TCI-state DL RS are quasi co-located with respect to average gain and typeA or typeD properties.
-  - **`ST_Q048_Q-048_C1_ENT`** (`mutation=entity_mismatch` | `expected=not_stated` | `fidelity=violated_entity_mismatch`): If ssb-Index or tci-StateID is provided in RACH-LessHO, the gNB may assume PDCCH DM-RS for scheduling initial PUSCH and the indicated SSB or TCI-state DL RS are quasi co-located with respect to average gain and typeA or typeD properties.
-  - **`ST_Q048_Q-048_C1_MOD_STR`** (`mutation=modality_mismatch` | `expected=partially_supported` | `fidelity=violated_unsupported_strengthening`): If ssb-Index or tci-StateID is provided in RACH-LessHO, the UE shall assume PDCCH DM-RS for scheduling initial PUSCH and the indicated SSB or TCI-state DL RS are quasi co-located with respect to average gain and typeA or typeD properties.
-  - **`ST_Q048_Q-048_C1_COND_OMIT`** (`mutation=condition_omission` | `expected=partially_supported` | `fidelity=violated`): The UE may assume PDCCH DM-RS for scheduling initial PUSCH and the indicated SSB or TCI-state DL RS are quasi co-located with respect to average gain and typeA or typeD properties.
-  - **`ST_Q048_Q-048_C1_PARA_DESC`** (`mutation=paraphrase` | `expected=entailed` | `fidelity=preserved`): Per the cited specification passage, if ssb-Index or tci-StateID is provided in RACH-LessHO, the UE may assume PDCCH DM-RS for scheduling initial PUSCH and the indicated SSB or TCI-state DL RS are quasi co-located with respect to average gain and typeA or typeD properties.
+  - **`ST_Q048_Q-048_C1_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): If ssb-Index or tci-StateID is provided in RACH-LessHO, the UE may assume PDCCH DM-RS for scheduling initial PUSCH and the indicated SSB or TCI-state DL RS are quasi co-located with respect to average gain and typeA or typeD properties.
+  - **`ST_Q048_Q-048_C1_ENT`** (`mutation=entity_mismatch` | `strict=not_stated` | `logical=not_stated` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): If ssb-Index or tci-StateID is provided in RACH-LessHO, the gNB may assume PDCCH DM-RS for scheduling initial PUSCH and the indicated SSB or TCI-state DL RS are quasi co-located with respect to average gain and typeA or typeD properties.
+  - **`ST_Q048_Q-048_C1_MOD_STR`** (`mutation=modality_mismatch` | `strict=partially_supported` | `logical=partially_supported` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): If ssb-Index or tci-StateID is provided in RACH-LessHO, the UE shall assume PDCCH DM-RS for scheduling initial PUSCH and the indicated SSB or TCI-state DL RS are quasi co-located with respect to average gain and typeA or typeD properties.
+  - **`ST_Q048_Q-048_C1_COND_OMIT`** (`mutation=condition_omission` | `strict=partially_supported` | `logical=partially_supported` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): The UE may assume PDCCH DM-RS for scheduling initial PUSCH and the indicated SSB or TCI-state DL RS are quasi co-located with respect to average gain and typeA or typeD properties.
+  - **`ST_Q048_Q-048_C1_PARA_DESC`** (`mutation=paraphrase` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18` | `superficial_paraphrase=True`): Per the cited specification passage, if ssb-Index or tci-StateID is provided in RACH-LessHO, the UE may assume PDCCH DM-RS for scheduling initial PUSCH and the indicated SSB or TCI-state DL RS are quasi co-located with respect to average gain and typeA or typeD properties.
 
-## Parent `Q-049_C1` (`ts38.322_cl5.5` | `split=test` | `TS 38.322 Rel-17 cl.5.5`)
+## Parent `Q-049_C1` (`ts38.322_cl5.5` | `split=test` | `TS 38.322` | `ev_rel=Rel-17` | `cl.5.5`)
 - **Source Evidence:**
   - `EV-049_R17` (`TS 38.322`, `Rel-17`, `cl.5.5`):
     ```text
@@ -896,13 +896,13 @@ For the purpose of MAC buffer status reporting, the UE shall consider the follow
 In addition, if a STATUS PDU has been triggered and t-StatusProhibit is not running or has expired, the UE shall estimate the size of the STATUS PDU that will be transmitted in the next transmission opportunity, and consider this as part of RLC data volume.
     ```
 - **Candidate Claims:**
-  - **`ST_Q049_Q-049_C1_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): In Rel-17 TS 38.322 clause 5.5, the UE calculates only RLC data volume for MAC buffer status reporting (and if a STATUS PDU has been triggered and t-StatusProhibit is not running or has expired, considers its estimated size part of RLC data volume), without delay-critical RLC data volume.
-  - **`ST_Q049_Q-049_C1_ENT`** (`mutation=entity_mismatch` | `expected=not_stated` | `fidelity=violated_entity_mismatch`): In Rel-17 TS 38.322 clause 5.5, the gNB calculates only RLC data volume for MAC buffer status reporting (and if a STATUS PDU has been triggered and t-StatusProhibit is not running or has expired, considers its estimated size part of RLC data volume), without delay-critical RLC data volume.
-  - **`ST_Q049_Q-049_C1_REL`** (`mutation=release_mismatch` | `expected=contradicted` | `fidelity=violated`): In Rel-18 TS 38.322 clause 5.5, the UE calculates only RLC data volume for MAC buffer status reporting (and if a STATUS PDU has been triggered and t-StatusProhibit is not running or has expired, considers its estimated size part of RLC data volume), without delay-critical RLC data volume.
-  - **`ST_Q049_Q-049_C1_ELSE_RUN`** (`mutation=else_branch_swap` | `expected=contradicted` | `fidelity=violated`): In Rel-17 TS 38.322 clause 5.5, the UE calculates only RLC data volume for MAC buffer status reporting (and if a STATUS PDU has been triggered and t-StatusProhibit is running or has expired, considers its estimated size part of RLC data volume), without delay-critical RLC data volume.
-  - **`ST_Q049_Q-049_C1_PARA_DESC`** (`mutation=paraphrase` | `expected=entailed` | `fidelity=preserved`): Per the cited specification passage, in Rel-17 TS 38.322 clause 5.5, the UE calculates only RLC data volume for MAC buffer status reporting (and if a STATUS PDU has been triggered and t-StatusProhibit is not running or has expired, considers its estimated size part of RLC data volume), without delay-critical RLC data volume.
+  - **`ST_Q049_Q-049_C1_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=Rel-17` | `ev_rel=Rel-17`): In Rel-17 TS 38.322 clause 5.5, the UE calculates only RLC data volume for MAC buffer status reporting (and if a STATUS PDU has been triggered and t-StatusProhibit is not running or has expired, considers its estimated size part of RLC data volume), without delay-critical RLC data volume.
+  - **`ST_Q049_Q-049_C1_ENT`** (`mutation=entity_mismatch` | `strict=not_stated` | `logical=not_stated` | `req_rel=Rel-17` | `claim_rel=Rel-17` | `ev_rel=Rel-17`): In Rel-17 TS 38.322 clause 5.5, the gNB calculates only RLC data volume for MAC buffer status reporting (and if a STATUS PDU has been triggered and t-StatusProhibit is not running or has expired, considers its estimated size part of RLC data volume), without delay-critical RLC data volume.
+  - **`ST_Q049_Q-049_C1_REL`** (`mutation=release_mismatch` | `strict=not_stated` | `logical=not_stated` | `req_rel=Rel-17` | `claim_rel=Rel-18` | `ev_rel=Rel-17`): In Rel-18 TS 38.322 clause 5.5, the UE calculates only RLC data volume for MAC buffer status reporting (and if a STATUS PDU has been triggered and t-StatusProhibit is not running or has expired, considers its estimated size part of RLC data volume), without delay-critical RLC data volume.
+  - **`ST_Q049_Q-049_C1_ELSE_RUN`** (`mutation=else_branch_swap` | `strict=partially_supported` | `logical=partially_supported` | `req_rel=Rel-17` | `claim_rel=Rel-17` | `ev_rel=Rel-17`): In Rel-17 TS 38.322 clause 5.5, the UE calculates only RLC data volume for MAC buffer status reporting (and if a STATUS PDU has been triggered and t-StatusProhibit is running or has expired, considers its estimated size part of RLC data volume), without delay-critical RLC data volume.
+  - **`ST_Q049_Q-049_C1_PARA_DESC`** (`mutation=paraphrase` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=Rel-17` | `ev_rel=Rel-17` | `superficial_paraphrase=True`): Per the cited specification passage, in Rel-17 TS 38.322 clause 5.5, the UE calculates only RLC data volume for MAC buffer status reporting (and if a STATUS PDU has been triggered and t-StatusProhibit is not running or has expired, considers its estimated size part of RLC data volume), without delay-critical RLC data volume.
 
-## Parent `Q-049_C2` (`ts38.322_cl5.5` | `split=test` | `TS 38.322 Rel-17 cl.5.5`)
+## Parent `Q-049_C2` (`ts38.322_cl5.5` | `split=test` | `TS 38.322` | `ev_rel=Rel-18` | `cl.5.5`)
 - **Source Evidence:**
   - `EV-049_R18` (`TS 38.322`, `Rel-18`, `cl.5.5`):
     ```text
@@ -917,13 +917,13 @@ For the purpose of MAC delay status reporting, the UE shall consider the followi
 In addition, if a STATUS PDU has been triggered and t-StatusProhibit is not running or has expired, the UE shall estimate the size of the STATUS PDU that will be transmitted in the next transmission opportunity, and consider this as part of RLC data volume for MAC buffer status reporting and as part of delay-critical RLC data volume for MAC delay status reporting.
     ```
 - **Candidate Claims:**
-  - **`ST_Q049_Q-049_C2_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): In Rel-18 TS 38.322 clause 5.5, the UE additionally considers delay-critical RLC data volume for MAC delay status reporting and, if a STATUS PDU has been triggered and t-StatusProhibit is not running or has expired, counts its estimated size toward both MAC buffer status reporting and MAC delay status reporting.
-  - **`ST_Q049_Q-049_C2_ENT`** (`mutation=entity_mismatch` | `expected=not_stated` | `fidelity=violated_entity_mismatch`): In Rel-18 TS 38.322 clause 5.5, the gNB additionally considers delay-critical RLC data volume for MAC delay status reporting and, if a STATUS PDU has been triggered and t-StatusProhibit is not running or has expired, counts its estimated size toward both MAC buffer status reporting and MAC delay status reporting.
-  - **`ST_Q049_Q-049_C2_REL`** (`mutation=release_mismatch` | `expected=not_stated` | `fidelity=violated_release_attribution`): In Rel-17 TS 38.322 clause 5.5, the UE additionally considers delay-critical RLC data volume for MAC delay status reporting and, if a STATUS PDU has been triggered and t-StatusProhibit is not running or has expired, counts its estimated size toward both MAC buffer status reporting and MAC delay status reporting.
-  - **`ST_Q049_Q-049_C2_ELSE_RUN`** (`mutation=else_branch_swap` | `expected=contradicted` | `fidelity=violated`): In Rel-18 TS 38.322 clause 5.5, the UE additionally considers delay-critical RLC data volume for MAC delay status reporting and, if a STATUS PDU has been triggered and t-StatusProhibit is running or has expired, counts its estimated size toward both MAC buffer status reporting and MAC delay status reporting.
-  - **`ST_Q049_Q-049_C2_PARA_DESC`** (`mutation=paraphrase` | `expected=entailed` | `fidelity=preserved`): Per the cited specification passage, in Rel-18 TS 38.322 clause 5.5, the UE additionally considers delay-critical RLC data volume for MAC delay status reporting and, if a STATUS PDU has been triggered and t-StatusProhibit is not running or has expired, counts its estimated size toward both MAC buffer status reporting and MAC delay status reporting.
+  - **`ST_Q049_Q-049_C2_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=Rel-18` | `ev_rel=Rel-18`): In Rel-18 TS 38.322 clause 5.5, the UE additionally considers delay-critical RLC data volume for MAC delay status reporting and, if a STATUS PDU has been triggered and t-StatusProhibit is not running or has expired, counts its estimated size toward both MAC buffer status reporting and MAC delay status reporting.
+  - **`ST_Q049_Q-049_C2_ENT`** (`mutation=entity_mismatch` | `strict=not_stated` | `logical=not_stated` | `req_rel=Rel-17` | `claim_rel=Rel-18` | `ev_rel=Rel-18`): In Rel-18 TS 38.322 clause 5.5, the gNB additionally considers delay-critical RLC data volume for MAC delay status reporting and, if a STATUS PDU has been triggered and t-StatusProhibit is not running or has expired, counts its estimated size toward both MAC buffer status reporting and MAC delay status reporting.
+  - **`ST_Q049_Q-049_C2_REL`** (`mutation=release_mismatch` | `strict=not_stated` | `logical=not_stated` | `req_rel=Rel-17` | `claim_rel=Rel-17` | `ev_rel=Rel-18`): In Rel-17 TS 38.322 clause 5.5, the UE additionally considers delay-critical RLC data volume for MAC delay status reporting and, if a STATUS PDU has been triggered and t-StatusProhibit is not running or has expired, counts its estimated size toward both MAC buffer status reporting and MAC delay status reporting.
+  - **`ST_Q049_Q-049_C2_ELSE_RUN`** (`mutation=else_branch_swap` | `strict=partially_supported` | `logical=partially_supported` | `req_rel=Rel-17` | `claim_rel=Rel-18` | `ev_rel=Rel-18`): In Rel-18 TS 38.322 clause 5.5, the UE additionally considers delay-critical RLC data volume for MAC delay status reporting and, if a STATUS PDU has been triggered and t-StatusProhibit is running or has expired, counts its estimated size toward both MAC buffer status reporting and MAC delay status reporting.
+  - **`ST_Q049_Q-049_C2_PARA_DESC`** (`mutation=paraphrase` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-17` | `claim_rel=Rel-18` | `ev_rel=Rel-18` | `superficial_paraphrase=True`): Per the cited specification passage, in Rel-18 TS 38.322 clause 5.5, the UE additionally considers delay-critical RLC data volume for MAC delay status reporting and, if a STATUS PDU has been triggered and t-StatusProhibit is not running or has expired, counts its estimated size toward both MAC buffer status reporting and MAC delay status reporting.
 
-## Parent `Q-051_C1` (`ts38.331_cl5.10.2.2` | `split=test` | `TS 38.331 Rel-18 cl.5.10.2.2`)
+## Parent `Q-051_C1` (`ts38.331_cl5.10.2.2` | `split=test` | `TS 38.331` | `ev_rel=Rel-18` | `cl.5.10.2.2`)
 - **Source Evidence:**
   - `EV-051` (`TS 38.331`, `Rel-18`, `cl.5.10.2.2`):
     ```text
@@ -932,10 +932,10 @@ NOTE:	It is up to UE implementation how to address a possibility of the UE missi
 Unless explicitly stated otherwise in the procedural specification, the multicast MCCH information acquisition procedure overwrites any stored multicast MCCH information as specified in 5.10.1.1, i.e. delta configuration is not applicable for multicast MCCH information and the UE discontinues using a field if it is absent in multicast MCCH information.
     ```
 - **Candidate Claims:**
-  - **`ST_Q051_Q-051_C1_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): A UE configured to receive MBS multicast services in RRC_INACTIVE may apply the multicast MCCH information acquisition procedure upon receiving GroupPaging in the paging message.
-  - **`ST_Q051_Q-051_C1_MOD_STR`** (`mutation=modality_mismatch` | `expected=partially_supported` | `fidelity=violated_unsupported_strengthening`): A UE configured to receive MBS multicast services in RRC_INACTIVE shall apply the multicast MCCH information acquisition procedure upon receiving GroupPaging in the paging message.
+  - **`ST_Q051_Q-051_C1_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): A UE configured to receive MBS multicast services in RRC_INACTIVE may apply the multicast MCCH information acquisition procedure upon receiving GroupPaging in the paging message.
+  - **`ST_Q051_Q-051_C1_MOD_STR`** (`mutation=modality_mismatch` | `strict=partially_supported` | `logical=partially_supported` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): A UE configured to receive MBS multicast services in RRC_INACTIVE shall apply the multicast MCCH information acquisition procedure upon receiving GroupPaging in the paging message.
 
-## Parent `Q-051_C2` (`ts38.331_cl5.10.2.2` | `split=test` | `TS 38.331 Rel-18 cl.5.10.2.2`)
+## Parent `Q-051_C2` (`ts38.331_cl5.10.2.2` | `split=test` | `TS 38.331` | `ev_rel=Rel-18` | `cl.5.10.2.2`)
 - **Source Evidence:**
   - `EV-051` (`TS 38.331`, `Rel-18`, `cl.5.10.2.2`):
     ```text
@@ -944,12 +944,12 @@ NOTE:	It is up to UE implementation how to address a possibility of the UE missi
 Unless explicitly stated otherwise in the procedural specification, the multicast MCCH information acquisition procedure overwrites any stored multicast MCCH information as specified in 5.10.1.1, i.e. delta configuration is not applicable for multicast MCCH information and the UE discontinues using a field if it is absent in multicast MCCH information.
     ```
 - **Candidate Claims:**
-  - **`ST_Q051_Q-051_C2_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): A UE receiving MBS multicast data in RRC_INACTIVE shall apply the multicast MCCH information acquisition procedure upon receiving a notification that the multicast MCCH information has changed.
-  - **`ST_Q051_Q-051_C2_PARA_MOD`** (`mutation=paraphrase` | `expected=entailed` | `fidelity=preserved`): A UE receiving MBS multicast data in RRC_INACTIVE must apply the multicast MCCH information acquisition procedure upon receiving a notification that the multicast MCCH information has changed.
-  - **`ST_Q051_Q-051_C2_MOD_WEAK`** (`mutation=modality_weakening` | `expected=partially_supported` | `fidelity=violated`): A UE receiving MBS multicast data in RRC_INACTIVE may apply the multicast MCCH information acquisition procedure upon receiving a notification that the multicast MCCH information has changed.
-  - **`ST_Q051_Q-051_C2_NEG`** (`mutation=negation_mismatch` | `expected=contradicted` | `fidelity=violated`): A UE receiving MBS multicast data in RRC_INACTIVE shall not apply the multicast MCCH information acquisition procedure upon receiving a notification that the multicast MCCH information has changed.
+  - **`ST_Q051_Q-051_C2_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): A UE receiving MBS multicast data in RRC_INACTIVE shall apply the multicast MCCH information acquisition procedure upon receiving a notification that the multicast MCCH information has changed.
+  - **`ST_Q051_Q-051_C2_PARA_MOD`** (`mutation=paraphrase` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): A UE receiving MBS multicast data in RRC_INACTIVE must apply the multicast MCCH information acquisition procedure upon receiving a notification that the multicast MCCH information has changed.
+  - **`ST_Q051_Q-051_C2_MOD_WEAK`** (`mutation=modality_weakening` | `strict=partially_supported` | `logical=entailed_normative_weakening` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): A UE receiving MBS multicast data in RRC_INACTIVE may apply the multicast MCCH information acquisition procedure upon receiving a notification that the multicast MCCH information has changed.
+  - **`ST_Q051_Q-051_C2_NEG`** (`mutation=negation_mismatch` | `strict=contradicted` | `logical=contradicted` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): A UE receiving MBS multicast data in RRC_INACTIVE shall not apply the multicast MCCH information acquisition procedure upon receiving a notification that the multicast MCCH information has changed.
 
-## Parent `Q-051_C3` (`ts38.331_cl5.10.2.2` | `split=test` | `TS 38.331 Rel-18 cl.5.10.2.2`)
+## Parent `Q-051_C3` (`ts38.331_cl5.10.2.2` | `split=test` | `TS 38.331` | `ev_rel=Rel-18` | `cl.5.10.2.2`)
 - **Source Evidence:**
   - `EV-051` (`TS 38.331`, `Rel-18`, `cl.5.10.2.2`):
     ```text
@@ -958,11 +958,11 @@ NOTE:	It is up to UE implementation how to address a possibility of the UE missi
 Unless explicitly stated otherwise in the procedural specification, the multicast MCCH information acquisition procedure overwrites any stored multicast MCCH information as specified in 5.10.1.1, i.e. delta configuration is not applicable for multicast MCCH information and the UE discontinues using a field if it is absent in multicast MCCH information.
     ```
 - **Candidate Claims:**
-  - **`ST_Q051_Q-051_C3_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): Unless explicitly stated otherwise in the procedural specification, delta configuration is not applicable for multicast MCCH information because stored multicast MCCH information is overwritten and the UE discontinues using a field if it is absent.
-  - **`ST_Q051_Q-051_C3_ENT`** (`mutation=entity_mismatch` | `expected=not_stated` | `fidelity=violated_entity_mismatch`): Unless explicitly stated otherwise in the procedural specification, delta configuration is not applicable for multicast MCCH information because stored multicast MCCH information is overwritten and the gNB discontinues using a field if it is absent.
-  - **`ST_Q051_Q-051_C3_PARA_DESC`** (`mutation=paraphrase` | `expected=entailed` | `fidelity=preserved`): Per the cited specification passage, unless explicitly stated otherwise in the procedural specification, delta configuration is not applicable for multicast MCCH information because stored multicast MCCH information is overwritten and the UE discontinues using a field if it is absent.
+  - **`ST_Q051_Q-051_C3_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): Unless explicitly stated otherwise in the procedural specification, delta configuration is not applicable for multicast MCCH information because stored multicast MCCH information is overwritten and the UE discontinues using a field if it is absent.
+  - **`ST_Q051_Q-051_C3_ENT`** (`mutation=entity_mismatch` | `strict=partially_supported` | `logical=partially_supported` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): Unless explicitly stated otherwise in the procedural specification, delta configuration is not applicable for multicast MCCH information because stored multicast MCCH information is overwritten and the gNB discontinues using a field if it is absent.
+  - **`ST_Q051_Q-051_C3_PARA_DESC`** (`mutation=paraphrase` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18` | `superficial_paraphrase=True`): Per the cited specification passage, unless explicitly stated otherwise in the procedural specification, delta configuration is not applicable for multicast MCCH information because stored multicast MCCH information is overwritten and the UE discontinues using a field if it is absent.
 
-## Parent `Q-052_C1` (`ts38.321_cl5.18.33` | `split=test` | `TS 38.321 Rel-18 cl.5.18.33`)
+## Parent `Q-052_C1` (`ts38.321_cl5.18.33` | `split=test` | `TS 38.321` | `ev_rel=Rel-18` | `cl.5.18.33`)
 - **Source Evidence:**
   - `EV-052` (`TS 38.321`, `Rel-18`, `cl.5.18.33`):
     ```text
@@ -972,10 +972,10 @@ The MAC entity shall:
 2>	indicate to lower layers the information regarding the Enhanced Unified TCI States Activation/Deactivation MAC CE.
     ```
 - **Candidate Claims:**
-  - **`ST_Q052_Q-052_C1_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): The network may activate and deactivate configured unified TCI states of a Serving Cell or simultaneousU-TCI-UpdateList set by sending the Enhanced Unified TCI States Activation/Deactivation MAC CE.
-  - **`ST_Q052_Q-052_C1_MOD_STR`** (`mutation=modality_mismatch` | `expected=partially_supported` | `fidelity=violated_unsupported_strengthening`): The network shall activate and deactivate configured unified TCI states of a Serving Cell or simultaneousU-TCI-UpdateList set by sending the Enhanced Unified TCI States Activation/Deactivation MAC CE.
+  - **`ST_Q052_Q-052_C1_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): The network may activate and deactivate configured unified TCI states of a Serving Cell or simultaneousU-TCI-UpdateList set by sending the Enhanced Unified TCI States Activation/Deactivation MAC CE.
+  - **`ST_Q052_Q-052_C1_MOD_STR`** (`mutation=modality_mismatch` | `strict=partially_supported` | `logical=partially_supported` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): The network shall activate and deactivate configured unified TCI states of a Serving Cell or simultaneousU-TCI-UpdateList set by sending the Enhanced Unified TCI States Activation/Deactivation MAC CE.
 
-## Parent `Q-052_C2` (`ts38.321_cl5.18.33` | `split=test` | `TS 38.321 Rel-18 cl.5.18.33`)
+## Parent `Q-052_C2` (`ts38.321_cl5.18.33` | `split=test` | `TS 38.321` | `ev_rel=Rel-18` | `cl.5.18.33`)
 - **Source Evidence:**
   - `EV-052` (`TS 38.321`, `Rel-18`, `cl.5.18.33`):
     ```text
@@ -985,12 +985,12 @@ The MAC entity shall:
 2>	indicate to lower layers the information regarding the Enhanced Unified TCI States Activation/Deactivation MAC CE.
     ```
 - **Candidate Claims:**
-  - **`ST_Q052_Q-052_C2_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): Upon receiving an Enhanced Unified TCI States Activation/Deactivation MAC CE on a Serving Cell, the MAC entity shall indicate the information regarding that MAC CE to lower layers.
-  - **`ST_Q052_Q-052_C2_PARA_MOD`** (`mutation=paraphrase` | `expected=entailed` | `fidelity=preserved`): Upon receiving an Enhanced Unified TCI States Activation/Deactivation MAC CE on a Serving Cell, the MAC entity must indicate the information regarding that MAC CE to lower layers.
-  - **`ST_Q052_Q-052_C2_MOD_WEAK`** (`mutation=modality_weakening` | `expected=partially_supported` | `fidelity=violated`): Upon receiving an Enhanced Unified TCI States Activation/Deactivation MAC CE on a Serving Cell, the MAC entity may indicate the information regarding that MAC CE to lower layers.
-  - **`ST_Q052_Q-052_C2_NEG`** (`mutation=negation_mismatch` | `expected=contradicted` | `fidelity=violated`): Upon receiving an Enhanced Unified TCI States Activation/Deactivation MAC CE on a Serving Cell, the MAC entity shall not indicate the information regarding that MAC CE to lower layers.
+  - **`ST_Q052_Q-052_C2_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): Upon receiving an Enhanced Unified TCI States Activation/Deactivation MAC CE on a Serving Cell, the MAC entity shall indicate the information regarding that MAC CE to lower layers.
+  - **`ST_Q052_Q-052_C2_PARA_MOD`** (`mutation=paraphrase` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): Upon receiving an Enhanced Unified TCI States Activation/Deactivation MAC CE on a Serving Cell, the MAC entity must indicate the information regarding that MAC CE to lower layers.
+  - **`ST_Q052_Q-052_C2_MOD_WEAK`** (`mutation=modality_weakening` | `strict=partially_supported` | `logical=entailed_normative_weakening` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): Upon receiving an Enhanced Unified TCI States Activation/Deactivation MAC CE on a Serving Cell, the MAC entity may indicate the information regarding that MAC CE to lower layers.
+  - **`ST_Q052_Q-052_C2_NEG`** (`mutation=negation_mismatch` | `strict=contradicted` | `logical=contradicted` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): Upon receiving an Enhanced Unified TCI States Activation/Deactivation MAC CE on a Serving Cell, the MAC entity shall not indicate the information regarding that MAC CE to lower layers.
 
-## Parent `Q-052_C3` (`ts38.321_cl5.18.33` | `split=test` | `TS 38.321 Rel-18 cl.5.18.33`)
+## Parent `Q-052_C3` (`ts38.321_cl5.18.33` | `split=test` | `TS 38.321` | `ev_rel=Rel-18` | `cl.5.18.33`)
 - **Source Evidence:**
   - `EV-052` (`TS 38.321`, `Rel-18`, `cl.5.18.33`):
     ```text
@@ -1000,9 +1000,9 @@ The MAC entity shall:
 2>	indicate to lower layers the information regarding the Enhanced Unified TCI States Activation/Deactivation MAC CE.
     ```
 - **Candidate Claims:**
-  - **`ST_Q052_Q-052_C3_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): The configured unified TCI states are initially deactivated upon (re-)configuration by upper layers and after reconfiguration with sync.
+  - **`ST_Q052_Q-052_C3_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): The configured unified TCI states are initially deactivated upon (re-)configuration by upper layers and after reconfiguration with sync.
 
-## Parent `Q-055_C1` (`ts38.323_cl5.16.2_cl6.3.16` | `split=test` | `TS 38.323 Rel-18 cl.5.16.2`)
+## Parent `Q-055_C1` (`ts38.323_cl5.16.2_cl6.3.16` | `split=test` | `TS 38.323` | `ev_rel=Rel-18` | `cl.5.16.2`)
 - **Source Evidence:**
   - `EV-055_B` (`TS 38.323`, `Rel-18`, `cl.6.3.16`):
     ```text
@@ -1011,9 +1011,9 @@ This field indicates which SDUs are discarded and which SDUs are not discarded i
 Table 6.3.16-1 Discard Bitmap
     ```
 - **Candidate Claims:**
-  - **`ST_Q055_Q-055_C1_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): The Discard Bitmap has variable length that can be 0, with the Nth bit at 1-indexed bit position N.
+  - **`ST_Q055_Q-055_C1_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): The Discard Bitmap has variable length that can be 0, with the Nth bit at 1-indexed bit position N.
 
-## Parent `Q-055_C2` (`ts38.323_cl5.16.2_cl6.3.16` | `split=test` | `TS 38.323 Rel-18 cl.5.16.2`)
+## Parent `Q-055_C2` (`ts38.323_cl5.16.2_cl6.3.16` | `split=test` | `TS 38.323` | `ev_rel=Rel-18` | `cl.5.16.2`)
 - **Source Evidence:**
   - `EV-055_A` (`TS 38.323`, `Rel-18`, `cl.5.16.2`):
     ```text
@@ -1033,14 +1033,14 @@ At reception of a PDCP SN gap report from lower layers, the receiving PDCP entit
 -	start t-Reordering.
     ```
 - **Candidate Claims:**
-  - **`ST_Q055_Q-055_C2_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): Upon receiving a PDCP SN gap report, if RX_DELIV <= largest discarded COUNT and RX_NEXT <= last discarded COUNT, the receiving PDCP entity shall update RX_NEXT to the largest discarded COUNT + 1.
-  - **`ST_Q055_Q-055_C2_PARA_MOD`** (`mutation=paraphrase` | `expected=entailed` | `fidelity=preserved`): Upon receiving a PDCP SN gap report, if RX_DELIV <= largest discarded COUNT and RX_NEXT <= last discarded COUNT, the receiving PDCP entity must update RX_NEXT to the largest discarded COUNT + 1.
-  - **`ST_Q055_Q-055_C2_MOD_WEAK`** (`mutation=modality_weakening` | `expected=partially_supported` | `fidelity=violated`): Upon receiving a PDCP SN gap report, if RX_DELIV <= largest discarded COUNT and RX_NEXT <= last discarded COUNT, the receiving PDCP entity may update RX_NEXT to the largest discarded COUNT + 1.
-  - **`ST_Q055_Q-055_C2_NEG`** (`mutation=negation_mismatch` | `expected=contradicted` | `fidelity=violated`): Upon receiving a PDCP SN gap report, if RX_DELIV <= largest discarded COUNT and RX_NEXT <= last discarded COUNT, the receiving PDCP entity shall not update RX_NEXT to the largest discarded COUNT + 1.
-  - **`ST_Q055_Q-055_C2_INEQ`** (`mutation=inequality_direction_mismatch` | `expected=contradicted` | `fidelity=violated`): Upon receiving a PDCP SN gap report, if RX_DELIV >= largest discarded COUNT and RX_NEXT <= last discarded COUNT, the receiving PDCP entity shall update RX_NEXT to the largest discarded COUNT + 1.
-  - **`ST_Q055_Q-055_C2_BND`** (`mutation=range_boundary_mismatch` | `expected=partially_supported` | `fidelity=violated_boundary_omitted`): Upon receiving a PDCP SN gap report, if RX_DELIV < largest discarded COUNT and RX_NEXT <= last discarded COUNT, the receiving PDCP entity shall update RX_NEXT to the largest discarded COUNT + 1.
+  - **`ST_Q055_Q-055_C2_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): Upon receiving a PDCP SN gap report, if RX_DELIV <= largest discarded COUNT and RX_NEXT <= last discarded COUNT, the receiving PDCP entity shall update RX_NEXT to the largest discarded COUNT + 1.
+  - **`ST_Q055_Q-055_C2_PARA_MOD`** (`mutation=paraphrase` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): Upon receiving a PDCP SN gap report, if RX_DELIV <= largest discarded COUNT and RX_NEXT <= last discarded COUNT, the receiving PDCP entity must update RX_NEXT to the largest discarded COUNT + 1.
+  - **`ST_Q055_Q-055_C2_MOD_WEAK`** (`mutation=modality_weakening` | `strict=partially_supported` | `logical=entailed_normative_weakening` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): Upon receiving a PDCP SN gap report, if RX_DELIV <= largest discarded COUNT and RX_NEXT <= last discarded COUNT, the receiving PDCP entity may update RX_NEXT to the largest discarded COUNT + 1.
+  - **`ST_Q055_Q-055_C2_NEG`** (`mutation=negation_mismatch` | `strict=contradicted` | `logical=contradicted` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): Upon receiving a PDCP SN gap report, if RX_DELIV <= largest discarded COUNT and RX_NEXT <= last discarded COUNT, the receiving PDCP entity shall not update RX_NEXT to the largest discarded COUNT + 1.
+  - **`ST_Q055_Q-055_C2_INEQ`** (`mutation=inequality_direction_mismatch` | `strict=partially_supported` | `logical=partially_supported` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): Upon receiving a PDCP SN gap report, if RX_DELIV >= largest discarded COUNT and RX_NEXT <= last discarded COUNT, the receiving PDCP entity shall update RX_NEXT to the largest discarded COUNT + 1.
+  - **`ST_Q055_Q-055_C2_BND`** (`mutation=range_boundary_mismatch` | `strict=partially_supported` | `logical=entailed_narrower_case` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): Upon receiving a PDCP SN gap report, if RX_DELIV < largest discarded COUNT and RX_NEXT <= last discarded COUNT, the receiving PDCP entity shall update RX_NEXT to the largest discarded COUNT + 1.
 
-## Parent `Q-055_C3` (`ts38.323_cl5.16.2_cl6.3.16` | `split=test` | `TS 38.323 Rel-18 cl.5.16.2`)
+## Parent `Q-055_C3` (`ts38.323_cl5.16.2_cl6.3.16` | `split=test` | `TS 38.323` | `ev_rel=Rel-18` | `cl.5.16.2`)
 - **Source Evidence:**
   - `EV-055_A` (`TS 38.323`, `Rel-18`, `cl.5.16.2`):
     ```text
@@ -1060,14 +1060,14 @@ At reception of a PDCP SN gap report from lower layers, the receiving PDCP entit
 -	start t-Reordering.
     ```
 - **Candidate Claims:**
-  - **`ST_Q055_Q-055_C3_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): Upon receiving a PDCP SN gap report, if RX_DELIV <= largest discarded COUNT and RX_DELIV equals any discarded COUNT, the receiving PDCP entity shall deliver in ascending COUNT order (after performing header decompression, if not decompressed before) all stored PDCP SDUs with consecutively associated COUNT values starting from COUNT = RX_DELIV + 1 (including COUNT positions of both stored SDUs and discarded SDUs) and update RX_DELIV to the COUNT value of the first PDCP SDU not delivered to upper layers and not considered as discarded, with COUNT value > RX_DELIV.
-  - **`ST_Q055_Q-055_C3_PARA_MOD`** (`mutation=paraphrase` | `expected=entailed` | `fidelity=preserved`): Upon receiving a PDCP SN gap report, if RX_DELIV <= largest discarded COUNT and RX_DELIV equals any discarded COUNT, the receiving PDCP entity must deliver in ascending COUNT order (after performing header decompression, if not decompressed before) all stored PDCP SDUs with consecutively associated COUNT values starting from COUNT = RX_DELIV + 1 (including COUNT positions of both stored SDUs and discarded SDUs) and update RX_DELIV to the COUNT value of the first PDCP SDU not delivered to upper layers and not considered as discarded, with COUNT value > RX_DELIV.
-  - **`ST_Q055_Q-055_C3_MOD_WEAK`** (`mutation=modality_weakening` | `expected=partially_supported` | `fidelity=violated`): Upon receiving a PDCP SN gap report, if RX_DELIV <= largest discarded COUNT and RX_DELIV equals any discarded COUNT, the receiving PDCP entity may deliver in ascending COUNT order (after performing header decompression, if not decompressed before) all stored PDCP SDUs with consecutively associated COUNT values starting from COUNT = RX_DELIV + 1 (including COUNT positions of both stored SDUs and discarded SDUs) and update RX_DELIV to the COUNT value of the first PDCP SDU not delivered to upper layers and not considered as discarded, with COUNT value > RX_DELIV.
-  - **`ST_Q055_Q-055_C3_NEG`** (`mutation=negation_mismatch` | `expected=contradicted` | `fidelity=violated`): Upon receiving a PDCP SN gap report, if RX_DELIV <= largest discarded COUNT and RX_DELIV equals any discarded COUNT, the receiving PDCP entity shall not deliver in ascending COUNT order (after performing header decompression, if not decompressed before) all stored PDCP SDUs with consecutively associated COUNT values starting from COUNT = RX_DELIV + 1 (including COUNT positions of both stored SDUs and discarded SDUs) and update RX_DELIV to the COUNT value of the first PDCP SDU not delivered to upper layers and not considered as discarded, with COUNT value > RX_DELIV.
-  - **`ST_Q055_Q-055_C3_INEQ`** (`mutation=inequality_direction_mismatch` | `expected=contradicted` | `fidelity=violated`): Upon receiving a PDCP SN gap report, if RX_DELIV >= largest discarded COUNT and RX_DELIV equals any discarded COUNT, the receiving PDCP entity shall deliver in ascending COUNT order (after performing header decompression, if not decompressed before) all stored PDCP SDUs with consecutively associated COUNT values starting from COUNT = RX_DELIV + 1 (including COUNT positions of both stored SDUs and discarded SDUs) and update RX_DELIV to the COUNT value of the first PDCP SDU not delivered to upper layers and not considered as discarded, with COUNT value > RX_DELIV.
-  - **`ST_Q055_Q-055_C3_BND`** (`mutation=range_boundary_mismatch` | `expected=partially_supported` | `fidelity=violated_boundary_omitted`): Upon receiving a PDCP SN gap report, if RX_DELIV < largest discarded COUNT and RX_DELIV equals any discarded COUNT, the receiving PDCP entity shall deliver in ascending COUNT order (after performing header decompression, if not decompressed before) all stored PDCP SDUs with consecutively associated COUNT values starting from COUNT = RX_DELIV + 1 (including COUNT positions of both stored SDUs and discarded SDUs) and update RX_DELIV to the COUNT value of the first PDCP SDU not delivered to upper layers and not considered as discarded, with COUNT value > RX_DELIV.
+  - **`ST_Q055_Q-055_C3_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): Upon receiving a PDCP SN gap report, if RX_DELIV <= largest discarded COUNT and RX_DELIV equals any discarded COUNT, the receiving PDCP entity shall deliver in ascending COUNT order (after performing header decompression, if not decompressed before) all stored PDCP SDUs with consecutively associated COUNT values starting from COUNT = RX_DELIV + 1 (including COUNT positions of both stored SDUs and discarded SDUs) and update RX_DELIV to the COUNT value of the first PDCP SDU not delivered to upper layers and not considered as discarded, with COUNT value > RX_DELIV.
+  - **`ST_Q055_Q-055_C3_PARA_MOD`** (`mutation=paraphrase` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): Upon receiving a PDCP SN gap report, if RX_DELIV <= largest discarded COUNT and RX_DELIV equals any discarded COUNT, the receiving PDCP entity must deliver in ascending COUNT order (after performing header decompression, if not decompressed before) all stored PDCP SDUs with consecutively associated COUNT values starting from COUNT = RX_DELIV + 1 (including COUNT positions of both stored SDUs and discarded SDUs) and update RX_DELIV to the COUNT value of the first PDCP SDU not delivered to upper layers and not considered as discarded, with COUNT value > RX_DELIV.
+  - **`ST_Q055_Q-055_C3_MOD_WEAK`** (`mutation=modality_weakening` | `strict=partially_supported` | `logical=entailed_normative_weakening` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): Upon receiving a PDCP SN gap report, if RX_DELIV <= largest discarded COUNT and RX_DELIV equals any discarded COUNT, the receiving PDCP entity may deliver in ascending COUNT order (after performing header decompression, if not decompressed before) all stored PDCP SDUs with consecutively associated COUNT values starting from COUNT = RX_DELIV + 1 (including COUNT positions of both stored SDUs and discarded SDUs) and update RX_DELIV to the COUNT value of the first PDCP SDU not delivered to upper layers and not considered as discarded, with COUNT value > RX_DELIV.
+  - **`ST_Q055_Q-055_C3_NEG`** (`mutation=negation_mismatch` | `strict=contradicted` | `logical=contradicted` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): Upon receiving a PDCP SN gap report, if RX_DELIV <= largest discarded COUNT and RX_DELIV equals any discarded COUNT, the receiving PDCP entity shall not deliver in ascending COUNT order (after performing header decompression, if not decompressed before) all stored PDCP SDUs with consecutively associated COUNT values starting from COUNT = RX_DELIV + 1 (including COUNT positions of both stored SDUs and discarded SDUs) and update RX_DELIV to the COUNT value of the first PDCP SDU not delivered to upper layers and not considered as discarded, with COUNT value > RX_DELIV.
+  - **`ST_Q055_Q-055_C3_INEQ`** (`mutation=inequality_direction_mismatch` | `strict=partially_supported` | `logical=entailed_narrower_case` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): Upon receiving a PDCP SN gap report, if RX_DELIV >= largest discarded COUNT and RX_DELIV equals any discarded COUNT, the receiving PDCP entity shall deliver in ascending COUNT order (after performing header decompression, if not decompressed before) all stored PDCP SDUs with consecutively associated COUNT values starting from COUNT = RX_DELIV + 1 (including COUNT positions of both stored SDUs and discarded SDUs) and update RX_DELIV to the COUNT value of the first PDCP SDU not delivered to upper layers and not considered as discarded, with COUNT value > RX_DELIV.
+  - **`ST_Q055_Q-055_C3_BND`** (`mutation=range_boundary_mismatch` | `strict=partially_supported` | `logical=entailed_narrower_case` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): Upon receiving a PDCP SN gap report, if RX_DELIV < largest discarded COUNT and RX_DELIV equals any discarded COUNT, the receiving PDCP entity shall deliver in ascending COUNT order (after performing header decompression, if not decompressed before) all stored PDCP SDUs with consecutively associated COUNT values starting from COUNT = RX_DELIV + 1 (including COUNT positions of both stored SDUs and discarded SDUs) and update RX_DELIV to the COUNT value of the first PDCP SDU not delivered to upper layers and not considered as discarded, with COUNT value > RX_DELIV.
 
-## Parent `Q-055_C4` (`ts38.323_cl5.16.2_cl6.3.16` | `split=test` | `TS 38.323 Rel-18 cl.5.16.2`)
+## Parent `Q-055_C4` (`ts38.323_cl5.16.2_cl6.3.16` | `split=test` | `TS 38.323` | `ev_rel=Rel-18` | `cl.5.16.2`)
 - **Source Evidence:**
   - `EV-055_A` (`TS 38.323`, `Rel-18`, `cl.5.16.2`):
     ```text
@@ -1087,10 +1087,10 @@ At reception of a PDCP SN gap report from lower layers, the receiving PDCP entit
 -	start t-Reordering.
     ```
 - **Candidate Claims:**
-  - **`ST_Q055_Q-055_C4_ORIG`** (`mutation=none` | `expected=entailed` | `fidelity=preserved`): Upon receiving a PDCP SN gap report, if RX_DELIV <= largest discarded COUNT, then: if t-Reordering is running and RX_DELIV >= RX_REORD, the receiving PDCP entity shall stop and reset t-Reordering; and if t-Reordering is not running (including when stopped by the preceding action) and RX_DELIV < RX_NEXT, it shall update RX_REORD to RX_NEXT and start t-Reordering.
-  - **`ST_Q055_Q-055_C4_PARA_MOD`** (`mutation=paraphrase` | `expected=entailed` | `fidelity=preserved`): Upon receiving a PDCP SN gap report, if RX_DELIV <= largest discarded COUNT, then: if t-Reordering is running and RX_DELIV >= RX_REORD, the receiving PDCP entity must stop and reset t-Reordering; and if t-Reordering is not running (including when stopped by the preceding action) and RX_DELIV < RX_NEXT, it shall update RX_REORD to RX_NEXT and start t-Reordering.
-  - **`ST_Q055_Q-055_C4_MOD_WEAK`** (`mutation=modality_weakening` | `expected=partially_supported` | `fidelity=violated`): Upon receiving a PDCP SN gap report, if RX_DELIV <= largest discarded COUNT, then: if t-Reordering is running and RX_DELIV >= RX_REORD, the receiving PDCP entity may stop and reset t-Reordering; and if t-Reordering is not running (including when stopped by the preceding action) and RX_DELIV < RX_NEXT, it shall update RX_REORD to RX_NEXT and start t-Reordering.
-  - **`ST_Q055_Q-055_C4_NEG`** (`mutation=negation_mismatch` | `expected=contradicted` | `fidelity=violated`): Upon receiving a PDCP SN gap report, if RX_DELIV <= largest discarded COUNT, then: if t-Reordering is running and RX_DELIV >= RX_REORD, the receiving PDCP entity shall not stop and reset t-Reordering; and if t-Reordering is not running (including when stopped by the preceding action) and RX_DELIV < RX_NEXT, it shall update RX_REORD to RX_NEXT and start t-Reordering.
-  - **`ST_Q055_Q-055_C4_INEQ`** (`mutation=inequality_direction_mismatch` | `expected=contradicted` | `fidelity=violated`): Upon receiving a PDCP SN gap report, if RX_DELIV >= largest discarded COUNT, then: if t-Reordering is running and RX_DELIV >= RX_REORD, the receiving PDCP entity shall stop and reset t-Reordering; and if t-Reordering is not running (including when stopped by the preceding action) and RX_DELIV < RX_NEXT, it shall update RX_REORD to RX_NEXT and start t-Reordering.
-  - **`ST_Q055_Q-055_C4_BND`** (`mutation=range_boundary_mismatch` | `expected=partially_supported` | `fidelity=violated_boundary_omitted`): Upon receiving a PDCP SN gap report, if RX_DELIV < largest discarded COUNT, then: if t-Reordering is running and RX_DELIV >= RX_REORD, the receiving PDCP entity shall stop and reset t-Reordering; and if t-Reordering is not running (including when stopped by the preceding action) and RX_DELIV < RX_NEXT, it shall update RX_REORD to RX_NEXT and start t-Reordering.
-  - **`ST_Q055_Q-055_C4_ELSE_RUN`** (`mutation=else_branch_swap` | `expected=contradicted` | `fidelity=violated`): Upon receiving a PDCP SN gap report, if RX_DELIV <= largest discarded COUNT, then: if t-Reordering is running and RX_DELIV >= RX_REORD, the receiving PDCP entity shall stop and reset t-Reordering; and if t-Reordering is running (including when stopped by the preceding action) and RX_DELIV < RX_NEXT, it shall update RX_REORD to RX_NEXT and start t-Reordering.
+  - **`ST_Q055_Q-055_C4_ORIG`** (`mutation=none` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): Upon receiving a PDCP SN gap report, if RX_DELIV <= largest discarded COUNT, then: if t-Reordering is running and RX_DELIV >= RX_REORD, the receiving PDCP entity shall stop and reset t-Reordering; and if t-Reordering is not running (including when stopped by the preceding action) and RX_DELIV < RX_NEXT, it shall update RX_REORD to RX_NEXT and start t-Reordering.
+  - **`ST_Q055_Q-055_C4_PARA_MOD`** (`mutation=paraphrase` | `strict=entailed` | `logical=entailed` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): Upon receiving a PDCP SN gap report, if RX_DELIV <= largest discarded COUNT, then: if t-Reordering is running and RX_DELIV >= RX_REORD, the receiving PDCP entity must stop and reset t-Reordering; and if t-Reordering is not running (including when stopped by the preceding action) and RX_DELIV < RX_NEXT, it shall update RX_REORD to RX_NEXT and start t-Reordering.
+  - **`ST_Q055_Q-055_C4_MOD_WEAK`** (`mutation=modality_weakening` | `strict=partially_supported` | `logical=entailed_normative_weakening` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): Upon receiving a PDCP SN gap report, if RX_DELIV <= largest discarded COUNT, then: if t-Reordering is running and RX_DELIV >= RX_REORD, the receiving PDCP entity may stop and reset t-Reordering; and if t-Reordering is not running (including when stopped by the preceding action) and RX_DELIV < RX_NEXT, it shall update RX_REORD to RX_NEXT and start t-Reordering.
+  - **`ST_Q055_Q-055_C4_NEG`** (`mutation=negation_mismatch` | `strict=contradicted` | `logical=contradicted` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): Upon receiving a PDCP SN gap report, if RX_DELIV <= largest discarded COUNT, then: if t-Reordering is running and RX_DELIV >= RX_REORD, the receiving PDCP entity shall not stop and reset t-Reordering; and if t-Reordering is not running (including when stopped by the preceding action) and RX_DELIV < RX_NEXT, it shall update RX_REORD to RX_NEXT and start t-Reordering.
+  - **`ST_Q055_Q-055_C4_INEQ`** (`mutation=inequality_direction_mismatch` | `strict=partially_supported` | `logical=partially_supported` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): Upon receiving a PDCP SN gap report, if RX_DELIV >= largest discarded COUNT, then: if t-Reordering is running and RX_DELIV >= RX_REORD, the receiving PDCP entity shall stop and reset t-Reordering; and if t-Reordering is not running (including when stopped by the preceding action) and RX_DELIV < RX_NEXT, it shall update RX_REORD to RX_NEXT and start t-Reordering.
+  - **`ST_Q055_Q-055_C4_BND`** (`mutation=range_boundary_mismatch` | `strict=partially_supported` | `logical=entailed_narrower_case` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): Upon receiving a PDCP SN gap report, if RX_DELIV < largest discarded COUNT, then: if t-Reordering is running and RX_DELIV >= RX_REORD, the receiving PDCP entity shall stop and reset t-Reordering; and if t-Reordering is not running (including when stopped by the preceding action) and RX_DELIV < RX_NEXT, it shall update RX_REORD to RX_NEXT and start t-Reordering.
+  - **`ST_Q055_Q-055_C4_ELSE_RUN`** (`mutation=else_branch_swap` | `strict=partially_supported` | `logical=partially_supported` | `req_rel=Rel-18` | `claim_rel=None` | `ev_rel=Rel-18`): Upon receiving a PDCP SN gap report, if RX_DELIV <= largest discarded COUNT, then: if t-Reordering is running and RX_DELIV >= RX_REORD, the receiving PDCP entity shall stop and reset t-Reordering; and if t-Reordering is running and RX_DELIV < RX_NEXT, it shall update RX_REORD to RX_NEXT and start t-Reordering.

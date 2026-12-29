@@ -25,7 +25,12 @@ class DeBERTaVerifierAdapter(ClaimVerifier):
         metadata: Optional[Dict[str, Any]] = None,
     ) -> ClaimVerificationOutput:
         meta = metadata or {}
-        cid = meta.get("chunk_id", f"chunk_{claim_id}")
+        raw_eids = meta.get("evidence_ids")
+        if raw_eids and isinstance(raw_eids, list):
+            ev_ids = [str(x) for x in raw_eids if x]
+        else:
+            ev_ids = [str(meta.get("chunk_id", f"chunk_{claim_id}"))]
+        cid = ev_ids[0]
         t0 = time.perf_counter()
         res = self.inner.verify_pair(claim_id, evidence_text, claim_text, evidence_chunk_id=cid)
         lat = round((time.perf_counter() - t0) * 1000.0, 3)
@@ -43,7 +48,7 @@ class DeBERTaVerifierAdapter(ClaimVerifier):
             contradiction_score=con,
             predicted_support=pred_sup,
             verdict=res.label.value,
-            evidence_ids=[cid],
+            evidence_ids=ev_ids,
             input_token_count=tok_count,
             truncated=bool(res.truncated),
             latency_ms=lat,

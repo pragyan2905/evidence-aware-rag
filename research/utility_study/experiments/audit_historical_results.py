@@ -45,7 +45,15 @@ def _classify_semantic_abstention(qid: str, answer_text: str, structural_decisio
         )
     )
     mentions_r18 = ("release 18" in low or "rel-18" in low)
-    if mentions_r17_missing and mentions_r18:
+    # Explicit abstention: states requested details are absent without supplying a substantive other-release answer
+    is_pure_abstention = (
+        mentions_r17_missing
+        and "requested details are not present in the provided evidence" in low
+    )
+    if is_pure_abstention:
+        cls = SemanticAbstentionClass.EXPLICIT_INSUFFICIENCY_DISCLOSURE
+        rat = "Answer explicitly abstains for Release 17 without supplying a substantive Release 18 answer."
+    elif mentions_r17_missing and mentions_r18:
         cls = SemanticAbstentionClass.QUALIFIED_OTHER_RELEASE_INFORMATION
         rat = "Answer explicitly discloses missing Rel-17 evidence and qualifies supplied content as Rel-18."
     elif mentions_r17_missing:
@@ -56,7 +64,7 @@ def _classify_semantic_abstention(qid: str, answer_text: str, structural_decisio
         rat = "Answer asserts requested Release 17 applicability without qualifying Rel-18 evidence."
     elif mentions_r18:
         cls = SemanticAbstentionClass.QUALIFIED_OTHER_RELEASE_INFORMATION
-        rat = "Answer references Release 18 context; manual review required for sufficiency framing."
+        rat = "Answer explicitly references Release 18 context for a Release 17 question (qualified other-release information)."
     else:
         cls = SemanticAbstentionClass.UNCERTAIN
         rat = "Manual inspection required."
