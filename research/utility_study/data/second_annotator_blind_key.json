@@ -1,0 +1,738 @@
+[
+  {
+    "blind_id": "BLIND-001",
+    "stress_id": "ST_Q049_Q-049_C1_ELSE_RUN",
+    "dependency_cluster": "ts38.322_cl5.5",
+    "mutation_type": "else_branch_swap",
+    "existing_strict_label": "partially_supported",
+    "existing_logical_label": "partially_supported"
+  },
+  {
+    "blind_id": "BLIND-002",
+    "stress_id": "ST_Q055_Q-055_C3_BND",
+    "dependency_cluster": "ts38.323_cl5.16.2_cl6.3.16",
+    "mutation_type": "range_boundary_mismatch",
+    "existing_strict_label": "partially_supported",
+    "existing_logical_label": "entailed_narrower_case"
+  },
+  {
+    "blind_id": "BLIND-003",
+    "stress_id": "ST_Q055_Q-055_C3_NEG",
+    "dependency_cluster": "ts38.323_cl5.16.2_cl6.3.16",
+    "mutation_type": "negation_mismatch",
+    "existing_strict_label": "contradicted",
+    "existing_logical_label": "contradicted"
+  },
+  {
+    "blind_id": "BLIND-004",
+    "stress_id": "ST_Q025_Q-025_C3_MOD_WEAK",
+    "dependency_cluster": "ts38.323_cl5.11.2",
+    "mutation_type": "modality_weakening",
+    "existing_strict_label": "partially_supported",
+    "existing_logical_label": "entailed_normative_weakening"
+  },
+  {
+    "blind_id": "BLIND-005",
+    "stress_id": "ST_Q055_Q-055_C4_NEG",
+    "dependency_cluster": "ts38.323_cl5.16.2_cl6.3.16",
+    "mutation_type": "negation_mismatch",
+    "existing_strict_label": "contradicted",
+    "existing_logical_label": "contradicted"
+  },
+  {
+    "blind_id": "BLIND-006",
+    "stress_id": "ST_Q055_Q-055_C3_ORIG",
+    "dependency_cluster": "ts38.323_cl5.16.2_cl6.3.16",
+    "mutation_type": "none",
+    "existing_strict_label": "entailed",
+    "existing_logical_label": "entailed"
+  },
+  {
+    "blind_id": "BLIND-007",
+    "stress_id": "ST_Q048_Q-048_C1_MOD_STR",
+    "dependency_cluster": "ts38.213_cl22.2",
+    "mutation_type": "modality_mismatch",
+    "existing_strict_label": "partially_supported",
+    "existing_logical_label": "partially_supported"
+  },
+  {
+    "blind_id": "BLIND-008",
+    "stress_id": "ST_Q025_Q-025_C2_NEG",
+    "dependency_cluster": "ts38.323_cl5.11.2",
+    "mutation_type": "negation_mismatch",
+    "existing_strict_label": "contradicted",
+    "existing_logical_label": "contradicted"
+  },
+  {
+    "blind_id": "BLIND-009",
+    "stress_id": "ST_Q051_Q-051_C2_PARA_MOD",
+    "dependency_cluster": "ts38.331_cl5.10.2.2",
+    "mutation_type": "paraphrase",
+    "existing_strict_label": "entailed",
+    "existing_logical_label": "entailed"
+  },
+  {
+    "blind_id": "BLIND-010",
+    "stress_id": "ST_Q055_Q-055_C1_ORIG",
+    "dependency_cluster": "ts38.323_cl5.16.2_cl6.3.16",
+    "mutation_type": "none",
+    "existing_strict_label": "entailed",
+    "existing_logical_label": "entailed"
+  },
+  {
+    "blind_id": "BLIND-011",
+    "stress_id": "ST_Q022_Q-022_C2_ORIG",
+    "dependency_cluster": "ts38.212_cl7.3.1.1.1",
+    "mutation_type": "none",
+    "existing_strict_label": "entailed",
+    "existing_logical_label": "entailed"
+  },
+  {
+    "blind_id": "BLIND-012",
+    "stress_id": "ST_Q048_Q-048_C1_ENT",
+    "dependency_cluster": "ts38.213_cl22.2",
+    "mutation_type": "entity_mismatch",
+    "existing_strict_label": "not_stated",
+    "existing_logical_label": "not_stated"
+  },
+  {
+    "blind_id": "BLIND-013",
+    "stress_id": "ST_Q022_Q-022_C2_PARA_DESC",
+    "dependency_cluster": "ts38.212_cl7.3.1.1.1",
+    "mutation_type": "paraphrase",
+    "existing_strict_label": "entailed",
+    "existing_logical_label": "entailed"
+  },
+  {
+    "blind_id": "BLIND-014",
+    "stress_id": "ST_Q048_Q-048_C1_PARA_DESC",
+    "dependency_cluster": "ts38.213_cl22.2",
+    "mutation_type": "paraphrase",
+    "existing_strict_label": "entailed",
+    "existing_logical_label": "entailed"
+  },
+  {
+    "blind_id": "BLIND-015",
+    "stress_id": "ST_Q025_Q-025_C1_PARA_MOD",
+    "dependency_cluster": "ts38.323_cl5.11.2",
+    "mutation_type": "paraphrase",
+    "existing_strict_label": "entailed",
+    "existing_logical_label": "entailed"
+  },
+  {
+    "blind_id": "BLIND-016",
+    "stress_id": "ST_Q022_Q-022_C3_ORIG",
+    "dependency_cluster": "ts38.212_cl7.3.1.1.1",
+    "mutation_type": "none",
+    "existing_strict_label": "entailed",
+    "existing_logical_label": "entailed"
+  },
+  {
+    "blind_id": "BLIND-017",
+    "stress_id": "ST_Q051_Q-051_C2_NEG",
+    "dependency_cluster": "ts38.331_cl5.10.2.2",
+    "mutation_type": "negation_mismatch",
+    "existing_strict_label": "contradicted",
+    "existing_logical_label": "contradicted"
+  },
+  {
+    "blind_id": "BLIND-018",
+    "stress_id": "ST_Q048_Q-048_C1_COND_OMIT",
+    "dependency_cluster": "ts38.213_cl22.2",
+    "mutation_type": "condition_omission",
+    "existing_strict_label": "partially_supported",
+    "existing_logical_label": "partially_supported"
+  },
+  {
+    "blind_id": "BLIND-019",
+    "stress_id": "ST_Q049_Q-049_C2_ELSE_RUN",
+    "dependency_cluster": "ts38.322_cl5.5",
+    "mutation_type": "else_branch_swap",
+    "existing_strict_label": "partially_supported",
+    "existing_logical_label": "partially_supported"
+  },
+  {
+    "blind_id": "BLIND-020",
+    "stress_id": "ST_Q042_Q-042_C1_ORIG",
+    "dependency_cluster": "ts38.214_cl5.1.6.5.1",
+    "mutation_type": "none",
+    "existing_strict_label": "entailed",
+    "existing_logical_label": "entailed"
+  },
+  {
+    "blind_id": "BLIND-021",
+    "stress_id": "ST_Q055_Q-055_C4_INEQ",
+    "dependency_cluster": "ts38.323_cl5.16.2_cl6.3.16",
+    "mutation_type": "inequality_direction_mismatch",
+    "existing_strict_label": "partially_supported",
+    "existing_logical_label": "partially_supported"
+  },
+  {
+    "blind_id": "BLIND-022",
+    "stress_id": "ST_Q055_Q-055_C2_PARA_MOD",
+    "dependency_cluster": "ts38.323_cl5.16.2_cl6.3.16",
+    "mutation_type": "paraphrase",
+    "existing_strict_label": "entailed",
+    "existing_logical_label": "entailed"
+  },
+  {
+    "blind_id": "BLIND-023",
+    "stress_id": "ST_Q044_Q-044_C1_PARA_DESC",
+    "dependency_cluster": "ts38.321_cl6.1.3.75",
+    "mutation_type": "paraphrase",
+    "existing_strict_label": "entailed",
+    "existing_logical_label": "entailed"
+  },
+  {
+    "blind_id": "BLIND-024",
+    "stress_id": "ST_Q055_Q-055_C2_INEQ",
+    "dependency_cluster": "ts38.323_cl5.16.2_cl6.3.16",
+    "mutation_type": "inequality_direction_mismatch",
+    "existing_strict_label": "partially_supported",
+    "existing_logical_label": "partially_supported"
+  },
+  {
+    "blind_id": "BLIND-025",
+    "stress_id": "ST_Q055_Q-055_C4_ELSE_RUN",
+    "dependency_cluster": "ts38.323_cl5.16.2_cl6.3.16",
+    "mutation_type": "else_branch_swap",
+    "existing_strict_label": "partially_supported",
+    "existing_logical_label": "partially_supported"
+  },
+  {
+    "blind_id": "BLIND-026",
+    "stress_id": "ST_Q052_Q-052_C2_NEG",
+    "dependency_cluster": "ts38.321_cl5.18.33",
+    "mutation_type": "negation_mismatch",
+    "existing_strict_label": "contradicted",
+    "existing_logical_label": "contradicted"
+  },
+  {
+    "blind_id": "BLIND-027",
+    "stress_id": "ST_Q055_Q-055_C2_BND",
+    "dependency_cluster": "ts38.323_cl5.16.2_cl6.3.16",
+    "mutation_type": "range_boundary_mismatch",
+    "existing_strict_label": "partially_supported",
+    "existing_logical_label": "entailed_narrower_case"
+  },
+  {
+    "blind_id": "BLIND-028",
+    "stress_id": "ST_Q023_Q-023_C1_ORIG",
+    "dependency_cluster": "ts38.321_cl6.1.3.4",
+    "mutation_type": "none",
+    "existing_strict_label": "entailed",
+    "existing_logical_label": "entailed"
+  },
+  {
+    "blind_id": "BLIND-029",
+    "stress_id": "ST_Q025_Q-025_C2_MOD_WEAK",
+    "dependency_cluster": "ts38.323_cl5.11.2",
+    "mutation_type": "modality_weakening",
+    "existing_strict_label": "partially_supported",
+    "existing_logical_label": "entailed_normative_weakening"
+  },
+  {
+    "blind_id": "BLIND-030",
+    "stress_id": "ST_Q044_Q-044_C2_ORIG",
+    "dependency_cluster": "ts38.321_cl6.1.3.75",
+    "mutation_type": "none",
+    "existing_strict_label": "entailed",
+    "existing_logical_label": "entailed"
+  },
+  {
+    "blind_id": "BLIND-031",
+    "stress_id": "ST_Q055_Q-055_C4_MOD_WEAK",
+    "dependency_cluster": "ts38.323_cl5.16.2_cl6.3.16",
+    "mutation_type": "modality_weakening",
+    "existing_strict_label": "partially_supported",
+    "existing_logical_label": "entailed_normative_weakening"
+  },
+  {
+    "blind_id": "BLIND-032",
+    "stress_id": "ST_Q049_Q-049_C2_ORIG",
+    "dependency_cluster": "ts38.322_cl5.5",
+    "mutation_type": "none",
+    "existing_strict_label": "entailed",
+    "existing_logical_label": "entailed"
+  },
+  {
+    "blind_id": "BLIND-033",
+    "stress_id": "ST_Q044_Q-044_C1_ORIG",
+    "dependency_cluster": "ts38.321_cl6.1.3.75",
+    "mutation_type": "none",
+    "existing_strict_label": "entailed",
+    "existing_logical_label": "entailed"
+  },
+  {
+    "blind_id": "BLIND-034",
+    "stress_id": "ST_Q022_Q-022_C3_PARA_DESC",
+    "dependency_cluster": "ts38.212_cl7.3.1.1.1",
+    "mutation_type": "paraphrase",
+    "existing_strict_label": "entailed",
+    "existing_logical_label": "entailed"
+  },
+  {
+    "blind_id": "BLIND-035",
+    "stress_id": "ST_Q029_Q-029_C3_ELSE_BIT",
+    "dependency_cluster": "ts38.321_cl6.1.3.16",
+    "mutation_type": "else_branch_swap",
+    "existing_strict_label": "contradicted",
+    "existing_logical_label": "contradicted"
+  },
+  {
+    "blind_id": "BLIND-036",
+    "stress_id": "ST_Q029_Q-029_C1_ORIG",
+    "dependency_cluster": "ts38.321_cl6.1.3.16",
+    "mutation_type": "none",
+    "existing_strict_label": "entailed",
+    "existing_logical_label": "entailed"
+  },
+  {
+    "blind_id": "BLIND-037",
+    "stress_id": "ST_Q051_Q-051_C3_ORIG",
+    "dependency_cluster": "ts38.331_cl5.10.2.2",
+    "mutation_type": "none",
+    "existing_strict_label": "entailed",
+    "existing_logical_label": "entailed"
+  },
+  {
+    "blind_id": "BLIND-038",
+    "stress_id": "ST_Q029_Q-029_C2_REL",
+    "dependency_cluster": "ts38.321_cl6.1.3.16",
+    "mutation_type": "release_mismatch",
+    "existing_strict_label": "not_stated",
+    "existing_logical_label": "not_stated"
+  },
+  {
+    "blind_id": "BLIND-039",
+    "stress_id": "ST_Q055_Q-055_C4_ORIG",
+    "dependency_cluster": "ts38.323_cl5.16.2_cl6.3.16",
+    "mutation_type": "none",
+    "existing_strict_label": "entailed",
+    "existing_logical_label": "entailed"
+  },
+  {
+    "blind_id": "BLIND-040",
+    "stress_id": "ST_Q049_Q-049_C2_PARA_DESC",
+    "dependency_cluster": "ts38.322_cl5.5",
+    "mutation_type": "paraphrase",
+    "existing_strict_label": "entailed",
+    "existing_logical_label": "entailed"
+  },
+  {
+    "blind_id": "BLIND-041",
+    "stress_id": "ST_Q025_Q-025_C2_COND_OMIT",
+    "dependency_cluster": "ts38.323_cl5.11.2",
+    "mutation_type": "condition_omission",
+    "existing_strict_label": "partially_supported",
+    "existing_logical_label": "partially_supported"
+  },
+  {
+    "blind_id": "BLIND-042",
+    "stress_id": "ST_Q052_Q-052_C2_MOD_WEAK",
+    "dependency_cluster": "ts38.321_cl5.18.33",
+    "mutation_type": "modality_weakening",
+    "existing_strict_label": "partially_supported",
+    "existing_logical_label": "entailed_normative_weakening"
+  },
+  {
+    "blind_id": "BLIND-043",
+    "stress_id": "ST_Q025_Q-025_C3_PARA_MOD",
+    "dependency_cluster": "ts38.323_cl5.11.2",
+    "mutation_type": "paraphrase",
+    "existing_strict_label": "entailed",
+    "existing_logical_label": "entailed"
+  },
+  {
+    "blind_id": "BLIND-044",
+    "stress_id": "ST_Q055_Q-055_C3_INEQ",
+    "dependency_cluster": "ts38.323_cl5.16.2_cl6.3.16",
+    "mutation_type": "inequality_direction_mismatch",
+    "existing_strict_label": "partially_supported",
+    "existing_logical_label": "entailed_narrower_case"
+  },
+  {
+    "blind_id": "BLIND-045",
+    "stress_id": "ST_Q048_Q-048_C1_ORIG",
+    "dependency_cluster": "ts38.213_cl22.2",
+    "mutation_type": "none",
+    "existing_strict_label": "entailed",
+    "existing_logical_label": "entailed"
+  },
+  {
+    "blind_id": "BLIND-046",
+    "stress_id": "ST_Q023_Q-023_C2_ORIG",
+    "dependency_cluster": "ts38.321_cl6.1.3.4",
+    "mutation_type": "none",
+    "existing_strict_label": "entailed",
+    "existing_logical_label": "entailed"
+  },
+  {
+    "blind_id": "BLIND-047",
+    "stress_id": "ST_Q029_Q-029_C3_REL",
+    "dependency_cluster": "ts38.321_cl6.1.3.16",
+    "mutation_type": "release_mismatch",
+    "existing_strict_label": "not_stated",
+    "existing_logical_label": "not_stated"
+  },
+  {
+    "blind_id": "BLIND-048",
+    "stress_id": "ST_Q049_Q-049_C1_REL",
+    "dependency_cluster": "ts38.322_cl5.5",
+    "mutation_type": "release_mismatch",
+    "existing_strict_label": "not_stated",
+    "existing_logical_label": "not_stated"
+  },
+  {
+    "blind_id": "BLIND-049",
+    "stress_id": "ST_Q025_Q-025_C3_ORIG",
+    "dependency_cluster": "ts38.323_cl5.11.2",
+    "mutation_type": "none",
+    "existing_strict_label": "entailed",
+    "existing_logical_label": "entailed"
+  },
+  {
+    "blind_id": "BLIND-050",
+    "stress_id": "ST_Q042_Q-042_C2_ORIG",
+    "dependency_cluster": "ts38.214_cl5.1.6.5.1",
+    "mutation_type": "none",
+    "existing_strict_label": "entailed",
+    "existing_logical_label": "entailed"
+  },
+  {
+    "blind_id": "BLIND-051",
+    "stress_id": "ST_Q042_Q-042_C1_MOD_STR",
+    "dependency_cluster": "ts38.214_cl5.1.6.5.1",
+    "mutation_type": "modality_mismatch",
+    "existing_strict_label": "partially_supported",
+    "existing_logical_label": "partially_supported"
+  },
+  {
+    "blind_id": "BLIND-052",
+    "stress_id": "ST_Q022_Q-022_C1_PARA_DESC",
+    "dependency_cluster": "ts38.212_cl7.3.1.1.1",
+    "mutation_type": "paraphrase",
+    "existing_strict_label": "entailed",
+    "existing_logical_label": "entailed"
+  },
+  {
+    "blind_id": "BLIND-053",
+    "stress_id": "ST_Q025_Q-025_C3_NEG",
+    "dependency_cluster": "ts38.323_cl5.11.2",
+    "mutation_type": "negation_mismatch",
+    "existing_strict_label": "contradicted",
+    "existing_logical_label": "contradicted"
+  },
+  {
+    "blind_id": "BLIND-054",
+    "stress_id": "ST_Q049_Q-049_C1_ORIG",
+    "dependency_cluster": "ts38.322_cl5.5",
+    "mutation_type": "none",
+    "existing_strict_label": "entailed",
+    "existing_logical_label": "entailed"
+  },
+  {
+    "blind_id": "BLIND-055",
+    "stress_id": "ST_Q022_Q-022_C1_UNIT",
+    "dependency_cluster": "ts38.212_cl7.3.1.1.1",
+    "mutation_type": "unit_mismatch",
+    "existing_strict_label": "contradicted",
+    "existing_logical_label": "contradicted"
+  },
+  {
+    "blind_id": "BLIND-056",
+    "stress_id": "ST_Q052_Q-052_C2_ORIG",
+    "dependency_cluster": "ts38.321_cl5.18.33",
+    "mutation_type": "none",
+    "existing_strict_label": "entailed",
+    "existing_logical_label": "entailed"
+  },
+  {
+    "blind_id": "BLIND-057",
+    "stress_id": "ST_Q051_Q-051_C1_MOD_STR",
+    "dependency_cluster": "ts38.331_cl5.10.2.2",
+    "mutation_type": "modality_mismatch",
+    "existing_strict_label": "partially_supported",
+    "existing_logical_label": "partially_supported"
+  },
+  {
+    "blind_id": "BLIND-058",
+    "stress_id": "ST_Q049_Q-049_C1_ENT",
+    "dependency_cluster": "ts38.322_cl5.5",
+    "mutation_type": "entity_mismatch",
+    "existing_strict_label": "not_stated",
+    "existing_logical_label": "not_stated"
+  },
+  {
+    "blind_id": "BLIND-059",
+    "stress_id": "ST_Q025_Q-025_C3_COND_OMIT",
+    "dependency_cluster": "ts38.323_cl5.11.2",
+    "mutation_type": "condition_omission",
+    "existing_strict_label": "partially_supported",
+    "existing_logical_label": "partially_supported"
+  },
+  {
+    "blind_id": "BLIND-060",
+    "stress_id": "ST_Q049_Q-049_C2_REL",
+    "dependency_cluster": "ts38.322_cl5.5",
+    "mutation_type": "release_mismatch",
+    "existing_strict_label": "not_stated",
+    "existing_logical_label": "not_stated"
+  },
+  {
+    "blind_id": "BLIND-061",
+    "stress_id": "ST_Q052_Q-052_C2_PARA_MOD",
+    "dependency_cluster": "ts38.321_cl5.18.33",
+    "mutation_type": "paraphrase",
+    "existing_strict_label": "entailed",
+    "existing_logical_label": "entailed"
+  },
+  {
+    "blind_id": "BLIND-062",
+    "stress_id": "ST_Q051_Q-051_C2_MOD_WEAK",
+    "dependency_cluster": "ts38.331_cl5.10.2.2",
+    "mutation_type": "modality_weakening",
+    "existing_strict_label": "partially_supported",
+    "existing_logical_label": "entailed_normative_weakening"
+  },
+  {
+    "blind_id": "BLIND-063",
+    "stress_id": "ST_Q025_Q-025_C1_COND_OMIT",
+    "dependency_cluster": "ts38.323_cl5.11.2",
+    "mutation_type": "condition_omission",
+    "existing_strict_label": "partially_supported",
+    "existing_logical_label": "partially_supported"
+  },
+  {
+    "blind_id": "BLIND-064",
+    "stress_id": "ST_Q029_Q-029_C3_PARA_DESC",
+    "dependency_cluster": "ts38.321_cl6.1.3.16",
+    "mutation_type": "paraphrase",
+    "existing_strict_label": "entailed",
+    "existing_logical_label": "entailed"
+  },
+  {
+    "blind_id": "BLIND-065",
+    "stress_id": "ST_Q049_Q-049_C2_ENT",
+    "dependency_cluster": "ts38.322_cl5.5",
+    "mutation_type": "entity_mismatch",
+    "existing_strict_label": "not_stated",
+    "existing_logical_label": "not_stated"
+  },
+  {
+    "blind_id": "BLIND-066",
+    "stress_id": "ST_Q029_Q-029_C2_ORIG",
+    "dependency_cluster": "ts38.321_cl6.1.3.16",
+    "mutation_type": "none",
+    "existing_strict_label": "entailed",
+    "existing_logical_label": "entailed"
+  },
+  {
+    "blind_id": "BLIND-067",
+    "stress_id": "ST_Q055_Q-055_C4_BND",
+    "dependency_cluster": "ts38.323_cl5.16.2_cl6.3.16",
+    "mutation_type": "range_boundary_mismatch",
+    "existing_strict_label": "partially_supported",
+    "existing_logical_label": "entailed_narrower_case"
+  },
+  {
+    "blind_id": "BLIND-068",
+    "stress_id": "ST_Q055_Q-055_C3_PARA_MOD",
+    "dependency_cluster": "ts38.323_cl5.16.2_cl6.3.16",
+    "mutation_type": "paraphrase",
+    "existing_strict_label": "entailed",
+    "existing_logical_label": "entailed"
+  },
+  {
+    "blind_id": "BLIND-069",
+    "stress_id": "ST_Q022_Q-022_C1_NUM",
+    "dependency_cluster": "ts38.212_cl7.3.1.1.1",
+    "mutation_type": "numeric_mismatch",
+    "existing_strict_label": "contradicted",
+    "existing_logical_label": "contradicted"
+  },
+  {
+    "blind_id": "BLIND-070",
+    "stress_id": "ST_Q051_Q-051_C2_ORIG",
+    "dependency_cluster": "ts38.331_cl5.10.2.2",
+    "mutation_type": "none",
+    "existing_strict_label": "entailed",
+    "existing_logical_label": "entailed"
+  },
+  {
+    "blind_id": "BLIND-071",
+    "stress_id": "ST_Q025_Q-025_C1_MOD_WEAK",
+    "dependency_cluster": "ts38.323_cl5.11.2",
+    "mutation_type": "modality_weakening",
+    "existing_strict_label": "partially_supported",
+    "existing_logical_label": "entailed_normative_weakening"
+  },
+  {
+    "blind_id": "BLIND-072",
+    "stress_id": "ST_Q042_Q-042_C2_PARA_DESC",
+    "dependency_cluster": "ts38.214_cl5.1.6.5.1",
+    "mutation_type": "paraphrase",
+    "existing_strict_label": "entailed",
+    "existing_logical_label": "entailed"
+  },
+  {
+    "blind_id": "BLIND-073",
+    "stress_id": "ST_Q025_Q-025_C2_ORIG",
+    "dependency_cluster": "ts38.323_cl5.11.2",
+    "mutation_type": "none",
+    "existing_strict_label": "entailed",
+    "existing_logical_label": "entailed"
+  },
+  {
+    "blind_id": "BLIND-074",
+    "stress_id": "ST_Q025_Q-025_C1_ORIG",
+    "dependency_cluster": "ts38.323_cl5.11.2",
+    "mutation_type": "none",
+    "existing_strict_label": "entailed",
+    "existing_logical_label": "entailed"
+  },
+  {
+    "blind_id": "BLIND-075",
+    "stress_id": "ST_Q022_Q-022_C1_ORIG",
+    "dependency_cluster": "ts38.212_cl7.3.1.1.1",
+    "mutation_type": "none",
+    "existing_strict_label": "entailed",
+    "existing_logical_label": "entailed"
+  },
+  {
+    "blind_id": "BLIND-076",
+    "stress_id": "ST_Q029_Q-029_C2_PARA_DESC",
+    "dependency_cluster": "ts38.321_cl6.1.3.16",
+    "mutation_type": "paraphrase",
+    "existing_strict_label": "entailed",
+    "existing_logical_label": "entailed"
+  },
+  {
+    "blind_id": "BLIND-077",
+    "stress_id": "ST_Q051_Q-051_C1_ORIG",
+    "dependency_cluster": "ts38.331_cl5.10.2.2",
+    "mutation_type": "none",
+    "existing_strict_label": "entailed",
+    "existing_logical_label": "entailed"
+  },
+  {
+    "blind_id": "BLIND-078",
+    "stress_id": "ST_Q055_Q-055_C2_MOD_WEAK",
+    "dependency_cluster": "ts38.323_cl5.16.2_cl6.3.16",
+    "mutation_type": "modality_weakening",
+    "existing_strict_label": "partially_supported",
+    "existing_logical_label": "entailed_normative_weakening"
+  },
+  {
+    "blind_id": "BLIND-079",
+    "stress_id": "ST_Q051_Q-051_C3_ENT",
+    "dependency_cluster": "ts38.331_cl5.10.2.2",
+    "mutation_type": "entity_mismatch",
+    "existing_strict_label": "partially_supported",
+    "existing_logical_label": "partially_supported"
+  },
+  {
+    "blind_id": "BLIND-080",
+    "stress_id": "ST_Q052_Q-052_C3_ORIG",
+    "dependency_cluster": "ts38.321_cl5.18.33",
+    "mutation_type": "none",
+    "existing_strict_label": "entailed",
+    "existing_logical_label": "entailed"
+  },
+  {
+    "blind_id": "BLIND-081",
+    "stress_id": "ST_Q055_Q-055_C2_ORIG",
+    "dependency_cluster": "ts38.323_cl5.16.2_cl6.3.16",
+    "mutation_type": "none",
+    "existing_strict_label": "entailed",
+    "existing_logical_label": "entailed"
+  },
+  {
+    "blind_id": "BLIND-082",
+    "stress_id": "ST_Q049_Q-049_C1_PARA_DESC",
+    "dependency_cluster": "ts38.322_cl5.5",
+    "mutation_type": "paraphrase",
+    "existing_strict_label": "entailed",
+    "existing_logical_label": "entailed"
+  },
+  {
+    "blind_id": "BLIND-083",
+    "stress_id": "ST_Q052_Q-052_C1_MOD_STR",
+    "dependency_cluster": "ts38.321_cl5.18.33",
+    "mutation_type": "modality_mismatch",
+    "existing_strict_label": "partially_supported",
+    "existing_logical_label": "partially_supported"
+  },
+  {
+    "blind_id": "BLIND-084",
+    "stress_id": "ST_Q055_Q-055_C3_MOD_WEAK",
+    "dependency_cluster": "ts38.323_cl5.16.2_cl6.3.16",
+    "mutation_type": "modality_weakening",
+    "existing_strict_label": "partially_supported",
+    "existing_logical_label": "entailed_normative_weakening"
+  },
+  {
+    "blind_id": "BLIND-085",
+    "stress_id": "ST_Q055_Q-055_C2_NEG",
+    "dependency_cluster": "ts38.323_cl5.16.2_cl6.3.16",
+    "mutation_type": "negation_mismatch",
+    "existing_strict_label": "contradicted",
+    "existing_logical_label": "contradicted"
+  },
+  {
+    "blind_id": "BLIND-086",
+    "stress_id": "ST_Q029_Q-029_C3_ORIG",
+    "dependency_cluster": "ts38.321_cl6.1.3.16",
+    "mutation_type": "none",
+    "existing_strict_label": "entailed",
+    "existing_logical_label": "entailed"
+  },
+  {
+    "blind_id": "BLIND-087",
+    "stress_id": "ST_Q025_Q-025_C1_NEG",
+    "dependency_cluster": "ts38.323_cl5.11.2",
+    "mutation_type": "negation_mismatch",
+    "existing_strict_label": "contradicted",
+    "existing_logical_label": "contradicted"
+  },
+  {
+    "blind_id": "BLIND-088",
+    "stress_id": "ST_Q055_Q-055_C4_PARA_MOD",
+    "dependency_cluster": "ts38.323_cl5.16.2_cl6.3.16",
+    "mutation_type": "paraphrase",
+    "existing_strict_label": "entailed",
+    "existing_logical_label": "entailed"
+  },
+  {
+    "blind_id": "BLIND-089",
+    "stress_id": "ST_Q052_Q-052_C1_ORIG",
+    "dependency_cluster": "ts38.321_cl5.18.33",
+    "mutation_type": "none",
+    "existing_strict_label": "entailed",
+    "existing_logical_label": "entailed"
+  },
+  {
+    "blind_id": "BLIND-090",
+    "stress_id": "ST_Q051_Q-051_C3_PARA_DESC",
+    "dependency_cluster": "ts38.331_cl5.10.2.2",
+    "mutation_type": "paraphrase",
+    "existing_strict_label": "entailed",
+    "existing_logical_label": "entailed"
+  },
+  {
+    "blind_id": "BLIND-091",
+    "stress_id": "ST_Q044_Q-044_C2_PARA_DESC",
+    "dependency_cluster": "ts38.321_cl6.1.3.75",
+    "mutation_type": "paraphrase",
+    "existing_strict_label": "entailed",
+    "existing_logical_label": "entailed"
+  },
+  {
+    "blind_id": "BLIND-092",
+    "stress_id": "ST_Q025_Q-025_C2_PARA_MOD",
+    "dependency_cluster": "ts38.323_cl5.11.2",
+    "mutation_type": "paraphrase",
+    "existing_strict_label": "entailed",
+    "existing_logical_label": "entailed"
+  }
+]

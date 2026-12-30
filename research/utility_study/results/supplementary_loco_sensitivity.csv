@@ -1,0 +1,45 @@
+dropped_cluster,n_cases_remaining,n_pairs_remaining,contrast,metric,val_a,val_b,delta
+ts38.212_cl7.3.1.1.1,84,42,MiniCheck+meta vs MiniCheck,strict_bal_acc,0.6786,0.619,0.0596
+ts38.212_cl7.3.1.1.1,84,42,DeBERTa+meta vs DeBERTa,strict_bal_acc,0.5476,0.5357,0.0119
+ts38.212_cl7.3.1.1.1,84,42,V3_cal_C12 vs E1 (pairs),pair_acc_micro,0.3571,0.0,0.3571
+ts38.212_cl7.3.1.1.1,84,42,V3_cal_C12 vs MiniCheck+meta (pairs),pair_acc_micro,0.3571,0.2619,0.0952
+ts38.213_cl22.2,87,41,MiniCheck+meta vs MiniCheck,strict_bal_acc,0.7002,0.6471,0.0531
+ts38.213_cl22.2,87,41,DeBERTa+meta vs DeBERTa,strict_bal_acc,0.5308,0.5199,0.0109
+ts38.213_cl22.2,87,41,V3_cal_C12 vs E1 (pairs),pair_acc_micro,0.3171,0.0488,0.2683
+ts38.213_cl22.2,87,41,V3_cal_C12 vs MiniCheck+meta (pairs),pair_acc_micro,0.3171,0.2683,0.0488
+ts38.214_cl5.1.6.5.1,88,43,MiniCheck+meta vs MiniCheck,strict_bal_acc,0.6928,0.6377,0.0551
+ts38.214_cl5.1.6.5.1,88,43,DeBERTa+meta vs DeBERTa,strict_bal_acc,0.5305,0.5194,0.0111
+ts38.214_cl5.1.6.5.1,88,43,V3_cal_C12 vs E1 (pairs),pair_acc_micro,0.3256,0.0465,0.2791
+ts38.214_cl5.1.6.5.1,88,43,V3_cal_C12 vs MiniCheck+meta (pairs),pair_acc_micro,0.3256,0.2791,0.0465
+ts38.321_cl5.18.33,85,41,MiniCheck+meta vs MiniCheck,strict_bal_acc,0.6937,0.6377,0.056
+ts38.321_cl5.18.33,85,41,DeBERTa+meta vs DeBERTa,strict_bal_acc,0.5116,0.5003,0.0113
+ts38.321_cl5.18.33,85,41,V3_cal_C12 vs E1 (pairs),pair_acc_micro,0.3171,0.0488,0.2683
+ts38.321_cl5.18.33,85,41,V3_cal_C12 vs MiniCheck+meta (pairs),pair_acc_micro,0.3171,0.2683,0.0488
+ts38.321_cl6.1.3.16,84,41,MiniCheck+meta vs MiniCheck,strict_bal_acc,0.6892,0.6665,0.0227
+ts38.321_cl6.1.3.16,84,41,DeBERTa+meta vs DeBERTa,strict_bal_acc,0.555,0.5434,0.0116
+ts38.321_cl6.1.3.16,84,41,V3_cal_C12 vs E1 (pairs),pair_acc_micro,0.3659,0.0488,0.3171
+ts38.321_cl6.1.3.16,84,41,V3_cal_C12 vs MiniCheck+meta (pairs),pair_acc_micro,0.3659,0.2439,0.122
+ts38.321_cl6.1.3.4,90,44,MiniCheck+meta vs MiniCheck,strict_bal_acc,0.6991,0.6453,0.0538
+ts38.321_cl6.1.3.4,90,44,DeBERTa+meta vs DeBERTa,strict_bal_acc,0.5514,0.5405,0.0109
+ts38.321_cl6.1.3.4,90,44,V3_cal_C12 vs E1 (pairs),pair_acc_micro,0.3409,0.0455,0.2955
+ts38.321_cl6.1.3.4,90,44,V3_cal_C12 vs MiniCheck+meta (pairs),pair_acc_micro,0.3409,0.2727,0.0682
+ts38.321_cl6.1.3.75,88,44,MiniCheck+meta vs MiniCheck,strict_bal_acc,0.7045,0.6591,0.0454
+ts38.321_cl6.1.3.75,88,44,DeBERTa+meta vs DeBERTa,strict_bal_acc,0.5682,0.5568,0.0114
+ts38.321_cl6.1.3.75,88,44,V3_cal_C12 vs E1 (pairs),pair_acc_micro,0.3409,0.0455,0.2955
+ts38.321_cl6.1.3.75,88,44,V3_cal_C12 vs MiniCheck+meta (pairs),pair_acc_micro,0.3409,0.2727,0.0682
+ts38.322_cl5.5,82,38,MiniCheck+meta vs MiniCheck,strict_bal_acc,0.6908,0.6453,0.0455
+ts38.322_cl5.5,82,38,DeBERTa+meta vs DeBERTa,strict_bal_acc,0.5102,0.5102,0.0
+ts38.322_cl5.5,82,38,V3_cal_C12 vs E1 (pairs),pair_acc_micro,0.3947,0.0526,0.3421
+ts38.322_cl5.5,82,38,V3_cal_C12 vs MiniCheck+meta (pairs),pair_acc_micro,0.3947,0.2632,0.1316
+ts38.323_cl5.11.2,77,35,MiniCheck+meta vs MiniCheck,strict_bal_acc,0.7167,0.6595,0.0572
+ts38.323_cl5.11.2,77,35,DeBERTa+meta vs DeBERTa,strict_bal_acc,0.519,0.5071,0.0119
+ts38.323_cl5.11.2,77,35,V3_cal_C12 vs E1 (pairs),pair_acc_micro,0.2571,0.0571,0.2
+ts38.323_cl5.11.2,77,35,V3_cal_C12 vs MiniCheck+meta (pairs),pair_acc_micro,0.2571,0.2571,0.0
+ts38.323_cl5.16.2_cl6.3.16,72,31,MiniCheck+meta vs MiniCheck,strict_bal_acc,0.6727,0.6157,0.057
+ts38.323_cl5.16.2_cl6.3.16,72,31,DeBERTa+meta vs DeBERTa,strict_bal_acc,0.5712,0.559,0.0122
+ts38.323_cl5.16.2_cl6.3.16,72,31,V3_cal_C12 vs E1 (pairs),pair_acc_micro,0.4516,0.0645,0.3871
+ts38.323_cl5.16.2_cl6.3.16,72,31,V3_cal_C12 vs MiniCheck+meta (pairs),pair_acc_micro,0.4516,0.3871,0.0645
+ts38.331_cl5.10.2.2,83,40,MiniCheck+meta vs MiniCheck,strict_bal_acc,0.6863,0.6291,0.0572
+ts38.331_cl5.10.2.2,83,40,DeBERTa+meta vs DeBERTa,strict_bal_acc,0.5122,0.5006,0.0116
+ts38.331_cl5.10.2.2,83,40,V3_cal_C12 vs E1 (pairs),pair_acc_micro,0.3,0.05,0.25
+ts38.331_cl5.10.2.2,83,40,V3_cal_C12 vs MiniCheck+meta (pairs),pair_acc_micro,0.3,0.25,0.05
