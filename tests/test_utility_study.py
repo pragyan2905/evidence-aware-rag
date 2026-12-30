@@ -322,3 +322,22 @@ def test_final_locked_benchmark_and_metadata_config():
         {"ts_number": "38.999", "release_version": "Rel-17", "clause_id": "9.9.9", "text": "Example."}
     ])
     assert txt_miss.startswith("[Source: 3GPP TS 38.999 Rel-17 | Clause 9.9.9]\n")
+
+
+def test_supplementary_exact_pooled_cluster_swap_pvalues():
+    """Regression test for the 4 independently verified exact pooled cluster-swap p-values."""
+    from research.utility_study.configs import RESULTS_DIR
+
+    payload = json.loads((RESULTS_DIR / "supplementary_stat_validation.json").read_text(encoding="utf-8"))
+    by_contrast = {r["contrast"]: r for r in payload["primary_paired_contrasts"]}
+
+    assert by_contrast["MiniCheck+meta vs MiniCheck"]["pooled_swap_p_two_sided"] == pytest.approx(0.2500, abs=1e-6)
+    assert by_contrast["DeBERTa+meta vs DeBERTa"]["pooled_swap_p_two_sided"] == pytest.approx(1.0000, abs=1e-6)
+    assert by_contrast["V3_cal_C12 vs E1 (pairs)"]["pooled_swap_p_two_sided"] == pytest.approx(0.109375, abs=1e-6)
+    assert by_contrast["V3_cal_C12 vs MiniCheck+meta (pairs)"]["pooled_swap_p_two_sided"] == pytest.approx(0.6953125, abs=1e-6)
+
+    # Ensure Holm-Bonferroni correction across the 4 primary contrasts matches
+    assert by_contrast["V3_cal_C12 vs E1 (pairs)"]["holm_bonferroni_pooled_swap_p"] == pytest.approx(0.4375, abs=1e-6)
+    assert by_contrast["MiniCheck+meta vs MiniCheck"]["holm_bonferroni_pooled_swap_p"] == pytest.approx(0.7500, abs=1e-6)
+    assert by_contrast["DeBERTa+meta vs DeBERTa"]["holm_bonferroni_pooled_swap_p"] == pytest.approx(1.0000, abs=1e-6)
+    assert by_contrast["V3_cal_C12 vs MiniCheck+meta (pairs)"]["holm_bonferroni_pooled_swap_p"] == pytest.approx(1.0000, abs=1e-6)

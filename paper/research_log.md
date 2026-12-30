@@ -1159,3 +1159,19 @@ Auditing `dev_dry_run_stress.json` revealed that `92.31%` accuracy with `0%` rec
   - **Complementary failure modes:** `MiniCheck` catches `0/4` `modality_mismatch`, `0/4` `condition_omission`, `0/1` `unit_mismatch`, whereas `E5_v2`/`V3_cal_C12` catch `100%` of `modality_mismatch` and `unit_mismatch`. Conversely, `MiniCheck` catches `100%` of `inequality_direction_mismatch` (`3/3`) and `range_boundary_mismatch` (`3/3`) where `DeBERTa` catches `0%`.
 - **Deferred Work:** Evidence-representation ablation (`G0`–`G3`, `60` dev variants) remains deferred pending human review.
 - **No post-hoc tuning, relabeling, or architecture changes performed.** All frozen V2/V3/C12 hashes match (`all_frozen_checks_match=True`).
+
+
+---
+
+## 50. Supplementary Statistical Validation & Pooled Cluster-Swap Correction (`[LOG-56]`)
+
+- **Estimand-to-Test Audit Fix:** Replaced the earlier unweighted per-cluster mean sign-flip test (which dropped `2` single-class/zero-pair clusters) as the primary permutation test with an **exact paired cluster-swap permutation test on the pooled metric across all `K=11` dependency clusters** ($2^{11}=2{,}048$ swaps). The unweighted per-cluster mean test and Wilcoxon test are retained separately as secondary sensitivity analyses.
+- **Primary Pooled Cluster-Swap Results (`EXPLORATORY`, Holm-Bonferroni family = `4`):**
+  - `MiniCheck+meta vs MiniCheck` (`strict_bal_acc`): `Δ=+0.0511`, `p=0.250000` (`512/2048`), `Holm p=0.7500`, `K_eff=3` (`pred_dis.=3`), `min_p_eff=0.2500`, supp. 10k-rep cluster boot CI `[+0.0000, +0.1171]`, LOCO 11/11 positive (`+0.0227` to `+0.0596`).
+  - `DeBERTa+meta vs DeBERTa` (`strict_bal_acc`): `Δ=+0.0104`, `p=1.000000` (`2048/2048`), `Holm p=1.0000`, `K_eff=1` (`pred_dis.=1`), `min_p_eff=1.0000`, boot CI `[+0.0000, +0.0349]`.
+  - `V3_cal_C12 vs E1` (`pair_acc_micro`): `Δ=+0.2955`, `p=0.109375` (`224/2048`), `Holm p=0.4375`, `K_eff=7` (`pred_dis.=10`), `min_p_eff=0.0156`, boot CI `[+0.0278, +0.5893]`, LOCO 11/11 positive (`+0.2000` to `+0.3871`).
+  - `V3_cal_C12 vs MiniCheck+meta` (`pair_acc_micro`): `Δ=+0.0682`, `p=0.695312` (`1424/2048`), `Holm p=1.0000`, `K_eff=9` (`pred_dis.=11`), `min_p_eff=0.0039`, boot CI `[-0.1842, +0.2703]`.
+- **`K_eff` Definition & CI/Permutation Disagreement:** `K_eff` (`k_eff_metric_nonzero`) counts only clusters whose individual swap produces a non-zero change in the pooled metric difference, distinguished from `k_pred_disagreement`. Noted objectively that for `V3_cal_C12 vs E1` (pairs), the percentile cluster-bootstrap CI excludes zero while the exact pooled swap test yields `p=0.109375` (`Holm p=0.4375`), without asserting that bootstrap undercoverage has been established.
+- **Trivial Baselines & Blind Second-Annotator Sheet:** Recorded `always_accept` / `always_reject` (`0.5000` Bal Acc, `0.0000` pair acc) alongside all 7 systems across strict, ordinary, and meaningful (`n=80`) subsets, and exported a blind `92`-row review sheet (`BLIND-001`–`BLIND-092`, zero leaked columns, separate mapping key).
+- **Regression Test Added:** `test_supplementary_exact_pooled_cluster_swap_pvalues` in `tests/test_utility_study.py` asserts exact verified values (`0.2500`, `1.0000`, `0.109375`, `0.6953125`) and Holm-adjusted values.
+- **Artifacts:** `supplementary_statistical_validation_report.md`, `supplementary_stat_validation.json`, `supplementary_paired_contrasts.csv`, `supplementary_loco_sensitivity.csv`, `supplementary_baselines_and_subsets.csv`, `fig11`–`fig12`. Zero frozen code, labels, thresholds, or predictions altered.

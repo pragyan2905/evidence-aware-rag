@@ -106,7 +106,7 @@ Evaluated offline with `5,000` dependency-cluster bootstrap 95% confidence inter
 | `E5_v2` (frozen) | `40/33/4/15` | `0.6108` `[0.5235, 0.7154]` | `0.5658` | **`0.9091`** | `0.3125` | `0.6104` | `11/44 (0.2500)` / `0.2901` | — |
 | `V3_cal_C12` (frozen) | `31/22/13/26` | `0.6231` `[0.5025, 0.7467]` | `0.6184` | `0.7045` | `0.5417` | `0.5854` | **`15/44 (0.3409)` / `0.4252`** | — |
 
-*(No Holm-Bonferroni adjusted paired McNemar comparison reaches `p < 0.05` on `n=92` across `11` clusters; closest is `E1` vs. `MiniCheck` raw at `p = 0.040`, adjusted `p = 0.280`. Differences are therefore reported as observed directional patterns.)*
+*(No Holm-Bonferroni adjusted paired test reaches `p < 0.05` on `n=92` across `11` clusters—exact pooled cluster-swap permutation tests yield `p = 0.2500` for `MiniCheck+meta` vs. `MiniCheck`, `p = 1.0000` for `DeBERTa+meta` vs. `DeBERTa`, `p = 0.1094` [`Holm p = 0.4375`] for `V3_cal_C12` vs. `E1` pairs, and `p = 0.6953` for `V3_cal_C12` vs. `MiniCheck+meta` pairs. Full exploratory analysis, `K_eff`, LOCO sensitivity, trivial baselines, and the blind second-annotator sheet are reported in [`supplementary_statistical_validation_report.md`](research/utility_study/reports/supplementary_statistical_validation_report.md).)*
 
 ### 6.2 Key Empirical Findings
 
